@@ -236,6 +236,12 @@ Missing details in `car.yaml` show as `[BRACKETS]` on the posts; nothing is gues
 - Later the same day: card filled from the website listing (stock no. 104): Elantra SX HD, $6,800 exc. government charges, Beige, rego to 09/2027. Odometer stays 95,496 km (owner confirmed); the website shows 95,456 km by mistake.
 - To-do next: correct the odometer on the website; decide whether to add a real rear photo; this set is AI-generated, which goes against the 24 Nov "Monsoor feed stays real photos only" note, so the owner chooses and labels it where the platform requires.
 
+### 30 Nov 2026 (Mon) (Mazda 3 1GNA 050 studio-clone prompts)
+- What we made / changed: one Higgsfield prompt per real photo (9 frames) to restage the Mazda 3 on our grey studio set with every real detail and flaw kept, plus a QC checklist.
+- Files: `.claude/skills/aureus-video-studio/assets/prompts/mazda3-1GNA050-studio-clone.md`; copy and the 12 real photos in `Monsoor Motors/Cars/Mazda 3 1GNA050/` (outside git).
+- Decisions / feedback: real plate 1GNA·050 kept on the images (sale listing, same as the Elantra). Flaws to keep: split in the driver's seat cushion, seat wear, worn steering-wheel rim.
+- To-do next: run the prompts (about 25 credits), QC against the real photos, brand with `make_brand_posts.py`; get year, km, price and rego for the card.
+
 <!-- Next entry template:
 ### YYYY-MM-DD (Day)
 - What we made / changed:

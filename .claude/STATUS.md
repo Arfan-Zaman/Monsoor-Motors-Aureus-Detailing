@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026 (night): Mazda 3 1GNA 050, Higgsfield studio-clone prompts written
+
+**What I did**
+- Unpacked the owner's Mazda 3 zip (12 real yard photos) and copied them into a new car folder `Monsoor Motors/Cars/Mazda 3 1GNA050/`.
+- Read every real detail from the photos: BN facelift sedan, dark charcoal-grey metallic, WA plate 1GNA·050 in "WANNEROO mazda" frames, 18-inch 10-spoke gunmetal wheels, LED lights, badges, sunroof, light stone leather with red stitching. Real flaws: Z-shaped split in the driver's seat cushion, seat wear, worn steering-wheel rim.
+- Wrote one prompt per photo (9 frames) for GPT Image 2.6 with the real photo as the reference, same grey studio as the Lexus and Elantra sets, plus a QC checklist. Nothing generated yet, no credits spent.
+
+**Files changed**
+- `.claude/skills/aureus-video-studio/assets/prompts/mazda3-1GNA050-studio-clone.md` (new), `.claude/STATUS.md`, playbook Daily Log
+- Outside git: `Monsoor Motors/Cars/Mazda 3 1GNA050/` (real photos + a copy of the prompts)
+
+**What's next**
+- Owner runs the prompts on Higgsfield (about 25 credits for 9 frames), or asks me to. Then QC each frame against the real photo and brand with `make_brand_posts.py`.
+
+---
+
 ## 30 Nov 2026 (evening): Elantra generated photos now match the real car, flaws included
 
 **What I did**
