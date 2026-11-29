@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Monsoor Motors finance reel</title>
+<style>
+  :root { --navy:#0F2747; --orange:#FF5F15; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+  body { font-family:'Montserrat',sans-serif; color:#fff; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #stage { position:absolute; inset:0; transform-origin:50% 50%; }
+  #cam { position:absolute; inset:0; width:1080px; height:1920px; will-change:transform; }
+  #scrim { position:absolute; left:0; top:0; width:1080px; height:980px;
+           background:linear-gradient(180deg, rgba(15,39,71,.62) 0%, rgba(15,39,71,.42) 45%, rgba(15,39,71,0) 100%); }
+  .m { position:absolute; left:65px; width:950px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  [data-in] { opacity:0; will-change:transform,opacity; }
+  .kw { font-weight:900; text-transform:uppercase; line-height:.98; letter-spacing:-2px; color:#fff;
+        text-shadow:6px 6px 0 var(--navy), 0 14px 34px rgba(0,0,0,.5); white-space:nowrap; }
+  .or { color:var(--orange); }
+  .plate { background:var(--navy); border-radius:40px; box-shadow:0 20px 54px rgba(0,0,0,.42); border:3px solid rgba(255,255,255,.10); }
+  .lab { font-weight:800; text-transform:uppercase; letter-spacing:1px; white-space:nowrap; }
+  .pill { background:#fff; color:var(--navy); font-weight:900; text-transform:uppercase; border-radius:999px;
+          padding:22px 44px; font-size:58px; letter-spacing:-.5px; box-shadow:0 14px 34px rgba(0,0,0,.4); white-space:nowrap; }
+  .row { display:flex; align-items:center; gap:26px; }
+  .ico { width:92px; height:92px; border-radius:50%; background:var(--orange); display:flex; align-items:center; justify-content:center; flex:none;
+         box-shadow:0 8px 20px rgba(0,0,0,.35); }
+  .ico svg { width:52px; height:52px; }
+  .tickb { width:64px; height:64px; border-radius:50%; background:var(--orange); display:flex; align-items:center; justify-content:center; flex:none; }
+  .tickb svg { width:38px; height:38px; }
+  .card { position:absolute; inset:0; visibility:hidden; overflow:hidden; transform-origin:50% 45%; }
+  /* captions */
+  #caps { position:absolute; left:0; width:1080px; top:1300px; height:170px; }
+  .cap { position:absolute; left:40px; right:40px; top:0; height:170px; display:flex; align-items:center; justify-content:center; gap:16px;
+         visibility:hidden; white-space:nowrap; }
+  .cap span { display:inline-block; font-weight:700; font-size:56px; color:#fff; opacity:0;
+              -webkit-text-stroke:9px var(--navy); paint-order:stroke fill; text-shadow:0 8px 22px rgba(0,0,0,.55); }
+  .cap span.k { font-weight:900; font-size:80px; color:var(--orange); -webkit-text-stroke:10px var(--navy); }
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="stage">
+    <img id="cam" alt="">
+    <div id="scrim"></div>
+
+    <!-- 0 that's right -->
+    <div class="m" style="top:330px" data-in="0.30" data-out="1.40" data-fx="fade">
+      <div class="kw" style="font-size:128px" data-in="0.30">That's</div>
+      <div class="kw or" style="font-size:190px" data-in="0.54">Right.</div>
+    </div>
+
+    <!-- 1 Japanese imports -->
+    <div class="m" style="top:285px" data-in="1.52" data-out="2.60" data-fx="fade">
+      <div class="kw" style="font-size:158px" data-in="1.52">Japanese</div>
+      <div class="row" style="gap:22px;margin-top:6px">
+        <div class="kw or" style="font-size:164px" data-in="1.98">Imports</div>
+        <div class="tickb" style="width:104px;height:104px" data-in="2.12"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" style="width:62px;height:62px"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 2 question -->
+    <div class="m" style="top:235px" data-in="2.86" data-out="6.95" data-fx="fade">
+      <div class="plate row" style="padding:30px 44px 30px 32px" data-in="2.86">
+        <div class="ico" style="width:118px;height:118px"><span style="font-weight:900;font-size:84px;line-height:1">?</span></div>
+        <div class="lab" style="font-size:50px;line-height:1.14;text-align:left">A question<br>we get <span class="or">a lot</span></div>
+      </div>
+      <div class="row" style="margin-top:44px;gap:22px">
+        <div class="pill" data-in="5.48">Finance</div>
+        <div class="pill" data-in="6.14">Warranties</div>
+      </div>
+      <div class="kw or" style="font-size:190px;margin-top:22px" data-in="6.56" data-d="0.3">?</div>
+    </div>
+
+    <!-- 3 of course we do -->
+    <div class="m" style="top:300px" data-in="7.04" data-out="8.20" data-fx="fade">
+      <div class="kw" style="font-size:132px" data-in="7.04">Of course</div>
+      <div class="row" style="gap:26px;margin-top:8px">
+        <div class="kw or" style="font-size:196px" data-in="7.46">We do.</div>
+        <svg viewBox="0 0 120 120" style="width:150px;height:150px;filter:drop-shadow(5px 5px 0 #0F2747)" fill="none" stroke="#FF5F15" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" data-in="7.56" data-fx="fade"><path d="M18 64l30 30L104 28" data-draw="7.56,7.86"/></svg>
+      </div>
+    </div>
+
+    <!-- 4 here to help -->
+    <div class="m" style="top:300px" data-in="9.18" data-out="9.98" data-fx="fade">
+      <div class="kw" style="font-size:124px" data-in="9.18">Here to</div>
+      <div class="kw or" style="font-size:250px" data-in="9.40">Help</div>
+      <div style="width:620px;height:20px;border-radius:10px;background:#fff;margin-top:14px;transform-origin:0 50%;box-shadow:5px 5px 0 #0F2747" data-wipe="9.46,9.72"></div>
+    </div>
+
+    <!-- 6 come down and see us -->
+    <div class="m" style="top:330px" data-in="12.56" data-out="13.25" data-fx="fade">
+      <div class="plate row" style="padding:26px 46px 26px 28px" data-in="12.56">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg></div>
+        <div class="lab" style="font-size:54px">Come down <span class="or">&amp; see us</span></div>
+      </div>
+    </div>
+
+    <!-- 7 a lot of cars -->
+    <div class="m" style="top:255px" data-in="13.54" data-out="15.30" data-fx="fade">
+      <div class="kw" style="font-size:118px" data-in="13.54">A lot of</div>
+      <div class="kw or" style="font-size:262px" data-in="13.78">Cars</div>
+      <div class="row" style="gap:18px;margin-top:20px" id="cars"></div>
+    </div>
+
+    <!-- 8 everything -->
+    <div class="m" style="top:240px" data-in="15.44" data-out="16.50" data-fx="fade">
+      <div class="kw or" style="font-size:122px;height:130px" data-in="16.06">Everything</div>
+      <div style="display:flex;flex-direction:column;gap:18px;margin-top:26px;align-items:center">
+        <div class="plate row" style="padding:18px 46px 18px 22px;border-radius:999px" data-in="15.44" data-fx="up" data-pulse="16.06"><div class="tickb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></div><div class="lab" style="font-size:54px">Finance</div></div>
+        <div class="plate row" style="padding:18px 46px 18px 22px;border-radius:999px" data-in="15.62" data-fx="up" data-pulse="16.06"><div class="tickb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></div><div class="lab" style="font-size:54px">Warranties</div></div>
+        <div class="plate row" style="padding:18px 46px 18px 22px;border-radius:999px" data-in="15.80" data-fx="up" data-pulse="16.06"><div class="tickb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></div><div class="lab" style="font-size:54px">Japanese imports</div></div>
+      </div>
+    </div>
+
+    <!-- 9 can't come straight away -->
+    <div class="m" style="top:330px" data-in="16.78" data-out="18.44" data-fx="fade">
+      <div class="plate row" style="padding:26px 44px 26px 28px" data-in="16.78">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.4l3.4 2"/></svg></div>
+        <div class="lab" style="font-size:46px;line-height:1.14;text-align:left">Can't come<br><span class="or">straight away?</span></div>
+      </div>
+    </div>
+
+    <!-- 11-13 contact rows -->
+    <div class="m" style="top:250px;align-items:center;gap:22px" data-in="23.80" data-out="26.40" data-fx="fade">
+      <div class="plate row" style="padding:20px 50px 20px 24px;border-radius:999px" data-in="23.80">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></div>
+        <div class="lab" style="font-size:62px">Text us</div>
+      </div>
+      <div class="plate row" style="padding:22px 54px 22px 24px;border-radius:999px" data-in="24.64">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="#fff" data-shake="24.64,25.30"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></div>
+        <div class="lab or" style="font-size:84px;font-weight:900;letter-spacing:-1px">0434 137 393</div>
+      </div>
+      <div class="plate row" style="padding:20px 50px 20px 24px;border-radius:999px" data-in="25.32">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg></div>
+        <div class="lab" style="font-size:54px">530 Albany Highway</div>
+      </div>
+    </div>
+
+    <!-- 14 always here to help you -->
+    <div class="m" style="top:300px" data-in="26.54" data-out="27.80" data-fx="fade">
+      <div class="kw" style="font-size:118px" data-in="26.54">Always here</div>
+      <div class="kw or" style="font-size:122px;margin-top:10px" data-in="26.92">To help you</div>
+    </div>
+
+    <!-- 15 finance, warranties, got your back -->
+    <div class="m" style="top:225px" data-in="27.98" data-out="30.05" data-fx="fade">
+      <div class="plate row" style="padding:16px 46px 16px 20px;border-radius:999px" data-in="27.98"><div class="tickb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></div><div class="lab" style="font-size:62px">Finance</div></div>
+      <div class="plate row" style="padding:16px 46px 16px 20px;border-radius:999px;margin-top:18px" data-in="28.38"><div class="tickb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></div><div class="lab" style="font-size:62px">Warranties</div></div>
+      <div class="kw" style="font-size:112px;margin-top:34px" data-in="29.18">Got your</div>
+      <div class="kw or" style="font-size:216px" data-in="29.46">Back.</div>
+    </div>
+  </div>
+
+  <!-- 5 MAP CARD -->
+  <div class="card" id="map" style="background:var(--navy)">
+    <svg id="mapsvg" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px;transform-origin:50% 30%">
+      <g stroke="#1B3A63" stroke-linecap="round" fill="none">
+        <path d="M-50 240 L1130 420" stroke-width="34"/>
+        <path d="M-50 980 L1130 1180" stroke-width="34"/>
+        <path d="M-50 1560 L1130 1700" stroke-width="26"/>
+        <path d="M150 -50 L60 1970" stroke-width="30"/>
+        <path d="M900 -50 L1010 1970" stroke-width="30"/>
+        <path d="M560 -50 L420 760" stroke-width="20"/>
+        <path d="M640 1240 L560 1970" stroke-width="20"/>
+        <path d="M-50 660 L420 760 L1130 700" stroke-width="20"/>
+      </g>
+      <g fill="#132F54">
+        <path d="M200 300 L520 348 L450 700 L180 650 Z"/><path d="M610 365 L860 402 L880 690 L590 712 Z"/>
+        <path d="M190 780 L420 830 L400 1010 L160 970 Z"/><path d="M940 440 L1130 470 V660 L960 676 Z"/>
+      </g>
+      <path d="M-80 772 L1160 700" stroke="#0A1B33" stroke-width="86" stroke-linecap="round"/>
+      <path d="M-80 772 L1160 700" stroke="#FF5F15" stroke-width="58" stroke-linecap="round"/>
+      <path d="M-80 772 L1160 700" stroke="#fff" stroke-width="5" stroke-dasharray="34 30" opacity=".85"/>
+    </svg>
+    <div style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse 760px 720px at 50% 40%, rgba(15,39,71,.0) 0%, rgba(15,39,71,.78) 100%)"></div>
+    <div style="position:absolute;left:440px;top:560px;width:200px;height:200px">
+      <div style="position:absolute;left:20px;top:150px;width:160px;height:60px;border-radius:50%;border:8px solid #fff" data-ripple="11.34"></div>
+      <svg viewBox="0 0 24 24" style="position:absolute;left:0;top:-16px;width:200px;height:200px;filter:drop-shadow(0 16px 16px rgba(0,0,0,.5))" data-in="11.10" data-fx="drop" data-d="0.42"><path fill="#fff" d="M12 1.2a7.8 7.8 0 0 0-7.8 7.8c0 5.8 7.8 14 7.8 14s7.8-8.2 7.8-14A7.8 7.8 0 0 0 12 1.2z"/><circle cx="12" cy="9" r="3.4" fill="#FF5F15"/></svg>
+    </div>
+    <div class="m" style="top:850px">
+      <div class="kw" style="font-size:330px;letter-spacing:-8px;text-shadow:8px 8px 0 #0A1B33, 0 18px 40px rgba(0,0,0,.5)" data-in="11.10">530</div>
+      <div class="kw or" style="font-size:96px;text-shadow:5px 5px 0 #0A1B33, 0 14px 30px rgba(0,0,0,.5)" data-in="11.42">Albany Highway</div>
+      <div class="lab" style="font-size:40px;letter-spacing:9px;margin-top:26px;opacity:.9" data-in="11.86" data-fx="up">Victoria Park WA</div>
+    </div>
+  </div>
+
+  <!-- 10 WEBSITE CARD -->
+  <div class="card" id="web" style="background:rgba(11,29,54,.84)">
+    <div style="position:absolute;left:160px;top:215px;width:760px;height:92px;border-radius:46px;background:#fff;display:flex;align-items:center;padding:0 34px;gap:20px;box-shadow:0 14px 40px rgba(0,0,0,.45)" data-in="18.86">
+      <svg viewBox="0 0 24 24" style="width:40px;height:40px;flex:none" fill="none" stroke="#0F2747" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="#0F2747"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg>
+      <div style="font-weight:800;font-size:44px;color:#0F2747;white-space:nowrap"><span id="url"></span><span id="cursor" style="color:#FF5F15;font-weight:500">|</span></div>
+    </div>
+    <div id="phone" style="position:absolute;left:230px;top:330px;width:620px;height:945px;border-radius:68px;background:#0b0f16;padding:18px;box-shadow:0 34px 90px rgba(0,0,0,.6), 0 0 0 3px rgba(255,255,255,.14)" data-in="18.60" data-fx="rise" data-d="0.42">
+      <div style="position:relative;width:584px;height:909px;border-radius:52px;overflow:hidden;background:#0F2747">
+        <img id="shot" src="assets/site_shot.png" style="position:absolute;left:0;top:0;width:584px" alt="">
+        <div id="hl" style="position:absolute;left:99px;top:64px;width:288px;height:190px;border:8px solid #FF5F15;border-radius:26px;box-shadow:0 0 0 6px rgba(255,95,21,.25)" data-in="20.84" data-out="22.20"></div>
+        <div style="position:absolute;left:217px;top:14px;width:150px;height:34px;border-radius:17px;background:#0b0f16"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16 END CARD -->
+  <div class="card" id="end" style="background:radial-gradient(ellipse 900px 900px at 50% 40%, #1A3B68 0%, #0F2747 62%, #0B1D36 100%)">
+    <div class="m" style="top:430px">
+      <img src="assets/logo_white.png" style="width:600px" alt="" data-in="30.22" data-d="0.3">
+      <div style="width:120px;height:8px;border-radius:4px;background:var(--orange);margin:44px 0 40px" data-wipe="30.40,30.62"></div>
+      <div class="lab" style="font-size:104px;font-weight:900;letter-spacing:-2px" data-in="30.44" data-fx="up">0434 137 393</div>
+      <div class="lab" style="font-size:42px;font-weight:600;text-transform:none;letter-spacing:0;margin-top:30px" data-in="30.58" data-fx="up">530 Albany Highway, Victoria Park WA</div>
+      <div class="lab or" style="font-size:54px;text-transform:none;letter-spacing:0;margin-top:26px" data-in="30.72" data-fx="up">monsoormotors.com.au</div>
+      <div class="lab" style="font-size:30px;font-weight:600;text-transform:none;letter-spacing:.5px;margin-top:54px;opacity:.7" data-in="30.90" data-fx="fade">MV Dealership Licence MD32748</div>
+    </div>
+  </div>
+
+  <div id="caps"></div>
+</div>
+
+<script>
+const FPS = 30, FOOT_FRAMES = 905, FOOT_END = 905 / 30, DUR = 32.5;
+const FRAMES_DIR = new URLSearchParams(location.search).get('frames') || 'frames';
+
+// ---------- word timings (seconds, footage clock) ----------
+const WORDS = "0.30:That's 0.54:right, 1.00:we 1.12:do 1.28:do 1.52:Japanese 1.98:imports. 2.74:But 2.86:another 3.20:question 3.50:we 3.60:get 3.72:a 3.80:lot 4.10:as 4.30:well 4.80:is 4.92:if 5.04:we 5.18:do 5.48:finance 6.00:and 6.14:warranties. 7.04:Of 7.18:course 7.46:we 7.60:do. 8.30:That's 8.44:what 8.54:we're 8.66:here 8.80:to 8.92:do. 9.06:We're 9.18:here 9.30:to 9.40:help 9.66:you. 10.06:You 10.12:know 10.24:where 10.40:we 10.52:are, 11.10:530 11.42:Albany 11.72:Highway. 12.48:Come 12.64:down 12.80:and 12.96:see 13.16:us. 13.30:We've 13.38:got 13.46:a 13.54:lot 13.64:of 13.78:cars 14.10:here 14.26:that 14.36:you 14.44:can 14.58:look 14.76:through, 15.44:and 15.52:we 15.62:can 15.74:help 15.92:you 15.96:with 16.06:everything. 16.56:If 16.66:you 16.78:can't 17.00:come 17.16:directly 17.68:straight 17.90:away, 18.60:jump 18.84:on 18.96:the 19.08:website. 20.18:You 20.30:can 20.50:go 20.72:to 20.84:Monsoor 21.22:Motors 21.62:website, 22.36:have 22.48:a 22.54:look 22.70:what 22.86:we 23.00:got, 23.80:give 23.92:us 24.04:a 24.16:text, 24.64:give 24.76:us 24.86:a 24.96:call, 25.32:come 25.46:down 25.60:and 25.68:see 25.88:us. 26.54:Always 26.78:here 26.92:to 27.02:help 27.30:you. 27.98:Finance, 28.38:warranties, 29.18:got 29.34:your 29.46:back."
+  .split(' ').map(s => { const i = s.indexOf(':'); return { t: +s.slice(0, i), w: s.slice(i + 1) }; });
+
+// caption blocks: "|" splits blocks, *word* marks the key word
+const BLOCKS = "That's *right,*|we do do|*Japanese* *imports.*|But another *question*|we get *a* *lot*|as well|is if we do|*finance*|and *warranties.*|*Of* *course* we do.|That's what we're|*here* to do.|We're here to|*help* you.|You know *where* we are,|~*530* *Albany* *Highway.*|*Come* *down*|and *see* *us.*|We've got *a* *lot* of|*cars* here|that you can|*look* *through,*|and we can *help* you|with *everything.*|If you *can't* come|directly|*straight* *away,*|*jump* on the|*website.*|You can go to|*Monsoor* *Motors*|website,|have a *look*|what we got,|give us a *text,*|give us a *call,*|*come* *down*|and *see* *us.*|*Always* here|to *help* you.|*Finance,*|*warranties,*|got your *back.*";
+
+const capsEl = document.getElementById('caps');
+const caps = [];
+(function buildCaps() {
+  let wi = 0;
+  const blocks = BLOCKS.split('|');
+  for (const b of blocks) {
+    const div = document.createElement('div'); div.className = 'cap'; const hide = b.startsWith('~'); if (hide) div.style.display = 'none';
+    const items = [];
+    for (let tok of b.replace('~', '').split(' ')) {
+      const key = tok.startsWith('*'); tok = tok.replace(/\*/g, '');
+      const w = WORDS[wi++];
+      if (w.w !== tok) throw new Error('caption mismatch: ' + w.w + ' vs ' + tok);
+      const sp = document.createElement('span'); sp.textContent = tok; if (key) sp.className = 'k';
+      div.appendChild(sp); items.push({ el: sp, t: w.t });
+    }
+    capsEl.appendChild(div);
+    caps.push({ el: div, items, a: items[0].t });
+  }
+  if (wi !== WORDS.length) throw new Error('caption word count mismatch');
+  caps.forEach((c, i) => { const last = c.items[c.items.length - 1].t; c.b = Math.min(i + 1 < caps.length ? caps[i + 1].a : 1e9, last + 0.85); });
+})();
+
+// ---------- cars row ----------
+(function cars() {
+  const host = document.getElementById('cars');
+  for (let i = 0; i < 5; i++) {
+    const d = document.createElement('div');
+    d.dataset.in = (13.86 + i * 0.1).toFixed(2); d.dataset.fx = 'left'; d.dataset.d = '0.36';
+    d.innerHTML = '<svg viewBox="0 0 200 92" style="width:158px;height:73px;filter:drop-shadow(4px 4px 0 #0F2747)"><path fill="#fff" d="M5 60 Q8 42 30 40 L52 22 Q60 13 80 13 L120 13 Q134 13 146 26 L162 40 Q188 42 194 52 L196 66 Q196 72 190 72 L174 72 A20 20 0 0 0 134 72 L68 72 A20 20 0 0 0 28 72 L10 72 Q4 72 5 60 Z"/><path fill="#0F2747" d="M60 26 Q64 21 80 21 L96 21 L96 40 L44 40 Z M104 21 L120 21 Q130 21 138 29 L150 40 L104 40 Z"/><circle cx="48" cy="72" r="15" fill="#fff"/><circle cx="48" cy="72" r="6" fill="#FF5F15"/><circle cx="154" cy="72" r="15" fill="#fff"/><circle cx="154" cy="72" r="6" fill="#FF5F15"/></svg>';
+    host.appendChild(d);
+  }
+})();
+
+// ---------- easing ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const back = p => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const bounce = p => { const n = 7.5625, d = 2.75; if (p < 1 / d) return n * p * p; if (p < 2 / d) return n * (p -= 1.5 / d) * p + .75; if (p < 2.5 / d) return n * (p -= 2.25 / d) * p + .9375; return n * (p -= 2.625 / d) * p + .984375; };
+
+// ---------- camera: [start, end, scaleFrom, scaleTo, originX%, originY%] ----------
+const CAM = [
+  [0.00, 2.74, 1.35, 1.39, 67, 53],
+  [2.74, 5.48, 1.15, 1.19, 67, 53],
+  [5.48, 7.04, 1.35, 1.38, 67, 53],
+  [7.04, 8.30, 1.60, 1.64, 67, 53],
+  [8.30, 10.06, 1.35, 1.39, 67, 53],
+  [10.06, 12.47, 1.15, 1.19, 67, 53],
+  [12.47, 13.30, 1.35, 1.37, 67, 53],
+  [13.30, 15.44, 1.15, 1.19, 67, 53],
+  [15.44, 16.56, 1.35, 1.38, 67, 53],
+  [16.56, 18.60, 1.15, 1.30, 67, 53],
+  [18.60, 23.60, 1.20, 1.20, 67, 53],
+  [23.60, 26.54, 1.35, 1.40, 67, 53],
+  [26.54, 27.98, 1.60, 1.64, 67, 53],
+  [27.98, 29.18, 1.35, 1.38, 67, 53],
+  [29.18, 99, 1.60, 1.65, 67, 53],
+];
+const CARDS = [{ id: 'map', a: 10.98, b: 12.38 }, { id: 'web', a: 18.50, b: 23.50 }, { id: 'end', a: 30.00, b: 99 }];
+const TR = 0.2;
+
+const fxEls = [...document.querySelectorAll('[data-in]')];
+const drawEls = [...document.querySelectorAll('[data-draw]')].map(el => ({ el, len: el.getTotalLength() }));
+drawEls.forEach(d => { d.el.style.strokeDasharray = d.len; });
+const wipeEls = [...document.querySelectorAll('[data-wipe]')];
+const shakeEls = [...document.querySelectorAll('[data-shake]')];
+const rippleEls = [...document.querySelectorAll('[data-ripple]')];
+const cam = document.getElementById('cam'), stage = document.getElementById('stage');
+const URL_TEXT = 'monsoormotors.com.au';
+
+function applyFx(el, t) {
+  const a = +el.dataset.in, b = el.dataset.out ? +el.dataset.out : 1e9, fx = el.dataset.fx || 'pop', d = +(el.dataset.d || 0.22);
+  if (t < a || t >= b + 0.12) { el.style.opacity = 0; el.style.transform = 'none'; return; }
+  const p = clamp((t - a) / d), q = clamp((t - b) / 0.12);
+  let tr = '', op = clamp(p * 4);
+  if (fx === 'pop') tr = `scale(${0.5 + 0.5 * back(p)})`;
+  else if (fx === 'up') tr = `translateY(${(1 - back(p)) * 70}px)`;
+  else if (fx === 'rise') { tr = `translateY(${(1 - back(p)) * 1500}px)`; op = 1; }
+  else if (fx === 'left') { tr = `translateX(${(1 - easeOut(p)) * -1150}px)`; op = 1; }
+  else if (fx === 'drop') { tr = `translateY(${(1 - bounce(p)) * -760}px)`; op = 1; }
+  if (el.dataset.pulse) { const pp = clamp((t - +el.dataset.pulse) / 0.26); if (pp > 0 && pp < 1) tr += ` scale(${1 + 0.07 * Math.sin(Math.PI * pp)})`; }
+  if (q > 0) { op *= 1 - q; tr += ` scale(${1 - 0.12 * q})`; }
+  el.style.opacity = op; el.style.transform = tr || 'none';
+}
+
+let lastFrame = -1;
+async function renderAt(t) {
+  // footage frame
+  const f = Math.min(FOOT_FRAMES, Math.floor(t * FPS + 1e-6) + 1);
+  if (f !== lastFrame) { cam.src = `${FRAMES_DIR}/f_${String(f).padStart(5, '0')}.jpg`; await cam.decode(); lastFrame = f; }
+
+  // cards + transitions
+  let maxP = 0;
+  for (const c of CARDS) {
+    const el = document.getElementById(c.id);
+    const P = clamp((t - c.a) / TR) * (1 - clamp((t - c.b) / TR));
+    maxP = Math.max(maxP, P);
+    if (P <= 0) { el.style.visibility = 'hidden'; continue; }
+    el.style.visibility = 'visible'; el.style.opacity = P;
+    el.style.transform = `scale(${0.9 + 0.1 * easeOut(P)})`;
+    el.style.filter = P < 1 ? `blur(${(1 - P) * 18}px)` : 'none';
+  }
+  stage.style.filter = maxP > 0 ? `blur(${maxP * 22}px)` : 'none';
+  stage.style.transform = `scale(${1 + 0.15 * maxP})`;
+
+  // camera
+  const seg = CAM.find(s => t >= s[0] && t < s[1]) || CAM[CAM.length - 1];
+  const sp = clamp((t - seg[0]) / (Math.min(seg[1], FOOT_END) - seg[0]));
+  cam.style.transformOrigin = `${seg[4]}% ${seg[5]}%`;
+  cam.style.transform = `scale(${seg[2] + (seg[3] - seg[2]) * sp})`;
+
+  // generic elements
+  for (const el of fxEls) applyFx(el, t);
+  for (const d of drawEls) { const [a, b] = d.el.dataset.draw.split(',').map(Number); d.el.style.strokeDashoffset = d.len * (1 - easeOut(clamp((t - a) / (b - a)))); }
+  for (const el of wipeEls) { const [a, b] = el.dataset.wipe.split(',').map(Number); el.style.transform = `scaleX(${easeOut(clamp((t - a) / (b - a)))})`; }
+  for (const el of shakeEls) { const [a, b] = el.dataset.shake.split(',').map(Number); const on = t >= a && t < b; el.style.transformOrigin = '50% 50%'; el.style.transform = on ? `rotate(${Math.sin((t - a) * 52) * 16 * (1 - (t - a) / (b - a))}deg)` : 'none'; }
+  for (const el of rippleEls) { const p = clamp((t - +el.dataset.ripple) / 0.6); el.style.opacity = p > 0 && p < 1 ? 1 - p : 0; el.style.transform = `scale(${0.3 + 2.4 * easeOut(p)})`; }
+
+  // map slow push
+  document.getElementById('mapsvg').style.transform = `scale(${1.04 + 0.05 * clamp((t - 10.98) / 1.6)})`;
+
+  // website card details
+  const n = Math.round(clamp((t - 19.08) / 0.92) * URL_TEXT.length);
+  document.getElementById('url').textContent = URL_TEXT.slice(0, n);
+  document.getElementById('cursor').style.opacity = (t < 20.0 || Math.floor(t * 2.5) % 2 === 0) ? 1 : 0;
+  const sc = easeInOut(clamp((t - 22.36) / 1.04));
+  document.getElementById('shot').style.transform = `translateY(${-816 * sc}px)`;
+  const bump = clamp((t - 20.84) / 0.3);
+  const ph = document.getElementById('phone');
+  if (bump > 0 && bump < 1) ph.style.transform += ` scale(${1 + 0.035 * Math.sin(Math.PI * bump)})`;
+
+  // captions
+  for (const c of caps) {
+    const on = t >= c.a && t < c.b;
+    c.el.style.visibility = on ? 'visible' : 'hidden';
+    if (!on) continue;
+    for (const it of c.items) {
+      const p = clamp((t - it.t) / 0.1);
+      it.el.style.opacity = t >= it.t ? 1 : 0;
+      it.el.style.transform = `scale(${0.82 + 0.18 * back(p)})`;
+    }
+  }
+  return f;
+}
+window.renderAt = renderAt;
+window.DUR = DUR; window.FPS = FPS;
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body>
+</html>

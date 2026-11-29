@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Nov 2026: finance and warranties reel edited (v1)
+
+**What I did**
+- Edited Michael Brodie's 31 s finance and warranties clip into a 32.5 s vertical reel in the style of the reference reel (DeMSBP_PsIw): word-by-word captions, big key words, punch-in zooms, full-screen map and website cards, contact rows, end card, quiet sound effects. Trimmed 0.9 s of silence from the start. His voice is untouched; no music.
+- Built locally (free): an animated HTML page captured frame by frame with headless Chrome, then encoded with ffmpeg. Creative Claw was only used for the word timings (1 credit); its video agent job was never started.
+
+**Files changed**
+- `Monsoor Motors/Ad Planner/Finance/Export/Monsoor Motors - Finance and Warranties reel v1.mp4` (main folder, local only)
+- `Monsoor Motors/Ad Planner/Finance/Edit/` — `index.html` (the edit: timings, captions, graphics), `render.cjs` (frame renderer), `sfx.py` (sound effects), `assets/`
+- Raw footage copied to `Monsoor Motors/Ad Planner/Finance/Raw Footage/27.11.2026.mp4`
+
+**What's next**
+- Arfan reviews v1. Open points: add a "finance subject to approval" line if the lender needs it; add a music bed if wanted. Changes are edits to `Edit/index.html` then a re-render (about 5 minutes).
+
+---
+
 ## 29 Nov 2026: reference reel downloaded
 
 **What I did**
