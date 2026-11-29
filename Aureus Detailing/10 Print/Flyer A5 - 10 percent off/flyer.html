@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Aureus Detailing flyer A5: 10% off, first 100 customers</title>
+<style>
+  /* A5 148 x 210 mm trim + 3 mm bleed = 154 x 216 mm. All positions in mm from the bleed edge.
+     Trim edge = 3 mm. Safe margin = 8 mm from trim (x 11 to 143, y 11 to 205). */
+  @font-face { font-family: "Montserrat"; src: url("../../04 Fonts/Montserrat-Variable.ttf") format("truetype"); font-weight: 100 900; }
+  @page { size: 154mm 216mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 154mm; height: 216mm; }
+  body { font-family: "Montserrat", sans-serif; color: #F5F8FC; background: #071A33;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { position: relative; width: 154mm; height: 216mm; overflow: hidden; }
+  .abs { position: absolute; }
+
+  /* ---------- photo ---------- */
+  .photo { left: 0; top: -3mm; width: 154mm; }
+  .fade-top { left: 0; top: 0; width: 154mm; height: 46mm; background: linear-gradient(180deg, #071A33 0%, rgba(7,26,51,.82) 50%, rgba(7,26,51,0) 100%); }
+  .fade-bot { left: 0; top: 95mm; width: 154mm; height: 118mm; background: linear-gradient(180deg, rgba(7,26,51,0) 0%, rgba(7,26,51,.78) 22%, #071A33 36%, #071A33 100%); }
+
+  /* ---------- brand ---------- */
+  .lockup { left: 9.5mm; top: 9mm; width: 80mm; }
+  .byline { left: 11.4mm; top: 32mm; font-size: 2.9mm; font-weight: 600; letter-spacing: .1mm; color: rgba(245,248,252,.88); }
+
+  /* ---------- offer badge ---------- */
+  .badge { left: 103mm; top: 8.5mm; width: 40mm; height: 40mm; border-radius: 50%; background: #FF4D8D; color: #071A33;
+           transform: rotate(-8deg); text-align: center; box-shadow: 0 1.2mm 4mm rgba(0,0,0,.45); }
+  .badge::after { content: ""; position: absolute; inset: 1.3mm; border-radius: 50%; border: .35mm dashed rgba(7,26,51,.55); }
+  .badge .t { margin-top: 6.2mm; font-size: 2.5mm; font-weight: 800; letter-spacing: .5mm; text-transform: uppercase; }
+  .badge .n { font-size: 15.5mm; font-weight: 900; letter-spacing: -.6mm; line-height: .95; margin-top: .6mm; }
+  .badge .n sup { font-size: 8mm; vertical-align: 5mm; letter-spacing: 0; }
+  .badge .o { font-size: 6.4mm; font-weight: 900; letter-spacing: .6mm; line-height: 1; }
+  .badge .b { font-size: 2.35mm; font-weight: 800; letter-spacing: .25mm; text-transform: uppercase; margin-top: 1.1mm; line-height: 1.2; }
+
+  /* ---------- headline ---------- */
+  .kicker { left: 11.3mm; top: 121.8mm; font-size: 2.8mm; font-weight: 800; letter-spacing: .5mm; text-transform: uppercase; color: #00A8A8; white-space: nowrap; }
+  .h1 { left: 10.4mm; top: 126.3mm; font-weight: 900; text-transform: uppercase; line-height: .9; letter-spacing: -.25mm; }
+  .h1 .a { display: block; font-size: 18.8mm; white-space: nowrap; }
+  .h1 .b { display: block; font-size: 16.4mm; margin-top: .8mm; white-space: nowrap; }
+  .h1 .amp { color: #00A8A8; }
+
+  /* ---------- what we do: icon row ---------- */
+  .does { left: 11mm; top: 161.3mm; width: 132mm; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  .do { display: flex; align-items: center; gap: 1.6mm; font-size: 2.75mm; font-weight: 700; white-space: nowrap; }
+  .do svg { width: 5.2mm; height: 5.2mm; flex: none; fill: none; stroke: #00A8A8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- packages ---------- */
+  .packs { left: 11mm; top: 168.6mm; width: 132mm; display: grid; grid-template-columns: repeat(3, 1fr); border-top: .25mm solid rgba(245,248,252,.22); padding-top: 2.2mm; }
+  .pk { padding: 0 3mm; border-left: .25mm solid rgba(245,248,252,.22); }
+  .pk:first-child { padding-left: 0; border-left: 0; }
+  .pk .n { font-size: 4.2mm; font-weight: 900; text-transform: uppercase; letter-spacing: .15mm; line-height: 1; }
+  .pk .d { font-size: 2.45mm; font-weight: 600; color: rgba(245,248,252,.8); margin-top: .8mm; white-space: nowrap; }
+  .pk .p { margin-top: .7mm; line-height: 1; white-space: nowrap; }
+  .pk .p small { font-size: 2.1mm; font-weight: 700; letter-spacing: .25mm; text-transform: uppercase; color: rgba(245,248,252,.62); margin-right: .7mm; }
+  .pk .p b { font-size: 7.6mm; font-weight: 900; color: #FF4D8D; letter-spacing: -.1mm; }
+
+  /* ---------- booking band ---------- */
+  .band { left: 0; top: 188.4mm; width: 154mm; height: 27.6mm; background: #F5F8FC; color: #071A33; }
+  .band .accent { position: absolute; left: 0; top: 0; width: 154mm; height: .8mm; background: #00A8A8; }
+  .call { position: absolute; left: 11mm; top: 2.3mm; }
+  .call .l { font-size: 1.9mm; font-weight: 800; letter-spacing: .5mm; text-transform: uppercase; opacity: .72; }
+  .call .ph { font-size: 7.8mm; font-weight: 900; letter-spacing: -.15mm; line-height: 1; margin-top: .3mm; white-space: nowrap; }
+  .meta { position: absolute; left: 66.5mm; top: 2.3mm; font-size: 2.3mm; font-weight: 700; line-height: 1.42; white-space: nowrap; }
+  .meta b { font-weight: 900; }
+  .meta .row { display: flex; align-items: center; gap: 1mm; }
+  .meta svg { width: 2.6mm; height: 2.6mm; flex: none; }
+  .qr { position: absolute; left: 125.5mm; top: 2mm; width: 17.5mm; text-align: center; }
+  .qr img { width: 15mm; height: 15mm; display: block; margin: 0 auto; }
+  .qr span { display: block; font-size: 1.55mm; font-weight: 900; letter-spacing: .1mm; text-transform: uppercase; margin-top: .4mm; white-space: nowrap; }
+  .terms { position: absolute; left: 11mm; top: 13.5mm; width: 111mm; font-size: 1.62mm; font-weight: 500; line-height: 1.25; opacity: .82; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <img class="abs photo" src="assets/outlander.jpg" alt="Mitsubishi Outlander PHEV, freshly detailed">
+  <div class="abs fade-top"></div>
+  <div class="abs fade-bot"></div>
+
+  <img class="abs lockup" src="assets/logo-horizontal.svg" alt="Aureus Detailing">
+  <div class="abs byline">by Monsoor Motors Pty Ltd</div>
+
+  <div class="abs badge">
+    <div class="t">Opening offer</div>
+    <div class="n">10<sup>%</sup></div>
+    <div class="o">OFF</div>
+    <div class="b">First 100<br>customers</div>
+  </div>
+
+  <div class="abs kicker">We come to you &nbsp;·&nbsp; Or visit our workshop &nbsp;·&nbsp; Open 7 days</div>
+  <div class="abs h1"><span class="a">Car Wash</span><span class="b"><span class="amp">&amp;</span> Detailing</span></div>
+
+  <div class="abs does">
+    <div class="do"><svg viewBox="0 0 24 24"><path d="M12 3 C12 3 5.5 10 5.5 14.8 a6.5 6.5 0 0 0 13 0 C18.5 10 12 3 12 3 Z"/><path d="M9.3 15.2 a2.8 2.8 0 0 0 2.4 2.6"/></svg>Hand wash</div>
+    <div class="do"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="2.3"/><path d="M3.6 10.6 L9.8 11.4 M20.4 10.6 L14.2 11.4 M12 14.3 V20.6"/></svg>Interior clean</div>
+    <div class="do"><svg viewBox="0 0 24 24"><path d="M10 3 L11.9 8.1 L17 10 L11.9 11.9 L10 17 L8.1 11.9 L3 10 L8.1 8.1 Z"/><path d="M18 14.5 L18.9 17.1 L21.5 18 L18.9 18.9 L18 21.5 L17.1 18.9 L14.5 18 L17.1 17.1 Z"/></svg>Machine polish</div>
+    <div class="do"><svg viewBox="0 0 24 24"><path d="M12 2.8 L19.5 5.6 V11.4 C19.5 16 16.4 19.6 12 21.2 C7.6 19.6 4.5 16 4.5 11.4 V5.6 Z"/><path d="M8.6 11.8 L11.1 14.3 L15.6 9.6"/></svg>Ceramic shield</div>
+  </div>
+
+  <div class="abs packs">
+    <div class="pk"><div class="n">Silver</div><div class="d">Wash + interior clean</div><div class="p"><small>from</small><b>$149</b></div></div>
+    <div class="pk"><div class="n">Gold</div><div class="d">+ Machine polish</div><div class="p"><small>from</small><b>$199</b></div></div>
+    <div class="pk"><div class="n">Aureus</div><div class="d">+ Ceramic shield</div><div class="p"><small>from</small><b>$299</b></div></div>
+  </div>
+
+  <div class="abs band">
+    <div class="accent"></div>
+    <div class="call"><div class="l">Call to book</div><div class="ph">0434 137 393</div></div>
+    <div class="meta">
+      <div class="row"><svg viewBox="0 0 40 48" fill="#00A8A8"><path d="M20 2 C10 2 3 9.5 3 19 C3 31 20 46 20 46 C20 46 37 31 37 19 C37 9.5 30 2 20 2 Z M20 26 a7 7 0 1 1 0-14 a7 7 0 0 1 0 14 Z"/></svg><b>530 Albany Hwy, Victoria Park</b></div>
+      <div><b>aureusdetailing.com.au</b></div>
+      <div>Instagram · TikTok &nbsp;@aureusdetailing.com.au</div>
+    </div>
+    <div class="qr"><img src="assets/qr-website.svg" alt="QR code to aureusdetailing.com.au"><span>Scan to book</span></div>
+    <div class="terms">10% off any package for our first 100 customers. Mention this flyer when you book. One per vehicle, not with any other offer. "From" prices are for a standard car and vary with vehicle size. GST included. Aureus Detailing is a business name of Monsoor Motors Pty Ltd, ABN 31 695 324 193.</div>
+  </div>
+</div>
+</body>
+</html>
