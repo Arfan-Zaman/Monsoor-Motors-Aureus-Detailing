@@ -31,10 +31,10 @@
           font-family: "Anton", sans-serif; font-size: 12.4mm; line-height: 1; letter-spacing: .25mm; text-transform: uppercase; white-space: nowrap; }
 
   /* ---------- car ---------- */
-  .slab { left: -6mm; top: 121mm; width: 166mm; height: 44mm; background: #00A8A8; transform: skewY(-3.2deg); }
-  .navy { left: 0; top: 158mm; width: 154mm; height: 58mm; background: #071A33; }
-  .car { left: 31mm; top: 89.5mm; width: 116mm; }
-  .floor { left: 33mm; top: 148.5mm; width: 114mm; height: 9mm; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(7,26,51,.6) 0%, rgba(7,26,51,.28) 45%, rgba(7,26,51,0) 70%); }
+  .slab { left: -6mm; top: 119mm; width: 166mm; height: 42mm; background: #00A8A8; transform: skewY(-3.2deg); }
+  .navy { left: 0; top: 151.2mm; width: 154mm; height: 64.8mm; background: #071A33; }
+  .car { left: 40mm; top: 89.8mm; width: 100mm; }
+  .floor { left: 42mm; top: 143.3mm; width: 98mm; height: 8mm; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(7,26,51,.6) 0%, rgba(7,26,51,.28) 45%, rgba(7,26,51,0) 70%); }
 
   /* ---------- sticker ---------- */
   .sticker { left: 9mm; top: 92mm; width: 31mm; height: 31mm; border-radius: 50%; background: #FF4D8D; color: #071A33; transform: rotate(-11deg);
@@ -45,19 +45,24 @@
   .sticker .s3 { font-size: 2.1mm; font-weight: 800; margin-top: .9mm; letter-spacing: .1mm; }
 
   /* ---------- reasons ---------- */
-  .ticks { left: 11mm; top: 164.4mm; width: 132mm; display: flex; justify-content: space-between; color: #F5F8FC; }
+  .ticks { left: 11mm; top: 153.6mm; width: 132mm; display: flex; justify-content: space-between; color: #F5F8FC; }
   .tick { display: flex; align-items: center; gap: 1.4mm; font-size: 2.75mm; font-weight: 700; white-space: nowrap; }
   .tick svg { width: 3.9mm; height: 3.9mm; flex: none; }
 
-  /* ---------- packages ---------- */
-  .packs { left: 11mm; top: 170.3mm; width: 132mm; display: grid; grid-template-columns: repeat(3, 1fr); border-top: .25mm solid rgba(245,248,252,.22); padding-top: 2.1mm; color: #F5F8FC; }
-  .pk { padding: 0 3mm; border-left: .25mm solid rgba(245,248,252,.22); }
-  .pk:first-child { padding-left: 0; border-left: 0; }
-  .pk .n { font-size: 4.1mm; font-weight: 900; text-transform: uppercase; letter-spacing: .15mm; line-height: 1; }
-  .pk .d { font-size: 2.4mm; font-weight: 600; color: rgba(245,248,252,.8); margin-top: .8mm; white-space: nowrap; }
-  .pk .p { margin-top: .6mm; line-height: 1; white-space: nowrap; }
-  .pk .p small { font-size: 2.05mm; font-weight: 700; letter-spacing: .25mm; text-transform: uppercase; color: rgba(245,248,252,.62); margin-right: .7mm; }
-  .pk .p b { font-size: 7.3mm; font-weight: 900; color: #FF4D8D; letter-spacing: -.1mm; }
+  /* ---------- packages: three cards ---------- */
+  .packs { left: 11mm; top: 159.3mm; width: 132mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; }
+  .pk { background: #F5F8FC; color: #071A33; border-radius: 1.8mm; border-top: 1.1mm solid #00A8A8; padding: 1.7mm 2.4mm 1.5mm; }
+  .pk .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .pk .n { font-size: 4.3mm; font-weight: 900; text-transform: uppercase; letter-spacing: .1mm; line-height: 1; }
+  .pk .t { font-size: 1.85mm; font-weight: 700; opacity: .7; white-space: nowrap; }
+  .pk ul { list-style: none; margin-top: 1.3mm; }
+  .pk li { position: relative; padding-left: 3.1mm; font-size: 2.12mm; font-weight: 600; line-height: 1.38; white-space: nowrap; }
+  .pk li::before { content: ""; position: absolute; left: .2mm; top: .62mm; width: 1.9mm; height: .95mm; border-left: .5mm solid #00A8A8; border-bottom: .5mm solid #00A8A8; transform: rotate(-45deg); }
+  .pk .p { display: flex; align-items: baseline; margin-top: 1.1mm; padding-top: 1.2mm; border-top: .2mm solid rgba(7,26,51,.16); line-height: 1; white-space: nowrap; }
+  .pk .p small { font-size: 1.85mm; font-weight: 800; letter-spacing: .2mm; text-transform: uppercase; opacity: .7; margin-right: .8mm; }
+  .pk .p b { font-size: 7.4mm; font-weight: 900; color: #FF4D8D; letter-spacing: -.15mm; }
+  .pk .p b sup { font-size: 3.2mm; vertical-align: 3.1mm; letter-spacing: 0; margin-left: .2mm; }
+  .pk .p s { margin-left: auto; font-size: 2.6mm; font-weight: 800; opacity: .6; text-decoration-thickness: .3mm; }
 
   /* ---------- voucher band ---------- */
   .band { left: 0; top: 188.6mm; width: 154mm; height: 27.4mm; background: #F5F8FC; color: #071A33; }
@@ -103,9 +108,15 @@
   </div>
 
   <div class="abs packs">
-    <div class="pk"><div class="n">Silver</div><div class="d">Wash + interior clean</div><div class="p"><small>from</small><b>$149</b></div></div>
-    <div class="pk"><div class="n">Gold</div><div class="d">+ Machine polish</div><div class="p"><small>from</small><b>$199</b></div></div>
-    <div class="pk"><div class="n">Aureus</div><div class="d">+ Ceramic shield</div><div class="p"><small>from</small><b>$299</b></div></div>
+    <div class="pk"><div class="top"><div class="n">Silver</div><div class="t">1 h 30 min</div></div>
+      <ul><li>Snow foam hand wash</li><li>Wheels, tyres and glass</li><li>Cabin vacuum and wipe</li></ul>
+      <div class="p"><small>from</small><b>$134<sup>.10</sup></b><s>$149</s></div></div>
+    <div class="pk"><div class="top"><div class="n">Gold</div><div class="t">2 h 30 min</div></div>
+      <ul><li>Everything in Silver</li><li>Polish and wax sealant</li><li>Interior steam clean</li></ul>
+      <div class="p"><small>from</small><b>$179<sup>.10</sup></b><s>$199</s></div></div>
+    <div class="pk"><div class="top"><div class="n">Aureus</div><div class="t">4 hours</div></div>
+      <ul><li>Everything in Gold</li><li>Clay bar, machine polish</li><li>6-month ceramic shield</li></ul>
+      <div class="p"><small>from</small><b>$269<sup>.10</sup></b><s>$299</s></div></div>
   </div>
 
   <div class="abs band">
@@ -117,7 +128,7 @@
       <div>Instagram · TikTok &nbsp;@aureusdetailing.com.au</div>
     </div>
     <div class="qr"><img src="assets/qr-website.svg" alt="QR code to aureusdetailing.com.au"><span>Scan to book</span></div>
-    <div class="terms">10% off any package for our first 100 customers. Mention this flyer when you book. One per vehicle, not with any other offer. "From" prices are for a standard car and vary with vehicle size. GST included. Aureus Detailing is a business name of Monsoor Motors Pty Ltd, ABN 31 695 324 193.</div>
+    <div class="terms">10% off any package for our first 100 customers. Mention this flyer when you book. One per vehicle, not with any other offer. Prices shown include the 10% and are "from" prices for a standard car; they vary with vehicle size. GST included. Aureus Detailing is a business name of Monsoor Motors Pty Ltd, ABN 31 695 324 193.</div>
   </div>
 </div>
 </body>

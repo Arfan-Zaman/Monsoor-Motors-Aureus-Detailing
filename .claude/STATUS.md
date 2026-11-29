@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Nov 2026: flyer packages as cards, QR code tested
+
+**What I did**
+- Replaced the three price columns with three cards: package name, duration, three inclusions from the website booking data, and the price after 10% beside the struck regular price. Tested the QR code on the final render: it decodes to https://aureusdetailing.com.au and the site answers.
+
+**Files changed**
+- `Aureus Detailing/10 Print/Flyer A5 - 10 percent off/` (flyer.html, PDF, preview)
+- `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
+
+**What's next**
+- Owner decides whether the A-frame's "Gold + Machine polish" line should be corrected to match the website, approves the offer terms, then print.
+
+---
+
 ## 29 Nov 2026: flyer car replaced with a level studio shot
 
 **What I did**
