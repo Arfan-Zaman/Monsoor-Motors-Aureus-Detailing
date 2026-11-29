@@ -4,6 +4,26 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026: Hyundai Elantra 1CQG 048 sale post, branded like the Lexus
+
+**What I did**
+- Found that the zip named for this job (`Hyndai elentra 1CQG048-…zip`) holds the 20 real yard photos. The AI-generated studio images are in `monsoor_plain_generated.zip` (7 Elantra images); those were used.
+- Checked every generated image at full size against the real car. Plates already read **1CQG 048** with the Morley City Hyundai frame, so no plate work was needed.
+- Both front images had a **sunroof drawn in**; the real car has none. Painted it out (`remove_drawn_sunroof.py`), originals kept.
+- Rejected `06_rear_seats.jpg`: the body and door jambs are silver, the car is gold.
+- Built the set with `make_brand_posts.py`: hero, Front, Front view, Cabin, Centre console, Boot, closing card, plus a 9:16 story (1080×1350 and 1080×1920, same as the Lexus).
+
+**Files changed**
+- `Tools/car_studio/remove_drawn_sunroof.py` (new), `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
+- Outside git: `Monsoor Motors/Cars/Hyndai elentra 1CQG048/` → `car.yaml`, `Generated/`, `Reference/`, `Branded/`
+
+**What's next**
+- Owner confirms the odometer (read as 95,486 km, the display in the photo is faint) and gives a price, or keeps "Ask for price". Then re-run the one command.
+- The generated images do not show the peeling clear coat on a rear door or the faded headlights. Mention both in the caption.
+- No rear exterior image was generated; a real rear photo exists if one is wanted.
+
+---
+
 ## 27 Nov 2026 (night): Lexus details from the WA rego check
 
 **What I did**
