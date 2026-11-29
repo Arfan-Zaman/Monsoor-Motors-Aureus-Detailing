@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Nov 2026: finance reel thumbnail v2 (clean cutout, punchy retouch)
+
+**What I did**
+- Arfan's feedback on v1: cutout messy, Michael looks flat; wants a punchy YouTuber-style HDR look, researched first.
+- Research takeaways used: face biggest and brightest, dark clothes on a bright background, white outline to clean edges, rim light, 3 to 5 words, keep inside the 3:4 grid crop.
+- New person-only cutout (subject lift plus a hand-traced shoulder line to remove the black chair), retouched with local contrast, warmer brighter skin, more saturation, rim light and a white sticker outline. New layout: navy headline panel, orange sunburst behind him, white "Of course" sticker, logo.
+
+**Files changed**
+- `Monsoor Motors/Ad Planner/Finance/Export/Finance reel - thumbnail v2.jpg` (v1 kept beside it; main folder, local only)
+- `Monsoor Motors/Ad Planner/Finance/Edit/thumbnail.html`, new `retouch.py`, `assets/michael_cutout.png`
+
+**What's next**
+- Arfan reviews. A real close-up photo of Michael would lift the face quality further.
+
+---
+
 ## 29 Nov 2026: finance reel caption, keywords and thumbnail
 
 **What I did**
