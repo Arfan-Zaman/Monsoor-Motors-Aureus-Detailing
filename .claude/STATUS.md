@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Nov 2026: Monsoor Motors flyer, free 3-month ceramic coating
+
+**What I did**
+- Built an A5 print flyer for Monsoor Motors: logo, "Your local Perth car dealer", the free 3-month ceramic coating offer, a Higgsfield photo of a coated black C-HR, IMPORT · BUY · SELL, contacts, QR code, licence line. Checked the render at full size.
+
+**Files changed**
+- `Brand Kit/04 Print/Flyer - Free Ceramic Coating/` (PDF with 3 mm bleed, PNG preview, `src/`)
+- `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`, generation log
+
+**What's next**
+- Owner confirms the offer terms and the social handles, then the PDF goes to the printer.
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**

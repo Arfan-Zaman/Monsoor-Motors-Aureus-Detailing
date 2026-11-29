@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Monsoor Motors flyer: free 3-month ceramic coating</title>
+<style>
+  /* A5 (148 x 210 mm) with 3 mm bleed on every side: page is 154 x 216 mm. */
+  @font-face { font-family: "Montserrat"; src: url("Montserrat-Variable.ttf"); font-weight: 100 900; }
+  @page { size: 154mm 216mm; margin: 0; }
+  :root { --navy:#0F2747; --orange:#FF5F15; --white:#F7F5F2; --slate:#5B6675; --deep:#0A1C35; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 154mm; height: 216mm; }
+  body { font-family: "Montserrat", sans-serif; background: var(--navy); color: var(--white);
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
+  .page { position: relative; width: 154mm; height: 216mm; display: flex; flex-direction: column;
+          background: linear-gradient(180deg, #0A1C35 0%, var(--navy) 22%, var(--navy) 100%); }
+
+  .top { padding: 6.8mm 13mm 0; text-align: center; }
+  .logo { height: 33.5mm; display: block; margin: 0 auto; }
+  .pill { display: inline-block; margin-top: 1.2mm; padding: 1.3mm 4.4mm; border: 0.45mm solid var(--orange);
+          border-radius: 10mm; font-weight: 800; font-size: 8.6pt; letter-spacing: 0.09em; text-transform: uppercase; }
+  .pill b { color: var(--orange); font-weight: 800; }
+
+  .head { padding: 3.2mm 9mm 2.6mm; text-align: center; }
+  h1 { font-weight: 800; font-size: 22.5pt; line-height: 1.06; letter-spacing: -0.012em; }
+  h1 .free { color: var(--orange); }
+  .sub { margin-top: 2.2mm; font-weight: 500; font-size: 10.4pt; line-height: 1.32; color: #DCE3EC; }
+
+  .hero { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 90%; display: block; }
+  .hero::before, .hero::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+  .hero::before { top: 0; height: 9mm; background: linear-gradient(180deg, var(--navy), rgba(15,39,71,0)); }
+  .hero::after { bottom: 0; height: 4mm; background: linear-gradient(0deg, var(--navy), rgba(15,39,71,0)); }
+
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3mm 9mm 3.6mm; text-align: center; }
+  .svc + .svc { border-left: 0.25mm solid rgba(247,245,242,0.28); }
+  .svc h2 { font-weight: 800; font-size: 15pt; letter-spacing: 0.03em; }
+  .svc h2::after { content: ""; display: block; width: 9mm; height: 0.95mm; border-radius: 1mm; background: var(--orange); margin: 0.8mm auto 1.2mm; }
+  .svc p { font-weight: 500; font-size: 8.2pt; line-height: 1.2; color: #DCE3EC; white-space: nowrap; }
+
+  .cta { background: var(--white); color: var(--navy); display: flex; align-items: center; gap: 6mm;
+         padding: 3.6mm 11mm 3.6mm 12mm; }
+  .cta .txt { flex: 1; }
+  .cta .lead { font-weight: 700; font-size: 8.6pt; letter-spacing: 0.1em; text-transform: uppercase; color: #C2410C; }
+  .cta .phone { font-weight: 800; font-size: 26pt; line-height: 1.05; letter-spacing: -0.01em; margin-top: 0.6mm; white-space: nowrap; }
+  .cta .web { font-weight: 700; font-size: 11.6pt; margin-top: 0.9mm; }
+  .cta .addr { font-weight: 500; font-size: 8.9pt; margin-top: 0.7mm; color: #26374F; }
+  .qr { text-align: center; }
+  .qr img { width: 22.5mm; height: 22.5mm; display: block; }
+  .qr span { display: block; margin-top: 0.6mm; font-weight: 700; font-size: 6.6pt; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .fine { padding: 2mm 10mm 5.2mm; text-align: center; font-weight: 400; font-size: 5.9pt; line-height: 1.38; color: #C3CDDA; }
+  .fine b { font-weight: 700; color: var(--white); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <img class="logo" src="logo-white.svg" alt="Monsoor Motors. Built on trust. Driven by community!">
+    <div><span class="pill">Your local <b>Perth</b> car dealer</span></div>
+  </div>
+
+  <div class="head">
+    <h1><span class="free">Free</span> 3-month ceramic coating with every car you buy.</h1>
+  </div>
+
+  <div class="hero">
+    <img src="hero.jpg" alt="A black SUV with water beading on freshly ceramic-coated paint">
+  </div>
+
+  <div class="services">
+    <div class="svc"><h2>IMPORT</h2><p>Japan auction imports</p></div>
+    <div class="svc"><h2>BUY</h2><p>Quality cars and finance</p></div>
+    <div class="svc"><h2>SELL</h2><p>Fair offers on your car</p></div>
+  </div>
+
+  <div class="cta">
+    <div class="txt">
+      <div class="lead">Call or visit us today</div>
+      <div class="phone">0434 137 393</div>
+      <div class="web">monsoormotors.com.au</div>
+      <div class="addr">530 Albany Hwy, Victoria Park WA 6100</div>
+    </div>
+    <div class="qr"><img src="qr-website.png" alt="QR code to monsoormotors.com.au"><span>Scan to see our cars</span></div>
+  </div>
+
+  <div class="fine">
+    Free ceramic coating with about 3 months of paint protection, applied before delivery to every car bought from Monsoor Motors. Not redeemable for cash.
+    Finance to approved applicants. Photo is an illustration, not a car for sale.<br>
+    <b>MV Dealership Licence MD32748</b> · Monsoor Motors Pty Ltd · ABN 31 695 324 193 · info@monsoormotors.com.au
+  </div>
+</div>
+</body>
+</html>
