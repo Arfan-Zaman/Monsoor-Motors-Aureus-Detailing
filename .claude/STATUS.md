@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026 (evening): Elantra generated photos now match the real car, flaws included
+
+**What I did**
+- Compared every generated photo with the yard photos, feature by feature. Wheel covers (7-spoke, 5 nuts, H cap), tyres, headlights, tail lights, grille, plate, SX badge, side repeater, mirrors, handles, fuel flap, cabin, console and boot all match.
+- Put back the three real flaws the generated photos hid, copied from the real photos: clear-coat peel along the top of the left rear door (side/hero), cloudy headlight lenses (all three exterior shots), scuffs on the left front wheel cover (side/hero).
+- Checked a changed-pixels map for each image: only the lenses, the door band and the wheel marks changed. Rebuilt `Final - Ready to Post/`.
+
+**Files changed**
+- `Tools/car_studio/add_real_flaws.py` (new), `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
+- Outside git: `Cars/Hyndai elentra 1CQG048/Generated/*_real_flaws.jpg`, `car.yaml`, `Final - Ready to Post/`
+
+**What's next**
+- Owner reviews and posts (5-8:30 pm Perth). Website odometer still shows 95,456 km.
+
+---
+
 ## 30 Nov 2026 (later): Elantra card filled from the website listing
 
 **What I did**
