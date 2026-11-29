@@ -98,6 +98,7 @@ Run with: `/opt/miniconda3/bin/python -I "Tools/<script>.py"`
 | `make_facebook_cover.py` | Builds the Facebook cover at 3280×1440 from `Source Images/Showroom-C-HR-source.webp`: softened cars, bottom fade, services, contacts, watermark, Perth badge, licence line. Outputs to `Ready Posts/Facebook Cover/`; copy the PNG to `Facebook/Cover Photos/` when final. |
 | `showroom_cover_v2.py` | Helper used by the cover script (car softening + shared settings). Keep it next to the others. |
 | `docx_to_pdf.sh` | Exports a Word document to PDF through Microsoft Word (keeps Montserrat and the exact layout). Usage: `Tools/docx_to_pdf.sh "path/file.docx"`; the PDF is saved next to it. |
+| `make_contractor_invoice.py` | Builds the fortnightly contractor invoice as a Word file (then export with `docx_to_pdf.sh`). Give it the invoice number, first day of the fortnight, and the hours and work summary for each week. Name, ABN, address, rate and bank details are read from the private file `HR/Invoices/contractor-details.json` (not in git). Usage is at the top of the script. |
 
 Cutting a car out of its background: macOS built-in subject detection (Vision) via a small Swift tool. Ask Claude to set it up again if needed.
 
@@ -211,6 +212,12 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - To-do next: owner confirms C-HR and Golf stock/prices, finance wording, drive-away inclusions, holiday hours, customer permissions; then schedule week 1 in Meta Business Suite.
 
 <!-- Next entry template:
+### 30 Nov 2026 (Mon)
+- What we made / changed: First fortnightly contractor invoice (INV-0001) for the fortnight 16 to 29 Nov 2026, 16 hours, built from the terms in the appointment letter. Word and PDF.
+- Files: `HR/Invoices/` (private, local only, not in git). New tool `Tools/make_contractor_invoice.py` (listed in section 5).
+- Decisions / feedback: the invoice uses a plain layout of its own, not the Monsoor letterhead, because the contractor is the supplier. Titled "Invoice", not "Tax invoice", while the supplier is not registered for GST. Pay figures and personal details stay in `HR/` only, never in this log.
+- To-do next: add bank details to `HR/Invoices/contractor-details.json`, then email the PDF to the company. Next invoice: INV-0002 for 30 Nov to 13 Dec 2026.
+
 ### YYYY-MM-DD (Day)
 - What we made / changed:
 - Files:
