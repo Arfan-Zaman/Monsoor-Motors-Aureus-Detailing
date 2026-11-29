@@ -18,7 +18,7 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 - Outside git: `Monsoor Motors/Cars/Hyndai elentra 1CQG048/` → `car.yaml`, `Generated/`, `Reference/`, `Final - Ready to Post/`
 
 **What's next**
-- Owner confirms the odometer (read as 95,486 km, the display in the photo is faint) and gives a price, or keeps "Ask for price". Then re-run the one command.
+- Odometer confirmed by the owner: 95,496 km, now on the card. Owner gives a price, or keeps "Ask for price". Then re-run the one command.
 - The generated images do not show the peeling clear coat on a rear door or the faded headlights. Mention both in the caption.
 - No rear exterior image was generated; a real rear photo exists if one is wanted.
 
