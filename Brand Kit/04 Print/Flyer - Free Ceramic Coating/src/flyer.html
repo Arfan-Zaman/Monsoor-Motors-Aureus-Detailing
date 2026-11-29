@@ -22,47 +22,48 @@
   .r1 { width: 142mm; height: 142mm; left: 6mm; top: 33mm; }
   .r2 { width: 192mm; height: 192mm; left: -19mm; top: 8mm; border-color: rgba(247,245,242,0.16); }
 
-  .tab { left: 50%; top: 0; transform: translateX(-50%); width: 74mm; height: 38mm; background: var(--white);
+  .tab { left: 50%; top: 0; transform: translateX(-50%); width: 72mm; height: 36mm; background: var(--white);
          border-radius: 0 0 8mm 8mm; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2.2mm;
          box-shadow: 0 1.6mm 5mm rgba(120,40,0,0.28); }
-  .tab img { height: 31.5mm; display: block; }
+  .tab img { height: 30mm; display: block; }
 
-  .pill { left: 50%; top: 41.6mm; transform: translateX(-50%); white-space: nowrap; background: var(--navy); color: var(--white);
+  .pill { left: 50%; top: 39.4mm; transform: translateX(-50%); white-space: nowrap; background: var(--navy); color: var(--white);
           padding: 1.6mm 5mm; border-radius: 10mm; font-weight: 800; font-size: 8.4pt; letter-spacing: 0.12em; text-transform: uppercase; }
   .pill b { color: #FF8A3D; font-weight: 800; }
 
-  .free { left: 0; right: 0; top: 45mm; text-align: center; font-weight: 900; font-size: 130pt; line-height: 1;
+  .free { left: 0; right: 0; top: 42.6mm; text-align: center; font-weight: 900; font-size: 130pt; line-height: 1;
           letter-spacing: -0.035em; color: var(--white); text-shadow: 0 1.2mm 0 rgba(194,65,12,0.55); }
 
-  .shadow { left: 17mm; top: 136.5mm; width: 122mm; height: 13mm; border-radius: 50%;
+  .shadow { left: 22mm; top: 128.6mm; width: 112mm; height: 13mm; border-radius: 50%;
             background: radial-gradient(closest-side, rgba(60,18,0,0.60), rgba(60,18,0,0.26) 55%, rgba(60,18,0,0) 100%); }
-  .car { left: 50%; top: 77.5mm; transform: translateX(-50%); width: 110mm; }
+  .car { left: 50%; top: 75.6mm; transform: translateX(-50%); width: 99mm; }
   .car img { width: 100%; display: block; }
 
   .spark { color: var(--white); }
   .spark svg { display: block; width: 100%; height: 100%; }
 
-  .offer { left: 0; right: 0; top: 147mm; text-align: center; }
+  .offer { left: 0; right: 0; top: 138.6mm; text-align: center; }
   .offer .l1 { font-weight: 900; font-size: 25pt; line-height: 1; letter-spacing: -0.02em; color: var(--navy); }
   .offer .l2 { display: inline-block; margin-top: 1.5mm; background: var(--navy); color: var(--white); padding: 1.2mm 5mm 1.4mm;
                border-radius: 2.2mm; font-weight: 800; font-size: 13.5pt; letter-spacing: -0.005em; transform: rotate(-2deg); }
 
-  .services { left: 11mm; right: 11mm; top: 168.8mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
-  .svc { background: var(--white); border-radius: 3.2mm; padding: 1.7mm 1mm 1.8mm; text-align: center; }
-  .svc h2 { font-weight: 900; font-size: 12.5pt; letter-spacing: 0.05em; line-height: 1.05; }
-  .svc p { font-weight: 600; font-size: 6.9pt; line-height: 1.2; margin-top: 0.5mm; color: #33435B; white-space: nowrap; }
+  .services { left: 11mm; right: 11mm; top: 160.4mm; display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 2.6mm; }
+  .svc { background: var(--white); border-radius: 3mm; padding: 1.9mm 2mm 2mm 4.6mm; position: relative; height: 9.9mm; }
+  .svc::before { content: ""; position: absolute; left: 1.7mm; top: 1.9mm; bottom: 1.9mm; width: 1.1mm; border-radius: 1mm; background: var(--orange); }
+  .svc h2 { font-weight: 900; font-size: 10.6pt; letter-spacing: 0.035em; line-height: 1.05; text-transform: uppercase; white-space: nowrap; }
+  .svc p { font-weight: 600; font-size: 6.7pt; line-height: 1.2; margin-top: 0.55mm; color: #33435B; white-space: nowrap; }
 
-  .card { left: 11mm; right: 11mm; top: 181.2mm; height: 21mm; background: var(--navy); color: var(--white); border-radius: 4mm;
+  .card { left: 11mm; right: 11mm; top: 183.2mm; height: 19.6mm; background: var(--navy); color: var(--white); border-radius: 4mm;
           display: flex; align-items: center; padding: 0 1.6mm 0 6.5mm; gap: 4mm; }
   .card .txt { flex: 1; }
-  .card .phone { font-weight: 900; font-size: 24pt; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
+  .card .phone { font-weight: 900; font-size: 23pt; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
   .card .phone small { font-weight: 800; font-size: 7.4pt; letter-spacing: 0.12em; text-transform: uppercase; color: #FF8A3D; margin-right: 1.8mm; vertical-align: 1.4mm; }
   .card .more { margin-top: 1.6mm; font-weight: 600; font-size: 7.7pt; white-space: nowrap; }
   .card .more b { font-weight: 800; color: #FF8A3D; }
   .qr { background: #fff; border-radius: 2.2mm; padding: 0.4mm; }
-  .qr img { width: 17.6mm; height: 17.6mm; display: block; }
+  .qr img { width: 16.8mm; height: 16.8mm; display: block; }
 
-  .fine { left: 10mm; right: 10mm; top: 203.6mm; text-align: center; font-weight: 500; font-size: 5pt; line-height: 1.3; color: var(--navy); }
+  .fine { left: 10mm; right: 10mm; top: 204mm; text-align: center; font-weight: 500; font-size: 5pt; line-height: 1.3; color: var(--navy); }
   .fine b { font-weight: 800; } .fine span { white-space: nowrap; }
 </style>
 </head>
@@ -79,9 +80,9 @@
   <div class="abs shadow"></div>
   <div class="abs car"><img src="car.png" alt="A black SUV with water beading on freshly ceramic-coated paint"></div>
 
-  <div class="abs spark" style="left:14mm; top:93mm; width:9mm; height:9mm;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.9 7 4 10.8 12 12-8 1.2-11.100 5-12 12-.9-7-4-10.8-12-12 8-1.200 11.100-5 12-12z"/></svg></div>
-  <div class="abs spark" style="left:133mm; top:104mm; width:6mm; height:6mm;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.9 7 4 10.8 12 12-8 1.2-11.100 5-12 12-.9-7-4-10.8-12-12 8-1.200 11.100-5 12-12z"/></svg></div>
-  <div class="abs spark" style="left:139mm; top:96mm; width:3.4mm; height:3.4mm;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.9 7 4 10.8 12 12-8 1.2-11.100 5-12 12-.9-7-4-10.8-12-12 8-1.200 11.100-5 12-12z"/></svg></div>
+  <div class="abs spark" style="left:14mm; top:90mm; width:9mm; height:9mm;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.9 7 4 10.8 12 12-8 1.2-11.100 5-12 12-.9-7-4-10.8-12-12 8-1.200 11.100-5 12-12z"/></svg></div>
+  <div class="abs spark" style="left:133mm; top:100mm; width:6mm; height:6mm;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.9 7 4 10.8 12 12-8 1.2-11.100 5-12 12-.9-7-4-10.8-12-12 8-1.200 11.100-5 12-12z"/></svg></div>
+  <div class="abs spark" style="left:139mm; top:92mm; width:3.4mm; height:3.4mm;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.9 7 4 10.8 12 12-8 1.2-11.100 5-12 12-.9-7-4-10.8-12-12 8-1.200 11.100-5 12-12z"/></svg></div>
 
   <div class="abs offer">
     <div class="l1">3-month ceramic coating</div>
@@ -89,9 +90,10 @@
   </div>
 
   <div class="abs services">
-    <div class="svc"><h2>IMPORT</h2><p>Japan auction imports</p></div>
-    <div class="svc"><h2>BUY</h2><p>Quality cars and finance</p></div>
-    <div class="svc"><h2>SELL</h2><p>Fair offers on your car</p></div>
+    <div class="svc"><h2>Japanese imports</h2><p>Hand-picked at Japanese auctions</p></div>
+    <div class="svc"><h2>Used cars</h2><p>Quality cars at fair drive-away prices</p></div>
+    <div class="svc"><h2>Finance</h2><p>Available to approved applicants</p></div>
+    <div class="svc"><h2>Pre-order from Japan</h2><p>Any import-eligible car, sourced to order</p></div>
   </div>
 
   <div class="abs card">
@@ -104,7 +106,7 @@
 
   <div class="abs fine">
     Free ceramic coating with about 3 months of paint protection, applied before delivery to every car bought from Monsoor Motors. Not redeemable for cash.
-    Finance to approved applicants. Photo is an illustration, not a car for sale.<br>
+    Imports are subject to Australian import eligibility rules. Photo is an illustration, not a car for sale.<br>
     <b>MV Dealership Licence MD32748</b> · Monsoor Motors Pty Ltd · <span>ABN 31 695 324 193</span>
   </div>
 </div>

@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Nov 2026: flyer highlights changed
+
+**What I did**
+- Replaced IMPORT · BUY · SELL with four highlight cards: Japanese imports, used cars, finance, pre-order from Japan. Checked the QR code decodes to the website.
+
+**Files changed**
+- `Brand Kit/04 Print/Flyer - Free Ceramic Coating/` (PDF, PNG preview, `src/flyer.html`)
+- Playbook, `.claude/STATUS.md`
+
+**What's next**
+- Owner confirms the offer terms, the pre-order wording and social handles, then print.
+
+---
+
 ## 29 Nov 2026: flyer redesigned, orange-led
 
 **What I did**
