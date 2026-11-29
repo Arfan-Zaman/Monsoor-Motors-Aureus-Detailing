@@ -7,7 +7,7 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 ## 30 Nov 2026: first fortnightly contractor invoice (INV-0001)
 
 **What I did**
-- Built the contractor invoice for 16 to 29 Nov 2026 (16 hours) as Word and PDF, from the terms in the appointment letter. Added a reusable script so the next fortnight takes one command.
+- Built the contractor invoice for 16 to 29 Nov 2026 (16 hours) as Word and PDF, from the terms in the appointment letter. Work descriptions then replaced with the owner's own wording for each week. Added a reusable script so the next fortnight takes one command.
 
 **Files changed**
 - `Tools/make_contractor_invoice.py` (new), `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
