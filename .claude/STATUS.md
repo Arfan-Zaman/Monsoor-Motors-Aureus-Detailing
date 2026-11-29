@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Nov 2026: reference reel downloaded
+
+**What I did**
+- Downloaded Instagram reel DeMSBP_PsIw (@calijillakshman, "Do not buy a car without watching this reel", 81 s, 1080×1920) with `yt-dlp` and converted it from VP9 to H.264 so it plays in QuickTime. Reference only: someone else's content, not for reposting.
+
+**Files changed**
+- `Reference Reels/DeMSBP_PsIw/calijillakshman - DeMSBP_PsIw.mp4` (local only, videos are not in git)
+- `Reference Reels/DeMSBP_PsIw/calijillakshman - DeMSBP_PsIw.info.json` (caption and details)
+
+**What's next**
+- Tell Claude what to do with it (study the hook, transcribe it, or plan our own version).
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**
