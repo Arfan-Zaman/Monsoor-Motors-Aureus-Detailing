@@ -4,90 +4,108 @@
 <meta charset="utf-8">
 <title>Monsoor Motors flyer: free 3-month ceramic coating</title>
 <style>
-  /* A5 (148 x 210 mm) with 3 mm bleed on every side: page is 154 x 216 mm. */
+  /* A5 (148 x 210 mm) with 3 mm bleed on every side: page is 154 x 216 mm.
+     Version 2 (29 Nov 2026): orange-led design, navy used as the accent. */
   @font-face { font-family: "Montserrat"; src: url("Montserrat-Variable.ttf"); font-weight: 100 900; }
   @page { size: 154mm 216mm; margin: 0; }
-  :root { --navy:#0F2747; --orange:#FF5F15; --white:#F7F5F2; --slate:#5B6675; --deep:#0A1C35; }
+  :root { --navy:#0F2747; --orange:#FF5F15; --white:#F7F5F2; --deep:#C2410C; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 154mm; height: 216mm; }
-  body { font-family: "Montserrat", sans-serif; background: var(--navy); color: var(--white);
-         -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
-  .page { position: relative; width: 154mm; height: 216mm; display: flex; flex-direction: column;
-          background: linear-gradient(180deg, #0A1C35 0%, var(--navy) 22%, var(--navy) 100%); }
+  body { font-family: "Montserrat", sans-serif; color: var(--navy); overflow: hidden;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: 154mm; height: 216mm; overflow: hidden;
+          background: radial-gradient(120mm 95mm at 50% 50%, #FF8A3D 0%, #FF6A1F 45%, var(--orange) 70%, #F2520B 100%); }
+  .abs { position: absolute; }
 
-  .top { padding: 6.8mm 13mm 0; text-align: center; }
-  .logo { height: 33.5mm; display: block; margin: 0 auto; }
-  .pill { display: inline-block; margin-top: 1.2mm; padding: 1.3mm 4.4mm; border: 0.45mm solid var(--orange);
-          border-radius: 10mm; font-weight: 800; font-size: 8.6pt; letter-spacing: 0.09em; text-transform: uppercase; }
-  .pill b { color: var(--orange); font-weight: 800; }
+  /* soft rings behind the car, echoing the sun in the logo */
+  .ring { border-radius: 50%; border: 0.5mm solid rgba(247,245,242,0.30); }
+  .r1 { width: 142mm; height: 142mm; left: 6mm; top: 33mm; }
+  .r2 { width: 192mm; height: 192mm; left: -19mm; top: 8mm; border-color: rgba(247,245,242,0.16); }
 
-  .head { padding: 3.2mm 9mm 2.6mm; text-align: center; }
-  h1 { font-weight: 800; font-size: 22.5pt; line-height: 1.06; letter-spacing: -0.012em; }
-  h1 .free { color: var(--orange); }
-  .sub { margin-top: 2.2mm; font-weight: 500; font-size: 10.4pt; line-height: 1.32; color: #DCE3EC; }
+  .tab { left: 50%; top: 0; transform: translateX(-50%); width: 74mm; height: 38mm; background: var(--white);
+         border-radius: 0 0 8mm 8mm; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2.2mm;
+         box-shadow: 0 1.6mm 5mm rgba(120,40,0,0.28); }
+  .tab img { height: 31.5mm; display: block; }
 
-  .hero { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
-  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 90%; display: block; }
-  .hero::before, .hero::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
-  .hero::before { top: 0; height: 9mm; background: linear-gradient(180deg, var(--navy), rgba(15,39,71,0)); }
-  .hero::after { bottom: 0; height: 4mm; background: linear-gradient(0deg, var(--navy), rgba(15,39,71,0)); }
+  .pill { left: 50%; top: 41.6mm; transform: translateX(-50%); white-space: nowrap; background: var(--navy); color: var(--white);
+          padding: 1.6mm 5mm; border-radius: 10mm; font-weight: 800; font-size: 8.4pt; letter-spacing: 0.12em; text-transform: uppercase; }
+  .pill b { color: #FF8A3D; font-weight: 800; }
 
-  .services { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3mm 9mm 3.6mm; text-align: center; }
-  .svc + .svc { border-left: 0.25mm solid rgba(247,245,242,0.28); }
-  .svc h2 { font-weight: 800; font-size: 15pt; letter-spacing: 0.03em; }
-  .svc h2::after { content: ""; display: block; width: 9mm; height: 0.95mm; border-radius: 1mm; background: var(--orange); margin: 0.8mm auto 1.2mm; }
-  .svc p { font-weight: 500; font-size: 8.2pt; line-height: 1.2; color: #DCE3EC; white-space: nowrap; }
+  .free { left: 0; right: 0; top: 45mm; text-align: center; font-weight: 900; font-size: 130pt; line-height: 1;
+          letter-spacing: -0.035em; color: var(--white); text-shadow: 0 1.2mm 0 rgba(194,65,12,0.55); }
 
-  .cta { background: var(--white); color: var(--navy); display: flex; align-items: center; gap: 6mm;
-         padding: 3.6mm 11mm 3.6mm 12mm; }
-  .cta .txt { flex: 1; }
-  .cta .lead { font-weight: 700; font-size: 8.6pt; letter-spacing: 0.1em; text-transform: uppercase; color: #C2410C; }
-  .cta .phone { font-weight: 800; font-size: 26pt; line-height: 1.05; letter-spacing: -0.01em; margin-top: 0.6mm; white-space: nowrap; }
-  .cta .web { font-weight: 700; font-size: 11.6pt; margin-top: 0.9mm; }
-  .cta .addr { font-weight: 500; font-size: 8.9pt; margin-top: 0.7mm; color: #26374F; }
-  .qr { text-align: center; }
-  .qr img { width: 22.5mm; height: 22.5mm; display: block; }
-  .qr span { display: block; margin-top: 0.6mm; font-weight: 700; font-size: 6.6pt; letter-spacing: 0.08em; text-transform: uppercase; }
+  .shadow { left: 17mm; top: 136.5mm; width: 122mm; height: 13mm; border-radius: 50%;
+            background: radial-gradient(closest-side, rgba(60,18,0,0.60), rgba(60,18,0,0.26) 55%, rgba(60,18,0,0) 100%); }
+  .car { left: 50%; top: 77.5mm; transform: translateX(-50%); width: 110mm; }
+  .car img { width: 100%; display: block; }
 
-  .fine { padding: 2mm 10mm 5.2mm; text-align: center; font-weight: 400; font-size: 5.9pt; line-height: 1.38; color: #C3CDDA; }
-  .fine b { font-weight: 700; color: var(--white); }
+  .spark { color: var(--white); }
+  .spark svg { display: block; width: 100%; height: 100%; }
+
+  .offer { left: 0; right: 0; top: 147mm; text-align: center; }
+  .offer .l1 { font-weight: 900; font-size: 25pt; line-height: 1; letter-spacing: -0.02em; color: var(--navy); }
+  .offer .l2 { display: inline-block; margin-top: 1.5mm; background: var(--navy); color: var(--white); padding: 1.2mm 5mm 1.4mm;
+               border-radius: 2.2mm; font-weight: 800; font-size: 13.5pt; letter-spacing: -0.005em; transform: rotate(-2deg); }
+
+  .services { left: 11mm; right: 11mm; top: 168.8mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .svc { background: var(--white); border-radius: 3.2mm; padding: 1.7mm 1mm 1.8mm; text-align: center; }
+  .svc h2 { font-weight: 900; font-size: 12.5pt; letter-spacing: 0.05em; line-height: 1.05; }
+  .svc p { font-weight: 600; font-size: 6.9pt; line-height: 1.2; margin-top: 0.5mm; color: #33435B; white-space: nowrap; }
+
+  .card { left: 11mm; right: 11mm; top: 181.2mm; height: 21mm; background: var(--navy); color: var(--white); border-radius: 4mm;
+          display: flex; align-items: center; padding: 0 1.6mm 0 6.5mm; gap: 4mm; }
+  .card .txt { flex: 1; }
+  .card .phone { font-weight: 900; font-size: 24pt; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
+  .card .phone small { font-weight: 800; font-size: 7.4pt; letter-spacing: 0.12em; text-transform: uppercase; color: #FF8A3D; margin-right: 1.8mm; vertical-align: 1.4mm; }
+  .card .more { margin-top: 1.6mm; font-weight: 600; font-size: 7.7pt; white-space: nowrap; }
+  .card .more b { font-weight: 800; color: #FF8A3D; }
+  .qr { background: #fff; border-radius: 2.2mm; padding: 0.4mm; }
+  .qr img { width: 17.6mm; height: 17.6mm; display: block; }
+
+  .fine { left: 10mm; right: 10mm; top: 203.6mm; text-align: center; font-weight: 500; font-size: 5pt; line-height: 1.3; color: var(--navy); }
+  .fine b { font-weight: 800; } .fine span { white-space: nowrap; }
 </style>
 </head>
 <body>
 <div class="page">
-  <div class="top">
-    <img class="logo" src="logo-white.svg" alt="Monsoor Motors. Built on trust. Driven by community!">
-    <div><span class="pill">Your local <b>Perth</b> car dealer</span></div>
+  <div class="abs ring r2"></div>
+  <div class="abs ring r1"></div>
+
+  <div class="abs tab"><img src="logo-navy.svg" alt="Monsoor Motors. Built on trust. Driven by community!"></div>
+  <div class="abs pill">Your local <b>Perth</b> car dealer</div>
+
+  <div class="abs free">FREE</div>
+
+  <div class="abs shadow"></div>
+  <div class="abs car"><img src="car.png" alt="A black SUV with water beading on freshly ceramic-coated paint"></div>
+
+  <div class="abs spark" style="left:14mm; top:93mm; width:9mm; height:9mm;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.9 7 4 10.8 12 12-8 1.2-11.100 5-12 12-.9-7-4-10.8-12-12 8-1.200 11.100-5 12-12z"/></svg></div>
+  <div class="abs spark" style="left:133mm; top:104mm; width:6mm; height:6mm;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.9 7 4 10.8 12 12-8 1.2-11.100 5-12 12-.9-7-4-10.8-12-12 8-1.200 11.100-5 12-12z"/></svg></div>
+  <div class="abs spark" style="left:139mm; top:96mm; width:3.4mm; height:3.4mm;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.9 7 4 10.8 12 12-8 1.2-11.100 5-12 12-.9-7-4-10.8-12-12 8-1.200 11.100-5 12-12z"/></svg></div>
+
+  <div class="abs offer">
+    <div class="l1">3-month ceramic coating</div>
+    <div class="l2">with every car you buy</div>
   </div>
 
-  <div class="head">
-    <h1><span class="free">Free</span> 3-month ceramic coating with every car you buy.</h1>
-  </div>
-
-  <div class="hero">
-    <img src="hero.jpg" alt="A black SUV with water beading on freshly ceramic-coated paint">
-  </div>
-
-  <div class="services">
+  <div class="abs services">
     <div class="svc"><h2>IMPORT</h2><p>Japan auction imports</p></div>
     <div class="svc"><h2>BUY</h2><p>Quality cars and finance</p></div>
     <div class="svc"><h2>SELL</h2><p>Fair offers on your car</p></div>
   </div>
 
-  <div class="cta">
+  <div class="abs card">
     <div class="txt">
-      <div class="lead">Call or visit us today</div>
-      <div class="phone">0434 137 393</div>
-      <div class="web">monsoormotors.com.au</div>
-      <div class="addr">530 Albany Hwy, Victoria Park WA 6100</div>
+      <div class="phone"><small>Call</small>0434 137 393</div>
+      <div class="more"><b>monsoormotors.com.au</b> &nbsp;·&nbsp; 530 Albany Hwy, Victoria Park WA 6100</div>
     </div>
-    <div class="qr"><img src="qr-website.png" alt="QR code to monsoormotors.com.au"><span>Scan to see our cars</span></div>
+    <div class="qr"><img src="qr-website.png" alt="QR code to monsoormotors.com.au"></div>
   </div>
 
-  <div class="fine">
+  <div class="abs fine">
     Free ceramic coating with about 3 months of paint protection, applied before delivery to every car bought from Monsoor Motors. Not redeemable for cash.
     Finance to approved applicants. Photo is an illustration, not a car for sale.<br>
-    <b>MV Dealership Licence MD32748</b> · Monsoor Motors Pty Ltd · ABN 31 695 324 193 · info@monsoormotors.com.au
+    <b>MV Dealership Licence MD32748</b> · Monsoor Motors Pty Ltd · <span>ABN 31 695 324 193</span>
   </div>
 </div>
 </body>

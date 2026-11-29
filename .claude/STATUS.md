@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Nov 2026: flyer redesigned, orange-led
+
+**What I did**
+- Owner rejected the navy flyer. Rebuilt it with orange as the main colour, navy as the accent, a giant "FREE", and a cut-out black C-HR (new Higgsfield image, transparent background). QR enlarged to about 18 mm.
+
+**Files changed**
+- `Brand Kit/04 Print/Flyer - Free Ceramic Coating/` (PDF, PNG preview, `src/flyer.html`, `src/car.png`, `src/logo-navy.svg`)
+- Playbook, generation log, `.claude/STATUS.md`
+
+**What's next**
+- Owner reviews version 2, confirms the offer terms and social handles.
+
+---
+
 ## 29 Nov 2026: Monsoor Motors flyer, free 3-month ceramic coating
 
 **What I did**

@@ -228,4 +228,6 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Files: `Brand Kit/04 Print/Flyer - Free Ceramic Coating/` (print PDF with bleed, PNG preview, `src/` to rebuild).
 - Decisions / feedback: the owner first asked for an Aureus Detailing flyer with 10% off for 100 customers, then changed it: the flyer is for Monsoor Motors, no 10% offer, the offer is a free 3-month ceramic coating. Two Aureus hero images were already generated and are unused (generation log).
 - To-do next: owner to confirm the offer terms (every car, no end date, no cap of 100?), who applies the coating, and the Facebook / Instagram handles to add to the flyer. No social handles are printed yet because none are on record.
+- Version 2 (same day): the owner did not like the navy version at all ("use orange more, navy touch less, better design, trendy"). Rebuilt orange-led: logo on a warm-white tab, giant "FREE", cut-out black C-HR with water beading over it, navy only for the pill, the "with every car you buy" sticker and the contact card. Same file names; version 1 is in git history (commit 17e58d1).
+- Owner preference: for flyers he wants **orange as the main colour with navy as the accent**, bold and modern. This overrides the brand guide's "orange ~10%" for flyers.
 
