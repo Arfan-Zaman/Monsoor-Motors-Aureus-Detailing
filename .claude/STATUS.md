@@ -4,6 +4,21 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026 (late night): Mazda 3 1GNA 050 branded sale set
+
+**What I did**
+- Took the 9 Mazda3 images from the owner's `monsoor_final_all_images.zip` and checked each one against the real yard photos: plate 1GNA·050 with "WANNEROO mazda" frames, true dark grey, 10-spoke gunmetal wheels, sunroof, badges, sensors, and the real flaws (split in the driver's seat, worn steering-wheel rim). All 9 passed; no cluster shows a readable odometer.
+- Branded them with `make_brand_posts.py` (same as the Lexus and Elantra): hero card **2018 Mazda 3 SP25 Astina · $12,950 · 222,935 km · Automatic · Grey · Rego to 12/2026**, 8 slides, closing card, 9:16 story, plus `caption.txt` (features, warranty, excl. government charges, honest flaw note). Details from the website listing, stock no. 103. "Excellent" condition left off on purpose.
+
+**Files changed**
+- `.claude/STATUS.md`, playbook Daily Log
+- Outside git: `Monsoor Motors/Cars/Mazda 3 1GNA050/` → `car.yaml`, `Generated/`, `Final - Ready to Post/`
+
+**What's next**
+- Owner reviews and posts (5-8:30 pm Perth); label as AI-edited where the platform requires.
+
+---
+
 ## 30 Nov 2026 (night): Mazda 3 1GNA 050, Higgsfield studio-clone prompts written
 
 **What I did**
