@@ -243,7 +243,7 @@ Missing details in `car.yaml` show as `[BRACKETS]` on the posts; nothing is gues
 - To-do next: run the prompts (about 25 credits), QC against the real photos, brand with `make_brand_posts.py`; get year, km, price and rego for the card.
 
 ### 30 Nov 2026 (Mon) (Mazda 3 1GNA 050 branded sale set)
-- What we made / changed: branded sale set from the owner's 9 Higgsfield studio images (all passed the real-photo check): hero $12,950 · 222,935 km · Rego to 12/2026, 8 slides, closing card, story, caption.
+- What we made / changed: branded sale set from the owner's 9 Higgsfield studio images (all passed the real-photo check): hero $12,950 · 222,935 km · Rego to 12/2026, 8 slides, closing card, story; caption written in chat.
 - Files: `Monsoor Motors/Cars/Mazda 3 1GNA050/Final - Ready to Post/` (outside git), `car.yaml`, `Generated/`.
 - Decisions / feedback: details from the website listing (stock 103); no "excellent" condition wording at 222,935 km; seat split and worn wheel rim kept and named in the caption.
 - To-do next: owner reviews and posts.
