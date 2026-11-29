@@ -231,4 +231,5 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Version 2 (same day): the owner did not like the navy version at all ("use orange more, navy touch less, better design, trendy"). Rebuilt orange-led: logo on a warm-white tab, giant "FREE", cut-out black C-HR with water beading over it, navy only for the pill, the "with every car you buy" sticker and the contact card. Same file names; version 1 is in git history (commit 17e58d1).
 - Owner preference: for flyers he wants **orange as the main colour with navy as the accent**, bold and modern. This overrides the brand guide's "orange ~10%" for flyers.
 - Version 3 (same day): owner asked to highlight four things instead of IMPORT · BUY · SELL: **Japanese imports, used cars, finance, pre-order from Japan (import-eligible cars sourced to order)**. Now four cards in a 2×2 grid. "Sell" is no longer on the flyer. QR decodes to monsoormotors.com.au (checked in software).
+- Version 4 (same day): owner asked to add selling back. Five cards now: Japanese imports, Pre-order from Japan (top row), Used cars, Finance, Sell your car (bottom row).
 

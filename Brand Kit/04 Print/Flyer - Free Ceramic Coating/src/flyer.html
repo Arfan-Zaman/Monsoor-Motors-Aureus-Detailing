@@ -47,7 +47,8 @@
   .offer .l2 { display: inline-block; margin-top: 1.5mm; background: var(--navy); color: var(--white); padding: 1.2mm 5mm 1.4mm;
                border-radius: 2.2mm; font-weight: 800; font-size: 13.5pt; letter-spacing: -0.005em; transform: rotate(-2deg); }
 
-  .services { left: 11mm; right: 11mm; top: 160.4mm; display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 2.6mm; }
+  .services { left: 11mm; right: 11mm; top: 160.4mm; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2mm 2.4mm; }
+  .svc.w3 { grid-column: span 3; } .svc.w2 { grid-column: span 2; }
   .svc { background: var(--white); border-radius: 3mm; padding: 1.9mm 2mm 2mm 4.6mm; position: relative; height: 9.9mm; }
   .svc::before { content: ""; position: absolute; left: 1.7mm; top: 1.9mm; bottom: 1.9mm; width: 1.1mm; border-radius: 1mm; background: var(--orange); }
   .svc h2 { font-weight: 900; font-size: 10.6pt; letter-spacing: 0.035em; line-height: 1.05; text-transform: uppercase; white-space: nowrap; }
@@ -90,10 +91,11 @@
   </div>
 
   <div class="abs services">
-    <div class="svc"><h2>Japanese imports</h2><p>Hand-picked at Japanese auctions</p></div>
-    <div class="svc"><h2>Used cars</h2><p>Quality cars at fair drive-away prices</p></div>
-    <div class="svc"><h2>Finance</h2><p>Available to approved applicants</p></div>
-    <div class="svc"><h2>Pre-order from Japan</h2><p>Any import-eligible car, sourced to order</p></div>
+    <div class="svc w3"><h2>Japanese imports</h2><p>Hand-picked at Japanese auctions</p></div>
+    <div class="svc w3"><h2>Pre-order from Japan</h2><p>Any import-eligible car, sourced to order</p></div>
+    <div class="svc w2"><h2>Used cars</h2><p>Fair drive-away prices</p></div>
+    <div class="svc w2"><h2>Finance</h2><p>To approved applicants</p></div>
+    <div class="svc w2"><h2>Sell your car</h2><p>Fair offers on your car</p></div>
   </div>
 
   <div class="abs card">

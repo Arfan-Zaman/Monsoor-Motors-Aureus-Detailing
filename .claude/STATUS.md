@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Nov 2026: "Sell your car" added to the flyer
+
+**What I did**
+- Added a fifth highlight card, "Sell your car". Layout is now two cards on top, three below.
+
+**Files changed**
+- `Brand Kit/04 Print/Flyer - Free Ceramic Coating/` (PDF, PNG preview, `src/flyer.html`), playbook, `.claude/STATUS.md`
+
+**What's next**
+- Owner confirms the offer terms, pre-order wording and social handles, then print.
+
+---
+
 ## 29 Nov 2026: flyer highlights changed
 
 **What I did**
