@@ -211,10 +211,10 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - To-do next: owner confirms C-HR and Golf stock/prices, finance wording, drive-away inclusions, holiday hours, customer permissions; then schedule week 1 in Meta Business Suite.
 
 ### 29 Nov 2026 (Sun)
-- What we made / changed: Aureus Detailing A5 flyer with the opening offer, 10% off for the first 100 customers. Built on the approved A-frame look (real Outlander photo, big logo, "Car Wash & Detailing" headline) after looking at about 40 published detailing flyers: the strong ones share one hero car, a round offer badge, a short "what we do" row, three price tiers and a booking band.
+- What we made / changed: Aureus Detailing A5 flyer with the opening offer, 10% off for the first 100 customers. Version 1 (dark A-frame look with a badge) was rejected. Version 2 is offer-first on a light background: giant "10% OFF" in Anton, "Car wash & detailing" on an aqua label, the real Outlander cut out of its background, a pink "We come to you" sticker, three reasons ($0 deposit, pay when done, open 7 days), three packages and a dashed voucher band.
 - Files: `Aureus Detailing/10 Print/Flyer A5 - 10 percent off/` (print PDF with 3 mm bleed, preview JPG, `flyer.html`, `render.sh`)
-- Decisions / feedback: no Higgsfield image used, because the owner prefers a sharp real photo over an AI render for print (25 Nov). Offer terms on the flyer are Claude's draft: mention the flyer when booking, one per vehicle, not with any other offer, no end date.
-- To-do next: owner approves the offer terms and decides how the 100 redemptions are counted; then print.
+- Decisions / feedback: owner said version 1 was "not connecting" and asked for something trendy and proven. For offer flyers, lead with the offer in oversized type on a light background; don't reuse the dark photo layout. Higgsfield used only for the background removal (5 credits). Offer terms on the flyer are Claude's draft: mention the flyer when booking, one per vehicle, not with any other offer, no end date.
+- To-do next: owner approves the design and the offer terms and decides how the 100 redemptions are counted; then print.
 
 <!-- Next entry template:
 ### YYYY-MM-DD (Day)

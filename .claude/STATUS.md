@@ -4,18 +4,17 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
-## 29 Nov 2026: Aureus A5 flyer, 10% off for the first 100 customers
+## 29 Nov 2026: Aureus A5 flyer redesigned, offer first
 
 **What I did**
-- Looked at about 40 published car detailing flyers and built an A5 flyer on the approved A-frame look: big logo, real Outlander photo, pink "10% off, first 100 customers" badge, "Car Wash & Detailing" headline, four-service row, three packages, booking band with phone, address, website, socials and QR. Checked the 300 dpi render: nothing overlaps or is cut off.
-- No Higgsfield credits spent; the real photo was the better fit for print.
+- Owner rejected the dark photo version. Rebuilt it offer-first on a light background: giant "10% OFF", "Car wash & detailing" label, the real Outlander cut out (Higgsfield background removal, 5 credits), "We come to you" sticker, three reasons to book, three packages, voucher band. Checked the 300 dpi render: nothing overlaps or is cut off, cutout edges are clean.
 
 **Files changed**
-- `Aureus Detailing/10 Print/Flyer A5 - 10 percent off/` (new)
-- `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
+- `Aureus Detailing/10 Print/Flyer A5 - 10 percent off/` (flyer.html, PDF, preview, assets)
+- `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`, `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
 
 **What's next**
-- Owner approves the offer terms (mention the flyer, one per vehicle, no end date) and how the 100 are counted, then it goes to print.
+- Owner approves the design and the offer terms (mention the flyer, one per vehicle, no end date) and how the 100 are counted, then it goes to print.
 
 ---
 
