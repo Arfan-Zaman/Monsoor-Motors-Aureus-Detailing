@@ -4,6 +4,21 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Nov 2026: finance reel caption, keywords and thumbnail
+
+**What I did**
+- Wrote the Instagram and Facebook captions, alt text and keyword set for the finance reel.
+- Designed the reel cover: Michael pointing at the camera (cut out with macOS Vision, enlarged with the same upscaler), hook headline "Can I get finance?" answered by an "Of course." sticker, logo at the bottom. Key content sits inside the 3:4 grid crop.
+
+**Files changed**
+- `Monsoor Motors/Ad Planner/Finance/Export/Finance reel - thumbnail.jpg` and `Finance reel - caption and keywords.txt` (main folder, local only)
+- `Monsoor Motors/Ad Planner/Finance/Edit/thumbnail.html`, `shot.cjs`, `assets/michael_cutout.png`
+
+**What's next**
+- Arfan picks the cover when posting (Edit cover > Add from camera roll) and pastes the caption.
+
+---
+
 ## 29 Nov 2026: finance reel v2 (sharper footage, sounds, logo box fixed)
 
 **What I did**
