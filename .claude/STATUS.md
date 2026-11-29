@@ -15,7 +15,7 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 **Files changed**
 - `Tools/car_studio/remove_drawn_sunroof.py` (new), `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
-- Outside git: `Monsoor Motors/Cars/Hyndai elentra 1CQG048/` → `car.yaml`, `Generated/`, `Reference/`, `Branded/`
+- Outside git: `Monsoor Motors/Cars/Hyndai elentra 1CQG048/` → `car.yaml`, `Generated/`, `Reference/`, `Final - Ready to Post/`
 
 **What's next**
 - Owner confirms the odometer (read as 95,486 km, the display in the photo is faint) and gives a price, or keeps "Ask for price". Then re-run the one command.

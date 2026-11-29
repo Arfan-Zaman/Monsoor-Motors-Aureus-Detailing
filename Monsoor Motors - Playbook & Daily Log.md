@@ -229,7 +229,7 @@ Missing details in `car.yaml` show as `[BRACKETS]` on the posts; nothing is gues
 
 ### 30 Nov 2026 (Mon) (Hyundai Elantra 1CQG 048 sale post)
 - What we made / changed: branded sale set for the gold 2007 Hyundai Elantra SX, same method as the Lexus (`make_brand_posts.py`): hero, 5 slides, closing card, 9:16 story. Source is the owner's AI-generated studio images (`monsoor_plain_generated.zip`). Plates already read the real 1CQG 048 with the Morley City Hyundai frame, checked against the real yard photo. Both front images had a sunroof drawn in (the real car has none), so it was painted out with the new `remove_drawn_sunroof.py`.
-- Files (outside git, main folder): `Monsoor Motors/Cars/Hyndai elentra 1CQG048/` → `car.yaml`, `Generated/`, `Reference/`, `Branded/`. In git: `Tools/car_studio/remove_drawn_sunroof.py`.
+- Files (outside git, main folder): `Monsoor Motors/Cars/Hyndai elentra 1CQG048/` → `car.yaml`, `Generated/`, `Reference/`, `Final - Ready to Post/`. In git: `Tools/car_studio/remove_drawn_sunroof.py`.
 - Decisions / feedback: rejected `06_rear_seats.jpg` (body and door jambs drawn silver, the car is gold). The generated images hide two real flaws: clear coat peeling on a rear door and slightly faded headlights; both are listed in `car.yaml` for the caption. Card says "Ask for price" like the Lexus because no price was given.
 - To-do next: owner confirms the odometer (read as 95,486 km from a faint photo) and the price before posting; decide whether to add a real rear photo; this set is AI-generated, which goes against the 24 Nov "Monsoor feed stays real photos only" note, so the owner chooses and labels it where the platform requires.
 
