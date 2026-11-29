@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Nov 2026: flyer car replaced with a level studio shot
+
+**What I did**
+- Owner said the car's perspective looked awkward. Re-shot the same Outlander in Higgsfield as a level front three-quarter studio view (2 credits), cut it out (5 credits) and placed the whole car on the aqua slab with a ground shadow. Checked the 300 dpi render.
+
+**Files changed**
+- `Aureus Detailing/10 Print/Flyer A5 - 10 percent off/` (flyer.html, PDF, preview, assets)
+- `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`, `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
+
+**What's next**
+- Owner approves the offer terms and how the 100 are counted, then it goes to print.
+
+---
+
 ## 29 Nov 2026: Aureus A5 flyer redesigned, offer first
 
 **What I did**
