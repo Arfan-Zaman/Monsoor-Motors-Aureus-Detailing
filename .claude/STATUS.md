@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Nov 2026: flyer moved to its own folder
+
+**What I did**
+- Moved the flyer to `Aureus Detailing/11 Flyer/`, fixed the font path, rebuilt it to confirm it still renders, and copied the folder into the main Aureus Detailing folder on the Mac. Added the folder to the Aureus README.
+
+**Files changed**
+- `Aureus Detailing/11 Flyer/` (moved from `10 Print/`), `Aureus Detailing/README.md`
+- `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
+
+**What's next**
+- Owner approves the offer terms, then print.
+
+---
+
 ## 29 Nov 2026: A-frame Gold line corrected
 
 **What I did**
@@ -24,7 +38,7 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 - Replaced the three price columns with three cards: package name, duration, three inclusions from the website booking data, and the price after 10% beside the struck regular price. Tested the QR code on the final render: it decodes to https://aureusdetailing.com.au and the site answers.
 
 **Files changed**
-- `Aureus Detailing/10 Print/Flyer A5 - 10 percent off/` (flyer.html, PDF, preview)
+- `Aureus Detailing/11 Flyer/` (flyer.html, PDF, preview)
 - `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
 
 **What's next**
@@ -38,7 +52,7 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 - Owner said the car's perspective looked awkward. Re-shot the same Outlander in Higgsfield as a level front three-quarter studio view (2 credits), cut it out (5 credits) and placed the whole car on the aqua slab with a ground shadow. Checked the 300 dpi render.
 
 **Files changed**
-- `Aureus Detailing/10 Print/Flyer A5 - 10 percent off/` (flyer.html, PDF, preview, assets)
+- `Aureus Detailing/11 Flyer/` (flyer.html, PDF, preview, assets)
 - `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`, `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
 
 **What's next**
@@ -52,7 +66,7 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 - Owner rejected the dark photo version. Rebuilt it offer-first on a light background: giant "10% OFF", "Car wash & detailing" label, the real Outlander cut out (Higgsfield background removal, 5 credits), "We come to you" sticker, three reasons to book, three packages, voucher band. Checked the 300 dpi render: nothing overlaps or is cut off, cutout edges are clean.
 
 **Files changed**
-- `Aureus Detailing/10 Print/Flyer A5 - 10 percent off/` (flyer.html, PDF, preview, assets)
+- `Aureus Detailing/11 Flyer/` (flyer.html, PDF, preview, assets)
 - `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`, `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
 
 **What's next**
