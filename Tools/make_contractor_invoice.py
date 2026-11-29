@@ -32,7 +32,7 @@ CLIENT = [
     "Monsoor Motors Pty Ltd",
     "ABN 31 695 324 193",
     "530 Albany Highway, Victoria Park WA 6100",
-    "Attention: Mohammod A Monsor, Director",
+    "Attention: Mohammod A Monsor, Director and Owner",
     "info@monsoormotors.com.au",
 ]
 
@@ -149,7 +149,9 @@ def main():
     widths(top, [10.5, 6.5])
     left, right = top.rows[0].cells
     cell_text(left, me["name"], 15, True, NAVY)
-    for line in [f"ABN {me['abn']}", me["address_line1"], me["address_line2"], me["email"]]:
+    for line in [f"ABN {me['abn']}", me["address_line1"], me["address_line2"], me["email"], me.get("phone")]:
+        if not line:
+            continue
         para(left, line, 9.5, colour=GREY, after=1)
     cell_text(right, "INVOICE", 24, True, NAVY, WD_ALIGN_PARAGRAPH.RIGHT)
     para(right, inv, 11, True, GREY, WD_ALIGN_PARAGRAPH.RIGHT)
@@ -224,14 +226,17 @@ def main():
 
     # Payment
     para(doc, "HOW TO PAY", 8.5, True, GREY, after=4)
-    pay = doc.add_table(rows=4, cols=2)
     bank = me.get("bank", {})
-    for row, (k, v) in zip(pay.rows, [
+    lines = [
         ("Account name", bank.get("account_name") or me["name"]),
         ("BSB", bank.get("bsb") or "______ - ______"),
         ("Account number", bank.get("account_number") or "____________________"),
-        ("Reference", inv),
-    ]):
+    ]
+    if bank.get("payid"):
+        lines.append(("PayID (mobile)", bank["payid"]))
+    lines.append(("Reference", inv))
+    pay = doc.add_table(rows=len(lines), cols=2)
+    for row, (k, v) in zip(pay.rows, lines):
         cell_text(row.cells[0], k, 9.5, colour=GREY)
         cell_text(row.cells[1], v, 10, True)
     widths(pay, [3.6, 8.0])
