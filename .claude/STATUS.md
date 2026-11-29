@@ -4,6 +4,23 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026 (later): Elantra card filled from the website listing
+
+**What I did**
+- Read the website listing (stock no. 104) and put its details on the card: **2007 Hyundai Elantra SX HD, $6,800, Automatic, Beige, Rego to 09/2027**.
+- Kept the odometer at **95,496 km** as the owner confirmed. The website says 95,456 km, which the owner says is a mistake; the website still needs correcting.
+- Rebuilt the set in `Final - Ready to Post/`.
+
+**Files changed**
+- `.claude/STATUS.md`, `Monsoor Motors - Playbook & Daily Log.md`
+- Outside git: `Monsoor Motors/Cars/Hyndai elentra 1CQG048/car.yaml`, `Final - Ready to Post/`
+
+**What's next**
+- Fix the odometer on the website (three places: specifics table, key features, comments).
+- Owner reviews and posts. Caption should say the price excludes government charges.
+
+---
+
 ## 30 Nov 2026: Hyundai Elantra 1CQG 048 sale post, branded like the Lexus
 
 **What I did**
