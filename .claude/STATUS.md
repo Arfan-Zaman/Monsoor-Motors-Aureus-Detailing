@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Nov 2026: A-frame Gold line corrected
+
+**What I did**
+- Changed the A-frame's Gold line from "+ Machine polish" to "+ Polish and wax sealant" so it matches the website (machine polish is in the Aureus package). Rebuilt the print PDF and preview and checked the packages row.
+
+**Files changed**
+- `Aureus Detailing/10 Print/A-Frame 600x900/` (aframe.html, PDF, preview) on branch `claude/aureus-detailing-aframe-design-233927`, also copied to the main folder on the Mac
+- `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
+
+**What's next**
+- If the A-frame has already gone to the printer, send them the new PDF. Owner approves the flyer's offer terms, then print.
+
+---
+
 ## 29 Nov 2026: flyer packages as cards, QR code tested
 
 **What I did**
