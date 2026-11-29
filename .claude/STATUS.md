@@ -4,6 +4,23 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Nov 2026: finance reel v2 (sharper footage, sounds, logo box fixed)
+
+**What I did**
+- Arfan's feedback on v1: footage too soft, logo highlight misaligned, wants whoosh, click and typing sounds that don't hurt the voice.
+- Upscaled all 905 footage frames 2x on this Mac with Real-ESRGAN general v3 (free; blended 65% AI with 35% plain enlargement so his face stays natural), then re-rendered. Output is still 1080x1920.
+- Moved the highlight box onto the logo (measured from the screenshot) and removed the phone notch that hid the phone number.
+- Rebuilt the sound track: whooshes on transitions, pops and clicks on graphics, 20 key presses under the typed address, dings on ticks, low thump on tight punch-ins, phone buzz. Voice level unchanged.
+
+**Files changed**
+- `Monsoor Motors/Ad Planner/Finance/Export/Monsoor Motors - Finance and Warranties reel v2.mp4` (main folder, local only)
+- `Monsoor Motors/Ad Planner/Finance/Edit/` — `index.html`, `sfx.py`, new `upscale.py`
+
+**What's next**
+- Arfan reviews v2 by ear and eye. Sounds are synthesised; swap in recorded effects if he wants a richer feel.
+
+---
+
 ## 29 Nov 2026: finance and warranties reel edited (v1)
 
 **What I did**
