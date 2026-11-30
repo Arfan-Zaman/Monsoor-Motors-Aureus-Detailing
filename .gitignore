@@ -28,3 +28,6 @@ HR/
 *.webm
 *.mkv
 Car wash/Reference/breakdown/stems/
+
+# Education Series: voice and audio stems stay local (CLAUDE.md git rules)
+Education Series/**/audio/

@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026: E01 auction-sheet reel rendered (example sheet)
+
+**What I did**
+- Generated the voiceover in Arfan's locked voice (Higgsfield seed_audio, 7.9 credits, job 8d43e46f, filed in Monsoor Motors > Voices). Trimmed the lead silence and added five short breaths between sections (41.6 s).
+- Built a frame-accurate render page timed to his words, rendered 1,351 frames at 1080×1920 / 30 fps, and mixed room tone, a tick per panel row and a whoosh per camera move. Master -14.5 LUFS. Final: `Education Series/E01 Auction Sheet/E01-Auction-Sheet-Reel.mp4`, 45.0 s (kept out of git).
+- New reusable tool `Tools/render_html_reel.js` (listed in playbook section 5).
+
+**Files changed**
+- `Education Series/E01 Auction Sheet/`: `E01-Render.html`, `E01-timeline.js`, `build_e01_timeline.py`, `mix_e01.py`
+- `Tools/render_html_reel.js`, `.gitignore` (Education Series audio stays local), playbook section 5, generation log, `.claude/STATUS.md`
+
+**What's next**
+- Owner reviews the reel. Swap in a real auction sheet when it arrives (redraw the SVG in `E01-Render.html`, re-render: no new voice cost). Optional: add licensed music 13 dB under.
+
+---
+
 ## 30 Nov 2026: interactive plan for the 49 s reel
 
 **What I did**
