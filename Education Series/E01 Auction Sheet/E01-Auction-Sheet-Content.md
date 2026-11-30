@@ -67,6 +67,26 @@
 
 ---
 
+## 2b. 30-second cut (same information, about 29.6 s)
+
+Use this for paid ads and as the main reel. Every fact from the 60 s version stays; only the wording is tighter. About 85 words, spoken a little brisker.
+
+| # | Time | Voiceover | On screen |
+|---|---|---|---|
+| 1 | 0.0–2.2 | "Has this Japanese car been crashed? This sheet tells you." | Sheet slides up. **Has it been crashed?** |
+| 2 | 2.2–4.4 | "Every auction car is inspected, and it's all written here." | Inspector; notes draw on. |
+| 3 | 4.4–6.0 | "The big number is the overall grade." | Push in, ring on grade box. |
+| 4 | 6.0–10.6 | "S or 6: almost new. 5 or 4.5: very clean. 4: good, no crash history. 3.5 or 3: more dents." | Grade ladder, 4 rows. Small print on rules varying. |
+| 5 | 10.6–14.0 | "RA: minor accident, repaired. R: repaired structural accident. Not mods, a real crash." | RA, R rows; stamp **R = accident history**. |
+| 6 | 14.0–15.6 | "Stars or a zero? Not fully graded." | ***, 0, blank chips. |
+| 7 | 15.6–17.6 | "Interior: A is like new, down to E." | Push in on interior box; A–E chips. |
+| 8 | 17.6–23.8 | "Car map: A scratch, U dent, W repair, S rust. 1 small, 3 big. XX: replaced." | Codes pop on the car; legend builds. |
+| 9 | 23.8–26.4 | "A hash, dollar or star by the km? It's not confirmed." | Km box, # ringed, odometer rolls. |
+| 10 | 26.4–28.4 | "Ask to see the sheet before you pay." | Phone: "Can I see the auction sheet?" |
+| 11 | 28.4–29.6 | (music) | End card. |
+
+---
+
 ## 3. Post copy
 
 **Reel caption (Instagram, Facebook, TikTok)**

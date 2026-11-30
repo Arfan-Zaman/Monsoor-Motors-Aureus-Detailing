@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026: episode 1 cut to 30 seconds
+
+**What I did**
+- Tightened the auction-sheet script to 29.6 s, keeping every fact (grades, RA/R, unknown grades, interior, car map codes and sizes, unconfirmed km, ask for the sheet). Retimed the animated draft to match and republished it.
+
+**Files changed**
+- `Education Series/E01 Auction Sheet/E01-Auction-Sheet-Content.md` (new section 2b), `Education Series/E01 Auction Sheet/E01-Animation-Draft.html`, `.claude/STATUS.md`
+
+**What's next**
+- Owner reviews the 30 s draft and sends a real auction sheet (VIN blurred). Then record VO and render the MP4.
+
+---
+
 ## 30 Nov 2026: episode 1 animated draft
 
 **What I did**
