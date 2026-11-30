@@ -1,0 +1,511 @@
+<title>Auction Sheet Reel Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: a production plan read top to bottom — summary tiles, an editing-suite timeline with a live step inspector, the annotated sheet, the build pipeline, and the owner checklist. */
+:root {
+  --bg: #F4F2EE;
+  --surface: #FFFFFF;
+  --sunk: #ECE8E1;
+  --fg: #0F2747;
+  --muted: #5B6675;
+  --line: #DED8CE;
+  --accent: #C2410C;
+  --accent-soft: #FCE9DE;
+  --lane: #DCE3EC;
+  --lane-on: #0F2747;
+  --lane-on-fg: #F7F5F2;
+  --done: #2E7D5B;
+  --done-soft: #E2F1EA;
+  --wait: #B26A00;
+  --wait-soft: #FBF0DC;
+  --next: #2F5D9A;
+  --next-soft: #E3ECF8;
+  /* Reel colours: fixed brand palette, the same in both themes */
+  --navy: #0F2747; --navy-2: #173561; --orange: #FF5F15; --paper: #F7F5F2;
+  --font: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1628; --surface: #10213B; --sunk: #0D1C33; --fg: #F3F1ED; --muted: #A7B1C0; --line: #233A5C;
+    --accent: #FF7A3D; --accent-soft: #3A2418; --lane: #1C3254; --lane-on: #F3F1ED; --lane-on-fg: #0F2747;
+    --done: #5CC79A; --done-soft: #143426; --wait: #F0B357; --wait-soft: #3A2B12; --next: #86AEE8; --next-soft: #16294A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A1628; --surface: #10213B; --sunk: #0D1C33; --fg: #F3F1ED; --muted: #A7B1C0; --line: #233A5C;
+  --accent: #FF7A3D; --accent-soft: #3A2418; --lane: #1C3254; --lane-on: #F3F1ED; --lane-on-fg: #0F2747;
+  --done: #5CC79A; --done-soft: #143426; --wait: #F0B357; --wait-soft: #3A2B12; --next: #86AEE8; --next-soft: #16294A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px; }
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 44px; }
+a { color: var(--accent); font-weight: 600; }
+h1 { margin: 0; font-size: clamp(26px, 4.4vw, 40px); font-weight: 800; line-height: 1.1; text-wrap: balance; letter-spacing: -.01em; }
+h2 { margin: 0; font-size: 22px; font-weight: 800; text-wrap: balance; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.lede { margin: 0; color: var(--muted); max-width: 70ch; }
+.sec { display: grid; gap: 16px; }
+.sec-head { display: grid; gap: 4px; }
+.sec-head p { margin: 0; color: var(--muted); max-width: 70ch; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Summary */
+.hero { display: grid; gap: 12px; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 2px; }
+.fact b { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.fact span { font-size: 13px; color: var(--muted); font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+
+/* Timeline */
+.suite { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 14px; }
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.btn { font-weight: 700; font-size: 14px; background: var(--fg); color: var(--bg); border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.clock { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); }
+.hint { font-size: 13px; color: var(--muted); margin-left: auto; }
+.tl-scroll { overflow-x: auto; }
+.tl { min-width: 780px; display: grid; grid-template-columns: 92px 1fr; row-gap: 8px; position: relative; }
+.lane-name { font-size: 12px; font-weight: 700; color: var(--muted); align-self: center; letter-spacing: .04em; text-transform: uppercase; }
+.lane { position: relative; height: 44px; border-radius: 8px; background: var(--sunk); }
+.lane.thin { height: 30px; }
+.ruler { position: relative; height: 18px; }
+.tick { position: absolute; top: 0; font-size: 11px; font-weight: 600; color: var(--muted); transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.tick::after { content: ""; position: absolute; left: 50%; top: 15px; width: 1px; height: 4px; background: var(--line); }
+.blk { position: absolute; top: 3px; bottom: 3px; border-radius: 6px; background: var(--lane); border: 0; padding: 0 7px; text-align: left; cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; font-weight: 700; line-height: 38px; color: var(--fg); }
+.lane.thin .blk { line-height: 24px; font-size: 11px; }
+.blk.is-on { background: var(--lane-on); color: var(--lane-on-fg); }
+.blk:hover { box-shadow: inset 0 0 0 2px var(--accent); }
+.vo-blk { font-weight: 600; font-style: italic; }
+.dot { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--muted); }
+.dot.hot { background: var(--accent); }
+.bed { position: absolute; top: 6px; bottom: 6px; left: 0; right: 0; border-radius: 6px; background: repeating-linear-gradient(90deg, var(--lane) 0 6px, transparent 6px 9px); opacity: .9; }
+.bed-label { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 700; color: var(--muted); background: var(--sunk); padding: 0 6px; border-radius: 4px; }
+.playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); pointer-events: none; z-index: 3; }
+.playhead::before { content: ""; position: absolute; top: -2px; left: -5px; border: 6px solid transparent; border-top-color: var(--accent); }
+
+/* Inspector */
+.inspector { display: grid; grid-template-columns: 216px 1fr; gap: 20px; align-items: start; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 720px) { .inspector { grid-template-columns: 1fr; justify-items: center; } .inspector .info { justify-self: stretch; } }
+.phone { width: 216px; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; position: relative; background: var(--navy); border: 6px solid #0A1424; }
+.info { display: grid; gap: 12px; min-width: 0; }
+.info-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.info-head h3 { margin: 0; font-size: 20px; font-weight: 800; }
+.dur { font-size: 13px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.quote { margin: 0; font-size: 16px; font-weight: 600; border-left: 3px solid var(--accent); padding-left: 12px; }
+.facts-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.facts-list li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 6px 10px; border-radius: 8px; background: var(--sunk); font-size: 14px; }
+.facts-list b { font-weight: 800; }
+.facts-list li.hot b { color: var(--accent); }
+.kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) { .kv { grid-template-columns: 1fr; } }
+.kv div { background: var(--sunk); border-radius: 10px; padding: 10px 12px; }
+.kv h4 { margin: 0 0 2px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.kv p { margin: 0; font-size: 14px; }
+.learn { margin: 0; font-size: 14px; font-weight: 600; background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; }
+
+/* Mini reel inside the phone (360 × 640 logical) */
+.stage { position: absolute; left: 0; top: 0; width: 360px; height: 640px; transform-origin: 0 0; background: radial-gradient(120% 70% at 50% 35%, var(--navy-2), var(--navy) 70%); color: var(--paper); overflow: hidden; }
+.m-step { position: absolute; left: 50%; top: 88px; transform: translateX(-50%); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 6px 14px; border-radius: 8px; background: rgba(15,39,71,.82); border: 1px solid rgba(247,245,242,.22); white-space: nowrap; }
+.m-win { position: absolute; left: 15px; top: 124px; width: 330px; height: 200px; border-radius: 14px; overflow: hidden; background: #0B1D38; border: 1px solid rgba(247,245,242,.14); }
+.m-sheet { position: absolute; left: 0; top: 0; width: 300px; height: 400px; transform-origin: 0 0; transition: transform .7s cubic-bezier(.25,.8,.25,1); }
+.m-sheet svg { width: 100%; height: 100%; display: block; }
+.m-hl { position: absolute; left: 50%; top: 50%; border: 3px solid var(--orange); border-radius: 8px; transform: translate(-50%, -50%); transition: width .7s, height .7s, opacity .3s; }
+.m-panel { position: absolute; left: 15px; right: 15px; top: 334px; display: grid; gap: 4px; }
+.m-row { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 10px; min-height: 28px; padding: 4px 10px; border-radius: 9px; background: rgba(247,245,242,.07); border: 1px solid rgba(247,245,242,.12); }
+.m-row b { font-size: 15px; font-weight: 800; text-align: center; line-height: 1.1; }
+.stage { line-height: 1.25; }
+.m-row span { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+.m-row.hot { border-color: var(--orange); background: rgba(255,95,21,.12); }
+.m-cap { position: absolute; left: 20px; right: 20px; bottom: 140px; display: flex; justify-content: center; }
+.m-cap span { font-size: 15px; font-weight: 700; text-align: center; padding: 6px 12px; border-radius: 10px; background: rgba(15,39,71,.78); border: 1px solid rgba(247,245,242,.14); }
+.m-end { position: absolute; inset: 0; display: none; place-content: center; justify-items: center; gap: 12px; text-align: center; }
+.m-end b { font-size: 34px; font-weight: 800; letter-spacing: .02em; }
+.m-end .svc { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.m-end .svc em { font-style: normal; color: var(--orange); }
+.m-end .ph { font-size: 24px; font-weight: 800; }
+.m-end .web { font-size: 14px; font-weight: 600; }
+.stage.is-end .m-end { display: grid; }
+.stage.is-end .m-win, .stage.is-end .m-panel, .stage.is-end .m-step { display: none; }
+
+/* Annotated sheet */
+.anatomy { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 24px; align-items: start; }
+@media (max-width: 820px) { .anatomy { grid-template-columns: 1fr; } }
+.sheet-big { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.sheet-big svg { width: 100%; height: auto; display: block; }
+.hot-area { fill: transparent; cursor: pointer; transition: fill .2s; }
+.hot-area:hover, .hot-area.is-on { fill: rgba(255,95,21,.16); }
+.pin { cursor: pointer; }
+.pin circle { fill: var(--orange); }
+.pin.is-on circle { fill: #0F2747; stroke: var(--orange); stroke-width: 2; }
+.pin text { fill: #FFFFFF; font: 800 10px var(--font); }
+.parts { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.part { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; text-align: left; width: 100%; }
+.part.is-on { border-color: var(--accent); background: var(--accent-soft); }
+.part .num { width: 26px; height: 26px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+.part strong { display: block; font-size: 15px; }
+.part small { display: block; color: var(--muted); font-size: 13px; }
+.part time { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Pipeline */
+.pipe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 900px) { .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pipe { grid-template-columns: 1fr; } }
+.stage-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 8px; align-content: start; }
+.stage-card .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.stage-card .n { font-size: 12px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stage-card h3 { margin: 0; font-size: 16px; font-weight: 800; }
+.stage-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.stage-card .who { font-size: 12px; font-weight: 700; color: var(--fg); }
+.pill { font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.done { background: var(--done-soft); color: var(--done); }
+.pill.wait { background: var(--wait-soft); color: var(--wait); }
+.pill.next { background: var(--next-soft); color: var(--next); }
+.pill.later { background: var(--sunk); color: var(--muted); }
+.stage-card.wait { border-color: var(--wait); }
+
+/* Checklist + posting */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.box h3 { margin: 0; font-size: 17px; font-weight: 800; }
+.check { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 14px; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+.check small { display: block; color: var(--muted); font-size: 13px; }
+.post { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.post:last-child { border-bottom: 0; }
+.post b { font-weight: 800; }
+.post span { color: var(--muted); }
+.foot { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { .m-sheet, .m-hl { transition: none; } }
+</style>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Car Smarts with Monsoor · Episode 1 · Production plan</span>
+    <h1>How to read a Japanese auction sheet</h1>
+    <p class="lede">A 49-second animated lesson. One example sheet stays on screen while the camera moves box by box, Arfan’s voice explains each part, and a panel under the sheet shows the detail. Click any block on the timeline, or any number on the sheet, to see exactly what happens at that moment.</p>
+    <div class="facts">
+      <div class="fact"><b>49 s</b><span>Length, 9:16 · 1080×1920</span></div>
+      <div class="fact"><b>8</b><span>Parts of the sheet taught</span></div>
+      <div class="fact"><b>~140</b><span>Words of voiceover</span></div>
+      <div class="fact"><b>Sat 7 pm</b><span>First post, then Mon carousel</span></div>
+    </div>
+    <div class="links">
+      <a href="https://claude.ai/artifact/Xf8JTK9jx3ahhQNUmrCrwv" target="_blank" rel="noopener">Watch the animated draft ↗</a>
+      <a href="https://jalopnik.com/how-to-read-japanese-auction-car-condition-grades-and-i-1846096306" target="_blank" rel="noopener">Grade source: Jalopnik (USS rulebook) ↗</a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="tl-h">
+    <div class="sec-head">
+      <h2 id="tl-h">The reel, second by second</h2>
+      <p>Four layers run together: what the camera shows, what Arfan says, what appears in the panel, and the sound. Press Play to run the playhead, or click a block.</p>
+    </div>
+    <div class="suite">
+      <div class="transport">
+        <button class="btn" id="play" type="button">Play</button>
+        <button class="btn ghost" id="prev" type="button" aria-label="Previous step">← Step</button>
+        <button class="btn ghost" id="next" type="button" aria-label="Next step">Step →</button>
+        <span class="clock" id="clock">0.0 s / 49.0 s</span>
+        <span class="hint">Dots on the panel lane are rows appearing; orange ones are warnings.</span>
+      </div>
+      <div class="tl-scroll">
+        <div class="tl" id="tl">
+          <div></div><div class="ruler" id="ruler"></div>
+          <div class="lane-name">Camera</div><div class="lane" id="lane-cam"></div>
+          <div class="lane-name">Voice</div><div class="lane" id="lane-vo"></div>
+          <div class="lane-name">Panel</div><div class="lane thin" id="lane-panel"></div>
+          <div class="lane-name">Sound</div><div class="lane thin" id="lane-snd"><div class="bed"></div><span class="bed-label">Room tone + music, 13 dB under voice</span></div>
+        </div>
+      </div>
+
+      <div class="inspector">
+        <div class="phone" id="phone">
+          <div class="stage" id="stage">
+            <div class="m-step" id="m-step"></div>
+            <div class="m-win">
+              <div class="m-sheet" id="m-sheet"></div>
+              <div class="m-hl" id="m-hl"></div>
+            </div>
+            <div class="m-panel" id="m-panel"></div>
+            <div class="m-end">
+              <b>MONSOOR MOTORS</b>
+              <div class="svc">Import <em>·</em> Buy <em>·</em> Sell</div>
+              <div class="ph">0434 137 393</div>
+              <div class="web">monsoormotors.com.au</div>
+            </div>
+            <div class="m-cap" id="m-cap"></div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="info-head"><h3 id="i-title"></h3><span class="dur" id="i-dur"></span></div>
+          <p class="quote" id="i-vo"></p>
+          <ul class="facts-list" id="i-rows"></ul>
+          <div class="kv">
+            <div><h4>Camera</h4><p id="i-cam"></p></div>
+            <div><h4>Motion</h4><p id="i-motion"></p></div>
+            <div><h4>Sound</h4><p id="i-sound"></p></div>
+          </div>
+          <p class="learn" id="i-learn"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="an-h">
+    <div class="sec-head">
+      <h2 id="an-h">What viewers learn, on the sheet itself</h2>
+      <p>Each number is a part of the sheet the reel teaches, in the order it’s taught. Positions follow our example sheet; real sheets differ slightly between auction houses.</p>
+    </div>
+    <div class="anatomy">
+      <div class="sheet-big" id="sheet-big"></div>
+      <ul class="parts" id="parts"></ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="pp-h">
+    <div class="sec-head">
+      <h2 id="pp-h">How we build it</h2>
+      <p>Eight stages from script to post. Two are done; one is waiting on the owner; the rest start once the real sheet arrives.</p>
+    </div>
+    <ol class="pipe">
+      <li class="stage-card"><div class="top"><span class="n">1</span><span class="pill done">Done</span></div><h3>Script and facts</h3><p>49 s script, grades from the USS rulebook, year, gearbox and equipment codes checked.</p><span class="who">Claude</span></li>
+      <li class="stage-card"><div class="top"><span class="n">2</span><span class="pill done">Done</span></div><h3>Animated draft</h3><p>Timing, camera moves and panel rows proven in a browser draft with an example sheet.</p><span class="who">Claude</span></li>
+      <li class="stage-card wait"><div class="top"><span class="n">3</span><span class="pill wait">Waiting on owner</span></div><h3>Real auction sheet</h3><p>A photo or scan of one sheet from a Monsoor import, VIN and lot number blurred. We redraw it for the reel.</p><span class="who">Owner</span></li>
+      <li class="stage-card"><div class="top"><span class="n">4</span><span class="pill next">Next</span></div><h3>Voiceover</h3><p>Arfan’s locked voice (v10 tone), about 140 words, brisk but clear. Timings adjusted to the real read.</p><span class="who">Claude, Arfan approves</span></li>
+      <li class="stage-card"><div class="top"><span class="n">5</span><span class="pill next">Next</span></div><h3>Build the animation</h3><p>Motion graphics at 1080×1920, 30 fps, redrawn real sheet, Montserrat and brand colours, timed to the voice.</p><span class="who">Claude</span></li>
+      <li class="stage-card"><div class="top"><span class="n">6</span><span class="pill later">Later</span></div><h3>Sound mix</h3><p>Room tone under everything, a soft tick per panel row, music about 13 dB under the voice.</p><span class="who">Claude</span></li>
+      <li class="stage-card"><div class="top"><span class="n">7</span><span class="pill later">Later</span></div><h3>Render and check</h3><p>MP4 with burnt-in captions. Check the safe area, spelling, every grade against the source, and the AI-voice label.</p><span class="who">Claude, owner signs off</span></li>
+      <li class="stage-card"><div class="top"><span class="n">8</span><span class="pill later">Later</span></div><h3>Post</h3><p>Reel on Instagram, Facebook and TikTok Saturday 7 pm; 7-slide carousel Monday 7:30 pm.</p><span class="who">Owner or Arfan</span></li>
+    </ol>
+  </section>
+
+  <section class="two">
+    <div class="box">
+      <h3>What we need from the owner</h3>
+      <label class="check" for="c1"><input type="checkbox" id="c1"><span>One real auction sheet from our imports<small>Photo or scan; blur the VIN, chassis number and lot number.</small></span></label>
+      <label class="check" for="c2"><input type="checkbox" id="c2"><span>Confirm we show buyers the auction sheet<small>If yes, the last line can say “We show you the sheet on every import.”</small></span></label>
+      <label class="check" for="c3"><input type="checkbox" id="c3"><span>Approve the 49 s script<small>Section 2c of the content file.</small></span></label>
+      <label class="check" for="c4"><input type="checkbox" id="c4"><span>Approve a 10-second voice sample<small>Before the full voiceover is generated.</small></span></label>
+      <p class="foot">Ticks are saved in this browser only.</p>
+    </div>
+    <div class="box">
+      <h3>After it’s made</h3>
+      <div class="post"><b>Sat 7 pm</b><span>Reel on Instagram, Facebook and TikTok. Caption, hashtags and pinned comment are in the content file.</span></div>
+      <div class="post"><b>Mon 7:30 pm</b><span>7-slide carousel of the same lesson, 1080×1350.</span></div>
+      <div class="post"><b>Label</b><span>Turn on the AI-content label for the cloned voice where the platform asks.</span></div>
+      <div class="post"><b>Measure</b><span>Saves and shares matter most for a lesson. Compare with the walkaround reels after 7 days.</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var TOTAL = 49;
+  var R = {
+    whole: [0, 0, 300, 400], top: [12, 17, 192, 61], km: [12, 77, 192, 30], grade: [202, 16, 88, 66],
+    intext: [202, 82, 88, 26], equip: [12, 108, 278, 24], notes: [12, 132, 278, 76], map: [98, 212, 104, 182]
+  };
+  var CAM = { whole: "Whole sheet", top: "Top line: year, model, gearbox", km: "Kilometre box", grade: "Grade box", intext: "Interior / exterior box", equip: "Equipment line", notes: "Inspector notes", map: "Car map" };
+  var STEPS = [
+    { name: "Intro", short: "Intro", s: 0, e: 2.5, r: "whole", vo: "How to read a Japanese auction sheet, box by box.",
+      rows: [[0.3, "8", "parts to read, top to bottom"]],
+      motion: "Sheet slides up and settles with a slight overshoot.", sound: "Paper slide; music starts under.", learn: "Sets the promise: by the end you can read every box." },
+    { name: "Step 1 · Top line", short: "1 Top line", s: 2.5, e: 8.0, r: "top", vo: "Top line: model and year. H30 is 2018, R2 is 2020. FA means auto, F5 a five-speed manual.",
+      rows: [[0.2, "MODEL", "Make, model and chassis code"], [1.5, "H30", "= 2018 (Heisei era)"], [2.4, "R2", "= 2020 (Reiwa era)"], [3.6, "FA · CA", "Floor auto · column auto"], [4.5, "F5", "5-speed manual (F6 = 6-speed)"]],
+      motion: "Push in to the top line; orange frame draws around it.", sound: "Soft whoosh on the move, tick per row.", learn: "Viewers can turn a Japanese-calendar year into a real year and read the gearbox code." },
+    { name: "Step 2 · Kilometres", short: "2 Km", s: 8.0, e: 11.5, r: "km", vo: "Kilometres. A hash, dollar or star means not confirmed.",
+      rows: [[0.2, "48,210", "Kilometres on the sheet"], [1.2, "# $ *", "Beside the km = not confirmed by the auction", 1]],
+      motion: "Slide down to the km box; the # is the hero.", sound: "Whoosh, two ticks.", learn: "A symbol next to the km means the auction didn’t confirm the reading." },
+    { name: "Step 3 · Overall grade", short: "3 Overall grade", s: 11.5, e: 25.5, r: "grade", vo: "The big number is the grade. S and 6: almost new. 5: under 50,000 k's. 4.5: under 100,000. 4: under 150,000, no crash. 3.5 and 3: more dents and scratches. 2: very poor. 1: modified, flood or fire.",
+      rows: [[1.6, "S", "Under 1 year · under 10,000 km"], [2.5, "6", "Under 3 years · under 30,000 km"], [3.6, "5", "Under 50,000 km · near perfect"], [5.0, "4.5", "Under 100,000 km · slight marks"], [6.6, "4", "Under 150,000 km · no crash history"], [8.6, "3.5", "Noticeable scratches or dents"], [9.6, "3", "Many marks · needs panel and paint"], [11.0, "2", "Very poor · often rust holes", 1], [12.2, "1", "Modified, flood or fire damage", 1]],
+      motion: "Hold on the grade box; rows roll up, four at a time, in time with the voice.", sound: "Tick per grade; music dips slightly so the numbers land.", learn: "The core lesson: what every grade from S to 1 means in kilometres and condition." },
+    { name: "Step 4 · Warning letters", short: "4 RA / R", s: 25.5, e: 31.0, r: "grade", vo: "RA: minor accident, repaired. R: structural repair. Stars or a zero: not graded.",
+      rows: [[0.2, "RA", "Minor accident damage, repaired", 1], [1.5, "R", "Repaired accident in the structure", 1], [3.3, "*** 0", "Or blank: not inspected, major accident or not running", 1]],
+      motion: "Stay on the grade box; warning rows come in orange.", sound: "Lower tick for warnings.", learn: "RA and R mean accident history; stars or zero mean the car wasn’t graded." },
+    { name: "Step 5 · Interior & exterior", short: "5 Int / Ext", s: 31.0, e: 35.0, r: "intext", vo: "Interior and exterior letters: A is best, E is worst.",
+      rows: [[0.2, "INT", "A like new · B tidy · C stains · D tears · E bad"], [1.4, "EXT", "A pristine · B scratch under 15 cm"], [2.3, "EXT", "C under 30 cm or dents · D rust · E bad"]],
+      motion: "Small move down to the letter box.", sound: "Whoosh, three ticks.", learn: "The letters grade inside and outside separately, A best to E worst." },
+    { name: "Step 6 · Equipment", short: "6 Equip", s: 35.0, e: 38.0, r: "equip", vo: "Equipment: AAC air-con, SR sunroof, AW alloys.",
+      rows: [[0.2, "AAC", "Auto air-con"], [0.7, "PS · PW", "Power steering · power windows"], [1.2, "SR", "Sunroof"], [1.7, "AW", "Alloy wheels"]],
+      motion: "Pan across the equipment line.", sound: "Quick ticks.", learn: "The short codes for the car’s features." },
+    { name: "Step 7 · Inspector notes", short: "7 Notes", s: 38.0, e: 40.5, r: "notes", vo: "Handwritten notes? Get them translated.",
+      rows: [[0.2, "NOTES", "Handwritten, in Japanese"], [1.0, "!", "Often the most important part: get them translated", 1]],
+      motion: "Pull back to the notes box; handwriting draws on.", sound: "Pen scratch.", learn: "The handwritten notes can matter more than the grade." },
+    { name: "Step 8 · Car map", short: "8 Car map", s: 40.5, e: 46.5, r: "map", vo: "Car map: A scratch, U dent, W repair, S rust, XX replaced. 1 small, 3 big.",
+      rows: [[0.6, "A · U", "Scratch · dent"], [1.4, "W · S", "Wavy panel (repair) · rust"], [2.6, "XX", "Panel replaced · X = needs replacing", 1], [3.6, "1 → 3", "Size: 1 small, 3 big"], [4.4, "MORE", "B dent+scratch · E dimples · C corrosion · Y crack · P paint · H faded · G glass chip"]],
+      motion: "Move to the car map; a slight reframe toward each code as it’s named.", sound: "Paper tick per code.", learn: "How to decode every mark on the body diagram, including size." },
+    { name: "End card", short: "End", s: 46.5, e: 49.0, r: "whole", end: true, vo: "Save this for your next Japanese import.",
+      rows: [], motion: "Logo fades in; no effects on the logo.", sound: "Music lifts to finish.", learn: "Asks for a save, then shows Monsoor’s phone and website." }
+  ];
+  var PARTS = [
+    { i: 1, r: "top", label: "Top line", sub: "Year (H/R era), model, chassis, gearbox" },
+    { i: 2, r: "km", label: "Kilometres", sub: "# $ * = not confirmed" },
+    { i: 3, r: "grade", label: "Overall grade", sub: "S, 6, 5, 4.5, 4, 3.5, 3, 2, 1" },
+    { i: 4, r: "grade", label: "Warning letters", sub: "RA, R, ***, 0 or blank" },
+    { i: 5, r: "intext", label: "Interior & exterior", sub: "A best → E worst" },
+    { i: 6, r: "equip", label: "Equipment", sub: "AAC, PS, PW, SR, AW" },
+    { i: 7, r: "notes", label: "Inspector notes", sub: "Handwritten Japanese: translate" },
+    { i: 8, r: "map", label: "Car map", sub: "A, U, W, S, XX · size 1 to 3" }
+  ];
+
+  var SHEET = '<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="300" height="400" rx="6" fill="#F7F5F2"/>' +
+    '<g font-family="Montserrat, Arial, sans-serif" fill="#0F2747">' +
+    '<text x="14" y="13" font-size="7" font-weight="800" fill="#C2410C" letter-spacing="1.4">EXAMPLE SHEET</text>' +
+    '<text x="286" y="13" font-size="7" font-weight="700" text-anchor="end">LOT 30412</text>' +
+    '<g fill="none" stroke="#0F2747" stroke-width="1"><rect x="16" y="20" width="184" height="28"/><line x1="56" y1="20" x2="56" y2="48"/><line x1="148" y1="20" x2="148" y2="48"/>' +
+    '<rect x="16" y="52" width="184" height="22"/><line x1="62" y1="52" x2="62" y2="74"/><line x1="94" y1="52" x2="94" y2="74"/><line x1="168" y1="52" x2="168" y2="74"/>' +
+    '<rect x="16" y="80" width="184" height="24"/><rect x="206" y="20" width="80" height="58"/><rect x="206" y="86" width="80" height="18"/>' +
+    '<rect x="16" y="112" width="270" height="16"/><rect x="16" y="136" width="270" height="68"/><rect x="16" y="212" width="270" height="182"/></g>' +
+    '<text x="20" y="27" font-size="5.5" font-weight="700">YEAR</text><text x="22" y="43" font-size="13" font-weight="800">R2</text>' +
+    '<text x="60" y="27" font-size="5.5" font-weight="700">MODEL</text><text x="60" y="43" font-size="11" font-weight="800">TOYOTA C-HR</text>' +
+    '<text x="152" y="27" font-size="5.5" font-weight="700">CHASSIS</text><text x="152" y="43" font-size="10" font-weight="800">ZYX10</text>' +
+    '<text x="20" y="67" font-size="9" font-weight="700">1990cc</text><text x="70" y="67" font-size="10" font-weight="800">FA</text>' +
+    '<text x="98" y="67" font-size="8" font-weight="700">WHITE PEARL</text><text x="174" y="67" font-size="9" font-weight="700">5D</text>' +
+    '<text x="20" y="88" font-size="5.5" font-weight="700">KM</text><text x="56" y="99" font-size="14" font-weight="800">48,210</text><text x="118" y="99" font-size="14" font-weight="800">#</text>' +
+    '<text x="210" y="28" font-size="5.5" font-weight="700">GRADE</text><text x="246" y="66" font-size="28" font-weight="800" text-anchor="middle">4.5</text>' +
+    '<text x="246" y="98" font-size="8" font-weight="800" text-anchor="middle">INT B · EXT B</text>' +
+    '<text x="20" y="123" font-size="5.5" font-weight="700">EQUIP</text><text x="52" y="124" font-size="8.5" font-weight="800" letter-spacing=".8">AAC  PS  PW  SR  AW  NAVI</text>' +
+    '<text x="20" y="144" font-size="5.5" font-weight="700">INSPECTOR NOTES</text><text x="20" y="220" font-size="5.5" font-weight="700">CAR MAP</text></g>' +
+    '<g fill="none" stroke="#2B4A78" stroke-width="1.2" stroke-linecap="round"><path d="M24 158 q7 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0"/><path d="M24 174 q7 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0"/><path d="M24 190 q7 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0"/></g>' +
+    '<g transform="translate(108.6 218) scale(.53)"><rect x="20" y="10" width="120" height="300" rx="40" fill="none" stroke="#0F2747" stroke-width="2.2"/>' +
+    '<path d="M36 100 L124 100 L116 128 L44 128 Z" fill="#D5DCE5"/><rect x="44" y="128" width="72" height="86" rx="6" fill="#E8ECF0"/><path d="M44 214 L116 214 L124 240 L36 240 Z" fill="#D5DCE5"/></g>' +
+    '<g font-family="Montserrat, Arial, sans-serif" font-size="8" font-weight="800" fill="#C2410C" text-anchor="middle"><text x="126.6" y="301">A1</text><text x="151" y="250">U2</text><text x="178" y="263">W2</text><text x="122.4" y="333">S1</text><text x="151" y="366">XX</text></g>' +
+    '<rect x="20" y="396" width="110" height="3" rx="1.5" fill="#0F2747" opacity=".16"/>';
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function pct(x) { return (x / TOTAL * 100) + "%"; }
+
+  // ---- Timeline lanes
+  var ruler = document.getElementById("ruler");
+  for (var k = 0; k <= 45; k += 5) ruler.insertAdjacentHTML("beforeend", '<span class="tick" style="left:' + pct(k) + '">' + k + "s</span>");
+  ruler.insertAdjacentHTML("beforeend", '<span class="tick" style="left:calc(100% - 10px)">49s</span>');
+
+  var camLane = document.getElementById("lane-cam"), voLane = document.getElementById("lane-vo"), pLane = document.getElementById("lane-panel"), sLane = document.getElementById("lane-snd");
+  STEPS.forEach(function (st, i) {
+    var style = 'left:calc(' + pct(st.s) + ' + 1px);width:calc(' + pct(st.e - st.s) + ' - 2px)';
+    camLane.insertAdjacentHTML("beforeend", '<button type="button" class="blk" data-i="' + i + '" style="' + style + '" title="' + esc(st.name) + '">' + esc(st.short) + "</button>");
+    voLane.insertAdjacentHTML("beforeend", '<button type="button" class="blk vo-blk" data-i="' + i + '" style="' + style + '" title="' + esc(st.vo) + '">“' + esc(st.vo) + "”</button>");
+    st.rows.forEach(function (r) { pLane.insertAdjacentHTML("beforeend", '<span class="dot' + (r[3] ? " hot" : "") + '" style="left:' + pct(st.s + r[0]) + '"></span>'); });
+  });
+  var tl = document.getElementById("tl");
+  var ph = document.createElement("div"); ph.className = "playhead"; tl.appendChild(ph);
+
+  // ---- Mini reel
+  var stage = document.getElementById("stage"), phone = document.getElementById("phone");
+  var mSheet = document.getElementById("m-sheet"), mHl = document.getElementById("m-hl");
+  mSheet.innerHTML = SHEET + "</svg>";
+  function fit() { stage.style.transform = "scale(" + (phone.clientWidth / 360) + ")"; }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(phone); else window.addEventListener("resize", fit);
+  fit();
+  function focus(name) {
+    var r = R[name], whole = name === "whole", W = 330, H = 200;
+    var kk = Math.min(W / r[2], H / r[3]) * (whole ? 1 : 0.84);
+    var tx = W / 2 - kk * (r[0] + r[2] / 2), ty = H / 2 - kk * (r[1] + r[3] / 2);
+    mSheet.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + kk.toFixed(3) + ")";
+    mHl.style.width = (kk * r[2]).toFixed(1) + "px"; mHl.style.height = (kk * r[3]).toFixed(1) + "px"; mHl.style.opacity = whole ? 0 : 1;
+  }
+
+  // ---- Annotated sheet
+  var big = document.getElementById("sheet-big"), partsEl = document.getElementById("parts");
+  var areas = "", pins = "";
+  PARTS.forEach(function (p) {
+    var r = R[p.r];
+    if (p.i !== 4) areas += '<rect class="hot-area" data-p="' + p.i + '" x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" rx="4"/>';
+    var cx = p.i === 4 ? r[0] + r[2] - 2 : r[0] + 2, cy = r[1] + 2;
+    pins += '<g class="pin" data-p="' + p.i + '" tabindex="0" role="button" aria-label="Part ' + p.i + ': ' + esc(p.label) + '"><circle cx="' + cx + '" cy="' + cy + '" r="8"/><text x="' + cx + '" y="' + (cy + 3.5) + '" text-anchor="middle">' + p.i + "</text></g>";
+    partsEl.insertAdjacentHTML("beforeend", '<li><button type="button" class="part" data-p="' + p.i + '"><span class="num">' + p.i + '</span><span><strong>' + esc(p.label) + "</strong><small>" + esc(p.sub) + '</small></span><time>' + STEPS[p.i].s.toFixed(1) + "s</time></button></li>");
+  });
+  big.innerHTML = SHEET.replace('viewBox="0 0 300 400"', 'viewBox="-10 -10 320 420"') + areas + pins + "</svg>";
+
+  // ---- State
+  var cur = -1, t = 0, playing = false, last = null;
+  var clock = document.getElementById("clock"), playBtn = document.getElementById("play");
+
+  function select(i, fromTime) {
+    var st = STEPS[i];
+    if (!fromTime) t = st.s;
+    if (i !== cur) {
+      cur = i;
+      document.querySelectorAll(".blk").forEach(function (b) { b.classList.toggle("is-on", +b.dataset.i === i); });
+      document.querySelectorAll("[data-p]").forEach(function (el) { el.classList.toggle("is-on", +el.dataset.p === i); });
+      document.getElementById("i-title").textContent = st.name;
+      document.getElementById("i-dur").textContent = st.s.toFixed(1) + "–" + st.e.toFixed(1) + " s · " + (st.e - st.s).toFixed(1) + " s";
+      document.getElementById("i-vo").textContent = "“" + st.vo + "”";
+      document.getElementById("i-rows").innerHTML = st.rows.length ? st.rows.map(function (r) { return '<li class="' + (r[3] ? "hot" : "") + '"><b>' + esc(r[1]) + "</b><span>" + esc(r[2]) + "</span></li>"; }).join("") : '<li><b>Card</b><span>Monsoor logo · Import · Buy · Sell · 0434 137 393 · monsoormotors.com.au</span></li>';
+      document.getElementById("i-cam").textContent = CAM[st.r] + (st.end ? " (fades to end card)" : "");
+      document.getElementById("i-motion").textContent = st.motion;
+      document.getElementById("i-sound").textContent = st.sound;
+      document.getElementById("i-learn").textContent = "Viewer learns: " + st.learn;
+      document.getElementById("m-step").textContent = st.end ? "" : (i === 0 ? "Auction sheet 101" : st.name);
+      stage.classList.toggle("is-end", !!st.end);
+      focus(st.r);
+    }
+    drawFrame();
+  }
+
+  function drawFrame() {
+    var st = STEPS[cur], el = t - st.s;
+    var shown = st.rows.filter(function (r) { return r[0] <= el + 0.001; });
+    if (!playing && shown.length === 0) shown = st.rows.slice(0, 1);
+    if (!playing && el < 0.05) shown = st.rows; // a selected step shows its finished state
+    document.getElementById("m-panel").innerHTML = shown.slice(-4).map(function (r) { return '<div class="m-row' + (r[3] ? " hot" : "") + '"><b>' + esc(r[1]) + "</b><span>" + esc(r[2]) + "</span></div>"; }).join("");
+    var words = st.vo.split(" "), chunks = [];
+    for (var k = 0; k < words.length; k += 4) chunks.push(words.slice(k, k + 4).join(" "));
+    var idx = playing ? Math.min(chunks.length - 1, Math.max(0, Math.floor(el / ((st.e - st.s) * 0.95) * chunks.length))) : 0;
+    document.getElementById("m-cap").innerHTML = "<span>" + esc(chunks[idx]) + "</span>";
+    ph.style.left = "calc(92px + (100% - 92px) * " + (t / TOTAL).toFixed(4) + ")";
+    clock.textContent = t.toFixed(1) + " s / 49.0 s";
+  }
+
+  function stepAt(x) { for (var i = 0; i < STEPS.length; i++) if (x < STEPS[i].e) return i; return STEPS.length - 1; }
+  function tick(now) {
+    if (last === null) last = now;
+    var dt = (now - last) / 1000; last = now;
+    if (playing) {
+      t += Math.min(dt, 0.1);
+      if (t >= TOTAL) { t = TOTAL - 0.01; playing = false; playBtn.textContent = "Play"; }
+      select(stepAt(t), true);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-i]"); if (b) { playing = false; playBtn.textContent = "Play"; select(+b.dataset.i); return; }
+    var p = e.target.closest("[data-p]"); if (p) { playing = false; playBtn.textContent = "Play"; select(+p.dataset.p); document.getElementById("tl-h").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  document.addEventListener("keydown", function (e) {
+    var p = e.target.closest && e.target.closest(".pin"); if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); p.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+  });
+  playBtn.addEventListener("click", function () {
+    playing = !playing;
+    if (playing && t >= TOTAL - 0.05) t = 0;
+    playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) select(stepAt(t), true);
+  });
+  document.getElementById("prev").addEventListener("click", function () { playing = false; playBtn.textContent = "Play"; select(Math.max(0, cur - 1)); });
+  document.getElementById("next").addEventListener("click", function () { playing = false; playBtn.textContent = "Play"; select(Math.min(STEPS.length - 1, cur + 1)); });
+
+  // Owner checklist (this browser only)
+  ["c1", "c2", "c3", "c4"].forEach(function (id) {
+    var box = document.getElementById(id);
+    try { box.checked = localStorage.getItem("e01-plan-" + id) === "1"; } catch (err) {}
+    box.addEventListener("change", function () { try { localStorage.setItem("e01-plan-" + id, box.checked ? "1" : "0"); } catch (err) {} });
+  });
+
+  select(3);
+  requestAnimationFrame(tick);
+})();
+</script>

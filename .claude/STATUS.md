@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026: interactive plan for the 49 s reel
+
+**What I did**
+- Built an interactive production plan for the auction-sheet lesson: a second-by-second timeline (camera, voice, panel, sound) with a step inspector and phone preview, an annotated sheet showing the 8 parts taught, the 8-stage build pipeline with status, and the owner checklist. Published privately: https://claude.ai/artifact/H7mXNpmogV8CuALCog2uFU
+
+**Files changed**
+- `Education Series/E01 Auction Sheet/E01-Reel-Plan.html`, `.claude/STATUS.md`
+
+**What's next**
+- Owner approves the plan and sends a real auction sheet (VIN blurred). Then voiceover, animation build, sound mix and render.
+
+---
+
 ## 30 Nov 2026: episode 1 full lesson, 49 seconds
 
 **What I did**
