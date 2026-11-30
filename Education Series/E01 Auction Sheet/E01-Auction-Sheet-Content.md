@@ -166,3 +166,28 @@ Small print on slides 2–5: "Based on the USS auction grading guide. Rules vary
 - [ ] Owner confirms we show customers the sheet. If yes, change beat 10 to: "We show you the auction sheet on every car we import."
 - [ ] Owner checks the grade wording against the auction houses we actually buy from.
 - [ ] Record VO in Arfan's locked voice; check pace lands near 60 s.
+
+## 2e. Buyer research and the v3 direction (1 Dec 2026)
+
+Earlier versions listed codes. Research into buyer forums (SAU, Whirlpool, PakWheels), an SBS report and exporter FAQs shows buyers are asking a different question: **"Can I trust this car and this seller?"** Reddit and YouTube comments could not be read, so this is not a full sample.
+
+**What buyers ask most (judged from about 25 pages, not counted):** are the km real; is the sheet genuine; "the dealer says there is no sheet, is that normal?"; is grade 3.5 or 4 good enough; what R and RA mean; what the map codes mean; who can translate the notes.
+
+**Corrections to our earlier scripts**
+- "Grade 4 means no accident history" is too strong. Repairs can sit in the Japanese notes only (Prestige Motorsport example: a 3.5 with a rear repair, XX in the notes). Say "the grade is a headline; the map and notes tell the story".
+- R is not "written off". It is repaired accident damage; quality varies. Ask what was fixed.
+- Grades are not a universal standard: each auction house has its own rulebook.
+- The sheet is a snapshot from auction day, not a mechanical check.
+- "Trim grade vs auction grade" was not found as a real buyer confusion. Dropped from the hook.
+- Do not state an inspection time in minutes, a fraud rate, or any legal duty to show the sheet (none verified).
+
+**v3 episode 1: "3 checks before you trust an auction sheet"** (imaginary example sheet, about 110 words)
+1. Hook: "Before you buy a Japanese import, ask for one page: the auction sheet. Here are three checks anyone can do."
+2. Check 1, chassis: "One. Match the chassis number. The number on the sheet must be the number on the car. No match, wrong sheet."
+3. Check 2, grade + map: "Two. The grade is only the headline. Four is good, but read the car map. A is a scratch. U is a dent. Double X is a replaced panel. And an R grade means accident repair, so ask what was fixed."
+4. Check 3, km: "Three. The kilometres. Today's odometer must be higher than the sheet. Never lower."
+5. Close: "It's a snapshot from auction day, not a mechanical check. Send this to someone buying an import."
+
+**Series after it:** E02 grades (and why R is not a write-off); E03 every car-map code; E04 proving the kilometres (export certificate, lookup services); E05 inspector notes and rust; E06 "no auction sheet?" what to ask instead.
+
+Sources: prestigemotorsport.com.au/how-to-read-a-japanese-auction-sheet · jalopnik.com (USS grades) · sau.com.au/forums/topic/467299 · forums.whirlpool.net.au/archive/2246786 · consumerprotection.wa.gov.au (odometer bulletin 18) · integrityexports.com (odometer readings).

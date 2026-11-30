@@ -1,3 +1,8 @@
+## 1 Dec 2026: E01 v3 direction from buyer research
+- **Did:** researched proven short-form teaching rules, animation tooling (keep renderer, add GSAP + hand-drawn highlights) and what buyers really ask about auction sheets. Wrote the v3 "3 checks" script on an imaginary sheet. No credits spent.
+- **Files:** `Education Series/E01 Auction Sheet/E01-Auction-Sheet-Content.md` (section 2e).
+- **Next:** Arfan approves the script; record voice (quote 6.5 credits); build with GSAP; render and mix.
+
 # Status
 
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
