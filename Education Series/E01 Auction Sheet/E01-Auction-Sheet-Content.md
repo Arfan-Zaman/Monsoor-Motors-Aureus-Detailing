@@ -191,3 +191,5 @@ Earlier versions listed codes. Research into buyer forums (SAU, Whirlpool, PakWh
 **Series after it:** E02 grades (and why R is not a write-off); E03 every car-map code; E04 proving the kilometres (export certificate, lookup services); E05 inspector notes and rust; E06 "no auction sheet?" what to ask instead.
 
 Sources: prestigemotorsport.com.au/how-to-read-a-japanese-auction-sheet · jalopnik.com (USS grades) · sau.com.au/forums/topic/467299 · forums.whirlpool.net.au/archive/2246786 · consumerprotection.wa.gov.au (odometer bulletin 18) · integrityexports.com (odometer readings).
+
+**Built 1 Dec 2026:** `E01-v3.html` (GSAP timeline, seeked per frame) -> `E01-Auction-Sheet-Reel-v3.mp4`, 47.9 s. Rebuild: `build_e01_v3.py` (voice edit + chunk times), `Tools/render_html_reel.js` on `E01-v3.html`, then `mix_e01_v3.py`. Motion rules used: camera moves `power2.inOut` about 1 s, arrivals `back.out`/`power4.out`, exits about half the length, highlight lands with the spoken word, one box lit and the rest dimmed, phrase captions, no music.

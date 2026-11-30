@@ -1,3 +1,8 @@
+## 1 Dec 2026: E01 v3 reel built ("3 checks")
+- **Did:** recorded the gentle voice take (6.9 credits), tightened its pauses, built the v3 reel on a GSAP timeline with hand-drawn circles, an imaginary example sheet, match/no-match cards and a recap end card. Rendered and mixed: 47.9 s, 1080x1920, no music.
+- **Files:** `Education Series/E01 Auction Sheet/E01-v3.html`, `E01-v3-timeline.js`, `E01-v3-chunks.json`, `build_e01_v3.py`, `mix_e01_v3.py`, `vendor/` (GSAP, DrawSVG, rough.js); generation log. Local only: `E01-Auction-Sheet-Reel-v3.mp4`, `audio/E01-v3-voice-*.wav`.
+- **Next:** Arfan reviews the reel; then caption and post copy for v3, and E02 (grades).
+
 ## 1 Dec 2026: E01 v3 direction from buyer research
 - **Did:** researched proven short-form teaching rules, animation tooling (keep renderer, add GSAP + hand-drawn highlights) and what buyers really ask about auction sheets. Wrote the v3 "3 checks" script on an imaginary sheet. No credits spent.
 - **Files:** `Education Series/E01 Auction Sheet/E01-Auction-Sheet-Content.md` (section 2e).

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>E01 v3 · 3 checks before you trust an auction sheet</title>
+<!--
+  Car Smarts E01 v3. One paused GSAP timeline, seeked per frame (window.renderAt), so the render is exact.
+  Voice: audio/E01-v3-voice-edit.wav. Chunk times: E01-v3-timeline.js (window.CH, from build_e01_v3.py).
+  Render: NODE_PATH=<puppeteer>/node_modules node Tools/render_html_reel.js "E01-v3.html" out.mp4
+  The sheet is imaginary (no real car, lot or chassis number).
+-->
+<style>
+@font-face { font-family: "Mont"; src: url("../../Brand Kit/00 Fonts/Montserrat-Variable.ttf") format("truetype"); font-weight: 100 900; }
+:root { --navy:#0F2747; --navy2:#0A1B33; --orange:#FF5F15; --paper:#FBF8F1; --ink:#1d2a3a; --line:#8fa0b5; --warm:#F7F5F2; --green:#1E9E61; --red:#D93A2B; --pen:#1f3f9a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #111; height: 100%; }
+body { display: flex; align-items: center; justify-content: center; font-family: "Mont", "Montserrat", sans-serif; }
+#stage { position: relative; width: 360px; height: 640px; overflow: hidden; background: var(--navy2); color: var(--warm); line-height: 1.2; }
+#bgv, #bgfall { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#bgfall { background: radial-gradient(120% 80% at 50% 30%, #17355f 0%, var(--navy2) 70%); }
+#shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,27,51,.55) 0%, rgba(10,27,51,.25) 40%, rgba(10,27,51,.8) 100%); }
+#navy { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 28%, #1a3a66 0%, var(--navy2) 72%); opacity: 0; }
+
+/* world: the camera moves this */
+#world { position: absolute; left: 0; top: 0; width: 340px; height: 470px; transform-origin: 0 0; }
+#sheet { position: absolute; inset: 0; background: var(--paper); color: var(--ink); border-radius: 3px; box-shadow: 0 14px 40px rgba(0,0,0,.45); overflow: hidden; }
+#sheet .hd { position: absolute; left: 0; top: 0; right: 0; height: 30px; background: #24364f; color: #fff; display: flex; align-items: center; padding: 0 9px; font-size: 9px; font-weight: 700; letter-spacing: .06em; }
+#sheet .hd .jp { font-family: "Hiragino Sans", sans-serif; font-size: 12px; margin-right: 7px; letter-spacing: .1em; }
+#sheet .hd .ex { margin-left: auto; font-size: 7px; border: 1px solid rgba(255,255,255,.7); padding: 2px 5px; border-radius: 2px; letter-spacing: .12em; }
+.bx { position: absolute; border: 1px solid var(--line); background: rgba(255,255,255,.55); }
+.bx .k { position: absolute; left: 4px; top: 3px; font-size: 5.6px; font-weight: 600; color: #5d6f86; letter-spacing: .04em; white-space: nowrap; }
+.bx .k i { font-style: normal; font-family: "Hiragino Sans", sans-serif; margin-right: 3px; color: #33455d; }
+.bx .v { position: absolute; left: 6px; right: 6px; bottom: 6px; font-family: "Klee", "Hiragino Maru Gothic ProN", "Mont", sans-serif; color: var(--pen); font-weight: 700; font-size: 15px; white-space: nowrap; }
+.bx .v.sm { font-size: 11px; }
+#g4, #gR { position: absolute; left: 0; right: 0; top: 14px; text-align: center; font-family: "Klee", "Hiragino Maru Gothic ProN", sans-serif; font-weight: 700; font-size: 56px; line-height: 1; color: var(--pen); }
+#gR { color: var(--red); opacity: 0; }
+.ie { position: absolute; left: 6px; right: 6px; font-size: 6px; font-weight: 600; color: #5d6f86; display: flex; justify-content: space-between; align-items: baseline; }
+.ie b { font-family: "Klee", "Hiragino Maru Gothic ProN", sans-serif; font-size: 20px; color: var(--pen); }
+.notes { position: absolute; left: 8px; right: 8px; top: 16px; font-family: "Klee", "Hiragino Maru Gothic ProN", sans-serif; color: var(--pen); font-size: 10.5px; line-height: 16px; font-weight: 600; background: repeating-linear-gradient(180deg, transparent 0 15px, #c9d3df 15px 16px); }
+#ink { position: absolute; left: 0; top: 0; width: 340px; height: 470px; overflow: visible; pointer-events: none; }
+#ink path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#spot { position: absolute; left: 0; top: 0; width: 100px; height: 40px; border-radius: 5px; box-shadow: 0 0 0 2000px rgba(10,27,51,.62); opacity: 0; pointer-events: none; }
+.code { font-family: "Klee", "Hiragino Maru Gothic ProN", sans-serif; font-weight: 700; font-size: 13px; fill: var(--pen); }
+
+/* screen-space overlays */
+.ov { position: absolute; visibility: hidden; opacity: 0; }
+#title { left: 22px; right: 22px; top: 150px; font-weight: 800; font-size: 34px; line-height: 1.08; letter-spacing: -.01em; text-shadow: 0 2px 18px rgba(0,0,0,.55); visibility: visible; opacity: 1; }
+#title span { display: inline-block; opacity: 0; }
+#title em { font-style: normal; color: var(--orange); }
+.tag { background: var(--warm); color: var(--navy); font-weight: 700; font-size: 15px; padding: 8px 12px; border-radius: 10px; box-shadow: 0 8px 22px rgba(0,0,0,.35); white-space: nowrap; }
+.tag small { display: block; font-size: 9.5px; font-weight: 600; color: #5a6b82; letter-spacing: .04em; margin-bottom: 2px; text-transform: uppercase; }
+.tag.dark { background: var(--navy); color: var(--warm); border: 1px solid rgba(247,245,242,.25); }
+.tag.o { background: var(--orange); color: #fff; }
+.chip { left: 0; right: 0; top: 92px; display: flex; justify-content: center; }
+.chip div { display: flex; align-items: center; gap: 9px; background: rgba(10,27,51,.92); border: 1px solid rgba(247,245,242,.22); border-radius: 999px; padding: 6px 14px 6px 6px; font-weight: 700; font-size: 13px; box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+.chip b { width: 26px; height: 26px; border-radius: 50%; background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; }
+.chip s { text-decoration: none; opacity: .6; font-weight: 600; font-size: 11px; }
+#three { left: 0; right: 0; top: 215px; text-align: center; }
+#three .big { font-weight: 800; font-size: 60px; line-height: 1; text-shadow: 0 4px 24px rgba(0,0,0,.5); }
+#three .big em { font-style: normal; color: var(--orange); }
+#three .sub { margin-top: 10px; font-weight: 600; font-size: 18px; opacity: 0; }
+.card { left: 30px; right: 30px; background: var(--warm); color: var(--navy); border-radius: 14px; padding: 12px 14px 14px; box-shadow: 0 14px 34px rgba(0,0,0,.45); border: 2.5px solid transparent; }
+.card small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .08em; color: #5a6b82; text-transform: uppercase; }
+.card .num { position: relative; height: 34px; margin-top: 5px; font-weight: 800; font-size: 26px; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+.card .num span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.card .num .bad { color: var(--red); opacity: 0; }
+.badge { position: absolute; right: 12px; top: -15px; font-weight: 800; font-size: 13px; color: #fff; padding: 6px 11px; border-radius: 999px; opacity: 0; visibility: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+.badge.ok { background: var(--green); } .badge.no { background: var(--red); }
+#legend { left: 40px; right: 40px; top: 324px; display: flex; flex-direction: column; gap: 7px; visibility: visible; opacity: 1; }
+#legend .row { display: flex; align-items: center; gap: 10px; background: var(--warm); color: var(--navy); border-radius: 10px; padding: 6px 12px 6px 6px; font-weight: 700; font-size: 15px; box-shadow: 0 8px 20px rgba(0,0,0,.35); opacity: 0; visibility: hidden; }
+#legend .row b { min-width: 38px; height: 28px; border-radius: 7px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
+#legend .row s { text-decoration: none; margin-left: auto; font-size: 10px; font-weight: 600; color: #5a6b82; }
+#cap { position: absolute; left: 22px; right: 22px; top: 468px; text-align: center; font-weight: 700; font-size: 17px; line-height: 1.62; }
+#cap span { background: rgba(10,27,51,.92); padding: 5px 10px; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#end { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 25%, #1a3a66 0%, var(--navy2) 72%); visibility: hidden; padding: 118px 30px 0; }
+#end h2 { font-weight: 800; font-size: 30px; line-height: 1.1; }
+#end h2 em { font-style: normal; color: var(--orange); }
+#end .r { display: flex; align-items: center; gap: 12px; margin-top: 15px; font-weight: 700; font-size: 17px; opacity: 0; }
+#end .r b { width: 30px; height: 30px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; flex: none; }
+#end .r b svg { width: 16px; height: 16px; }
+#end .cta { margin-top: 26px; background: var(--orange); color: #fff; font-weight: 800; font-size: 17px; line-height: 1.2; padding: 13px 16px; border-radius: 14px; text-align: center; opacity: 0; }
+#end .foot { position: absolute; left: 0; right: 0; top: 462px; text-align: center; opacity: 0; }
+#end .foot img { height: 44px; }
+#end .foot p { margin-top: 6px; font-size: 11px; font-weight: 600; opacity: .8; }
+#end .fine { position: absolute; left: 30px; right: 30px; top: 540px; text-align: center; font-size: 8.5px; font-weight: 500; opacity: 0; }
+#ex { position: absolute; left: 0; right: 0; width: 96px; margin: 0 auto; text-align: center; top: 72px; font-size: 8px; font-weight: 700; letter-spacing: .12em; opacity: 0; background: rgba(10,27,51,.7); padding: 3px 6px; border-radius: 4px; }
+#play { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); font: 600 13px sans-serif; padding: 8px 14px; border-radius: 8px; border: 0; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bgfall"></div>
+  <video id="bgv" muted playsinline preload="auto" src="shots/E01-shot-A.mp4"></video>
+  <div id="shade"></div>
+  <div id="navy"></div>
+
+  <div id="world">
+    <div id="sheet">
+      <div class="hd"><span class="jp">出品票</span>AUCTION INSPECTION SHEET<span class="ex">EXAMPLE</span></div>
+      <div class="bx" style="left:8px;top:38px;width:70px;height:40px"><div class="k"><i>出品番号</i>LOT</div><div class="v">4821</div></div>
+      <div class="bx" style="left:82px;top:38px;width:160px;height:40px"><div class="k"><i>車名</i>MODEL</div><div class="v sm">Compact SUV 1.8 Hybrid</div></div>
+      <div class="bx" style="left:246px;top:38px;width:86px;height:40px"><div class="k"><i>年式</i>YEAR</div><div class="v">R1</div></div>
+      <div class="bx" id="f-ch" style="left:8px;top:82px;width:170px;height:40px"><div class="k"><i>車台番号</i>CHASSIS NO.</div><div class="v">ZX10-0482117</div></div>
+      <div class="bx" id="f-km" style="left:182px;top:82px;width:150px;height:40px"><div class="k"><i>走行</i>ODOMETER</div><div class="v">43,600 km</div></div>
+      <div class="bx" id="f-gr" style="left:8px;top:126px;width:100px;height:80px"><div class="k"><i>評価点</i>GRADE</div><div id="g4">4</div><div id="gR">R</div></div>
+      <div class="bx" style="left:112px;top:126px;width:80px;height:80px">
+        <div class="ie" style="top:10px"><span><i style="font-style:normal;font-family:'Hiragino Sans'">外装</i> EXT</span><b>B</b></div>
+        <div class="ie" style="top:44px"><span><i style="font-style:normal;font-family:'Hiragino Sans'">内装</i> INT</span><b>B</b></div>
+      </div>
+      <div class="bx" style="left:196px;top:126px;width:136px;height:80px"><div class="k"><i>装備</i>EQUIPMENT</div><div class="notes" style="top:18px;background:none;font-size:11px">AT ・ AAC ・ ナビ<br>PS ・ PW ・ AW</div></div>
+      <div class="bx" style="left:8px;top:210px;width:324px;height:70px"><div class="k"><i>検査員報告</i>INSPECTOR'S NOTES</div><div class="notes">左Fフェンダー交換 ・ 外装小キズ 小ヘコミ有<br>内装良好 ・ タバコ臭なし<br>下回り サビ少々</div></div>
+      <div class="bx" id="f-map" style="left:8px;top:284px;width:324px;height:178px"><div class="k"><i>車両展開図</i>CAR MAP</div>
+        <svg viewBox="0 0 324 178" width="324" height="178" style="position:absolute;left:0;top:0">
+          <g fill="none" stroke="#33455d" stroke-width="1.2" stroke-linejoin="round">
+            <rect x="112" y="22" width="100" height="142" rx="22"/>
+            <path d="M122 58 Q162 46 202 58 L196 80 Q162 74 128 80 Z"/>
+            <path d="M128 122 Q162 128 196 122 L202 140 Q162 150 122 140 Z"/>
+            <rect x="128" y="82" width="68" height="38" rx="4"/>
+            <path d="M40 34 L92 34 Q100 34 100 44 L100 142 Q100 152 92 152 L40 152 Q30 152 30 140 L30 46 Q30 34 40 34 Z"/>
+            <path d="M66 34 V152 M30 74 H100 M30 114 H100"/>
+            <path d="M284 34 L232 34 Q224 34 224 44 L224 142 Q224 152 232 152 L284 152 Q294 152 294 140 L294 46 Q294 34 284 34 Z"/>
+            <path d="M258 34 V152 M224 74 H294 M224 114 H294"/>
+          </g>
+          <text class="code" x="150" y="38">A1</text>
+          <text class="code" x="268" y="99">U2</text>
+          <text class="code" x="38" y="60">XX</text>
+          <text class="code" x="152" y="160">A2</text>
+        </svg>
+      </div>
+    </div>
+    <div id="spot"></div>
+    <svg id="ink" viewBox="0 0 340 470"></svg>
+  </div>
+
+  <div id="ex">EXAMPLE SHEET</div>
+  <div id="title" class="ov"></div>
+  <div id="tagSheet" class="ov tag o" style="left:92px;top:60px">The auction sheet</div>
+  <div id="three" class="ov"><div class="big"><em>3</em> checks</div><div class="sub">anyone can do</div></div>
+
+  <div id="chip1" class="ov chip"><div><b>1</b>Chassis number <s>of 3</s></div></div>
+  <div id="chip2" class="ov chip"><div><b>2</b>Grade + car map <s>of 3</s></div></div>
+  <div id="chip3" class="ov chip"><div><b>3</b>Kilometres <s>of 3</s></div></div>
+
+  <div id="plate" class="ov card" style="top:330px"><small>On the car · build plate</small>
+    <div class="num"><span class="good">ZX10-0482117</span><span class="bad">ZX10-0471553</span></div>
+    <div class="badge ok" id="pOk">✓ Match</div><div class="badge no" id="pNo">✕ Wrong sheet</div></div>
+
+  <div id="tGrade" class="ov tag" style="left:150px;top:330px"><small>The grade</small>Only the headline</div>
+  <div id="tFour" class="ov tag o" style="left:150px;top:392px">4 = good</div>
+  <div id="legend" class="ov">
+    <div class="row" id="lA"><b>A</b>Scratch<s>A1 small · A3 big</s></div>
+    <div class="row" id="lU"><b>U</b>Dent</div>
+    <div class="row" id="lX"><b>XX</b>Replaced panel</div>
+  </div>
+  <div id="tR" class="ov tag" style="left:150px;top:330px"><small>Grade R</small>Accident repair</div>
+  <div id="tAsk" class="ov tag o" style="left:150px;top:392px">Ask: what was fixed?</div>
+
+  <div id="odo" class="ov card" style="top:330px"><small>Odometer today</small>
+    <div class="num"><span class="good">51,240 km</span><span class="bad">38,900 km</span></div>
+    <div class="badge ok" id="oOk">✓ Higher</div><div class="badge no" id="oNo">✕ Lower</div></div>
+
+  <div id="tSnap" class="ov tag o" style="left:70px;top:118px">A snapshot from auction day</div>
+  <div id="tMech" class="ov tag" style="left:86px;top:262px">Not a mechanical check</div>
+
+  <div id="cap"></div>
+
+  <div id="end">
+    <h2><em>3 checks</em><br>before you trust<br>an auction sheet</h2>
+    <div class="r"><b><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Chassis number matches</div>
+    <div class="r"><b><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Grade, then the car map</div>
+    <div class="r"><b><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Kilometres never go down</div>
+    <div class="cta">Send this to someone<br>buying an import</div>
+    <div class="fine">Example sheet for teaching. Grading rules differ between auction houses.</div>
+    <div class="foot"><img src="monsoor-logo-white.png" alt="Monsoor Motors"><p>monsoormotors.com.au</p></div>
+  </div>
+</div>
+<button id="play">Play with voice</button>
+<audio id="vo" src="audio/E01-v3-voice-edit.wav" preload="auto"></audio>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="vendor/rough.js"></script>
+<script src="E01-v3-timeline.js"></script>
+<script>
+(function () {
+  "use strict";
+  gsap.registerPlugin(DrawSVGPlugin);
+  var RENDER = location.hash === "#render";
+  var CH = window.CH, C = function (i) { return CH[i][0]; }, E = function (i) { return CH[i][1]; };
+  var TOTAL = Math.round((E(28) + 3.0) * 100) / 100;
+  var $ = function (s) { return document.querySelector(s); };
+  if (RENDER) { $("#play").style.display = "none"; }
+
+  // ---------- title words ----------
+  var words = [["Before", 0], ["you", 0], ["buy", 0], ["a", 1], ["Japanese", 1], ["import…", 1]];
+  $("#title").innerHTML = words.map(function (w, i) { return (i === 3 ? "<br>" : "") + "<span>" + (w[1] ? "<em>" + w[0] + "</em>" : w[0]) + "</span> "; }).join("");
+
+  // ---------- hand-drawn ink (rough.js path, drawn with DrawSVG) ----------
+  var gen = rough.generator(), ink = $("#ink"), NS = "http://www.w3.org/2000/svg";
+  function mk(drawable, color, w) {
+    var g = document.createElementNS(NS, "g");
+    gen.toPaths(drawable).forEach(function (p) {
+      var el = document.createElementNS(NS, "path");
+      el.setAttribute("d", p.d); el.setAttribute("stroke", color); el.setAttribute("stroke-width", w);
+      g.appendChild(el);
+    });
+    ink.appendChild(g); gsap.set(g.children, { drawSVG: "0%" });
+    return g;
+  }
+  function ring(x, y, w, h, color, seed) {
+    return mk(gen.ellipse(x + w / 2, y + h / 2, w, h, { roughness: 1.3, seed: seed, strokeWidth: 2, curveFitting: 0.97 }), color, 2.2);
+  }
+  var OR = "#FF5F15", RD = "#D93A2B";
+  var rCh = ring(9, 93, 134, 29, OR, 11), rGr = ring(24, 134, 68, 70, OR, 12), rKm = ring(184, 93, 112, 29, OR, 13);
+  var rA = ring(152, 303, 30, 24, OR, 14), rU = ring(270, 364, 30, 24, OR, 15), rX = ring(40, 325, 32, 24, RD, 16);
+
+  // ---------- timeline ----------
+  var tl = gsap.timeline({ paused: true });
+  var world = "#world";
+  function cam(box, zoom, fy, t, d) {
+    tl.to(world, { x: 180 - zoom * (box[0] + box[2] / 2), y: fy - zoom * (box[1] + box[3] / 2), scale: zoom, rotation: 0, duration: d || 1.0, ease: "power2.inOut" }, t);
+  }
+  function spot(box, t, d) { tl.to("#spot", { x: box[0] - 3, y: box[1] - 3, width: box[2] + 6, height: box[3] + 6, opacity: 1, duration: d || 0.9, ease: "power2.inOut" }, t); }
+  function pop(sel, t, o) { tl.fromTo(sel, { autoAlpha: 0, y: 14, scale: 0.92 }, Object.assign({ autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, o || {}), t); }
+  function out(sel, t) { tl.to(sel, { autoAlpha: 0, y: -8, duration: 0.24, ease: "power3.in" }, t); }
+  function draw(g, t) { tl.to(g.children, { drawSVG: "100%", duration: 0.5, ease: "power2.out", stagger: 0.12 }, t); }
+  function erase(g, t) { tl.to(g.children, { opacity: 0, duration: 0.2, ease: "power2.in" }, t); }
+  function shake(sel, t) { tl.to(sel, { keyframes: { x: [0, -7, 7, -5, 5, -2, 0] }, duration: 0.42, ease: "none" }, t); }
+  var FULL = { x: 20, y: 96, scale: 0.94 }, SMALL = [0, 0, 340, 470];
+  var B = { ch: [8, 82, 170, 40], gr: [8, 126, 100, 80], km: [182, 82, 150, 40], map: [8, 284, 324, 178] };
+
+  // HOOK: live-action yard, title, then the sheet drops in
+  gsap.set(world, { x: 20, y: 700, scale: 0.94, rotation: 7 });
+  tl.to("#title span", { opacity: 1, y: 0, duration: 0.45, ease: "power4.out", stagger: { each: 0.18 }, startAt: { y: 16 } }, C(0) - 0.05);
+  tl.to("#title", { y: -40, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, C(0) + 1.95);
+  tl.to(world, { x: FULL.x, y: FULL.y, scale: FULL.scale, rotation: 0, duration: 0.9, ease: "back.out(1.15)" }, C(0) + 2.05);
+  tl.to("#navy", { opacity: 0.55, duration: 0.8, ease: "power2.out" }, C(0) + 2.05);
+  tl.to("#navy", { opacity: 1, duration: 1.0, ease: "power2.inOut" }, C(2) - 0.3);
+  tl.to("#ex", { opacity: 0.85, duration: 0.4 }, C(1) + 0.6);
+  pop("#tagSheet", C(1) - 0.05, { rotation: -3 });
+  out("#tagSheet", C(2) - 0.15);
+  tl.to("#spot", { x: 170, y: 235, width: 0, height: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, C(2) - 0.1);
+  tl.to("#sheet", { opacity: 0.22, duration: 0.5 }, C(2) - 0.1); tl.to("#sheet", { opacity: 1, duration: 0.5 }, C(4) - 0.3);
+  tl.fromTo("#three", { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.55, ease: "back.out(1.6)" }, C(2) + 0.55);
+  tl.fromTo("#three .sub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, C(3) - 0.05);
+  tl.to("#three", { autoAlpha: 0, scale: 1.06, duration: 0.25, ease: "power3.in" }, C(4) - 0.28);
+
+  // CHECK 1: chassis number
+  pop("#chip1", C(4) - 0.1, { y: 0, startAt: { y: -20 } });
+  cam(B.ch, 1.85, 232, C(4) - 0.05, 1.05); spot(B.ch, C(4) - 0.05, 1.05);
+  draw(rCh, C(5) + 0.35);
+  tl.fromTo("#plate", { autoAlpha: 0, y: 90 }, { autoAlpha: 1, y: 0, duration: 0.65, ease: "back.out(1.2)" }, C(6) + 1.05);
+  pop("#pOk", C(6) + 2.25, { y: 0, startAt: { y: 6 } });
+  tl.to("#plate", { borderColor: "#1E9E61", duration: 0.25 }, C(6) + 2.25);
+  tl.set("#plate .good", { opacity: 0 }, C(7)); tl.set("#plate .bad", { opacity: 1 }, C(7));
+  tl.set("#pOk", { autoAlpha: 0 }, C(7)); tl.to("#plate", { borderColor: "#D93A2B", duration: 0.15 }, C(7));
+  shake("#plate", C(7));
+  pop("#pNo", C(8) - 0.05, { y: 0, startAt: { y: 6 } });
+  tl.to("#plate", { autoAlpha: 0, y: 60, duration: 0.3, ease: "power3.in" }, C(9) - 0.38);
+  erase(rCh, C(9) - 0.3); out("#chip1", C(9) - 0.3);
+
+  // CHECK 2: grade, then the car map, then R
+  pop("#chip2", C(9) - 0.02, { y: 0, startAt: { y: -20 } });
+  cam(B.gr, 1.85, 232, C(9) - 0.05, 1.0); spot(B.gr, C(9) - 0.05, 1.0);
+  draw(rGr, C(10) + 0.25);
+  pop("#tGrade", C(10) + 0.75);
+  pop("#tFour", C(11) + 0.1);
+  out("#tGrade", C(12) - 0.2); out("#tFour", C(12) - 0.14); erase(rGr, C(12) - 0.15);
+  cam(B.map, 1.02, 222, C(12) - 0.1, 1.05); spot(B.map, C(12) - 0.1, 1.05);
+  draw(rA, C(13)); pop("#lA", C(13) + 0.12, { y: 0, startAt: { y: 12 } });
+  draw(rU, C(14)); pop("#lU", C(14) + 0.12, { y: 0, startAt: { y: 12 } });
+  draw(rX, C(16)); pop("#lX", C(16) + 0.12, { y: 0, startAt: { y: 12 } });
+  tl.to("#legend .row", { autoAlpha: 0, y: -8, duration: 0.22, ease: "power3.in", stagger: 0.05 }, C(18) - 0.4);
+  erase(rA, C(18) - 0.3); erase(rU, C(18) - 0.3); erase(rX, C(18) - 0.3);
+  cam(B.gr, 1.85, 232, C(18) - 0.3, 0.95); spot(B.gr, C(18) - 0.3, 0.95);
+  tl.to("#g4", { opacity: 0, scale: 0.8, duration: 0.2, ease: "power2.in" }, C(18) + 0.45);
+  tl.fromTo("#gR", { opacity: 0, scale: 1.5, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, C(18) + 0.6);
+  pop("#tR", C(19) + 0.05);
+  pop("#tAsk", C(20) + 0.1);
+  out("#tR", C(22) - 0.36); out("#tAsk", C(22) - 0.3); out("#chip2", C(22) - 0.3);
+  tl.to("#gR", { opacity: 0, duration: 0.2 }, C(22) - 0.3); tl.to("#g4", { opacity: 1, scale: 1, duration: 0.25 }, C(22) - 0.2);
+
+  // CHECK 3: kilometres
+  pop("#chip3", C(22) - 0.02, { y: 0, startAt: { y: -20 } });
+  cam(B.km, 1.85, 232, C(22) - 0.05, 1.0); spot(B.km, C(22) - 0.05, 1.0);
+  draw(rKm, C(23) + 0.3);
+  tl.fromTo("#odo", { autoAlpha: 0, y: 90 }, { autoAlpha: 1, y: 0, duration: 0.65, ease: "back.out(1.2)" }, C(24) - 0.05);
+  pop("#oOk", C(24) + 1.55, { y: 0, startAt: { y: 6 } });
+  tl.to("#odo", { borderColor: "#1E9E61", duration: 0.25 }, C(24) + 1.55);
+  tl.set("#odo .good", { opacity: 0 }, C(25)); tl.set("#odo .bad", { opacity: 1 }, C(25));
+  tl.set("#oOk", { autoAlpha: 0 }, C(25)); tl.to("#odo", { borderColor: "#D93A2B", duration: 0.15 }, C(25));
+  shake("#odo", C(25));
+  pop("#oNo", C(25) + 0.3, { y: 0, startAt: { y: 6 } });
+  tl.to("#odo", { autoAlpha: 0, y: 60, duration: 0.3, ease: "power3.in" }, C(26) - 0.36);
+  erase(rKm, C(26) - 0.3); out("#chip3", C(26) - 0.3);
+
+  // CLOSE: whole sheet, two reminders, end card
+  tl.to(world, { x: 44, y: 84, scale: 0.8, duration: 1.0, ease: "power2.inOut" }, C(26) - 0.25);
+  tl.to("#spot", { opacity: 0, duration: 0.6 }, C(26) - 0.25);
+  pop("#tSnap", C(26) + 0.2, { rotation: -3 });
+  pop("#tMech", C(27) + 0.05, { rotation: 2 });
+  tl.set("#end", { visibility: "visible" }, C(28) - 0.2);
+  tl.fromTo("#end", { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: "power4.out" }, C(28) - 0.2);
+  tl.fromTo("#end h2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, C(28) + 0.1);
+  tl.fromTo("#end .r", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", stagger: 0.22 }, C(28) + 0.45);
+  tl.fromTo("#end .cta", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, C(28) + 1.35);
+  tl.to("#end .foot, #end .fine", { opacity: 1, duration: 0.5 }, C(28) + 1.9);
+  tl.to("#end .fine", { opacity: 0.6, duration: 0.01 }, C(28) + 2.4);
+  tl.set({}, {}, TOTAL);
+
+  // ---------- captions (phrase per spoken chunk; no captions over the hook title or end card) ----------
+  var CAPS = [[5, 5, "Match the chassis number."], [6, 6, "The number on the sheet must be the number on the car."], [7, 8, "No match? Wrong sheet."],
+    [10, 10, "The grade is only the headline."], [11, 11, "Four is good."], [12, 12, "But read the car map."], [13, 13, "A is a scratch."],
+    [14, 15, "U is a dent."], [16, 17, "Double X is a replaced panel."], [18, 19, "An R grade means accident repair."], [20, 21, "So ask what was fixed."],
+    [23, 23, "The kilometres."], [24, 24, "Today's odometer must be higher than the sheet."], [25, 25, "Never lower."],
+    [26, 26, "It's a snapshot from auction day,"], [27, 27, "not a mechanical check."]];
+  var cap = $("#cap");
+  function caption(t) {
+    var txt = "", a = 0;
+    for (var i = 0; i < CAPS.length; i++) {
+      var s = C(CAPS[i][0]) - 0.06, e = E(CAPS[i][1]) + 0.2;
+      if (t >= s && t < e) { txt = CAPS[i][2]; a = Math.min(1, (t - s) / 0.14, (e - t) / 0.12); break; }
+    }
+    if (cap.dataset.t !== txt) { cap.dataset.t = txt; cap.innerHTML = txt ? "<span>" + txt + "</span>" : ""; }
+    cap.style.opacity = a; cap.style.transform = "translateY(" + ((1 - a) * 6).toFixed(2) + "px)";
+  }
+
+  // ---------- frame driver ----------
+  var bgv = $("#bgv"), hasVideo = false;
+  window.loadShots = function () {
+    return new Promise(function (res) {
+      if (bgv.readyState >= 2) { hasVideo = true; return res(); }
+      bgv.addEventListener("loadeddata", function () { hasVideo = true; res(); }, { once: true });
+      bgv.addEventListener("error", function () { bgv.style.display = "none"; res(); }, { once: true });
+      setTimeout(res, 4000);
+    });
+  };
+  window.reelDuration = TOTAL;
+  window.renderAt = async function (t) {
+    t = Math.max(0, Math.min(TOTAL - 0.001, t));
+    tl.time(t); caption(t);
+    if (hasVideo && t < C(2) + 1.0) {
+      var want = Math.min(t, bgv.duration - 0.05);
+      if (Math.abs(bgv.currentTime - want) > (RENDER ? 0.001 : 0.25)) {
+        bgv.currentTime = want;
+        if (RENDER) { await new Promise(function (r) { bgv.addEventListener("seeked", r, { once: true }); }); }
+      }
+    }
+  };
+
+  // ---------- preview ----------
+  if (!RENDER) {
+    var vo = $("#vo"), playing = false, t0 = 0, base = 0;
+    $("#play").onclick = function () {
+      playing = !playing; this.textContent = playing ? "Pause" : "Play with voice";
+      if (playing) { if (base >= TOTAL - 0.1) { base = 0; } vo.currentTime = Math.min(base, vo.duration || 0); vo.play().catch(function () {}); t0 = performance.now(); }
+      else { vo.pause(); base += (performance.now() - t0) / 1000; }
+    };
+    (function loop() {
+      var t = playing ? base + (performance.now() - t0) / 1000 : base;
+      if (t >= TOTAL) { t = TOTAL - 0.01; if (playing) { $("#play").click(); base = TOTAL; } }
+      window.renderAt(t); requestAnimationFrame(loop);
+    })();
+    window.loadShots();
+  } else { window.renderAt(0); }
+})();
+</script>
+</body>
+</html>
