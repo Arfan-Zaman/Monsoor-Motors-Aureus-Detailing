@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026: episode 1 full lesson, 49 seconds
+
+**What I did**
+- Wrote and built the 49 s lesson version of the auction-sheet reel: one example sheet stays on screen while the camera moves box by box through 8 steps (year and gearbox, km, all grades S to 1, RA/R and ungraded, interior and exterior letters, equipment, inspector notes, car map). The voice stays short; a panel under the sheet carries the detail. Checked the year, gearbox and equipment codes against importer guides. Published as a private artifact: https://claude.ai/artifact/Xf8JTK9jx3ahhQNUmrCrwv
+
+**Files changed**
+- `Education Series/E01 Auction Sheet/E01-Lesson-49s-Draft.html`, `Education Series/E01 Auction Sheet/E01-Auction-Sheet-Content.md` (new section 2c), `.claude/STATUS.md`
+
+**What's next**
+- Owner approves the 49 s lesson and sends a real auction sheet (VIN blurred). Then record the VO and render the MP4.
+
+---
+
 ## 30 Nov 2026: episode 1 cut to 30 seconds
 
 **What I did**

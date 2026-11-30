@@ -1,0 +1,352 @@
+<title>Auction Sheet Lesson Draft</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: page header, then a two-column workbench — the 9:16 lesson player on the left, the step-by-step storyboard on the right; stacks on phones. */
+:root {
+  --bg: #F7F5F2; --surface: #FFFFFF; --fg: #0F2747; --muted: #5B6675;
+  --line: #E3DED6; --accent: #C2410C; --active: #FDEEE6;
+  /* Reel colours: fixed brand palette, the same in both themes */
+  --navy: #0F2747; --navy-2: #173561; --orange: #FF5F15; --paper: #F7F5F2; --ink: #0F2747;
+  --font: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0A1628; --surface: #10213B; --fg: #F7F5F2; --muted: #A7B1C0; --line: #22385A; --accent: #FF7A3D; --active: #1B3156; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0A1628; --surface: #10213B; --fg: #F7F5F2; --muted: #A7B1C0; --line: #22385A; --accent: #FF7A3D; --active: #1B3156; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 48px; }
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 28px; }
+header { display: grid; gap: 8px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); font-weight: 800; line-height: 1.15; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 68ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--surface); }
+.bench { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 32px; align-items: start; }
+@media (max-width: 820px) { .bench { grid-template-columns: 1fr; } }
+.player { display: grid; gap: 12px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); }
+@media (max-width: 820px) { .player { position: static; max-width: 380px; margin: 0 auto; width: 100%; } }
+.frame { width: 100%; aspect-ratio: 9 / 16; max-width: 100%; border-radius: 22px; overflow: hidden; position: relative; background: var(--navy); box-shadow: 0 18px 40px rgba(15,39,71,.25); }
+.controls { display: flex; align-items: center; gap: 10px; }
+.btn { font: 600 14px var(--font); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible, .beat:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#scrub { flex: 1; min-width: 0; accent-color: var(--accent); }
+.time { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 74px; text-align: right; }
+.note { font-size: 12px; color: var(--muted); margin: 0; }
+.board { display: grid; gap: 10px; min-width: 0; }
+.board h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+.beat { display: grid; grid-template-columns: 70px 1fr; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; }
+.beat.is-on { background: var(--active); border-color: var(--accent); }
+.beat .t { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
+.beat .n { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.beat .vo { margin: 0; font-weight: 600; }
+.beat .scr { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.beat > div { min-width: 0; }
+
+/* ---------- The reel (360 × 640 logical, scaled to the frame) ---------- */
+.stage { position: absolute; left: 0; top: 0; width: 360px; height: 640px; transform-origin: 0 0; background: radial-gradient(120% 70% at 50% 35%, var(--navy-2), var(--navy) 70%); color: var(--paper); overflow: hidden; font-family: var(--font); }
+.wm { position: absolute; top: 14px; left: 14px; width: 50px; opacity: .55; z-index: 30; transition: opacity .4s; }
+.safe-guide { position: absolute; left: 0; right: 0; pointer-events: none; z-index: 40; border: 0 dashed rgba(255,255,255,.2); display: none; }
+.show-safe .safe-guide { display: block; }
+.safe-top { top: 0; height: 83px; border-bottom-width: 1px; background: rgba(255,95,21,.07); }
+.safe-bottom { bottom: 0; height: 133px; border-top-width: 1px; background: rgba(255,95,21,.07); }
+
+.step { position: absolute; left: 50%; top: 88px; transform: translateX(-50%); z-index: 12; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 6px 14px; border-radius: 8px; background: rgba(15,39,71,.82); border: 1px solid rgba(247,245,242,.22); white-space: nowrap; transition: opacity .35s; }
+.step.flip { animation: stepIn .4s cubic-bezier(.2,.8,.2,1.1); }
+@keyframes stepIn { from { opacity: 0; transform: translateX(-50%) translateY(8px); } to { opacity: 1; transform: translateX(-50%); } }
+
+.win { position: absolute; left: 15px; top: 124px; width: 330px; height: 200px; border-radius: 14px; overflow: hidden; background: #0B1D38; border: 1px solid rgba(247,245,242,.14); z-index: 10; transition: opacity .4s; }
+.sheet { position: absolute; left: 0; top: 0; width: 300px; height: 400px; transform-origin: 0 0; transition: transform .8s cubic-bezier(.25,.8,.25,1); }
+.sheet svg { width: 100%; height: 100%; display: block; }
+.hl { position: absolute; left: 50%; top: 50%; border: 3px solid var(--orange); border-radius: 8px; transform: translate(-50%, -50%); transition: width .8s cubic-bezier(.25,.8,.25,1), height .8s cubic-bezier(.25,.8,.25,1), opacity .3s; pointer-events: none; box-shadow: 0 0 0 999px rgba(11,29,56,.18); }
+
+.panel { position: absolute; left: 15px; right: 15px; top: 334px; height: 126px; display: grid; align-content: start; gap: 4px; z-index: 10; transition: opacity .4s; }
+.row { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 10px; min-height: 28px; padding: 4px 10px; border-radius: 9px; background: rgba(247,245,242,.07); border: 1px solid rgba(247,245,242,.12); }
+.row b { font-size: 15px; font-weight: 800; text-align: center; line-height: 1.1; }
+.row span { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+.row.hot { border-color: var(--orange); background: rgba(255,95,21,.12); }
+.row.new { animation: rowIn .35s cubic-bezier(.2,.8,.2,1.1); }
+@keyframes rowIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.endcard { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding-bottom: 40px; opacity: 0; visibility: hidden; transition: opacity .5s; z-index: 20; }
+.endcard img { width: 190px; }
+.endcard .svc { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.endcard .svc em { font-style: normal; color: var(--orange); }
+.endcard .ph { font-size: 26px; font-weight: 800; }
+.endcard .web { font-size: 14px; font-weight: 600; }
+.endcard .addr { font-size: 12px; font-weight: 500; opacity: .75; }
+.stage.is-end .endcard { opacity: 1; visibility: visible; }
+.stage.is-end .win, .stage.is-end .panel, .stage.is-end .step, .stage.is-end .wm { opacity: 0; }
+
+.cap { position: absolute; left: 20px; right: 20px; bottom: 140px; z-index: 35; display: flex; justify-content: center; pointer-events: none; }
+.cap span { font-size: 15px; font-weight: 700; line-height: 1.25; text-align: center; padding: 6px 12px; border-radius: 10px; background: rgba(15,39,71,.78); backdrop-filter: blur(8px); border: 1px solid rgba(247,245,242,.14); color: var(--paper); }
+.prog { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--orange); z-index: 45; width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .hl { transition-duration: .01s; }
+  .row.new, .step.flip { animation: none; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Car Smarts with Monsoor · Episode 1 · Lesson draft</span>
+    <h1>How to read a Japanese auction sheet</h1>
+    <p class="lede">The 49-second lesson. One example sheet stays on screen while the camera moves box by box: year and gearbox, kilometres, every grade from S to 1, the warning letters, interior and exterior, equipment, notes and the car map. The voice keeps it short; the panel under the sheet carries the detail.</p>
+    <div class="chips">
+      <span class="chip">9:16 · 1080×1920</span>
+      <span class="chip">49 s</span>
+      <span class="chip">8 steps</span>
+      <span class="chip">No sound in this draft</span>
+      <span class="chip">Example sheet, not a real car</span>
+    </div>
+  </header>
+
+  <div class="bench">
+    <section class="player" aria-label="Lesson preview">
+      <div class="frame" id="frame">
+        <div class="stage" id="stage">
+          <img class="wm" src="monsoor-logo-white.png" alt="">
+          <div class="safe-guide safe-top"></div>
+          <div class="safe-guide safe-bottom"></div>
+          <div class="step" id="step">Auction sheet 101</div>
+
+          <div class="win">
+            <div class="sheet" id="sheet" aria-hidden="true">
+              <svg viewBox="0 0 300 400">
+                <rect width="300" height="400" rx="6" fill="#F7F5F2"/>
+                <g font-family="Montserrat, Arial, sans-serif" fill="#0F2747">
+                  <text x="14" y="13" font-size="7" font-weight="800" fill="#C2410C" letter-spacing="1.4">EXAMPLE SHEET</text>
+                  <text x="286" y="13" font-size="7" font-weight="700" text-anchor="end">LOT 30412</text>
+                  <!-- top line -->
+                  <g fill="none" stroke="#0F2747" stroke-width="1">
+                    <rect x="16" y="20" width="184" height="28"/><line x1="56" y1="20" x2="56" y2="48"/><line x1="148" y1="20" x2="148" y2="48"/>
+                    <rect x="16" y="52" width="184" height="22"/><line x1="62" y1="52" x2="62" y2="74"/><line x1="94" y1="52" x2="94" y2="74"/><line x1="168" y1="52" x2="168" y2="74"/>
+                    <rect x="16" y="80" width="184" height="24"/>
+                    <rect x="206" y="20" width="80" height="58"/>
+                    <rect x="206" y="86" width="80" height="18"/>
+                    <rect x="16" y="112" width="270" height="16"/>
+                    <rect x="16" y="136" width="270" height="68"/>
+                    <rect x="16" y="212" width="270" height="182"/>
+                  </g>
+                  <text x="20" y="27" font-size="5.5" font-weight="700">YEAR</text><text x="22" y="43" font-size="13" font-weight="800">R2</text>
+                  <text x="60" y="27" font-size="5.5" font-weight="700">MODEL</text><text x="60" y="43" font-size="11" font-weight="800">TOYOTA C-HR</text>
+                  <text x="152" y="27" font-size="5.5" font-weight="700">CHASSIS</text><text x="152" y="43" font-size="10" font-weight="800">ZYX10</text>
+                  <text x="20" y="67" font-size="9" font-weight="700">1990cc</text>
+                  <text x="70" y="67" font-size="10" font-weight="800">FA</text>
+                  <text x="98" y="67" font-size="8" font-weight="700">WHITE PEARL</text>
+                  <text x="174" y="67" font-size="9" font-weight="700">5D</text>
+                  <text x="20" y="88" font-size="5.5" font-weight="700">KM</text>
+                  <text x="56" y="99" font-size="14" font-weight="800">48,210</text><text x="118" y="99" font-size="14" font-weight="800">#</text>
+                  <text x="210" y="28" font-size="5.5" font-weight="700" letter-spacing=".6">GRADE</text>
+                  <text x="246" y="66" font-size="28" font-weight="800" text-anchor="middle">4.5</text>
+                  <text x="246" y="98" font-size="8" font-weight="800" text-anchor="middle">INT B · EXT B</text>
+                  <text x="20" y="123" font-size="5.5" font-weight="700">EQUIP</text>
+                  <text x="52" y="124" font-size="8.5" font-weight="800" letter-spacing=".8">AAC  PS  PW  SR  AW  NAVI</text>
+                  <text x="20" y="144" font-size="5.5" font-weight="700">INSPECTOR NOTES</text>
+                  <text x="20" y="220" font-size="5.5" font-weight="700">CAR MAP</text>
+                </g>
+                <g fill="none" stroke="#2B4A78" stroke-width="1.2" stroke-linecap="round">
+                  <path d="M24 158 q7 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0"/>
+                  <path d="M24 174 q7 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0"/>
+                  <path d="M24 190 q7 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0"/>
+                </g>
+                <!-- car map -->
+                <g transform="translate(108.6 218) scale(.53)">
+                  <rect x="20" y="10" width="120" height="300" rx="40" fill="none" stroke="#0F2747" stroke-width="2.2"/>
+                  <path d="M36 100 L124 100 L116 128 L44 128 Z" fill="#D5DCE5"/>
+                  <rect x="44" y="128" width="72" height="86" rx="6" fill="#E8ECF0"/>
+                  <path d="M44 214 L116 214 L124 240 L36 240 Z" fill="#D5DCE5"/>
+                  <g stroke="#0F2747" stroke-width="1.4"><line x1="20" y1="132" x2="44" y2="132"/><line x1="20" y1="176" x2="44" y2="176"/><line x1="116" y1="132" x2="140" y2="132"/><line x1="116" y1="176" x2="140" y2="176"/></g>
+                </g>
+                <g font-family="Montserrat, Arial, sans-serif" font-size="8" font-weight="800" fill="#C2410C" text-anchor="middle">
+                  <text x="126.6" y="301">A1</text>
+                  <text x="151" y="250">U2</text>
+                  <text x="178" y="263">W2</text>
+                  <text x="122.4" y="333">S1</text>
+                  <text x="151" y="366">XX</text>
+                </g>
+                <rect x="20" y="396" width="110" height="3" rx="1.5" fill="#0F2747" opacity=".16"/>
+              </svg>
+            </div>
+            <div class="hl" id="hl"></div>
+          </div>
+
+          <div class="panel" id="panel"></div>
+
+          <div class="endcard">
+            <img src="monsoor-logo-white.png" alt="Monsoor Motors">
+            <div class="svc">Import <em>·</em> Buy <em>·</em> Sell</div>
+            <div class="ph">0434 137 393</div>
+            <div class="web">monsoormotors.com.au</div>
+            <div class="addr">530 Albany Hwy, Victoria Park</div>
+          </div>
+
+          <div class="cap" id="cap"></div>
+          <div class="prog" id="prog"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="play" type="button">Pause</button>
+        <button class="btn" id="restart" type="button">Restart</button>
+        <input id="scrub" type="range" min="0" max="49" step="0.1" value="0" aria-label="Position in the lesson">
+        <span class="time" id="time">0:00 / 0:49</span>
+      </div>
+      <label class="note"><input type="checkbox" id="safe"> Show the safe area (top 250 px and bottom 400 px kept clear on a 1080×1920 frame)</label>
+    </section>
+
+    <section class="board" aria-label="Storyboard">
+      <h2>Storyboard</h2>
+      <div id="beats" style="display:grid; gap:10px;"></div>
+      <p class="note">Draft only: the final uses a real sheet from one of our imports (VIN blurred), Arfan’s voice, room tone and music about 13 dB under. Grades from the USS grading guide via Jalopnik; year, gearbox and equipment codes from importer guides. Layouts vary between auction houses.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Regions of the example sheet, in sheet units (x, y, w, h)
+  var R = {
+    whole: [0, 0, 300, 400], top: [12, 17, 192, 61], km: [12, 77, 192, 30],
+    grade: [202, 16, 88, 66], intext: [202, 82, 88, 26], equip: [12, 108, 278, 24],
+    notes: [12, 132, 278, 76], map: [98, 212, 104, 182]
+  };
+  var BEATS = [
+    { s: 0,    e: 2.5,  step: "Auction sheet 101", r: "whole",
+      vo: "How to read a Japanese auction sheet, box by box.",
+      rows: [[0.3, "8", "parts to read, top to bottom"]] },
+    { s: 2.5,  e: 8.0,  step: "Step 1 · Top line", r: "top",
+      vo: "Top line: model and year. H30 is 2018, R2 is 2020. FA means auto, F5 a five-speed manual.",
+      rows: [[0.2, "MODEL", "Make, model and chassis code"], [1.5, "H30", "= 2018 (Heisei era)"], [2.4, "R2", "= 2020 (Reiwa era)"], [3.6, "FA · CA", "Floor auto · column auto"], [4.5, "F5", "5-speed manual (F6 = 6-speed)"]] },
+    { s: 8.0,  e: 11.5, step: "Step 2 · Kilometres", r: "km",
+      vo: "Kilometres. A hash, dollar or star means not confirmed.",
+      rows: [[0.2, "48,210", "Kilometres on the sheet"], [1.2, "# $ *", "Beside the km = not confirmed by the auction", 1]] },
+    { s: 11.5, e: 25.5, step: "Step 3 · Overall grade", r: "grade",
+      vo: "The big number is the grade. S and 6: almost new. 5: under 50,000 k's. 4.5: under 100,000. 4: under 150,000, no crash. 3.5 and 3: more dents and scratches. 2: very poor. 1: modified, flood or fire.",
+      rows: [[1.6, "S", "Under 1 year · under 10,000 km"], [2.5, "6", "Under 3 years · under 30,000 km"], [3.6, "5", "Under 50,000 km · near perfect"], [5.0, "4.5", "Under 100,000 km · slight marks"], [6.6, "4", "Under 150,000 km · no crash history"], [8.6, "3.5", "Noticeable scratches or dents"], [9.6, "3", "Many marks · needs panel and paint"], [11.0, "2", "Very poor · often rust holes", 1], [12.2, "1", "Modified, flood or fire damage", 1]] },
+    { s: 25.5, e: 31.0, step: "Step 4 · Warning letters", r: "grade",
+      vo: "RA: minor accident, repaired. R: structural repair. Stars or a zero: not graded.",
+      rows: [[0.2, "RA", "Minor accident damage, repaired", 1], [1.5, "R", "Repaired accident in the structure", 1], [3.3, "*** 0", "Or blank: not inspected, major accident or not running", 1]] },
+    { s: 31.0, e: 35.0, step: "Step 5 · Interior & exterior", r: "intext",
+      vo: "Interior and exterior letters: A is best, E is worst.",
+      rows: [[0.2, "INT", "A like new · B tidy · C stains · D tears · E bad"], [1.4, "EXT", "A pristine · B scratch under 15 cm"], [2.3, "EXT", "C under 30 cm or dents · D rust · E bad"]] },
+    { s: 35.0, e: 38.0, step: "Step 6 · Equipment", r: "equip",
+      vo: "Equipment: AAC air-con, SR sunroof, AW alloys.",
+      rows: [[0.2, "AAC", "Auto air-con"], [0.7, "PS · PW", "Power steering · power windows"], [1.2, "SR", "Sunroof"], [1.7, "AW", "Alloy wheels"]] },
+    { s: 38.0, e: 40.5, step: "Step 7 · Inspector notes", r: "notes",
+      vo: "Handwritten notes? Get them translated.",
+      rows: [[0.2, "NOTES", "Handwritten, in Japanese"], [1.0, "!", "Often the most important part: get them translated", 1]] },
+    { s: 40.5, e: 46.5, step: "Step 8 · Car map", r: "map",
+      vo: "Car map: A scratch, U dent, W repair, S rust, XX replaced. 1 small, 3 big.",
+      rows: [[0.6, "A · U", "Scratch · dent"], [1.4, "W · S", "Wavy panel (repair) · rust"], [2.6, "XX", "Panel replaced · X = needs replacing", 1], [3.6, "1 → 3", "Size: 1 small, 3 big"], [4.4, "MORE", "B dent+scratch · E dimples · C corrosion · Y crack · P paint · H faded · G glass chip"]] },
+    { s: 46.5, e: 49.0, step: "", r: "whole", end: true,
+      vo: "Save this for your next Japanese import.", rows: [] }
+  ];
+  var TOTAL = 49, SHOW = 4, W = 330, H = 200;
+
+  var stage = document.getElementById("stage"), frame = document.getElementById("frame");
+  var sheet = document.getElementById("sheet"), hl = document.getElementById("hl");
+  var panel = document.getElementById("panel"), stepEl = document.getElementById("step");
+  var cap = document.getElementById("cap"), prog = document.getElementById("prog");
+  var scrub = document.getElementById("scrub"), timeEl = document.getElementById("time"), playBtn = document.getElementById("play");
+  var list = document.getElementById("beats");
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var t = 0, playing = !reduce, cur = -1, last = null, capKey = "", rowKey = "";
+
+  function fmt(x) { x = Math.max(0, x); var m = Math.floor(x / 60), s = Math.floor(x % 60); return m + ":" + (s < 10 ? "0" : "") + s; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+  BEATS.forEach(function (b, i) {
+    var el = document.createElement("button");
+    el.type = "button"; el.className = "beat";
+    var detail = b.rows.map(function (r) { return r[1] + " " + r[2]; }).join(" · ");
+    el.innerHTML = '<div><div class="t">' + b.s.toFixed(1) + "–" + b.e.toFixed(1) + ' s</div><div class="n">' + (b.step ? esc(b.step.split(" · ")[0]) : "End card") + "</div></div>" +
+      '<div><p class="vo">“' + esc(b.vo) + '”</p><p class="scr">' + esc(b.end ? "End card: logo, Import · Buy · Sell, phone, website, address." : detail) + "</p></div>";
+    el.addEventListener("click", function () { seek(b.s + 0.001); });
+    list.appendChild(el);
+  });
+  var items = Array.prototype.slice.call(list.children);
+
+  function fit() { stage.style.transform = "scale(" + (frame.clientWidth / 360) + ")"; }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(frame); else window.addEventListener("resize", fit);
+  fit();
+
+  function focus(name) {
+    var r = R[name], whole = name === "whole";
+    var k = Math.min(W / r[2], H / r[3]) * (whole ? 1 : 0.84);
+    var tx = W / 2 - k * (r[0] + r[2] / 2), ty = H / 2 - k * (r[1] + r[3] / 2);
+    sheet.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + k.toFixed(3) + ")";
+    hl.style.width = (k * r[2]).toFixed(1) + "px";
+    hl.style.height = (k * r[3]).toFixed(1) + "px";
+    hl.style.opacity = whole ? 0 : 1;
+  }
+
+  function activate(i) {
+    if (i === cur) return;
+    cur = i;
+    var b = BEATS[i];
+    focus(b.r);
+    stage.classList.toggle("is-end", !!b.end);
+    if (b.step) { stepEl.textContent = b.step; stepEl.classList.remove("flip"); void stepEl.offsetWidth; stepEl.classList.add("flip"); }
+    items.forEach(function (it, k) { it.classList.toggle("is-on", k === i); });
+    rowKey = "";
+  }
+
+  function rows(i) {
+    var b = BEATS[i], el = t - b.s;
+    var shown = b.rows.filter(function (r) { return r[0] <= el; });
+    var key = i + ":" + shown.length;
+    if (key === rowKey) return;
+    var grew = rowKey.split(":")[0] === String(i) && shown.length > Number(rowKey.split(":")[1] || 0);
+    rowKey = key;
+    var vis = shown.slice(-SHOW);
+    panel.innerHTML = vis.map(function (r, k) {
+      var cls = "row" + (r[3] ? " hot" : "") + (grew && k === vis.length - 1 ? " new" : "");
+      return '<div class="' + cls + '"><b>' + esc(r[1]) + "</b><span>" + esc(r[2]) + "</span></div>";
+    }).join("");
+  }
+
+  function caption(i) {
+    var b = BEATS[i];
+    var words = b.vo.split(" "), chunks = [], n = 4;
+    for (var k = 0; k < words.length; k += n) chunks.push(words.slice(k, k + n).join(" "));
+    var idx = Math.min(chunks.length - 1, Math.max(0, Math.floor(((t - b.s) / ((b.e - b.s) * 0.95)) * chunks.length)));
+    var key = i + ":" + idx;
+    if (key !== capKey) { capKey = key; cap.innerHTML = "<span>" + esc(chunks[idx]) + "</span>"; }
+  }
+
+  function beatAt(x) { for (var i = 0; i < BEATS.length; i++) if (x < BEATS[i].e) return i; return BEATS.length - 1; }
+
+  function render() {
+    var i = beatAt(t);
+    activate(i); rows(i); caption(i);
+    prog.style.width = (t / TOTAL * 100) + "%";
+    scrub.value = t.toFixed(1);
+    timeEl.textContent = fmt(t) + " / " + fmt(TOTAL);
+  }
+  function seek(x) { t = Math.max(0, Math.min(TOTAL - 0.01, x)); render(); }
+
+  function tick(now) {
+    if (last === null) last = now;
+    var dt = (now - last) / 1000; last = now;
+    if (playing) { t += Math.min(dt, 0.1); if (t >= TOTAL) t = 0; render(); }
+    requestAnimationFrame(tick);
+  }
+
+  playBtn.textContent = playing ? "Pause" : "Play";
+  playBtn.addEventListener("click", function () { playing = !playing; playBtn.textContent = playing ? "Pause" : "Play"; });
+  document.getElementById("restart").addEventListener("click", function () { seek(0); playing = true; playBtn.textContent = "Pause"; });
+  scrub.addEventListener("input", function () { seek(parseFloat(scrub.value)); });
+  document.getElementById("safe").addEventListener("change", function (e) { stage.classList.toggle("show-safe", e.target.checked); });
+
+  render();
+  requestAnimationFrame(tick);
+})();
+</script>

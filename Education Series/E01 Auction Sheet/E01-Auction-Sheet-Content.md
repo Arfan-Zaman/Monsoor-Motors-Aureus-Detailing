@@ -87,6 +87,32 @@ Use this for paid ads and as the main reel. Every fact from the 60 s version sta
 
 ---
 
+## 2c. Full lesson, 49 seconds (main version)
+
+Teaches every part of the sheet in order, with all the grades. The voice stays short; the on-screen panel under the sheet carries the full detail for each item. The same example sheet stays on screen the whole time and the camera moves box to box, so viewers learn where each part sits.
+
+**Extra facts for this version (checked):**
+- Year is in the Japanese calendar: H = Heisei (H30 = 2018), R = Reiwa (R2 = 2020). Sources: [scrut.my guide](https://scrut.my/guide), [JDM Buy Sell](https://www.jdmbuysell.com/blog/how-to-read-japanese-auction-sheets/)
+- Gearbox: FA/AT automatic, CA column automatic, F5 5-speed manual (F6 6-speed). Equipment: AAC auto air-con, PS power steering, PW power windows, SR sunroof, AW alloy wheels. Sources: [Integrity Exports: car details](https://integrityexports.com/japanese-car-auctions-overview/auction-car-details/), [MHH Japanese Cars](https://mhhjapanesecars.com/blogs/how-read-japanese-car-auction-sheet/)
+- Grade 2: very poor, often corrosion holes. Grade 1: major modifications (aftermarket turbo, auto converted to manual), flood or fire damage. Exterior letters: A pristine, B scratches up to 15 cm, C up to 30 cm or dents, D visible scratches or rust, E bad. Source: Jalopnik (USS rulebook).
+
+| # | Time | Voiceover | Panel under the sheet |
+|---|---|---|---|
+| 1 | 0.0–2.5 | "How to read a Japanese auction sheet, box by box." | Whole sheet. |
+| 2 | 2.5–8.0 | "Top line: model and year. H30 is 2018, R2 is 2020. FA means auto, F5 a five-speed manual." | Model + chassis · H30 = 2018 · R2 = 2020 · FA floor auto, CA column auto · F5 5-speed manual |
+| 3 | 8.0–11.5 | "Kilometres. A hash, dollar or star means not confirmed." | 48,210 km · # $ * = not confirmed |
+| 4 | 11.5–25.5 | "The big number is the grade. S and 6: almost new. 5: under 50,000 k's. 4.5: under 100,000. 4: under 150,000, no crash. 3.5 and 3: more dents and scratches. 2: very poor. 1: modified, flood or fire." | S under 1 yr, 10,000 km · 6 under 3 yrs, 30,000 km · 5 under 50,000 km · 4.5 under 100,000 km · 4 under 150,000 km, no crash · 3.5 noticeable scratches or dents · 3 needs panel and paint · 2 very poor, rust holes · 1 modified, flood or fire |
+| 5 | 25.5–31.0 | "RA: minor accident, repaired. R: structural repair. Stars or a zero: not graded." | RA minor accident, repaired · R repaired structural accident · ***, 0 or blank: not inspected, major accident or not running |
+| 6 | 31.0–35.0 | "Interior and exterior letters: A is best, E is worst." | INT A like new → E bad · EXT A pristine, B under 15 cm, C under 30 cm or dents, D rust, E bad |
+| 7 | 35.0–38.0 | "Equipment: AAC air-con, SR sunroof, AW alloys." | AAC auto air-con · PS/PW power steering, windows · SR sunroof · AW alloy wheels |
+| 8 | 38.0–40.5 | "Handwritten notes? Get them translated." | Notes in Japanese · often the most important part |
+| 9 | 40.5–46.5 | "Car map: A scratch, U dent, W repair, S rust, XX replaced. 1 small, 3 big." | A scratch · U dent · W wavy panel/repair · S rust · XX replaced (X needs replacing) · 1 small → 3 big · also B, E, C, Y, P, H, G |
+| 10 | 46.5–49.0 | "Save this for your next Japanese import." | End card. |
+
+About 140 words. Spoken briskly but clearly; the panel lets viewers pause and read.
+
+---
+
 ## 3. Post copy
 
 **Reel caption (Instagram, Facebook, TikTok)**
