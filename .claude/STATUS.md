@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026: episode 1 animated draft
+
+**What I did**
+- Built an animated draft of the auction-sheet reel: a 9:16 player that plays all 11 beats (example sheet, grade ladder, RA/R stamp, interior chips, car map codes, km, end card) with captions, a safe-area toggle and a clickable storyboard. Published as a private artifact: https://claude.ai/artifact/7MEQqAB8Q62Sy8cufgPn2K
+
+**Files changed**
+- `Education Series/E01 Auction Sheet/E01-Animation-Draft.html`, `Education Series/E01 Auction Sheet/monsoor-logo-white.png`, `.claude/STATUS.md`
+
+**What's next**
+- Owner reviews the draft and sends a real auction sheet (VIN blurred). Then record the VO and render the final 1080×1920 MP4.
+
+---
+
 ## 30 Nov 2026: episode 1 content written (auction sheet)
 
 **What I did**
