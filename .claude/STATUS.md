@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026 (late night): Mazda 3 captions for Meta
+
+**What I did**
+- Wrote Meta-optimised captions for the Mazda3 sale set: Facebook post, Instagram post (5 hashtags), story sticker text, Facebook Marketplace fields, title and description, and alt text for all 10 images. Search words (2018 Mazda3 SP25 Astina, for sale, Perth, automatic, sedan, price, km) sit in the first line.
+- Left out "excellent condition" and the "$62 per week" finance figure; named the seat split and worn wheel rim; noted the studio background.
+
+**Files changed**
+- `Ready Posts/2026-11-30-mazda3-1GNA050-sale/captions.md` (new), `.claude/STATUS.md`
+
+**What's next**
+- Owner posts in the next slot (Wed 2 Dec, 5–8:30 pm Perth) and adds the alt text.
+
+---
+
 ## 30 Nov 2026 (late night): Mazda 3 1GNA 050 branded sale set
 
 **What I did**
