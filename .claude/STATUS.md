@@ -1,3 +1,8 @@
+## 1 Dec 2026: E01 v3 re-voiced with Arfan's chosen preset voice, faster cut
+- **Did:** Arfan did not want his own voice on this reel and picked preset voice `30fc8796`. Recorded it (6.0 credits; an earlier described-voice test cost 7.4 and is unused), tightened pauses for a faster pace, re-rendered and mixed: 44.0 s.
+- **Files:** `Education Series/E01 Auction Sheet/build_e01_v3.py` (takes 1 to 3), `E01-v3-timeline.js`, `E01-v3.html`, `mix_e01_v3.py`; generation log. Local only: reel mp4 and `audio/`.
+- **Next:** Arfan reviews; then caption and post copy; E02 (grades) in the same voice.
+
 ## 1 Dec 2026: E01 v3 reel built ("3 checks")
 - **Did:** recorded the gentle voice take (6.9 credits), tightened its pauses, built the v3 reel on a GSAP timeline with hand-drawn circles, an imaginary example sheet, match/no-match cards and a recap end card. Rendered and mixed: 47.9 s, 1080x1920, no music.
 - **Files:** `Education Series/E01 Auction Sheet/E01-v3.html`, `E01-v3-timeline.js`, `E01-v3-chunks.json`, `build_e01_v3.py`, `mix_e01_v3.py`, `vendor/` (GSAP, DrawSVG, rough.js); generation log. Local only: `E01-Auction-Sheet-Reel-v3.mp4`, `audio/E01-v3-voice-*.wav`.

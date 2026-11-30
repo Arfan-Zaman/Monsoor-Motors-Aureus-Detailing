@@ -1,43 +1,57 @@
-"""E01 v3 "3 checks": tighten the voice take and print the phrase table.
+"""E01 v3 "3 checks": tighten a voice take and write the cue times the page animates to.
 
-Run:  /opt/miniconda3/bin/python -I "Education Series/E01 Auction Sheet/build_e01_v3.py"
+Run:  /opt/miniconda3/bin/python -I "Education Series/E01 Auction Sheet/build_e01_v3.py" [take1|take2|take3]
 
-The take has long pauses (the model stretched every "..."). This keeps every spoken chunk
-untouched (no retiming) and only shortens the silences between them:
-pauses inside a sentence -> IN_GAP, the pauses before each numbered check -> STEP_GAP.
-Output: audio/E01-v3-voice-edit.wav and E01-v3-chunks.json (new start/end of every chunk).
+Every spoken chunk is kept untouched (no retiming); only the silences between chunks are
+shortened: pauses inside a section -> IN_GAP, pauses before "One/Two/Three" and the close -> STEP_GAP.
+Outputs: audio/E01-v3-voice-edit.wav and E01-v3-timeline.js (window.CH = 29 logical cues
+[start, end] that E01-v3.html uses, window.ASK = when "ask for one page" starts).
+
+CUES maps each of the 29 logical cues to (chunk index, offset into that chunk in seconds).
+Find chunks by running once and reading the printed table next to a whisper transcript.
 """
 import json
 import pathlib
 import re
 import subprocess
+import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-SRC = HERE / "audio" / "E01-v3-voice-take1.wav"
-OUT = HERE / "audio" / "E01-v3-voice-edit.wav"
-LEAD = 0.30       # silence before the first word
-IN_GAP = 0.26     # longest pause kept inside a section
-STEP_GAP = 0.55   # pause before "One", "Two", "Three" and the close
-PAD = 0.04        # keep a little air each side of a chunk
-STEP_SILENCE = 1.5  # an original silence this long marks a new section
+TAKES = {
+    # Arfan's locked voice, 1 Dec 2026 (job 7c293a2e). Chunks split finely, so cues map 1:1.
+    "take1": dict(src="E01-v3-voice-take1.wav", min_sil=0.30, in_gap=0.26, step_gap=0.55, step_sil=1.5,
+                  step_before=None, cues=[(i, 0) for i in range(29)], ask=(0, 2.15)),
+    # Narrator voice (warm Australian male, described in the prompt, no clone), job 7042ac2d.
+    "take2": dict(src="E01-v3-voice-take2.wav", min_sil=0.18, in_gap=0.45, step_gap=0.80, step_sil=None,
+                  step_before=[4, 9, 18, 22],  # chunks that start a section: One, Two, Three, the close
+                  cues=[(0, 0), (2, 0), (3, 0), (3, 1.05), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (11, 0),
+                        (12, 0), (13, 0), (14, 0), (14, 0), (15, 0), (15, 0), (16, 0), (16, 0.97), (17, 0), (17, 0),
+                        (18, 0), (19, 0), (20, 0), (21, 0), (22, 0), (23, 0), (24, 0)], ask=(1, 0)),
+    # Preset voice chosen by Arfan (30fc8796), job 2fd0d575. Tighter pauses: he asked for a faster reel.
+    "take3": dict(src="E01-v3-voice-take3.wav", min_sil=0.18, in_gap=0.24, step_gap=0.50, step_sil=None,
+                  step_before=[4, 9, 17, 21],
+                  cues=[(0, 0), (2, 0), (3, 0), (3, 1.65), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (11, 0),
+                        (12, 0, 1.25), (12, 1.32), (13, 0), (13, 0), (14, 0), (14, 0), (15, 0), (15, 0.55), (16, 0), (16, 0),
+                        (17, 0), (18, 0), (19, 0), (20, 0), (21, 0), (22, 0), (23, 0)], ask=(1, 0)),
+}
+LEAD, PAD = 0.30, 0.04
 
 
-def silences():
-    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(SRC), "-af", "silencedetect=n=-38dB:d=0.30",
-                          "-f", "null", "-"], capture_output=True, text=True).stderr
-    st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", err)]
-    en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", err)]
-    return list(zip(st, en))
-
-
-def main():
-    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(SRC)],
+def main(name):
+    cfg = TAKES[name]
+    src, out = HERE / "audio" / cfg["src"], HERE / "audio" / "E01-v3-voice-edit.wav"
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)],
                                capture_output=True, text=True).stdout)
-    sil = silences()
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af", f"silencedetect=n=-38dB:d={cfg['min_sil']}",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    sil = list(zip([float(x) for x in re.findall(r"silence_start: ([0-9.]+)", err)],
+                   [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", err)]))
     chunks, cur = [], 0.0
     for s, e in sil:
         if s - cur > 0.05:
-            chunks.append([cur, s, e - s])  # start, end, silence after
+            chunks.append([cur, s, e - s])
+        elif chunks:
+            chunks[-1][2] += e - s
         cur = e
     if dur - cur > 0.05:
         chunks.append([cur, dur, 0])
@@ -45,21 +59,32 @@ def main():
     for i, (a, b, gap_after) in enumerate(chunks):
         a2, b2 = max(0, a - PAD), min(dur, b + PAD)
         parts.append(f"[0:a]atrim={a2:.3f}:{b2:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b2 - a2 - 0.03:.3f}:d=0.03[c{i}]")
-        table.append({"i": i, "src": [round(a, 2), round(b, 2)], "s": round(t + PAD, 2), "e": round(t + (b2 - a2) - PAD, 2),
-                      "step": gap_after >= STEP_SILENCE})
-        gap = 0 if i == len(chunks) - 1 else (STEP_GAP if gap_after >= STEP_SILENCE else min(gap_after, IN_GAP))
+        table.append([round(t + PAD, 2), round(t + (b2 - a2) - PAD, 2), round(a, 2)])
+        if cfg["step_before"] is not None:
+            step = (i + 1) in cfg["step_before"]
+        else:
+            step = gap_after >= cfg["step_sil"]
+        gap = 0 if i == len(chunks) - 1 else (cfg["step_gap"] if step else min(gap_after, cfg["in_gap"]))
         g = max(0.0, gap - 2 * PAD)
         parts.append(f"anullsrc=r=48000:cl=mono,atrim=0:{g:.3f}[g{i}]")
         t += (b2 - a2) + g
     seq = "".join(f"[c{i}][g{i}]" for i in range(len(chunks)))
     fc = (f"anullsrc=r=48000:cl=mono,atrim=0:{LEAD}[lead];" + ";".join(parts)
           + f";[lead]{seq}concat=n={2 * len(chunks) + 1}:v=0:a=1,aformat=sample_rates=48000:channel_layouts=mono[a]")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(SRC), "-filter_complex", fc, "-map", "[a]", str(OUT)], check=True)
-    (HERE / "E01-v3-chunks.json").write_text(json.dumps(table, indent=1), encoding="utf-8")
-    print(f"{len(chunks)} chunks, edited voice {t:.2f} s")
-    for r in table:
-        print(r)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex", fc, "-map", "[a]", str(out)], check=True)
+    for i, r in enumerate(table):
+        print(i, r)
+    ch = []
+    for cue in cfg["cues"]:  # (chunk, offset into chunk[, end offset from chunk start])
+        ci, off = cue[0], cue[1]
+        end = round(table[ci][0] + cue[2], 2) if len(cue) > 2 else table[ci][1]
+        ch.append([round(table[ci][0] + off, 2), end])
+    ask = round(table[cfg["ask"][0]][0] + cfg["ask"][1], 2)
+    (HERE / "E01-v3-timeline.js").write_text(
+        f"// Generated by build_e01_v3.py {name}. Do not edit by hand. Times are in the edited voice.\n"
+        f"window.CH = {json.dumps(ch)};\nwindow.ASK = {ask};\n", encoding="utf-8")
+    print(f"{name}: {len(chunks)} chunks, edited voice {t:.2f} s, ask at {ask}")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "take3")

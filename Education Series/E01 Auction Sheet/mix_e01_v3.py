@@ -14,13 +14,15 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 VOICE = HERE / "audio" / "E01-v3-voice-edit.wav"
 OUT = HERE / "E01-Auction-Sheet-Reel-v3.mp4"
-CH = json.loads((HERE / "E01-v3-timeline.js").read_text(encoding="utf-8").split("=", 1)[1].rstrip().rstrip(";"))
+_js = (HERE / "E01-v3-timeline.js").read_text(encoding="utf-8")
+CH = json.loads(_js.split("window.CH = ", 1)[1].split(";", 1)[0])
+ASK = float(_js.split("window.ASK = ", 1)[1].split(";", 1)[0])
 C = lambda i: CH[i][0]
-TOTAL = round(CH[28][1] + 3.0, 2)
+TOTAL = round(CH[28][1] + 2.6, 2)
 # same cue points as the timeline in E01-v3.html
 TICKS = [C(5) + .35, C(6) + 2.25, C(8), C(10) + .25, C(11) + .1, C(13), C(14), C(16), C(19) + .05, C(20) + .1,
          C(23) + .3, C(24) + 1.55, C(25) + .3, C(28) + .45, C(28) + .67, C(28) + .89]
-WHOOSH = [C(0) + 2.05, C(4), C(9), C(12), C(18) - .3, C(22), C(26) - .2, C(28) - .2]
+WHOOSH = [ASK - 0.1, C(4), C(9), C(12), C(18) - .3, C(22), C(26) - .2, C(28) - .2]
 
 
 def main(silent):

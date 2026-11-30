@@ -187,7 +187,7 @@ body { display: flex; align-items: center; justify-content: center; font-family:
   gsap.registerPlugin(DrawSVGPlugin);
   var RENDER = location.hash === "#render";
   var CH = window.CH, C = function (i) { return CH[i][0]; }, E = function (i) { return CH[i][1]; };
-  var TOTAL = Math.round((E(28) + 3.0) * 100) / 100;
+  var TOTAL = Math.round((E(28) + 2.6) * 100) / 100;
   var $ = function (s) { return document.querySelector(s); };
   if (RENDER) { $("#play").style.display = "none"; }
 
@@ -232,9 +232,9 @@ body { display: flex; align-items: center; justify-content: center; font-family:
   // HOOK: live-action yard, title, then the sheet drops in
   gsap.set(world, { x: 20, y: 700, scale: 0.94, rotation: 7 });
   tl.to("#title span", { opacity: 1, y: 0, duration: 0.45, ease: "power4.out", stagger: { each: 0.18 }, startAt: { y: 16 } }, C(0) - 0.05);
-  tl.to("#title", { y: -40, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, C(0) + 1.95);
-  tl.to(world, { x: FULL.x, y: FULL.y, scale: FULL.scale, rotation: 0, duration: 0.9, ease: "back.out(1.15)" }, C(0) + 2.05);
-  tl.to("#navy", { opacity: 0.55, duration: 0.8, ease: "power2.out" }, C(0) + 2.05);
+  tl.to("#title", { y: -40, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, window.ASK - 0.2);
+  tl.to(world, { x: FULL.x, y: FULL.y, scale: FULL.scale, rotation: 0, duration: 0.9, ease: "back.out(1.15)" }, window.ASK - 0.1);
+  tl.to("#navy", { opacity: 0.55, duration: 0.8, ease: "power2.out" }, window.ASK - 0.1);
   tl.to("#navy", { opacity: 1, duration: 1.0, ease: "power2.inOut" }, C(2) - 0.3);
   tl.to("#ex", { opacity: 0.85, duration: 0.4 }, C(1) + 0.6);
   pop("#tagSheet", C(1) - 0.05, { rotation: -3 });
