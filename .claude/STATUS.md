@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026 (late night): Elantra plain photos replaced with the fixed versions
+
+**What I did**
+- The branded Elantra set already used the fixed photos, but the plain photos in `Generated/` were still the old ones with the AI-drawn sunroof (the same old files are in `monsoor_final_all_images.zip/elantra`).
+- Replaced `01_front`, `02_side` and `03_front_three_quarter` in `Generated/` with the fixed versions (sunroof removed, real flaws: cloudy headlights, rear-door clear-coat peel, wheel-cover scuffs). Removed the in-between copies; moved the rejected `06_rear_seats` (silver body) into `Generated/Rejected/`.
+- Pointed `car.yaml` at the plain names and rebuilt `Final - Ready to Post/`; checked every slide.
+
+**Files changed**
+- `.claude/STATUS.md`
+- Outside git: `Monsoor Motors/Cars/Hyndai elentra 1CQG048/Generated/`, `car.yaml`, `Final - Ready to Post/`
+
+**What's next**
+- Use `Generated/` (plain) for the website and `Final - Ready to Post/` for social. Don't reuse the Elantra images inside the Downloads zips: they still have the sunroof.
+
+---
+
 ## 30 Nov 2026 (late night): Mazda 3 captions for Meta
 
 **What I did**
