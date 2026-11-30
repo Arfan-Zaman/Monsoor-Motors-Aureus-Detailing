@@ -42,6 +42,8 @@ Order reasoning: episode 1 is the one no other Perth dealer is making, and it sh
 
 ## 3. Episode 1, full build: "How to read a Japanese auction sheet"
 
+> **Superseded 30 Nov 2026:** the fact-checked script, captions and carousel are in `E01 Auction Sheet/E01-Auction-Sheet-Content.md`. Use that file; the draft below is kept for history.
+
 **Length:** about 55 s · **Words:** about 135 · **Goal:** viewers trust a Japanese import more, and know to ask for the sheet.
 
 | Time | Voiceover (Arfan) | On screen | Motion |

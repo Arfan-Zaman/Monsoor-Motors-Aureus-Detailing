@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026: episode 1 content written (auction sheet)
+
+**What I did**
+- Wrote the full content for "How to read a Japanese auction sheet": the checked grade and code facts (USS rulebook, via Jalopnik), a 60 s script and storyboard, the reel caption, a pinned comment and a 7-slide carousel. Marked the draft in the concept file as superseded.
+
+**Files changed**
+- `Education Series/E01 Auction Sheet/E01-Auction-Sheet-Content.md`, `Education Series/Car-Smarts-Series-Concept.md`, `.claude/STATUS.md`
+
+**What's next**
+- Owner sends a real auction sheet (VIN blurred) and confirms we show customers the sheet. Then record the VO and build the animation.
+
+---
+
 ## 30 Nov 2026: education animation series concept
 
 **What I did**
