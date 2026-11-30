@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026: education animation series concept
+
+**What I did**
+- Wrote the concept for "Car Smarts with Monsoor", a series of short animated explainers for the Saturday 7 pm Monsoor video slot, with an 8-topic backlog and episode 1 ("How to read a Japanese auction sheet") fully scripted: timed voiceover, visuals, caption and carousel version.
+
+**Files changed**
+- `Education Series/Car-Smarts-Series-Concept.md`, `.claude/STATUS.md`
+
+**What's next**
+- Owner confirms the auction codes against a real sheet from one of our imports (VIN blurred), and whether we show customers the sheet. Then build episode 1 as motion graphics.
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**
