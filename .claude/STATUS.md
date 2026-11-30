@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Nov 2026: E01 v2 rendered (live sheet + MAGI-2 shots)
+
+**What I did**
+- Rebuilt the teaching so the sheet acts out each line as Arfan says it (values flip and flash, the grade counts down beside a car that gains damage, notes translate, map codes appear one by one). Same voice take, no new voice cost.
+- Generated three MAGI-2 live-action shots (hook at an auction yard, paint-gauge cutaway, port outro): 37.5 credits, confirmed in transactions. Prompts saved in the studio prompts folder.
+- Rendered and mixed `Education Series/E01 Auction Sheet/E01-Auction-Sheet-Reel-v2.mp4` (45.0 s, 1080×1920, -14.5 LUFS, local only). `render_html_reel.js` now supports pages with video clips and a STILLS mode.
+
+**Files changed**
+- `Education Series/E01 Auction Sheet/`: `E01-Live.html`, `E01-live-timeline.js`, `build_e01_live.py`, `mix_e01.py`, content file section 2d
+- `Tools/render_html_reel.js`, generation log, prompts file, `.claude/STATUS.md`
+
+**What's next**
+- Owner reviews v2. Optional: original music 13 dB under. Swap in the real auction sheet when it arrives (re-render only).
+
+---
+
 ## 30 Nov 2026: E01 auction-sheet reel rendered (example sheet)
 
 **What I did**

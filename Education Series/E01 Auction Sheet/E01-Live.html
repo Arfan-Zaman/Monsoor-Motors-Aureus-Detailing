@@ -1,0 +1,462 @@
+<title>Auction Sheet Live Reel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: preview page = 9:16 player beside a "what changes when" list; #render mode = the bare 360×640 stage for frame capture. */
+@font-face { font-family: "MontserratLocal"; src: url("../../Brand Kit/00 Fonts/Montserrat-Variable.ttf") format("truetype"); font-weight: 100 900; }
+:root {
+  --bg: #F4F2EE; --surface: #FFFFFF; --fg: #0F2747; --muted: #5B6675; --line: #DED8CE; --accent: #C2410C; --active: #FCE9DE;
+  /* Reel colours: fixed brand palette, the same in both themes */
+  --navy: #0F2747; --navy-2: #173561; --orange: #FF5F15; --paper: #F7F5F2; --red: #E0412B;
+  --font: "Montserrat", "MontserratLocal", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0A1628; --surface: #10213B; --fg: #F3F1ED; --muted: #A7B1C0; --line: #233A5C; --accent: #FF7A3D; --active: #2A2A33; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0A1628; --surface: #10213B; --fg: #F3F1ED; --muted: #A7B1C0; --line: #233A5C; --accent: #FF7A3D; --active: #2A2A33; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 48px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 24px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); font-weight: 800; line-height: 1.15; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 68ch; }
+.bench { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 32px; align-items: start; }
+@media (max-width: 820px) { .bench { grid-template-columns: 1fr; } }
+.player { display: grid; gap: 12px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); }
+@media (max-width: 820px) { .player { position: static; max-width: 380px; margin: 0 auto; width: 100%; } }
+.frame { width: 100%; aspect-ratio: 9 / 16; max-width: 100%; border-radius: 22px; overflow: hidden; position: relative; background: var(--navy); box-shadow: 0 18px 40px rgba(15,39,71,.25); }
+.controls { display: flex; align-items: center; gap: 10px; }
+.btn { font: 700 14px var(--font); color: var(--bg); background: var(--fg); border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; }
+#scrub { flex: 1; min-width: 0; accent-color: var(--accent); }
+.time { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 74px; text-align: right; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.note { font-size: 12.5px; color: var(--muted); margin: 0; }
+.list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.list h2 { font-size: 18px; margin: 0 0 6px; }
+.k { display: grid; grid-template-columns: 54px 1fr; gap: 10px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font: inherit; color: inherit; text-align: left; width: 100%; }
+.k.on { border-color: var(--accent); background: var(--active); }
+.k time { font-size: 12px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.k span { font-size: 14px; }
+.k.shot span::before { content: "MAGI-2 · "; font-weight: 800; color: var(--accent); }
+
+/* Render mode: only the stage, at 0,0, unscaled */
+body.render { padding: 0; background: #000; }
+body.render .chrome { display: none; }
+body.render .frame { position: fixed; left: 0; top: 0; width: 360px; height: 640px; border-radius: 0; box-shadow: none; aspect-ratio: auto; }
+
+/* ---------- The reel (360 × 640) ---------- */
+.stage { position: absolute; left: 0; top: 0; width: 360px; height: 640px; transform-origin: 0 0; overflow: hidden; color: var(--paper); line-height: 1.2;
+  background: radial-gradient(120% 70% at 50% 35%, var(--navy-2), var(--navy) 70%); font-family: var(--font); }
+.wm { position: absolute; top: 14px; left: 14px; width: 50px; opacity: .55; z-index: 30; }
+.step { position: absolute; left: 50%; top: 88px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 6px 14px; border-radius: 8px; background: rgba(15,39,71,.85); border: 1px solid rgba(247,245,242,.22); white-space: nowrap; z-index: 12; }
+.win { position: absolute; left: 15px; top: 122px; width: 330px; height: 196px; border-radius: 14px; overflow: hidden; background: #0B1D38; border: 1px solid rgba(247,245,242,.14); }
+.sheet { position: absolute; left: 0; top: 0; width: 300px; height: 400px; transform-origin: 0 0; }
+.sheet svg { width: 100%; height: 100%; display: block; }
+.sheet .fx { transform-box: fill-box; transform-origin: center; }
+.hl { position: absolute; left: 50%; top: 50%; border: 3px solid var(--orange); border-radius: 8px; transform: translate(-50%, -50%); }
+.ex { position: absolute; left: 15px; right: 15px; top: 328px; height: 140px; }
+.card { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 6px; text-align: center; padding: 8px 12px; border-radius: 14px; background: rgba(247,245,242,.07); border: 1px solid rgba(247,245,242,.14); }
+.card.warn { border-color: var(--orange); background: rgba(255,95,21,.12); }
+.card .big { font-size: 30px; font-weight: 800; letter-spacing: -.01em; line-height: 1.05; }
+.card .big .arrow { color: var(--orange); padding: 0 4px; }
+.card .sub { font-size: 14px; font-weight: 600; opacity: .9; max-width: 300px; }
+.stamp { font-size: 11px; font-weight: 800; letter-spacing: .08em; padding: 3px 8px; border: 2px solid var(--orange); border-radius: 6px; color: var(--orange); transform: rotate(-4deg); }
+.gcard { grid-template-columns: 150px 1fr; justify-items: start; text-align: left; align-items: center; gap: 4px 12px; }
+.gcard .car { grid-row: 1 / span 3; width: 150px; }
+.gcard .gbig { font-size: 46px; font-weight: 800; line-height: 1; }
+.gcard .gsub { font-size: 13px; font-weight: 600; line-height: 1.25; }
+.kmbar { width: 150px; height: 8px; border-radius: 4px; background: rgba(247,245,242,.15); overflow: hidden; }
+.kmbar i { display: block; height: 100%; background: var(--paper); border-radius: 4px; }
+.kmlbl { font-size: 11px; font-weight: 700; opacity: .8; }
+.flags { display: flex; gap: 6px; flex-wrap: wrap; }
+.flags b { font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 6px; background: var(--orange); color: #fff; }
+.letters { display: flex; gap: 6px; }
+.letters b { width: 40px; height: 40px; display: grid; place-items: center; font-size: 20px; font-weight: 800; border-radius: 10px; border: 2px solid rgba(247,245,242,.25); opacity: .45; }
+.letters b.on { opacity: 1; border-color: var(--orange); background: rgba(255,95,21,.18); transform: scale(1.12); }
+.mcard { grid-template-columns: 110px 1fr; justify-items: start; text-align: left; align-items: center; gap: 4px 14px; }
+.mcard svg { grid-row: 1 / span 2; width: 110px; height: 90px; }
+.mcard .mbig { font-size: 40px; font-weight: 800; line-height: 1; }
+.cap { position: absolute; left: 20px; right: 20px; bottom: 140px; display: flex; justify-content: center; z-index: 20; }
+.cap span { font-size: 16px; font-weight: 700; text-align: center; padding: 6px 12px; border-radius: 10px; background: rgba(15,39,71,.82); border: 1px solid rgba(247,245,242,.14); }
+.shot { position: absolute; inset: 0; z-index: 15; background: #0B1D38; overflow: hidden; }
+.shot video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shot .ph { position: absolute; inset: 24px; border: 2px dashed rgba(247,245,242,.35); border-radius: 16px; display: grid; place-content: center; gap: 8px; text-align: center; padding: 20px; }
+.shot .ph b { font-size: 14px; letter-spacing: .14em; color: var(--orange); }
+.shot .ph span { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.shot .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(transparent, rgba(8,20,38,.75)); }
+.shot .title { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: 7px 14px; border-radius: 9px; background: rgba(15,39,71,.55); backdrop-filter: blur(8px); border: 1px solid rgba(247,245,242,.25); white-space: nowrap; }
+.endcard { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding-bottom: 40px; z-index: 18; background: radial-gradient(120% 70% at 50% 35%, var(--navy-2), var(--navy) 70%); }
+.endcard img { width: 190px; }
+.endcard .svc { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.endcard .svc em { font-style: normal; color: var(--orange); }
+.endcard .ph2 { font-size: 26px; font-weight: 800; }
+.endcard .web { font-size: 14px; font-weight: 600; }
+.endcard .addr { font-size: 12px; font-weight: 500; opacity: .75; }
+</style>
+
+<div class="wrap chrome-wrap">
+  <div class="chrome">
+    <span class="eyebrow">Car Smarts with Monsoor · Episode 1 · Live-sheet version</span>
+    <h1>How to read a Japanese auction sheet</h1>
+    <p class="lede">The sheet now acts out every line: when Arfan says a grade, the grade on the sheet changes and a car beside it shows what that grade looks like. Press Play to hear his voice with it. Dashed frames mark the three MAGI-2 live-action shots until they’re dropped in.</p>
+  </div>
+  <div class="bench">
+    <section class="player">
+      <div class="frame" id="frame">
+        <div class="stage" id="stage">
+          <img class="wm" id="wm" src="monsoor-logo-white.png" alt="">
+          <div class="step" id="step"></div>
+          <div class="win" id="win">
+            <div class="sheet" id="sheet">
+              <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, MontserratLocal, Arial, sans-serif">
+                <rect width="300" height="400" rx="6" fill="#F7F5F2"/>
+                <text x="14" y="13" font-size="7" font-weight="800" fill="#C2410C" letter-spacing="1.4">EXAMPLE SHEET</text>
+                <text x="286" y="13" font-size="7" font-weight="700" text-anchor="end" fill="#0F2747">LOT 30412</text>
+                <g fill="none" stroke="#0F2747" stroke-width="1">
+                  <rect x="16" y="20" width="184" height="28"/><line x1="56" y1="20" x2="56" y2="48"/><line x1="148" y1="20" x2="148" y2="48"/>
+                  <rect x="16" y="52" width="184" height="22"/><line x1="62" y1="52" x2="62" y2="74"/><line x1="94" y1="52" x2="94" y2="74"/><line x1="168" y1="52" x2="168" y2="74"/>
+                  <rect x="16" y="80" width="184" height="24"/><rect x="206" y="20" width="80" height="58"/><rect x="206" y="86" width="80" height="18"/>
+                  <rect x="16" y="112" width="270" height="16"/><rect x="16" y="136" width="270" height="68"/><rect x="16" y="212" width="270" height="182"/>
+                </g>
+                <g fill="#0F2747" font-weight="700" font-size="5.5">
+                  <text x="20" y="27">YEAR</text><text x="60" y="27">MODEL</text><text x="152" y="27">CHASSIS</text>
+                  <text x="20" y="88">KM</text><text x="210" y="28">GRADE</text><text x="20" y="123">EQUIP</text>
+                  <text x="20" y="144">INSPECTOR NOTES</text><text x="20" y="220">CAR MAP</text>
+                </g>
+                <g fill="#0F2747" font-weight="800">
+                  <text class="fx" id="v-year" x="36" y="43" font-size="13" text-anchor="middle">R2</text>
+                  <text x="60" y="43" font-size="11">TOYOTA C-HR</text>
+                  <text x="152" y="43" font-size="10">ZYX10</text>
+                  <text x="20" y="67" font-size="9" font-weight="700">1990cc</text>
+                  <text class="fx" id="v-gear" x="78" y="67" font-size="10" text-anchor="middle">FA</text>
+                  <text x="98" y="67" font-size="8" font-weight="700">WHITE PEARL</text><text x="174" y="67" font-size="9" font-weight="700">5D</text>
+                  <text class="fx" id="v-km" x="56" y="99" font-size="14">48,210</text>
+                  <text class="fx" id="v-flag" x="122" y="99" font-size="14" fill="#C2410C">#</text>
+                  <text class="fx" id="v-grade" x="246" y="66" font-size="28" text-anchor="middle">4.5</text>
+                  <text class="fx" id="v-ie" x="246" y="98" font-size="8" text-anchor="middle">INT B · EXT B</text>
+                  <g font-size="8.5" letter-spacing=".6">
+                    <text class="fx" id="v-AAC" x="64" y="124" text-anchor="middle">AAC</text><text x="88" y="124" text-anchor="middle">PS</text><text x="108" y="124" text-anchor="middle">PW</text>
+                    <text class="fx" id="v-SR" x="128" y="124" text-anchor="middle">SR</text><text class="fx" id="v-AW" x="148" y="124" text-anchor="middle">AW</text><text x="172" y="124" text-anchor="middle">NAVI</text>
+                  </g>
+                </g>
+                <g id="v-jp" fill="none" stroke="#2B4A78" stroke-width="1.2" stroke-linecap="round">
+                  <path d="M24 158 q7 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0"/>
+                  <path d="M24 174 q7 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0"/>
+                  <path d="M24 190 q7 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0"/>
+                </g>
+                <g id="v-en" fill="#0F2747" font-size="8" font-weight="700" opacity="0">
+                  <text x="24" y="160">Small dent, rear bumper.</text>
+                  <text x="24" y="176">Stone chips on bonnet. Touched-up paint, left door.</text>
+                  <text x="24" y="192">Interior clean.</text>
+                </g>
+                <g transform="translate(108.6 218) scale(.53)">
+                  <rect x="20" y="10" width="120" height="300" rx="40" fill="none" stroke="#0F2747" stroke-width="2.2"/>
+                  <path d="M36 100 L124 100 L116 128 L44 128 Z" fill="#D5DCE5"/><rect x="44" y="128" width="72" height="86" rx="6" fill="#E8ECF0"/><path d="M44 214 L116 214 L124 240 L36 240 Z" fill="#D5DCE5"/>
+                  <g stroke="#0F2747" stroke-width="1.4"><line x1="20" y1="132" x2="44" y2="132"/><line x1="20" y1="176" x2="44" y2="176"/><line x1="116" y1="132" x2="140" y2="132"/><line x1="116" y1="176" x2="140" y2="176"/></g>
+                </g>
+                <g font-size="9" font-weight="800" fill="#C2410C" text-anchor="middle">
+                  <text class="fx" id="c-A" x="126.6" y="301">A1</text><text class="fx" id="c-U" x="151" y="250">U2</text>
+                  <text class="fx" id="c-W" x="178" y="263">W2</text><text class="fx" id="c-S" x="122.4" y="333">S1</text><text class="fx" id="c-XX" x="151" y="366">XX</text>
+                </g>
+                <rect x="20" y="396" width="110" height="3" rx="1.5" fill="#0F2747" opacity=".16"/>
+              </svg>
+            </div>
+            <div class="hl" id="hl"></div>
+          </div>
+          <div class="ex" id="ex"></div>
+          <div class="shot" id="shot"></div>
+          <div class="endcard" id="endcard">
+            <img id="e0" src="monsoor-logo-white.png" alt="Monsoor Motors">
+            <div class="svc" id="e1">Import <em>·</em> Buy <em>·</em> Sell</div>
+            <div class="ph2" id="e2">0434 137 393</div>
+            <div class="web" id="e3">monsoormotors.com.au</div>
+            <div class="addr" id="e4">530 Albany Hwy, Victoria Park</div>
+          </div>
+          <div class="cap" id="cap"></div>
+        </div>
+      </div>
+      <div class="controls chrome">
+        <button class="btn" id="play" type="button">Play with voice</button>
+        <input id="scrub" type="range" min="0" max="45" step="0.05" value="0" aria-label="Position in the reel">
+        <span class="time" id="time">0.0 s</span>
+      </div>
+      <p class="note chrome">Example sheet, not a real car. Grades: USS rulebook via Jalopnik.</p>
+      <audio id="vo" src="audio/E01-voice.mp3" preload="auto"></audio>
+    </section>
+    <section class="chrome">
+      <ul class="list" id="list"><h2>What changes, and when</h2></ul>
+    </section>
+  </div>
+</div>
+
+<script src="E01-live-timeline.js"></script>
+<script>
+(function () {
+  var RENDER = location.hash === "#render";
+  if (RENDER) document.body.classList.add("render");
+  var TL = window.TIMELINE, B = TL.beats, KEYS = TL.keys;
+  var $ = function (id) { return document.getElementById(id); };
+  var R = { whole: [0, 0, 300, 400], top: [12, 17, 192, 61], km: [12, 77, 192, 30], grade: [202, 16, 88, 66],
+            intext: [202, 82, 88, 26], equip: [12, 108, 278, 24], notes: [12, 132, 278, 76], map: [98, 212, 104, 182] };
+  var W = 330, H = 196, MOVE = 0.85;
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function ease(x) { x = clamp(x, 0, 1); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function out(x) { x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); }
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function cam(name) {
+    var r = R[name], whole = name === "whole";
+    var k = Math.min(W / r[2], H / r[3]) * (whole ? 1 : 0.84);
+    return { k: k, tx: W / 2 - k * (r[0] + r[2] / 2), ty: H / 2 - k * (r[1] + r[3] / 2), w: k * r[2], h: k * r[3], o: whole ? 0 : 1 };
+  }
+
+  // ---- What each key does: sheet fields it sets, and the explainer card it shows
+  var CAR = function (lvl, special) {
+    var s = '<svg class="car" viewBox="0 0 150 70"><path d="M8 50 Q8 38 22 36 L44 24 Q52 19 66 19 L96 19 Q108 19 116 27 L128 37 Q142 39 142 50 L142 54 L8 54 Z" fill="#F7F5F2"/>' +
+      '<path d="M50 26 L64 22 L94 22 Q104 22 110 30 L114 35 L46 35 Z" fill="#9FB0C6"/><circle cx="38" cy="55" r="10" fill="#081426"/><circle cx="38" cy="55" r="4" fill="#9FB0C6"/><circle cx="114" cy="55" r="10" fill="#081426"/><circle cx="114" cy="55" r="4" fill="#9FB0C6"/>';
+    if (lvl >= 1) s += '<path d="M70 42 l12 -2" stroke="#E0412B" stroke-width="1.4" stroke-linecap="round"/>';
+    if (lvl >= 2) s += '<path d="M26 44 l9 -3 M120 43 l8 1" stroke="#E0412B" stroke-width="1.6" stroke-linecap="round"/>';
+    if (lvl >= 3) s += '<ellipse cx="96" cy="44" rx="7" ry="4" fill="#B9C2CF" stroke="#7A8698" stroke-width=".8"/>';
+    if (lvl >= 4) s += '<ellipse cx="56" cy="45" rx="8" ry="4.5" fill="#B9C2CF" stroke="#7A8698" stroke-width=".8"/><path d="M60 30 l14 3 M100 31 l10 -2" stroke="#E0412B" stroke-width="1.6" stroke-linecap="round"/>';
+    if (lvl >= 5) s += '<circle cx="20" cy="49" r="3.2" fill="#8B4A1F"/><circle cx="132" cy="48" r="3.6" fill="#8B4A1F"/><circle cx="84" cy="50" r="2.4" fill="#8B4A1F"/>';
+    return s + "</svg>";
+  };
+  var G = {
+    gS: ["S", "Under 1 year · under 10,000 km", "As good as new", 10000, 0],
+    g6: ["6", "Under 3 years · under 30,000 km", "Very late model", 30000, 0],
+    g5: ["5", "Under 50,000 km", "Near perfect", 50000, 1],
+    g45: ["4.5", "Under 100,000 km", "Slight marks only", 100000, 1],
+    g4: ["4", "Under 150,000 km", "Above average · no crash history", 150000, 2],
+    g35: ["3.5", "Noticeable scratches or dents", "May need minor panel or paint", 0, 3],
+    g3: ["3", "Many scratches and dents", "Needs panel and paint work", 0, 4],
+    g2: ["2", "Very poor condition", "Often rust holes", 0, 5],
+    g1: ["1", "Modified, flood or fire damage", "", 0, 2]
+  };
+  function gradeCard(id) {
+    var g = G[id], warn = id === "g2" || id === "g1";
+    var km = g[3] ? '<div class="kmbar"><i style="width:' + (g[3] / 150000 * 100).toFixed(0) + '%"></i></div><div class="kmlbl">Under ' + g[3].toLocaleString("en-AU") + " km</div>" : "";
+    var flags = id === "g1" ? '<div class="flags"><b>MODIFIED</b><b>FLOOD</b><b>FIRE</b></div>' : "";
+    return { warn: warn, cls: "gcard", html: CAR(g[4]) + '<div class="gbig">' + g[0] + '</div><div class="gsub">' + g[1] + (g[2] ? "<br>" + g[2] : "") + "</div>" + (km || flags) };
+  }
+  function txt(big, sub, warn, stamp) { return { warn: !!warn, html: '<div class="big">' + big + '</div><div class="sub">' + sub + "</div>" + (stamp ? '<div class="stamp">' + stamp + "</div>" : "") }; }
+  var A = '<span class="arrow">→</span>';
+  var MARK = {
+    A: '<path d="M20 60 L88 30" stroke="#E0412B" stroke-width="3" stroke-linecap="round"/><path d="M26 66 L80 44" stroke="#E0412B" stroke-width="1.6" stroke-linecap="round"/>',
+    U: '<ellipse cx="55" cy="45" rx="28" ry="16" fill="#B9C2CF" stroke="#7A8698" stroke-width="2"/><ellipse cx="55" cy="45" rx="14" ry="7" fill="#9AA6B6"/>',
+    W: '<path d="M10 45 Q25 30 40 45 T70 45 T100 45" fill="none" stroke="#F7F5F2" stroke-width="4" stroke-linecap="round"/>',
+    S: '<circle cx="45" cy="45" r="14" fill="#8B4A1F"/><circle cx="70" cy="52" r="8" fill="#A8622C"/><circle cx="62" cy="32" r="5" fill="#8B4A1F"/>',
+    XX: '<rect x="18" y="20" width="74" height="50" rx="6" fill="none" stroke="#F7F5F2" stroke-width="3" stroke-dasharray="6 5"/><path d="M40 34 L70 56 M70 34 L40 56" stroke="#FF5F15" stroke-width="4" stroke-linecap="round"/>',
+    SIZE: '<path d="M8 70 L22 64" stroke="#E0412B" stroke-width="2.5" stroke-linecap="round"/><path d="M30 70 L56 58" stroke="#E0412B" stroke-width="3" stroke-linecap="round"/><path d="M62 72 L104 50" stroke="#E0412B" stroke-width="4" stroke-linecap="round"/><text x="15" y="86" fill="#F7F5F2" font-size="11" font-weight="800" text-anchor="middle">1</text><text x="83" y="86" fill="#F7F5F2" font-size="11" font-weight="800" text-anchor="middle">3</text>'
+  };
+  function mapCard(code, meaning, sub, mark) { return { cls: "mcard", html: '<svg viewBox="0 0 110 90">' + MARK[mark] + '</svg><div class="mbig">' + code + '</div><div class="sub">' + meaning + (sub ? "<br><span style=\"opacity:.75\">" + sub + "</span>" : "") + "</div>" }; }
+  var LET = function (on) { return '<div class="letters">' + "ABCDE".split("").map(function (l) { return "<b" + (l === on ? ' class="on"' : "") + ">" + l + "</b>"; }).join("") + "</div>"; };
+
+  var DO = {
+    model:     { card: txt("Make · model · chassis", "The top line says what the car is") },
+    h30:       { set: { year: "H30" }, card: txt("H30 " + A + " 2018", "H = Heisei era. Add 1988.") },
+    r2:        { set: { year: "R2" }, card: txt("R2 " + A + " 2020", "R = Reiwa era. Add 2018.") },
+    fa:        { set: { gear: "FA" }, card: txt("FA " + A + " Automatic", "CA = column auto") },
+    f5:        { set: { gear: "F5" }, card: txt("F5 " + A + " 5-speed manual", "F6 = 6-speed manual") },
+    km:        { set: { flag: "" }, card: txt("48,210 km", "Kilometres on the sheet") },
+    kmflag:    { set: { flag: "#" }, card: txt("# · $ · *", "Next to the km = not confirmed by the auction", true, "NOT CONFIRMED") },
+    gradeintro:{ set: { grade: "4.5" }, card: txt("Overall grade", "The big number on the sheet") },
+    gS: { set: { grade: "S" }, card: gradeCard("gS") }, g6: { set: { grade: "6" }, card: gradeCard("g6") },
+    g5: { set: { grade: "5" }, card: gradeCard("g5") }, g45: { set: { grade: "4.5" }, card: gradeCard("g45") },
+    g4: { set: { grade: "4" }, card: gradeCard("g4") }, g35: { set: { grade: "3.5" }, card: gradeCard("g35") },
+    g3: { set: { grade: "3" }, card: gradeCard("g3") }, g2: { set: { grade: "2" }, card: gradeCard("g2") },
+    g1: { set: { grade: "1" }, card: gradeCard("g1") },
+    gRA:       { set: { grade: "RA" }, card: txt("RA", "Minor accident damage, repaired", true) },
+    gR:        { set: { grade: "R" }, card: txt("R", "Repaired accident in the structure: frame, pillars, roof or floor", true, "ACCIDENT HISTORY") },
+    gX:        { set: { grade: "***" }, card: txt("*** · 0 · blank", "Not graded: not inspected, major accident or not running", true) },
+    ie:        { set: { grade: "4.5", ie: "INT B · EXT B" }, card: txt("INT B · EXT B", "Interior and exterior, each graded by letter") },
+    ieA:       { set: { ie: "INT A · EXT A" }, card: { html: LET("A") + '<div class="sub">A = best: like new inside, pristine outside</div>' } },
+    ieE:       { set: { ie: "INT E · EXT E" }, card: { warn: true, html: LET("E") + '<div class="sub">E = worst: stains and tears inside, rust outside</div>' } },
+    eqAAC:     { set: { ie: "INT B · EXT B", eq: "AAC" }, card: txt("AAC", "Auto air-con") },
+    eqSR:      { set: { eq: "SR" }, card: txt("SR", "Sunroof") },
+    eqAW:      { set: { eq: "AW" }, card: txt("AW", "Alloy wheels") },
+    notesJP:   { set: { eq: "", en: 0 }, card: txt("Inspector notes", "Handwritten, in Japanese") },
+    notesEN:   { set: { en: 1 }, card: txt("Get them translated", "Often the most important part of the sheet", true) },
+    mA:  { set: { codes: "A" }, card: mapCard("A", "Scratch", "", "A") },
+    mU:  { set: { codes: "AU" }, card: mapCard("U", "Dent", "", "U") },
+    mW:  { set: { codes: "AUW" }, card: mapCard("W", "Wavy panel", "usually a repair", "W") },
+    mS:  { set: { codes: "AUWS" }, card: mapCard("S", "Rust", "C = corrosion", "S") },
+    mXX: { set: { codes: "AUWSX" }, card: mapCard("XX", "Panel replaced", "X = needs replacing", "XX") },
+    m1:  { set: { a: "A1" }, card: mapCard("1", "Small", "the number is the size", "SIZE") },
+    m3:  { set: { a: "A3" }, card: mapCard("3", "Big", "A1 small scratch · A3 big scratch", "SIZE") }
+  };
+  var LABEL = { model: "Top line highlighted", h30: "Year shows H30 → 2018", r2: "Year flips to R2 → 2020", fa: "Gearbox FA → automatic", f5: "Gearbox flips to F5 → manual",
+    km: "Km box: 48,210", kmflag: "# appears: not confirmed", gradeintro: "Grade box in focus", gS: "Grade S · car spotless", g6: "Grade 6", g5: "Grade 5 · first tiny mark",
+    g45: "Grade 4.5", g4: "Grade 4 · a few scratches", g35: "Grade 3.5 · a dent", g3: "Grade 3 · dents and scratches", g2: "Grade 2 · rust", g1: "Grade 1 · modified, flood, fire",
+    gRA: "Grade box shows RA", gR: "R · accident history stamp", gX: "*** · not graded", ie: "Interior/exterior letters", ieA: "A highlighted: best", ieE: "E highlighted: worst",
+    eqAAC: "AAC lights up", eqSR: "SR lights up", eqAW: "AW lights up", notesJP: "Notes in Japanese", notesEN: "Notes turn into English",
+    mA: "A1 appears on the door", mU: "U2 on the bonnet", mW: "W2 on the guard", mS: "S1 on the sill", mXX: "XX on the boot", m1: "1 = small", m3: "A1 grows to A3: big" };
+
+  // ---- State at time t: replay every key up to t
+  var BASE = { year: "R2", gear: "FA", flag: "", grade: "4.5", ie: "INT B · EXT B", eq: "", en: 0, codes: "", a: "A1" };
+  function stateAt(t) {
+    var s = Object.assign({}, BASE), changed = {}, card = null, cardT = -1;
+    for (var i = 0; i < KEYS.length && KEYS[i][0] <= t; i++) {
+      var d = DO[KEYS[i][1]]; if (!d) continue;
+      if (d.set) for (var f in d.set) { if (s[f] !== d.set[f]) changed[f] = KEYS[i][0]; s[f] = d.set[f]; }
+      if (d.card) { card = KEYS[i][1]; cardT = KEYS[i][0]; }
+    }
+    return { s: s, changed: changed, card: card, cardT: cardT };
+  }
+  function beatAt(t) { for (var i = 0; i < B.length; i++) if (t < B[i].e) return i; return B.length - 1; }
+  function shotAt(t) { for (var i = 0; i < TL.shots.length; i++) if (t >= TL.shots[i].s && t < TL.shots[i].e) return TL.shots[i]; return null; }
+
+  var sheet = $("sheet"), hl = $("hl"), ex = $("ex"), cap = $("cap"), stepEl = $("step"), shotEl = $("shot");
+  function flash(el, since, t) {
+    var p = since == null ? 1 : out((t - since) / 0.45);
+    el.style.transform = "scale(" + (1 + 0.35 * (1 - p)).toFixed(3) + ")";
+    el.style.fill = p < 1 ? "#FF5F15" : "";
+  }
+  var lastCard = "", lastShot = "";
+  var videos = {};
+
+  window.renderAt = async function (t) {
+    var i = beatAt(t), b = B[i], el = t - b.s, st = stateAt(t), s = st.s;
+
+    // Camera
+    var to = R[b.r] ? cam(b.r) : cam("whole"), from = i > 0 ? cam(B[i - 1].r) : to;
+    var p = ease(el / MOVE), hold = clamp((el - MOVE) / Math.max(1, b.e - b.s - MOVE), 0, 1), push = 1 + 0.025 * hold;
+    var k = lerp(from.k, to.k, p) * push, cx = W / 2, cy = H / 2;
+    var tx = cx - (cx - lerp(from.tx, to.tx, p)) * push + Math.sin(t * 0.73) * 0.9 + Math.sin(t * 1.9) * 0.3;
+    var ty = cy - (cy - lerp(from.ty, to.ty, p)) * push + Math.sin(t * 0.51 + 1.3) * 0.8;
+    sheet.style.transform = "translate(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px) scale(" + k.toFixed(4) + ")";
+    hl.style.width = (lerp(from.w, to.w, p) * push).toFixed(1) + "px";
+    hl.style.height = (lerp(from.h, to.h, p) * push).toFixed(1) + "px";
+    hl.style.opacity = (from.o === to.o ? to.o : lerp(from.o, to.o, p)).toFixed(3);
+
+    // Sheet fields
+    $("v-year").textContent = s.year; flash($("v-year"), st.changed.year, t);
+    $("v-gear").textContent = s.gear; flash($("v-gear"), st.changed.gear, t);
+    $("v-flag").textContent = s.flag; flash($("v-flag"), st.changed.flag, t);
+    $("v-grade").textContent = s.grade; flash($("v-grade"), st.changed.grade, t);
+    $("v-grade").setAttribute("font-size", s.grade.length > 2 ? "22" : "28");
+    $("v-ie").textContent = s.ie; flash($("v-ie"), st.changed.ie, t);
+    ["AAC", "SR", "AW"].forEach(function (c) { var e = $("v-" + c); e.style.fill = s.eq === c ? "#FF5F15" : ""; e.style.transform = s.eq === c ? "scale(1.25)" : ""; });
+    $("v-jp").style.opacity = s.en ? Math.max(0, 1 - out((t - st.changed.en) / 0.5)) : 1;
+    $("v-en").setAttribute("opacity", s.en ? out((t - st.changed.en - 0.2) / 0.5).toFixed(3) : 0);
+    [["A", "A"], ["U", "U"], ["W", "W"], ["S", "S"], ["X", "XX"]].forEach(function (c) {
+      var e = $("c-" + c[1]), on = s.codes.indexOf(c[0]) >= 0;
+      e.style.opacity = on ? 1 : 0;
+    });
+    // pop each code as it appears
+    var keyNow = null; for (var q = 0; q < KEYS.length && KEYS[q][0] <= t; q++) keyNow = KEYS[q];
+    ["A", "U", "W", "S", "XX"].forEach(function (c) { var e = $("c-" + c); var kk = keyNow && keyNow[1] === "m" + c; flash(e, kk ? keyNow[0] : null, t); });
+    $("c-A").textContent = s.a; if (st.changed.a) flash($("c-A"), st.changed.a, t);
+
+    // Step tag
+    var sp = out(el / 0.35);
+    stepEl.textContent = b.step; stepEl.style.opacity = b.end || i === 0 ? 0 : sp;
+    stepEl.style.transform = "translate(-50%," + ((1 - sp) * 8).toFixed(1) + "px)";
+
+    // Explainer card
+    var cardId = i === 0 ? "" : (st.card || "");
+    if (cardId !== lastCard) {
+      lastCard = cardId;
+      var c = DO[cardId] && DO[cardId].card;
+      ex.innerHTML = c ? '<div class="card ' + (c.cls || "") + (c.warn ? " warn" : "") + '">' + c.html + "</div>" : "";
+    }
+    var cardEl = ex.firstChild;
+    if (cardEl) { var cp = out((t - st.cardT) / 0.35); cardEl.style.opacity = cp; cardEl.style.transform = "translateY(" + ((1 - cp) * 12).toFixed(1) + "px)"; }
+
+    // MAGI-2 shots (real clip if present, placeholder otherwise)
+    var shot = shotAt(t);
+    if (shot) {
+      if (lastShot !== shot.id) {
+        lastShot = shot.id;
+        var v = videos[shot.id];
+        shotEl.innerHTML = (v ? "" : '<div class="ph"><b>MAGI-2 · SHOT ' + shot.id + "</b><span>" + shot.desc + "</span></div>") + '<div class="shade"></div>' + (shot.id === "A" ? '<div class="title">Auction sheet 101</div>' : "");
+        if (v) { shotEl.insertBefore(v, shotEl.firstChild); }
+      }
+      var v2 = videos[shot.id];
+      if (v2) {
+        var want = Math.min(t - shot.s + (shot.id === "B" ? 3.0 : 0), v2.duration - 0.05);
+        if (RENDER) { if (Math.abs(v2.currentTime - want) > 0.001) { v2.currentTime = want; await new Promise(function (r) { v2.addEventListener("seeked", r, { once: true }); }); } }
+        else if (v2.paused || Math.abs(v2.currentTime - want) > 0.25) { v2.currentTime = want; }
+      }
+      var fin = clamp((t - shot.s) / 0.2, 0, 1), fout = clamp((shot.e - t) / 0.2, 0, 1);
+      shotEl.style.opacity = (shot.s === 0 ? 1 : fin) * (shot.id === "C" ? 1 : fout);
+      shotEl.style.display = "block";
+    } else { shotEl.style.display = "none"; lastShot = ""; }
+
+    // End card
+    var ec = $("endcard"), ee = t - TL.endCard;
+    ec.style.display = ee >= 0 ? "grid" : "none";
+    if (ee >= 0) { ec.style.opacity = out(ee / 0.4); ["e0", "e1", "e2", "e3", "e4"].forEach(function (id, m) { var qq = out((ee - 0.1 - m * 0.15) / 0.45); $(id).style.opacity = qq; $(id).style.transform = "translateY(" + ((1 - qq) * 12).toFixed(1) + "px)"; }); }
+    $("wm").style.opacity = ee >= 0 ? 0 : 0.55;
+
+    // Captions
+    var ctext = ""; for (var m = 0; m < TL.captions.length; m++) if (TL.captions[m][0] <= t) ctext = TL.captions[m][1];
+    cap.innerHTML = ctext ? "<span>" + ctext + "</span>" : "";
+  };
+  window.reelDuration = TL.total;
+
+  // ---- Load shot clips if they exist next to this page (shots/E01-shot-A.mp4 …)
+  window.loadShots = function () {
+    return Promise.all(TL.shots.map(function (sh) {
+      return new Promise(function (res) {
+        var v = document.createElement("video");
+        v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = "shots/E01-shot-" + sh.id + ".mp4";
+        v.addEventListener("loadeddata", function () { videos[sh.id] = v; lastShot = ""; res(true); }, { once: true });
+        v.addEventListener("error", function () { res(false); }, { once: true });
+      });
+    }));
+  };
+
+  if (RENDER) { window.renderAt(0); return; }
+
+  // ---- Preview player
+  var frame = $("frame"), stage = $("stage"), vo = $("vo"), play = $("play"), scrub = $("scrub"), timeEl = $("time");
+  scrub.max = TL.total;
+  function fit() { stage.style.transform = "scale(" + (frame.clientWidth / 360) + ")"; }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(frame); else window.addEventListener("resize", fit);
+  fit();
+  var list = $("list");
+  var rows = KEYS.map(function (k) { return { t: k[0], label: LABEL[k[1]] || k[1], shot: false }; })
+    .concat(TL.shots.map(function (s) { return { t: s.s, label: "Shot " + s.id + ": " + s.desc, shot: true }; }))
+    .concat([{ t: TL.endCard, label: "End card", shot: false }])
+    .sort(function (a, b) { return a.t - b.t; });
+  rows.forEach(function (r) {
+    var li = document.createElement("li");
+    li.innerHTML = '<button type="button" class="k' + (r.shot ? " shot" : "") + '"><time>' + r.t.toFixed(1) + "s</time><span>" + r.label + "</span></button>";
+    li.firstChild.addEventListener("click", function () { seek(r.t + 0.05); });
+    list.appendChild(li);
+  });
+  var btns = Array.prototype.slice.call(list.querySelectorAll(".k"));
+
+  var t = 0, playing = false, last = null, audioOk = true;
+  vo.addEventListener("error", function () { audioOk = false; });
+  function seek(x) { t = clamp(x, 0, TL.total - 0.01); if (audioOk) { try { vo.currentTime = Math.max(0, t); } catch (e) {} } draw(); }
+  function draw() {
+    window.renderAt(t);
+    scrub.value = t.toFixed(2); timeEl.textContent = t.toFixed(1) + " s";
+    var on = -1; rows.forEach(function (r, n) { if (r.t <= t) on = n; });
+    btns.forEach(function (b, n) { b.classList.toggle("on", n === on); });
+  }
+  play.addEventListener("click", function () {
+    playing = !playing;
+    play.textContent = playing ? "Pause" : "Play with voice";
+    if (playing) { if (t >= TL.total - 0.05) seek(0); if (audioOk) vo.play().catch(function () { audioOk = false; }); Object.keys(videos).forEach(function (id) { videos[id].play().catch(function () {}); }); }
+    else { vo.pause(); Object.keys(videos).forEach(function (id) { videos[id].pause(); }); }
+  });
+  scrub.addEventListener("input", function () { seek(parseFloat(scrub.value)); });
+  function tick(now) {
+    if (last === null) last = now;
+    var dt = (now - last) / 1000; last = now;
+    if (playing) {
+      t = audioOk && !vo.paused ? vo.currentTime : t + Math.min(dt, 0.1);
+      if (t >= TL.total) { playing = false; play.textContent = "Play with voice"; t = TL.total - 0.01; vo.pause(); }
+      draw();
+    }
+    requestAnimationFrame(tick);
+  }
+  window.loadShots().then(function () { lastShot = ""; draw(); });
+  seek(20.3);
+  requestAnimationFrame(tick);
+})();
+</script>

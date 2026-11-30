@@ -113,6 +113,17 @@ About 140 words. Spoken briskly but clearly; the panel lets viewers pause and re
 
 ---
 
+## 2d. Version 2: live sheet + MAGI-2 shots (30 Nov 2026, current)
+
+Owner feedback on v1: the teaching wasn't clear because the sheet stayed still while the voice read values. v2 fixes this:
+- **The sheet acts out every line.** When Arfan says a value, that value changes on the sheet and flashes orange (H30 → R2, FA → F5, the grade counts S → 6 → 5 → 4.5 → 4 → 3.5 → 3 → 2 → 1 → RA → R → ***, INT/EXT A → E, notes turn from Japanese into English, each map code appears as it's named, A1 grows to A3).
+- **One big idea under the sheet** instead of a list: e.g. "R2 → 2020", or a small car that picks up scratches, dents and rust as the grade drops, with a km bar for the grade's limit.
+- **Three MAGI-2 live-action shots** (prompts in `.claude/skills/aureus-video-studio/assets/prompts/e01-auction-sheet-magi2-shots.md`): A hook at the auction yard (0–4.05 s), B paint-gauge cutaway before the grades (12.75–14.2 s), C port outro (39.8–42.2 s). Text and numbers are never in AI footage.
+- Same voice take as v1 (no new voice cost). 45.0 s, 1080×1920, -14.5 LUFS.
+- Files: `E01-Live.html` (preview + render source), `build_e01_live.py`, `mix_e01.py --live`. Output `E01-Auction-Sheet-Reel-v2.mp4` (local only).
+
+---
+
 ## 3. Post copy
 
 **Reel caption (Instagram, Facebook, TikTok)**

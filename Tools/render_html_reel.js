@@ -29,8 +29,19 @@ const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Conte
     args: ["--allow-file-access-from-files", "--force-color-profile=srgb", "--hide-scrollbars"] });
   const tab = await browser.newPage();
   await tab.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: SCALE });
-  await tab.goto("file://" + path.resolve(page), { waitUntil: "networkidle0" });
+  // "#render" lets a page that doubles as a preview switch to its bare-stage mode.
+  await tab.goto("file://" + path.resolve(page) + "#render", { waitUntil: "networkidle0" });
   await tab.evaluate(() => document.fonts.ready);
+  // Pages with video clips expose loadShots(); wait for them before stepping frames.
+  await tab.evaluate(() => (window.loadShots ? window.loadShots() : null));
+  if (process.env.STILLS) {  // STILLS="1.5,20,38" -> PNGs next to out, no video
+    for (const s of process.env.STILLS.split(",").map(Number)) {
+      await tab.evaluate((t) => window.renderAt(t), s);
+      await (await tab.$("#stage")).screenshot({ path: out.replace(/\.mp4$/, "") + "_" + s + ".png" });
+    }
+    await browser.close();
+    return;
+  }
   const duration = await tab.evaluate(() => window.reelDuration);
   const from = opt("from", 0), to = opt("to", duration);
   const first = Math.round(from * FPS), last = Math.round(to * FPS);

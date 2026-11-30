@@ -14,17 +14,29 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 VOICE = HERE / "audio" / "E01-voice-edit.wav"
-OUT = HERE / "E01-Auction-Sheet-Reel.mp4"
-TL = json.loads((HERE / "E01-timeline.js").read_text(encoding="utf-8").split("=", 1)[1].rstrip().rstrip(";"))
+LIVE = "--live" in sys.argv  # v2 live-sheet version (E01-live-timeline.js)
+OUT = HERE / ("E01-Auction-Sheet-Reel-v2.mp4" if LIVE else "E01-Auction-Sheet-Reel.mp4")
+TL = json.loads((HERE / ("E01-live-timeline.js" if LIVE else "E01-timeline.js")).read_text(encoding="utf-8")
+                .split("=", 1)[1].rstrip().rstrip(";"))
+
+
+def in_shot(t):
+    return any(s["s"] <= t < s["e"] for s in TL.get("shots", []))
 
 
 def events():
     ticks, whooshes = [], []
     for i, b in enumerate(TL["beats"]):
-        if i > 0 and not b["end"]:
+        if i > 0 and not b["end"] and not in_shot(b["s"] + 0.01):
             whooshes.append(b["s"])
-        for r in b["rows"]:
+        for r in b.get("rows", []):
             ticks.append(b["s"] + r[0])
+    for t, _k in TL.get("keys", []):  # live sheet: a tick each time a value changes
+        if not in_shot(t):
+            ticks.append(t)
+    for s in TL.get("shots", []):  # a soft whoosh on each cut back from live action
+        if 0 < s["e"] < TL.get("endCard", 1e9):
+            whooshes.append(s["e"])
     return ticks, whooshes
 
 
@@ -63,4 +75,4 @@ def main(silent):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(next(a for a in sys.argv[1:] if not a.startswith("--")))
