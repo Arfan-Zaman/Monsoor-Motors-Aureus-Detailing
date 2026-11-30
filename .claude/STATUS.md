@@ -1,3 +1,8 @@
+## 1 Dec 2026: E01 v3 captions
+- **Did:** wrote Instagram, Facebook and TikTok captions, cover text, pinned comment and alt text for the v3 reel.
+- **Files:** `Education Series/E01 Auction Sheet/E01-v3-Captions.md`.
+- **Next:** Arfan posts in the 5 to 8:30 pm Perth window with the AI label on; then E02 (grades).
+
 ## 1 Dec 2026: E01 v3 re-voiced with Arfan's chosen preset voice, faster cut
 - **Did:** Arfan did not want his own voice on this reel and picked preset voice `30fc8796`. Recorded it (6.0 credits; an earlier described-voice test cost 7.4 and is unused), tightened pauses for a faster pace, re-rendered and mixed: 44.0 s.
 - **Files:** `Education Series/E01 Auction Sheet/build_e01_v3.py` (takes 1 to 3), `E01-v3-timeline.js`, `E01-v3.html`, `mix_e01_v3.py`; generation log. Local only: reel mp4 and `audio/`.
