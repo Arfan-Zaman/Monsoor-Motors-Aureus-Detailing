@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><title>E01 v3 cover</title>
+<style>
+@font-face { font-family: "Mont"; src: url("../../Brand Kit/00 Fonts/Montserrat-Variable.ttf") format("truetype"); font-weight: 100 900; }
+:root { --navy:#0F2747; --navy2:#0A1B33; --orange:#FF5F15; --paper:#FBF8F1; --ink:#1d2a3a; --line:#8fa0b5; --warm:#F7F5F2; --green:#1E9E61; --red:#D93A2B; --pen:#1f3f9a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #111; height: 100%; }
+body { display: flex; align-items: center; justify-content: center; font-family: "Mont", "Montserrat", sans-serif; }
+#stage { position: relative; width: 360px; height: 640px; overflow: hidden; background: var(--navy2); color: var(--warm); line-height: 1.2; }
+#bgv, #bgfall { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#bgfall { background: radial-gradient(120% 80% at 50% 30%, #17355f 0%, var(--navy2) 70%); }
+#shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,27,51,.55) 0%, rgba(10,27,51,.25) 40%, rgba(10,27,51,.8) 100%); }
+#navy { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 28%, #1a3a66 0%, var(--navy2) 72%); opacity: 0; }
+
+/* world: the camera moves this */
+#world { position: absolute; left: 0; top: 0; width: 340px; height: 470px; transform-origin: 0 0; }
+#sheet { position: absolute; inset: 0; background: var(--paper); color: var(--ink); border-radius: 3px; box-shadow: 0 14px 40px rgba(0,0,0,.45); overflow: hidden; }
+#sheet .hd { position: absolute; left: 0; top: 0; right: 0; height: 30px; background: #24364f; color: #fff; display: flex; align-items: center; padding: 0 9px; font-size: 9px; font-weight: 700; letter-spacing: .06em; }
+#sheet .hd .jp { font-family: "Hiragino Sans", sans-serif; font-size: 12px; margin-right: 7px; letter-spacing: .1em; }
+#sheet .hd .ex { margin-left: auto; font-size: 7px; border: 1px solid rgba(255,255,255,.7); padding: 2px 5px; border-radius: 2px; letter-spacing: .12em; }
+.bx { position: absolute; border: 1px solid var(--line); background: rgba(255,255,255,.55); }
+.bx .k { position: absolute; left: 4px; top: 3px; font-size: 5.6px; font-weight: 600; color: #5d6f86; letter-spacing: .04em; white-space: nowrap; }
+.bx .k i { font-style: normal; font-family: "Hiragino Sans", sans-serif; margin-right: 3px; color: #33455d; }
+.bx .v { position: absolute; left: 6px; right: 6px; bottom: 6px; font-family: "Klee", "Hiragino Maru Gothic ProN", "Mont", sans-serif; color: var(--pen); font-weight: 700; font-size: 15px; white-space: nowrap; }
+.bx .v.sm { font-size: 11px; }
+#g4, #gR { position: absolute; left: 0; right: 0; top: 14px; text-align: center; font-family: "Klee", "Hiragino Maru Gothic ProN", sans-serif; font-weight: 700; font-size: 56px; line-height: 1; color: var(--pen); }
+#gR { color: var(--red); opacity: 0; }
+.ie { position: absolute; left: 6px; right: 6px; font-size: 6px; font-weight: 600; color: #5d6f86; display: flex; justify-content: space-between; align-items: baseline; }
+.ie b { font-family: "Klee", "Hiragino Maru Gothic ProN", sans-serif; font-size: 20px; color: var(--pen); }
+.notes { position: absolute; left: 8px; right: 8px; top: 16px; font-family: "Klee", "Hiragino Maru Gothic ProN", sans-serif; color: var(--pen); font-size: 10.5px; line-height: 16px; font-weight: 600; background: repeating-linear-gradient(180deg, transparent 0 15px, #c9d3df 15px 16px); }
+#ink { position: absolute; left: 0; top: 0; width: 340px; height: 470px; overflow: visible; pointer-events: none; }
+#ink path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#spot { position: absolute; left: 0; top: 0; width: 100px; height: 40px; border-radius: 5px; box-shadow: 0 0 0 2000px rgba(10,27,51,.62); opacity: 0; pointer-events: none; }
+.code { font-family: "Klee", "Hiragino Maru Gothic ProN", sans-serif; font-weight: 700; font-size: 13px; fill: var(--pen); }
+
+/* screen-space overlays */
+.ov { position: absolute; visibility: hidden; opacity: 0; }
+#title { left: 22px; right: 22px; top: 150px; font-weight: 800; font-size: 34px; line-height: 1.08; letter-spacing: -.01em; text-shadow: 0 2px 18px rgba(0,0,0,.55); visibility: visible; opacity: 1; }
+#title span { display: inline-block; opacity: 0; }
+#title em { font-style: normal; color: var(--orange); }
+.tag { background: var(--warm); color: var(--navy); font-weight: 700; font-size: 15px; padding: 8px 12px; border-radius: 10px; box-shadow: 0 8px 22px rgba(0,0,0,.35); white-space: nowrap; }
+.tag small { display: block; font-size: 9.5px; font-weight: 600; color: #5a6b82; letter-spacing: .04em; margin-bottom: 2px; text-transform: uppercase; }
+.tag.dark { background: var(--navy); color: var(--warm); border: 1px solid rgba(247,245,242,.25); }
+.tag.o { background: var(--orange); color: #fff; }
+.chip { left: 0; right: 0; top: 92px; display: flex; justify-content: center; }
+.chip div { display: flex; align-items: center; gap: 9px; background: rgba(10,27,51,.92); border: 1px solid rgba(247,245,242,.22); border-radius: 999px; padding: 6px 14px 6px 6px; font-weight: 700; font-size: 13px; box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+.chip b { width: 26px; height: 26px; border-radius: 50%; background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; }
+.chip s { text-decoration: none; opacity: .6; font-weight: 600; font-size: 11px; }
+#three { left: 0; right: 0; top: 215px; text-align: center; }
+#three .big { font-weight: 800; font-size: 60px; line-height: 1; text-shadow: 0 4px 24px rgba(0,0,0,.5); }
+#three .big em { font-style: normal; color: var(--orange); }
+#three .sub { margin-top: 10px; font-weight: 600; font-size: 18px; opacity: 0; }
+.card { left: 30px; right: 30px; background: var(--warm); color: var(--navy); border-radius: 14px; padding: 12px 14px 14px; box-shadow: 0 14px 34px rgba(0,0,0,.45); border: 2.5px solid transparent; }
+.card small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .08em; color: #5a6b82; text-transform: uppercase; }
+.card .num { position: relative; height: 34px; margin-top: 5px; font-weight: 800; font-size: 26px; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+.card .num span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.card .num .bad { color: var(--red); opacity: 0; }
+.badge { position: absolute; right: 12px; top: -15px; font-weight: 800; font-size: 13px; color: #fff; padding: 6px 11px; border-radius: 999px; opacity: 0; visibility: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+.badge.ok { background: var(--green); } .badge.no { background: var(--red); }
+#legend { left: 40px; right: 40px; top: 324px; display: flex; flex-direction: column; gap: 7px; visibility: visible; opacity: 1; }
+#legend .row { display: flex; align-items: center; gap: 10px; background: var(--warm); color: var(--navy); border-radius: 10px; padding: 6px 12px 6px 6px; font-weight: 700; font-size: 15px; box-shadow: 0 8px 20px rgba(0,0,0,.35); opacity: 0; visibility: hidden; }
+#legend .row b { min-width: 38px; height: 28px; border-radius: 7px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
+#legend .row s { text-decoration: none; margin-left: auto; font-size: 10px; font-weight: 600; color: #5a6b82; }
+#cap { position: absolute; left: 22px; right: 22px; top: 468px; text-align: center; font-weight: 700; font-size: 17px; line-height: 1.62; }
+#cap span { background: rgba(10,27,51,.92); padding: 5px 10px; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#end { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 25%, #1a3a66 0%, var(--navy2) 72%); visibility: hidden; padding: 118px 30px 0; }
+#end h2 { font-weight: 800; font-size: 30px; line-height: 1.1; }
+#end h2 em { font-style: normal; color: var(--orange); }
+#end .r { display: flex; align-items: center; gap: 12px; margin-top: 15px; font-weight: 700; font-size: 17px; opacity: 0; }
+#end .r b { width: 30px; height: 30px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; flex: none; }
+#end .r b svg { width: 16px; height: 16px; }
+#end .cta { margin-top: 26px; background: var(--orange); color: #fff; font-weight: 800; font-size: 17px; line-height: 1.2; padding: 13px 16px; border-radius: 14px; text-align: center; opacity: 0; }
+#end .foot { position: absolute; left: 0; right: 0; top: 462px; text-align: center; opacity: 0; }
+#end .foot img { height: 44px; }
+#end .foot p { margin-top: 6px; font-size: 11px; font-weight: 600; opacity: .8; }
+#end .fine { position: absolute; left: 30px; right: 30px; top: 540px; text-align: center; font-size: 8.5px; font-weight: 500; opacity: 0; }
+#ex { position: absolute; left: 0; right: 0; width: 96px; margin: 0 auto; text-align: center; top: 72px; font-size: 8px; font-weight: 700; letter-spacing: .12em; opacity: 0; background: rgba(10,27,51,.7); padding: 3px 6px; border-radius: 4px; }
+#play { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); font: 600 13px sans-serif; padding: 8px 14px; border-radius: 8px; border: 0; cursor: pointer; }
+
+#stage { background: radial-gradient(120% 70% at 50% 30%, #1d4275 0%, #0A1B33 72%); }
+#world { left: 12px; top: 296px; transform: rotate(-4deg) scale(0.92); transform-origin: 50% 0; }
+#hl { position: absolute; left: 0; right: 0; top: 142px; text-align: center; white-space: nowrap; }
+#hl .n { font-weight: 900; font-size: 60px; line-height: 1.05; letter-spacing: -.02em; }
+#hl .n em { font-style: normal; color: var(--orange); }
+#hl .s { margin-top: 4px; font-weight: 800; font-size: 23px; line-height: 1.12; }
+#kick { position: absolute; left: 0; right: 0; top: 118px; text-align: center; font-weight: 700; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
+#warn { position: absolute; left: 136px; top: 436px; transform: rotate(-4deg); background: var(--orange); color: #fff; font-weight: 800; font-size: 17px; line-height: 1.12; padding: 9px 13px; border-radius: 11px; box-shadow: 0 10px 26px rgba(0,0,0,.45); }
+#fade { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(180deg, rgba(10,27,51,0) 0%, #0A1B33 78%); }
+#logo { position: absolute; left: 0; right: 0; top: 566px; text-align: center; }
+#logo img { height: 34px; }
+</style></head><body>
+<div id="stage">
+  <div id="world"><div id="sheet">
+      <div class="hd"><span class="jp">出品票</span>AUCTION INSPECTION SHEET<span class="ex">EXAMPLE</span></div>
+      <div class="bx" style="left:8px;top:38px;width:70px;height:40px"><div class="k"><i>出品番号</i>LOT</div><div class="v">4821</div></div>
+      <div class="bx" style="left:82px;top:38px;width:160px;height:40px"><div class="k"><i>車名</i>MODEL</div><div class="v sm">Compact SUV 1.8 Hybrid</div></div>
+      <div class="bx" style="left:246px;top:38px;width:86px;height:40px"><div class="k"><i>年式</i>YEAR</div><div class="v">R1</div></div>
+      <div class="bx" id="f-ch" style="left:8px;top:82px;width:170px;height:40px"><div class="k"><i>車台番号</i>CHASSIS NO.</div><div class="v">ZX10-0482117</div></div>
+      <div class="bx" id="f-km" style="left:182px;top:82px;width:150px;height:40px"><div class="k"><i>走行</i>ODOMETER</div><div class="v">43,600 km</div></div>
+      <div class="bx" id="f-gr" style="left:8px;top:126px;width:100px;height:80px"><div class="k"><i>評価点</i>GRADE</div><div id="g4">4</div><div id="gR">R</div></div>
+      <div class="bx" style="left:112px;top:126px;width:80px;height:80px">
+        <div class="ie" style="top:10px"><span><i style="font-style:normal;font-family:'Hiragino Sans'">外装</i> EXT</span><b>B</b></div>
+        <div class="ie" style="top:44px"><span><i style="font-style:normal;font-family:'Hiragino Sans'">内装</i> INT</span><b>B</b></div>
+      </div>
+      <div class="bx" style="left:196px;top:126px;width:136px;height:80px"><div class="k"><i>装備</i>EQUIPMENT</div><div class="notes" style="top:18px;background:none;font-size:11px">AT ・ AAC ・ ナビ<br>PS ・ PW ・ AW</div></div>
+      <div class="bx" style="left:8px;top:210px;width:324px;height:70px"><div class="k"><i>検査員報告</i>INSPECTOR'S NOTES</div><div class="notes">左Fフェンダー交換 ・ 外装小キズ 小ヘコミ有<br>内装良好 ・ タバコ臭なし<br>下回り サビ少々</div></div>
+      <div class="bx" id="f-map" style="left:8px;top:284px;width:324px;height:178px"><div class="k"><i>車両展開図</i>CAR MAP</div>
+        <svg viewBox="0 0 324 178" width="324" height="178" style="position:absolute;left:0;top:0">
+          <g fill="none" stroke="#33455d" stroke-width="1.2" stroke-linejoin="round">
+            <rect x="112" y="22" width="100" height="142" rx="22"/>
+            <path d="M122 58 Q162 46 202 58 L196 80 Q162 74 128 80 Z"/>
+            <path d="M128 122 Q162 128 196 122 L202 140 Q162 150 122 140 Z"/>
+            <rect x="128" y="82" width="68" height="38" rx="4"/>
+            <path d="M40 34 L92 34 Q100 34 100 44 L100 142 Q100 152 92 152 L40 152 Q30 152 30 140 L30 46 Q30 34 40 34 Z"/>
+            <path d="M66 34 V152 M30 74 H100 M30 114 H100"/>
+            <path d="M284 34 L232 34 Q224 34 224 44 L224 142 Q224 152 232 152 L284 152 Q294 152 294 140 L294 46 Q294 34 284 34 Z"/>
+            <path d="M258 34 V152 M224 74 H294 M224 114 H294"/>
+          </g>
+          <text class="code" x="150" y="38">A1</text>
+          <text class="code" x="268" y="99">U2</text>
+          <text class="code" x="38" y="60">XX</text>
+          <text class="code" x="152" y="160">A2</text>
+        </svg>
+      </div>
+    </div>
+    <svg id="ink" viewBox="0 0 340 470"></svg>
+  </div>
+  <div id="fade"></div>
+  <div id="kick">Japanese auction sheet</div>
+  <div id="hl"><div class="n"><em>3</em> CHECKS</div><div class="s">before you buy<br>a Japanese import</div></div>
+  <div id="warn">Don't trust<br>the grade alone</div>
+  <div id="logo"><img src="monsoor-logo-white.png" alt="Monsoor Motors"></div>
+</div>
+<script src="vendor/rough.js"></script>
+<script>
+(function () {
+  var gen = rough.generator(), ink = document.getElementById("ink"), NS = "http://www.w3.org/2000/svg";
+  gen.toPaths(gen.ellipse(58, 169, 74, 76, { roughness: 1.3, seed: 12, curveFitting: 0.97 })).forEach(function (p) {
+    var el = document.createElementNS(NS, "path"); el.setAttribute("d", p.d); el.setAttribute("stroke", "#FF5F15"); el.setAttribute("stroke-width", 3.2); ink.appendChild(el);
+  });
+  window.reelDuration = 1; window.renderAt = function () {};
+})();
+</script></body></html>

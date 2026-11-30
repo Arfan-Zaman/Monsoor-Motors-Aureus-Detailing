@@ -1,3 +1,8 @@
+## 1 Dec 2026: E01 v3 cover (thumbnail)
+- **Did:** designed the reel cover: "3 CHECKS before you buy a Japanese import", the example sheet with the grade circled and a "Don't trust the grade alone" tag, Monsoor logo. 1080x1920; headline, grade and tag sit inside the centre square for the profile grid.
+- **Files:** `Education Series/E01 Auction Sheet/E01-v3-Cover.png`, `E01-v3-Cover.html`, `build_e01_cover.py`.
+- **Next:** Arfan uploads it as the reel cover when posting; then E02 (grades).
+
 ## 1 Dec 2026: E01 v3 captions
 - **Did:** wrote Instagram, Facebook and TikTok captions, cover text, pinned comment and alt text for the v3 reel.
 - **Files:** `Education Series/E01 Auction Sheet/E01-v3-Captions.md`.
