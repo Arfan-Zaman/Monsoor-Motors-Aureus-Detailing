@@ -174,7 +174,7 @@ def main():
     t = doc.add_table(rows=1, cols=5)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     borders(t)
-    widths = [0.9, 3.3, 3.4, 6.5, 3.3]
+    widths = [0.9, 3.0, 4.6, 5.6, 3.3]
     heads = ["#", "Item", "Plan", "Used for", "Price per month (AUD)"]
     for i, (c, h) in enumerate(zip(t.rows[0].cells, heads)):
         shade(c, "0F2747")
