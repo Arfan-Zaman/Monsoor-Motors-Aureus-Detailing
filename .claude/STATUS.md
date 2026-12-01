@@ -1,3 +1,8 @@
+## 1 Dec 2026: E01 Facebook post pack
+- **Did:** wrote the Facebook caption and search optimisation pack for the auction sheet reel: key phrases, caption, short caption, pinned comment, alt text, posting settings, first-hour steps, Page checks, saved replies, what to measure.
+- **Files:** `Education Series/E01 Auction Sheet/E01-v3-Facebook-SEO.md`; copy at `Monsoor Motors/Ad Planner/Educational/Auction Sheet Guide 2026-12-01 Facebook Post Pack.md`.
+- **Next:** owner posts the reel on Facebook with the AI label on; record 7-day numbers in the playbook.
+
 ## 1 Dec 2026: E01 v3 copied to the Monsoor Motors folder
 - **Did:** copied the finished Car Smarts E01 reel, cover and captions into the main Monsoor Motors folder so they are easy to find.
 - **Files:** `Monsoor Motors/Ad Planner/Educational/` (`Auction Sheet Guide 2026-12-01.mp4`, plus cover and captions with the same name). Source stays in `Education Series/E01 Auction Sheet/` on this branch.
