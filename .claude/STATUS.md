@@ -1,3 +1,8 @@
+## 1 Dec 2026: E01 cover redesigned (v2)
+- **Did:** reworked the reel thumbnail: Monsoor logo large at the top, bigger "3 CHECKS" headline, a row naming the three checks (chassis no., grade + map, kilometres), sheet with the grade circled and the "Don't trust the grade alone" tag. Logo no longer sits over the sheet.
+- **Files:** `Education Series/E01 Auction Sheet/build_e01_cover.py`, `E01-v3-Cover.html`, `E01-v3-Cover.png`; copy replaced at `Monsoor Motors/Ad Planner/Educational/Auction Sheet Guide 2026-12-01 Cover.png`.
+- **Next:** owner uploads it as the reel cover when posting.
+
 ## 1 Dec 2026: E01 Facebook post pack
 - **Did:** wrote the Facebook caption and search optimisation pack for the auction sheet reel: key phrases, caption, short caption, pinned comment, alt text, posting settings, first-hour steps, Page checks, saved replies, what to measure.
 - **Files:** `Education Series/E01 Auction Sheet/E01-v3-Facebook-SEO.md`; copy at `Monsoor Motors/Ad Planner/Educational/Auction Sheet Guide 2026-12-01 Facebook Post Pack.md`.
