@@ -29,7 +29,7 @@ ITEMS = [
      "Includes 3,000 credits each month.", 129.00, "about 20 Dec 2026"),
     ("Claude", "Anthropic", "Max 5x", "Monthly",
      "AI assistant for marketing content, documents, website work and "
-     "day-to-day business tasks.", 100.00, "to be confirmed"),
+     "day-to-day business tasks.", 100.00, "about 15 Dec 2026"),
 ]
 
 NAVY = RGBColor(0x0F, 0x27, 0x47)

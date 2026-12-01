@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 1 Dec 2026: both renewal dates on the purchase list
+
+**What I did**
+- Found the Claude Max 5x start date (15 Nov 2026) in the local Claude account settings, so the list now shows both renewals: Claude Max 5x about 15 Dec 2026, Higgsfield Ultra about 20 Dec 2026.
+
+**Files changed**
+- `Purchases/Monsoor-Motors-Subscription-Purchase-List-Dec-2026.pdf` and `.docx`, `Tools/make_purchase_list.py`, playbook section 8
+
+**What's next**
+- Arfan sends the PDF to the owner. Both dates are worked out from start dates; confirm on each billing page if the owner needs the exact day.
+
+---
+
 ## 1 Dec 2026: renewal dates on the purchase list
 
 **What I did**
