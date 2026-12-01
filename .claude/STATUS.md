@@ -1,3 +1,8 @@
+## 1 Dec 2026: E02 chosen and shoot pack written
+- **Did:** researched which car reels travel (skits and warning/relatable hooks far ahead of talking heads and tours) and WA buyer rules; chose E02 "The $2 check before you pay for a used car" (PPSR) as a live-action skit plus lesson; wrote the script, three test hooks, shot list, sound notes and edit plan for Mickel Brodie.
+- **Files:** `Education Series/E02 PPSR Check/E02-Shoot-Pack.md`; copy at `Monsoor Motors/Ad Planner/Educational/E02 PPSR Check Shoot Pack 2026-12-01.md`.
+- **Next:** Arfan approves the script; confirm who is on camera; recheck the $2 fee on ppsr.gov.au on shoot day; after footage arrives, edit with graphics and captions.
+
 ## 1 Dec 2026: E01 cover redesigned (v2)
 - **Did:** reworked the reel thumbnail: Monsoor logo large at the top, bigger "3 CHECKS" headline, a row naming the three checks (chassis no., grade + map, kilometres), sheet with the grade circled and the "Don't trust the grade alone" tag. Logo no longer sits over the sheet.
 - **Files:** `Education Series/E01 Auction Sheet/build_e01_cover.py`, `E01-v3-Cover.html`, `E01-v3-Cover.png`; copy replaced at `Monsoor Motors/Ad Planner/Educational/Auction Sheet Guide 2026-12-01 Cover.png`.
