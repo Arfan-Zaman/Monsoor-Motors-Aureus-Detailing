@@ -1,3 +1,8 @@
+## 1 Dec 2026: C-HR "Sky Drop" pre-order reel concept and Higgsfield cost
+- **Did:** got live Higgsfield quotes for the falling-car shot (Seedance 2.5, 6 s: draft 18, 720p 42, 1080p 96 credits; Kling 4.0 fallback 18.75) and wrote the full concept: 15 s reel, series format, how to film the plate, two effect methods, prompt, checks. No credits spent. Also copied the E02 shoot guide PDF to Downloads.
+- **Files:** `Ad Planner/C-HR Sky Drop/CHR-Sky-Drop-Concept.md`; copy at `Monsoor Motors/Ad Planner/C-HR Sky Drop/C-HR Sky Drop Concept 2026-12-01.md`.
+- **Next:** Arfan confirms who is on camera, the booked C-HR's colour and photos, and the pre-order wording; film the plate; re-quote with the real clip before generating.
+
 ## 1 Dec 2026: E02 shoot guide, filming order and shooting tips
 - **Did:** added to the shoot guide: a microphone section, the order to film (six steps, 90 minutes, grouped by camera spot), five right-and-wrong picture pairs (framing, light, level, number plate, upright) and eight tips for getting good takes. PDF re-exported and the page republished.
 - **Files:** `Education Series/E02 PPSR Check/E02-Shoot-Guide.html`, `E02-Shoot-Guide.pdf`, `E02-Shoot-Pack.md`; copy at `Monsoor Motors/Ad Planner/Educational/E02 PPSR Check Shoot Guide 2026-12-01.pdf`.
