@@ -109,6 +109,27 @@ ul.plain li { max-width: 64ch; }
 .s-small { font-family: var(--body); font-weight: 500; font-size: 11px; fill: var(--muted); }
 .s-cam { fill: var(--fg); } .s-cone { fill: var(--accent); opacity: .18; }
 
+.run { width: 100%; border-collapse: collapse; font-size: 14px; }
+.run th, .run td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.run th { font-family: var(--display); font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.run td:first-child, .run td:last-child { font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.run tfoot td { border-bottom: 0; font-family: var(--display); font-weight: 800; }
+.scroll { overflow-x: auto; }
+.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.pair { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; break-inside: avoid; }
+.pair .row { display: flex; gap: 12px; align-items: flex-end; justify-content: center; min-height: 150px; }
+.mini { display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; font-size: 12px; }
+.mini svg { display: block; border-radius: 7px; border: 3px solid; height: auto; }
+.mini.p svg { width: 78px; } .mini.l svg { width: 132px; }
+.mini.bad { color: var(--no); } .mini.bad svg { border-color: var(--no); }
+.mini.ok { color: var(--ok); } .mini.ok svg { border-color: var(--ok); }
+.pair p { font-size: 14px; color: var(--muted); } .pair p b { color: var(--fg); font-weight: 600; }
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; padding: 0; margin: 0; counter-reset: tip; }
+.tips li { list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; break-inside: avoid; }
+.tips b { font-family: var(--display); font-weight: 800; font-size: 15px; }
+.tips span { color: var(--muted); font-size: 14px; }
+.s-darkfig { fill: var(--dark); } .s-sun { fill: #FFC83D; }
+
 @media (max-width: 420px) { .card { grid-template-columns: 118px minmax(0, 1fr); gap: 12px; } .say { font-size: 15px; } }
 @media print { body { background: #fff; } .wrap { gap: 26px; padding-block: 0; } .done { display: none; } section { break-inside: auto; } .panel, .story li { break-inside: avoid; } }
 </style>
@@ -215,6 +236,40 @@ ul.plain li { max-width: 64ch; }
         </div>
       </div>
     </div>
+  </section>
+
+  <section>
+    <h2>The order to film</h2>
+    <p class="sub">Do not film in story order. Film everything from one camera spot before moving, so you set up once per spot. The presenter goes first while their energy is fresh.</p>
+    <div class="scroll"><table class="run">
+      <thead><tr><th>Step</th><th>Where</th><th>What to film</th><th>Minutes</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Anywhere</td><td>Park the car with the plate hidden. Clip on the mic, record ten seconds, listen back.</td><td>10</td></tr>
+        <tr><td>2</td><td>Camera 3, front corner of the car</td><td>Presenter shots 3, 4, 8 and 11. Then Hook B, the extra line, and one safety take: the whole lesson in one go, to camera.</td><td>30</td></tr>
+        <tr><td>3</td><td>Camera 4, driver's door</td><td>Shots 7 and 9 (pointing at the plate, closing the door).</td><td>10</td></tr>
+        <tr><td>4</td><td>Camera 1 and 2, the skit</td><td>Move the mic to the buyer. Shots 1, 2 and 10. Then Hook C.</td><td>20</td></tr>
+        <tr><td>5</td><td>Around the car</td><td>Detail shots 5 and 6, then ten extra cutaways of 3 seconds each: hands on the phone, door handle, the buyer listening, feet walking off, the wheel, the yard.</td><td>15</td></tr>
+        <tr><td>6</td><td>Same spot, everyone silent</td><td>30 seconds of room tone. Then every line again as sound only.</td><td>5</td></tr>
+      </tbody>
+      <tfoot><tr><td></td><td></td><td>Total</td><td>90</td></tr></tfoot>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>How to shoot it well</h2>
+    <p class="sub">Five things that go wrong most often. The red frame is the mistake, the green frame is what we want.</p>
+    <div class="pairs" id="pairs"></div>
+    <h3 style="margin-top:8px">Getting good takes</h3>
+    <ul class="tips">
+      <li><b>Start already talking</b><span>Press record, wait two seconds, then the person starts mid-sentence with energy. No "okay, go", no greeting. The first word must land in the first half second of the shot we use.</span></li>
+      <li><b>Hold still after the line</b><span>Keep looking at the lens and keep recording for two seconds after the last word. We need that space to cut.</span></li>
+      <li><b>Say it, don't read it</b><span>Read the line twice, put the paper down, then say it your own way. Keep these exact: PPSR, two dollars, the three results, VIN, ppsr.gov.au.</span></li>
+      <li><b>Play the skit straight</b><span>Buyer and seller act as if it is real. No smiling at the camera, no big reactions. The seller walking off quietly is the joke.</span></li>
+      <li><b>Three takes, three ways</b><span>One normal, one faster, one calmer. Small stumbles are fine and often sound more real. Redo a take only if a fact is wrong or a word is unclear.</span></li>
+      <li><b>Watch each take back</b><span>Check four things before moving on: face in the middle band, sharp focus, clear voice, no plate in view.</span></li>
+      <li><b>Hands and movement</b><span>Give every shot one small action: a tap, a point, a door, a look. We cut on movement, so a still pose is hard to edit.</span></li>
+      <li><b>Clean the lens</b><span>Wipe the phone lens before you start. Use the back camera, not the selfie camera. Turn on flight mode so a call does not stop the recording.</span></li>
+    </ul>
   </section>
 
   <section>
@@ -358,6 +413,27 @@ ul.plain li { max-width: 64ch; }
     c.querySelector('input').addEventListener('change', function (e) {
       saved[n] = e.target.checked; try { localStorage.setItem('e02-shots', JSON.stringify(saved)); } catch (err) {}
     });
+  });
+  var scene = bg() + '<g opacity=".55">' + car(-40, 170, 260) + '</g>';
+  var PAIRS = [
+    { cap: '<b>Framing.</b> Head in the grey band gets covered by the app. Put the eyes one third down.', k: 'p',
+      bad: [bg() + person(90, 34, 2.2, 'presenter', { h: 280 }) + SAFE, 'Too high'], ok: [scene + person(90, 112, 2.2, 'presenter', { h: 230, smile: true }) + SAFE, 'Eyes a third down'] },
+    { cap: '<b>Light.</b> Sun behind the person turns them into a dark shape. Turn them to face the light.', k: 'p',
+      bad: [bg() + '<circle cx="128" cy="76" r="34" class="s-sun"/>' + person(90, 112, 2.2, 'darkfig', { h: 230, back: true }), 'Sun behind'], ok: [bg() + person(90, 112, 2.2, 'presenter', { h: 230, smile: true }) + '<circle cx="24" cy="66" r="16" class="s-sun"/><path d="M48 76 L62 84 M46 60 L62 58 M38 90 L48 102" style="stroke:#FFC83D;stroke-width:4;stroke-linecap:round"/>', 'Light on the face'] },
+    { cap: '<b>Level.</b> Keep the ground flat across the frame. Elbows tucked in, both hands on the phone.', k: 'p',
+      bad: ['<rect width="180" height="320" class="s-sky"/><g transform="rotate(10 90 200)"><rect x="-60" y="232" width="300" height="140" class="s-ground"/>' + car(30, 196, 170) + person(50, 108, 1.2, 'presenter', { h: 150 }) + '</g>', 'Tilted'], ok: [bg() + car(30, 196, 170) + person(50, 108, 1.2, 'presenter', { h: 150 }), 'Level'] },
+    { cap: '<b>Number plate.</b> Never film the car straight on. Stand to the side so the plate is out of frame.', k: 'p',
+      bad: [bg() + '<path d="M44 150 L58 112 H122 L136 150 Z" class="s-glass"/><rect x="26" y="150" width="128" height="74" rx="16" class="s-car"/><circle cx="48" cy="176" r="9" class="s-glass"/><circle cx="132" cy="176" r="9" class="s-glass"/><rect x="60" y="196" width="60" height="18" rx="3" style="fill:#fff;stroke:var(--no);stroke-width:2.5"/><text x="90" y="209" text-anchor="middle" class="s-tag" style="fill:var(--no)">PLATE</text><circle cx="44" cy="228" r="13" class="s-wheel"/><circle cx="136" cy="228" r="13" class="s-wheel"/>', 'Plate shows'], ok: [bg() + car(10, 190, 200), 'From the side'] },
+    { cap: '<b>Upright.</b> Reels are tall. A sideways video leaves black bars and cannot be fixed later.', k: 'l',
+      bad: ['<rect width="320" height="180" class="s-sky"/><rect y="132" width="320" height="48" class="s-ground"/>' + car(150, 100, 150) + person(80, 62, 1.0, 'presenter', { h: 90 }), 'Sideways'], ok: [scene + person(90, 112, 2.2, 'presenter', { h: 230, smile: true }), 'Upright'] }
+  ];
+  var pairs = document.getElementById('pairs');
+  PAIRS.forEach(function (q) {
+    var d = document.createElement('div'); d.className = 'pair';
+    var land = q.k === 'l';
+    d.innerHTML = '<div class="row"><div class="mini bad ' + (land ? 'l' : 'p') + '"><svg viewBox="' + (land ? '0 0 320 180' : '0 0 180 320') + '" role="img" aria-label="Mistake: ' + q.bad[1] + '">' + q.bad[0] + '</svg>\u2717 ' + q.bad[1] + '</div>' +
+      '<div class="mini ok p"><svg viewBox="0 0 180 320" role="img" aria-label="Correct: ' + q.ok[1] + '">' + q.ok[0] + '</svg>\u2713 ' + q.ok[1] + '</div></div><p>' + q.cap + '</p>';
+    pairs.appendChild(d);
   });
 })();
 </script>

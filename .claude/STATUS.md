@@ -1,3 +1,8 @@
+## 1 Dec 2026: E02 shoot guide, filming order and shooting tips
+- **Did:** added to the shoot guide: a microphone section, the order to film (six steps, 90 minutes, grouped by camera spot), five right-and-wrong picture pairs (framing, light, level, number plate, upright) and eight tips for getting good takes. PDF re-exported and the page republished.
+- **Files:** `Education Series/E02 PPSR Check/E02-Shoot-Guide.html`, `E02-Shoot-Guide.pdf`, `E02-Shoot-Pack.md`; copy at `Monsoor Motors/Ad Planner/Educational/E02 PPSR Check Shoot Guide 2026-12-01.pdf`.
+- **Next:** Arfan sends the PDF to the crew; recheck the $2 fee on shoot day; edit when footage arrives.
+
 ## 1 Dec 2026: E02 visual shoot guide
 - **Did:** built a visual shoot guide for the PPSR episode: story in four parts, cast, to-scale timeline, an 11-shot storyboard with a drawn 9:16 frame for each shot, a top-down map of camera positions, framing rules, three hooks, sound and light notes, do-not-show list. Exported to PDF and published as a private page.
 - **Files:** `Education Series/E02 PPSR Check/E02-Shoot-Guide.html`, `E02-Shoot-Guide.pdf`; copy at `Monsoor Motors/Ad Planner/Educational/E02 PPSR Check Shoot Guide 2026-12-01.pdf`. Page: https://claude.ai/artifact/KjEkGuphycyMn6ELTbYT4P
