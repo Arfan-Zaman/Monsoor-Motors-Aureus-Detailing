@@ -212,6 +212,13 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - To-do next: owner confirms C-HR and Golf stock/prices, finance wording, drive-away inclusions, holiday hours, customer permissions; then schedule week 1 in Meta Business Suite.
 
 <!-- Next entry template:
+### 1 Dec 2026 (Tue): Car Smarts E01 "3 checks before you trust an auction sheet"
+- Done: research (short-form teaching rules, animation tooling, what import buyers actually ask). Rebuilt the reel as v3: three checks (chassis number, grade + car map, kilometres) on an imaginary example sheet, GSAP timeline with hand-drawn circles, no music. Final: 44.0 s, preset narrator voice chosen by Arfan (`30fc8796`). Captions for Instagram, Facebook and TikTok, and a reel cover.
+- Files: `Education Series/E01 Auction Sheet/` (`E01-v3.html`, `E01-v3-Captions.md`, `E01-v3-Cover.png`, `build_e01_v3.py`, `build_e01_cover.py`, `mix_e01_v3.py`, content file section 2e). Video and audio stay on this Mac.
+- Learned: teach 3 points per reel, one box lit at a time, highlight lands with the spoken word. Never write "..." in a seed_audio prompt (it becomes silences of several seconds); trim silences afterwards instead of changing speech speed. Education reels use the preset narrator, not Arfan's cloned voice.
+- Credits: 20.3 on voice takes (6.9 Arfan's voice, 7.4 unused test, 6.0 final).
+- To-do next: Arfan posts with the AI label on and the cover uploaded; then E02 (what every grade means) in the same voice and style.
+
 ### YYYY-MM-DD (Day)
 - What we made / changed:
 - Files:
