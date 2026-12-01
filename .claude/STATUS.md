@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 1 Dec 2026: purchase list converted to AUD
+
+**What I did**
+- Changed the purchase list to show Australian dollars: Higgsfield Ultra A$193.82, Claude Max 5x A$150.25, total A$344.07 a month, at 1 USD = 1.5025 AUD (rate on 1 Dec 2026). The USD price sits small under each amount.
+
+**Files changed**
+- `Purchases/Monsoor-Motors-Subscription-Purchase-List-Dec-2026.pdf` and `.docx`, `Tools/make_purchase_list.py`, playbook sections 4 and 8
+
+**What's next**
+- Arfan sends the PDF to the owner. Swap in the exact bank amounts from the receipts if the owner asks.
+
+---
+
 ## 1 Dec 2026: subscription purchase list for the owner
 
 **What I did**

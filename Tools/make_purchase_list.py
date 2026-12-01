@@ -20,6 +20,7 @@ OUT = ROOT / "Purchases/Monsoor-Motors-Subscription-Purchase-List-Dec-2026.docx"
 
 DOC_DATE = "1 December 2026"
 ABN = "31 695 324 193"
+USD_TO_AUD = 1.5025  # mid-market rate on DOC_DATE; update when the list is rebuilt
 
 # (item, provider, plan, billing, what it is used for, price in USD)
 ITEMS = [
@@ -174,13 +175,14 @@ def main():
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     borders(t)
     widths = [0.9, 3.3, 3.4, 6.5, 3.3]
-    heads = ["#", "Item", "Plan", "Used for", "Price per month"]
+    heads = ["#", "Item", "Plan", "Used for", "Price per month (AUD)"]
     for i, (c, h) in enumerate(zip(t.rows[0].cells, heads)):
         shade(c, "0F2747")
         cell_text(c, h, 9, True, WHITE,
                   WD_ALIGN_PARAGRAPH.RIGHT if i == 4 else None)
 
     total = 0.0
+    total_aud = 0.0
     for n, (item, provider, plan, billing, use, price) in enumerate(ITEMS, 1):
         cells = t.add_row().cells
         cell_text(cells[0], str(n), 9.5, False, GREY)
@@ -193,23 +195,34 @@ def main():
         p.paragraph_format.space_after = Pt(0)
         run(p, billing + " billing", 8.5, False, GREY)
         cell_text(cells[3], use, 9, False, NAVY)
-        cell_text(cells[4], f"US${price:,.2f}", 10, True, NAVY, WD_ALIGN_PARAGRAPH.RIGHT)
+        aud = round(price * USD_TO_AUD, 2)
+        cell_text(cells[4], f"A${aud:,.2f}", 10, True, NAVY, WD_ALIGN_PARAGRAPH.RIGHT)
+        p = cells[4].add_paragraph()
+        p.paragraph_format.space_after = Pt(0)
+        p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        run(p, f"US${price:,.2f}", 8.5, False, GREY)
         total += price
+        total_aud += aud
 
     cells = t.add_row().cells
     merged = cells[0].merge(cells[3])
     shade(merged, "F3F5F8")
     shade(cells[4], "F3F5F8")
     cell_text(merged, "Total per month", 10, True, NAVY, WD_ALIGN_PARAGRAPH.RIGHT)
-    cell_text(cells[4], f"US${total:,.2f}", 11, True, ORANGE, WD_ALIGN_PARAGRAPH.RIGHT)
+    cell_text(cells[4], f"A${total_aud:,.2f}", 11, True, ORANGE, WD_ALIGN_PARAGRAPH.RIGHT)
+    p = cells[4].add_paragraph()
+    p.paragraph_format.space_after = Pt(0)
+    p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    run(p, f"US${total:,.2f}", 8.5, False, GREY)
     set_widths(t, widths)
 
     para(doc, "NOTES", 9, True, ORANGE, before=18, after=6)
     notes = [
         "Prices are the official list prices for each plan, checked on " + DOC_DATE + ".",
-        "Both plans are charged in US dollars. The amount on the bank statement will be "
-        "in Australian dollars at the bank's exchange rate on the day, and may include "
-        "GST or a card fee.",
+        f"Australian dollar amounts are converted from the US dollar prices at "
+        f"1 USD = {USD_TO_AUD:.4f} AUD, the rate on " + DOC_DATE + ", and are approximate.",
+        "Both plans are charged in US dollars. The amount on the bank statement depends "
+        "on the bank's exchange rate on the day, and may include GST or a card fee.",
         "Both plans renew automatically each month until cancelled. They can be "
         "cancelled at any time.",
     ]

@@ -84,7 +84,7 @@
 - `Social Media Calendar/Weekly-Social-Calendar.pdf`: one-page A4 landscape PDF of the same table (printed with headless Chrome; Montserrat installed locally)
 
 ### Subscription purchase list (for the owner)
-- `Purchases/Monsoor-Motors-Subscription-Purchase-List-Dec-2026.pdf` (and `.docx`): Higgsfield Ultra monthly US$129 and Claude Max 5x monthly US$100, total US$229 a month. Official list prices checked 1 Dec 2026.
+- `Purchases/Monsoor-Motors-Subscription-Purchase-List-Dec-2026.pdf` (and `.docx`): Higgsfield Ultra monthly US$129 and Claude Max 5x monthly US$100, total US$229 a month, shown in AUD as A$193.82 + A$150.25 = A$344.07 at 1 USD = 1.5025 AUD (rate on 1 Dec 2026, set as `USD_TO_AUD` in the script). Official list prices checked 1 Dec 2026.
 
 ### Working / older versions
 - `Ready Posts/Facebook Cover/`: earlier cover drafts (plain navy, studio, showroom versions) + `_safe-zone-check.jpg`
@@ -218,6 +218,7 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 ### 1 Dec 2026 (Tue)
 - What we made / changed: Subscription purchase list for the owner on the Monsoor letterhead. Two items: Higgsfield Ultra (monthly, US$129, 3,000 credits) and Claude Max 5x (monthly, US$100). Total US$229 a month. Prices are official list prices (Higgsfield live pricing and Anthropic help centre), not the receipt amounts.
 - Files: `Purchases/Monsoor-Motors-Subscription-Purchase-List-Dec-2026.pdf` and `.docx`; new tool `Tools/make_purchase_list.py`.
+- Later the same day: prices converted to AUD (A$344.07 a month at 1.5025), with the USD price shown small underneath.
 - To-do next: Arfan to send the PDF to the owner. If the owner wants AUD amounts or purchase dates, add them from the receipts.
 
 ### YYYY-MM-DD (Day)
