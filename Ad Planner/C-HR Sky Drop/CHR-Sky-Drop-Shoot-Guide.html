@@ -1,0 +1,372 @@
+<title>C-HR Sky Drop Shoot Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a call sheet. Summary strip, to-scale timeline, then one card per shot with a drawn 9:16 frame beside the line and the camera note. */
+:root {
+  --bg: #F7F5F2; --surface: #FFFFFF; --line: #DDD8D0; --fg: #0F2747; --muted: #5B6779;
+  --accent: #FF5F15; --accent-ink: #B8400A;
+  --presenter: #FF5F15; --buyer: #2F7FD6; --seller: #8A93A0;
+  --sky: #E6EEF7; --ground: #D9D3C8; --car: #F3F5F8; --car-line: #44536A; --glass: #B9CCE0; --dark: #22324A;
+  --ok: #1C7C54; --no: #B4232A;
+  --display: "Montserrat", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0A1B33; --surface: #12284A; --line: #2A4268; --fg: #F2EFEA; --muted: #A9B6C9;
+  --accent: #FF7A3D; --accent-ink: #FFA273;
+  --presenter: #FF7A3D; --buyer: #5CA4F0; --seller: #9AA6B6;
+  --sky: #1A3358; --ground: #25303F; --car: #D9E0EA; --car-line: #0A1B33; --glass: #7F9CBD; --dark: #060F1E;
+  --ok: #58C79A; --no: #FF8A8F; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0A1B33; --surface: #12284A; --line: #2A4268; --fg: #F2EFEA; --muted: #A9B6C9;
+  --accent: #FF7A3D; --accent-ink: #FFA273;
+  --presenter: #FF7A3D; --buyer: #5CA4F0; --seller: #9AA6B6;
+  --sky: #1A3358; --ground: #25303F; --car: #D9E0EA; --car-line: #0A1B33; --glass: #7F9CBD; --dark: #060F1E;
+  --ok: #58C79A; --no: #FF8A8F; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-weight: 900; font-size: clamp(28px, 6vw, 46px); line-height: 1.05; letter-spacing: -.02em; }
+h1 em { font-style: normal; color: var(--accent); }
+h2 { font-weight: 800; font-size: 22px; }
+h3 { font-weight: 700; font-size: 15px; }
+p { margin: 0; }
+.eyebrow { font-family: var(--display); font-weight: 700; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.lede { color: var(--muted); max-width: 62ch; font-size: 16px; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.sub { color: var(--muted); max-width: 68ch; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 2px solid var(--fg); border-bottom: 1px solid var(--line); }
+.facts div { padding: 12px 14px 12px 0; }
+.facts dt { font-size: 12px; color: var(--muted); }
+.facts dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: 17px; }
+
+.story { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.story li { list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.story { padding: 0; margin: 0; }
+.story .t { font-family: var(--display); font-weight: 800; font-size: 12px; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.story b { font-family: var(--display); font-weight: 800; }
+
+.cast { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.role { display: flex; gap: 12px; align-items: flex-start; }
+.dot { flex: none; width: 18px; height: 18px; border-radius: 50%; margin-top: 3px; }
+.dot.presenter { background: var(--presenter); } .dot.buyer { background: var(--buyer); } .dot.seller { background: var(--seller); }
+.role p { color: var(--muted); font-size: 14px; }
+
+/* timeline, to scale */
+.tl { display: flex; gap: 2px; height: 46px; }
+.tl a { flex-basis: 0; min-width: 0; display: flex; align-items: center; justify-content: center; border-radius: 4px; font-family: var(--display); font-weight: 800; font-size: 13px; color: #fff; text-decoration: none; }
+.tl a:focus-visible, .card input:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.tl .presenter { background: var(--presenter); } .tl .buyer { background: var(--buyer); }
+.tl-axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; break-inside: avoid; scroll-margin-top: 16px; }
+.card svg { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); }
+.card .meta { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.num { font-family: var(--display); font-weight: 900; font-size: 22px; line-height: 1; }
+.time { font-family: var(--display); font-weight: 700; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.shot { font-family: var(--display); font-weight: 700; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+.say { font-size: 16px; font-weight: 600; line-height: 1.35; }
+.say .who { display: block; font-family: var(--display); font-weight: 800; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.who.presenter { color: var(--accent-ink); } .who.buyer { color: var(--buyer); }
+.do { font-size: 14px; color: var(--muted); }
+.do b { color: var(--fg); font-weight: 600; }
+.done { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: auto; }
+.done input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.panel svg { width: 100%; height: auto; display: block; }
+.frameguide { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; align-items: center; }
+ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+ul.plain li { max-width: 64ch; }
+.yes b { color: var(--ok); } .nope b { color: var(--no); }
+.hooks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.hooks .panel p { font-size: 15px; }
+.hooks .panel q { font-weight: 600; quotes: "\201C" "\201D"; }
+.foot { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+
+/* drawing classes */
+.s-sky { fill: var(--sky); } .s-ground { fill: var(--ground); }
+.s-car { fill: var(--car); stroke: var(--car-line); stroke-width: 1.6; } .s-glass { fill: var(--glass); stroke: var(--car-line); stroke-width: 1.2; }
+.s-wheel { fill: var(--dark); } .s-dark { fill: var(--dark); }
+.s-presenter { fill: var(--presenter); } .s-buyer { fill: var(--buyer); } .s-seller { fill: var(--seller); }
+.s-face { fill: #fff; } .s-ink { stroke: var(--car-line); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+.s-phone { fill: var(--dark); stroke: #fff; stroke-width: 1.4; } .s-screen { fill: var(--glass); }
+.s-safe { fill: var(--dark); opacity: .16; } .s-safeline { stroke: var(--dark); stroke-width: 1; stroke-dasharray: 4 3; opacity: .55; fill: none; }
+.s-arrow { stroke: var(--no); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-tag { font-family: var(--display); font-weight: 800; font-size: 11px; fill: #fff; }
+.s-tagbg { fill: var(--dark); opacity: .88; }
+.s-label { font-family: var(--display); font-weight: 700; font-size: 12px; fill: var(--fg); }
+.s-small { font-family: var(--body); font-weight: 500; font-size: 11px; fill: var(--muted); }
+.s-cam { fill: var(--fg); } .s-cone { fill: var(--accent); opacity: .18; }
+
+.run { width: 100%; border-collapse: collapse; font-size: 14px; }
+.run th, .run td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.run th { font-family: var(--display); font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.run td:first-child, .run td:last-child { font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.run tfoot td { border-bottom: 0; font-family: var(--display); font-weight: 800; }
+.scroll { overflow-x: auto; }
+.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.pair { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; break-inside: avoid; }
+.pair .row { display: flex; gap: 12px; align-items: flex-end; justify-content: center; min-height: 150px; }
+.mini { display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; font-size: 12px; }
+.mini svg { display: block; border-radius: 7px; border: 3px solid; height: auto; }
+.mini.p svg { width: 78px; } .mini.l svg { width: 132px; }
+.mini.bad { color: var(--no); } .mini.bad svg { border-color: var(--no); }
+.mini.ok { color: var(--ok); } .mini.ok svg { border-color: var(--ok); }
+.pair p { font-size: 14px; color: var(--muted); } .pair p b { color: var(--fg); font-weight: 600; }
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; padding: 0; margin: 0; counter-reset: tip; }
+.tips li { list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; break-inside: avoid; }
+.tips b { font-family: var(--display); font-weight: 800; font-size: 15px; }
+.tips span { color: var(--muted); font-size: 14px; }
+.s-darkfig { fill: var(--dark); } .s-sun { fill: #FFC83D; }
+
+.mv { display: flex; gap: 2px; }
+.mv div { flex-basis: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.mv i { display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 4px; font-style: normal; font-family: var(--display); font-weight: 800; font-size: 12px; color: #fff; text-align: center; line-height: 1.1; padding: 0 2px; }
+.mv .hold i { background: var(--buyer); } .mv .tilt i { background: var(--presenter); }
+.mv b { font-family: var(--display); font-weight: 800; font-size: 13px; text-align: center; }
+.mv small { font-size: 12px; color: var(--muted); text-align: center; }
+.fx { border: 2px dashed var(--accent); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+.lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.lines q { font-weight: 600; font-size: 16px; quotes: "\201C" "\201D"; }
+.s-zone { fill: var(--accent); opacity: .14; } .s-zoneline { stroke: var(--accent); stroke-width: 2.2; stroke-dasharray: 7 5; fill: none; }
+
+@media (max-width: 420px) { .card { grid-template-columns: 118px minmax(0, 1fr); gap: 12px; } .say { font-size: 15px; } }
+@media print { body { background: #fff; } .wrap { gap: 26px; padding-block: 0; } .done { display: none; } section { break-inside: auto; } .panel, .story li { break-inside: avoid; } }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:12px">
+    <span class="eyebrow">Monsoor Motors · Pre-order reel · Shoot guide</span>
+    <h1>The C-HR <em>Sky Drop</em></h1>
+    <p class="lede">A 15-second reel. He looks up, the camera follows his eyes to the sky, and a C-HR falls and lands beside him. He does not flinch. You film him and the empty space. We add the falling car afterwards with a visual effect, so the car does not need to be there.</p>
+    <dl class="facts" style="margin:0">
+      <div><dt>Final length</dt><dd>About 15 s</dd></div>
+      <div><dt>Shape</dt><dd>Vertical 9:16</dd></div>
+      <div><dt>On camera</dt><dd>1 person</dd></div>
+      <div><dt>Crew</dt><dd>Camera + counter</dd></div>
+      <div><dt>Time needed</dt><dd>About 60 min</dd></div>
+    </dl>
+  </header>
+
+  <section>
+    <h2>The one rule</h2>
+    <p class="sub" style="font-size:17px;color:var(--fg)"><b>Leave the landing space empty.</b> The car is added later, exactly where you leave room for it. If he stands in the middle, or something is parked there, the effect cannot work and we would need to film again.</p>
+  </section>
+
+  <section>
+    <h2>The story</h2>
+    <ol class="story">
+      <li><span class="t">0–2 s</span><b>He waits</b><span>Empty bay. He checks his phone and looks up.</span></li>
+      <li><span class="t">2–3.5 s</span><b>The sky</b><span>The camera tilts up with his look. A small dot appears (we add it).</span></li>
+      <li><span class="t">3.5–8 s</span><b>The drop</b><span>The camera tilts down with his head. The car lands beside him (we add it). He brushes dust off his shoulder.</span></li>
+      <li><span class="t">8–15 s</span><b>The message</b><span>He tells the camera it is taken and how to order one. End card.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>The main move, drawn to scale</h2>
+    <p class="sub">This is one continuous take of about 10 seconds. Blue blocks are holds, where the camera stays still. Orange blocks are tilts. The person counting says the words in bold out loud so he and the camera move together.</p>
+    <div class="mv">
+      <div class="hold" style="flex-grow:2"><i>Hold on him</i><b>“Ready”</b><small>2 s</small></div>
+      <div class="tilt" style="flex-grow:1.5"><i>Tilt up</i><b>“UP”</b><small>1.5 s</small></div>
+      <div class="hold" style="flex-grow:2"><i>Hold on sky</i><b>“Two, three”</b><small>2 s</small></div>
+      <div class="tilt" style="flex-grow:1.5"><i>Tilt down</i><b>“DOWN”</b><small>1.5 s</small></div>
+      <div class="hold" style="flex-grow:3"><i>Hold on the bay</i><b>“BANG” … he brushes his shoulder</b><small>3 s, camera still</small></div>
+    </div>
+    <p class="fx"><b>The effect goes on the last 6 seconds</b> (end of the sky hold, the tilt down, and the hold on the bay). Those 6 seconds must be smooth, with no bump, no refocus and nobody walking past.</p>
+  </section>
+
+  <section>
+    <h2>Storyboard and script</h2>
+    <p class="sub">Each drawing shows what the phone screen should look like. The orange dashed box is the landing space: keep it empty. Grey bands at the top and bottom are covered by the app.</p>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section>
+    <h2>The line, three ways</h2>
+    <p class="sub">Film all three versions of shot 5. Chest up, looking into the lens, with the bay behind the camera so the missing car is not in the picture.</p>
+    <div class="lines">
+      <div class="panel"><span class="eyebrow">Version 1 · main</span><q>That one's taken. Tell us the car you want, and we'll find it at auction in Japan.</q></div>
+      <div class="panel"><span class="eyebrow">Version 2 · direct</span><q>One C-HR, booked. Want yours? Message us the car and we'll find it in Japan.</q></div>
+      <div class="panel"><span class="eyebrow">Version 3 · short</span><q>Booked. Who's next?</q></div>
+    </div>
+    <p class="sub">Say it calm and dry, as if a car falling from the sky is normal. Do not mention a price, a delivery date or finance.</p>
+  </section>
+
+  <section>
+    <h2>Where everyone stands</h2>
+    <div class="two">
+      <div class="panel">
+        <h3>Seen from above</h3>
+        <svg viewBox="0 0 360 310" role="img" aria-label="Top-down plan: camera six to seven metres back, the man on the left, the landing space on the right">
+          <path d="M180 262 L40 60 L330 60 Z" class="s-cone"/>
+          <rect x="150" y="76" width="160" height="72" rx="6" class="s-zone"/><rect x="150" y="76" width="160" height="72" rx="6" class="s-zoneline"/>
+          <text x="230" y="108" text-anchor="middle" class="s-label">Landing space</text>
+          <text x="230" y="124" text-anchor="middle" class="s-small">about 4.5 m × 2 m, keep empty</text>
+          <path d="M146 72 l8 8 m-8 0 l8 -8 M306 72 l8 8 m-8 0 l8 -8 M146 144 l8 8 m-8 0 l8 -8 M306 144 l8 8 m-8 0 l8 -8" class="s-ink"/>
+          <text x="230" y="166" text-anchor="middle" class="s-small">tape an X on each corner</text>
+          <circle cx="106" cy="118" r="13" class="s-presenter"/><text x="106" y="122" text-anchor="middle" class="s-tag">HIM</text>
+          <path d="M180 250 V140" class="s-safeline"/><text x="188" y="204" class="s-label">6 to 7 m</text>
+          <rect x="168" y="258" width="24" height="16" rx="3" class="s-cam"/><text x="200" y="272" class="s-label">Camera</text>
+          <circle cx="140" cy="268" r="10" class="s-seller"/><text x="124" y="272" text-anchor="end" class="s-small">counter</text>
+          <circle cx="300" cy="282" r="13" class="s-sun"/><text x="280" y="300" text-anchor="end" class="s-small">sun behind the camera</text>
+        </svg>
+        <ul class="plain">
+          <li>He stands on the left, on a tape mark. He never steps into the landing space.</li>
+          <li>The camera is 6 to 7 metres back so a whole car fits beside him.</li>
+          <li>The counter stands next to the camera and counts out loud.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Choosing the spot</h3>
+        <ul class="plain">
+          <li><b>Open sky above.</b> No trees, wires, poles or signs where the car will fall.</li>
+          <li><b>Flat, clean ground.</b> Bitumen or concrete, no puddles or painted lines through the landing space if possible.</li>
+          <li><b>Nothing moving behind.</b> No people walking, no cars driving, no flags.</li>
+          <li><b>No number plates</b> on any parked car in the picture.</li>
+          <li><b>Steady light.</b> Clear sky or full cloud. Not a day where the sun keeps going in and out.</li>
+          <li><b>Sun behind the camera,</b> so the car's shadow falls towards us and is easy to match.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The order to film</h2>
+    <div class="scroll"><table class="run">
+      <thead><tr><th>Step</th><th>What</th><th>How</th><th>Minutes</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Set up</td><td>Pick the spot. Tape his mark and the four corners. Clip on the mic and test it. Wipe the lens, flight mode on.</td><td>10</td></tr>
+        <tr><td>2</td><td>The main move, with him</td><td>Shots 1 to 4 as one continuous take. Film it 5 times. Watch each one back: smooth tilt, empty landing space, he stays on his mark.</td><td>15</td></tr>
+        <tr><td>3</td><td>The same move, without him</td><td>He steps out. Film the exact same move twice with nobody in the picture. Then hold on the empty bay for 10 seconds.</td><td>5</td></tr>
+        <tr><td>4</td><td>Close shots</td><td>Shot 1 again from closer (phone, then looks up). Shot 4 again from closer (brushes shoulder, looks to his side). 3 takes each.</td><td>10</td></tr>
+        <tr><td>5</td><td>The line</td><td>Shot 5, all three versions, 3 takes each. Bay behind the camera.</td><td>15</td></tr>
+        <tr><td>6</td><td>Sound and photos</td><td>30 seconds of silence at the spot. Then photos of the empty bay from the camera position.</td><td>5</td></tr>
+      </tbody>
+      <tfoot><tr><td></td><td></td><td>Total</td><td>60</td></tr></tfoot>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>How to shoot it well</h2>
+    <p class="sub">The red frame is the mistake, the green frame is what we want.</p>
+    <div class="pairs" id="pairs"></div>
+    <h3 style="margin-top:8px">Getting good takes</h3>
+    <ul class="tips">
+      <li><b>Tilt from the body, not the wrists</b><span>Both hands on the phone, elbows tucked in, lean back slightly as you tilt up. Start slow, move, end slow. One smooth move each way.</span></li>
+      <li><b>Follow his head</b><span>The camera moves when his head moves and at the same speed. The counter's words keep you together.</span></li>
+      <li><b>Do not move your feet</b><span>The camera only tilts up and down. No stepping, no turning left or right, no zoom.</span></li>
+      <li><b>He looks at a real point</b><span>Put a tape mark on the ground in the middle of the landing space. On "DOWN" he looks at that mark, as if the car is there.</span></li>
+      <li><b>No flinch</b><span>On "BANG" he stays calm. A slow blink, then he brushes his shoulder. Do one take with a tiny flinch as a spare.</span></li>
+      <li><b>Hold the ending</b><span>After the brush, keep recording and keep the camera still for 3 full seconds. The effect needs that still time for the car to settle.</span></li>
+      <li><b>Lock focus and exposure</b><span>Press and hold on his face before recording so the phone does not change brightness when it sees the sky.</span></li>
+      <li><b>4K, 30 frames per second, back camera</b><span>Same setting for every shot. No filters, no slow motion, no digital zoom.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What to send back</h2>
+    <ul class="plain">
+      <li>Every take, uncut, as the original files. Use AirDrop, Google Drive or a USB stick. WhatsApp shrinks the video, so do not send it that way.</li>
+      <li>The two takes without him, and the 10-second still of the empty bay.</li>
+      <li>The 30 seconds of silence.</li>
+      <li>A note saying which take of the main move felt smoothest.</li>
+    </ul>
+    <p class="foot">If the booked C-HR is already at the yard, tell us before the shoot: we can also film him beside the real car for a follow-up reel. The falling car is a visual effect, so the posted reel carries the AI label and a small line, "Visual effect. Our cars arrive by ship." Questions: Monsoor Motors, 0434 137 393.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var SAFE = '<rect width="180" height="42" class="s-safe"/><rect y="253" width="180" height="67" class="s-safe"/><path d="M0 42 H180 M0 253 H180" class="s-safeline"/>';
+  function bg(g) { return '<rect width="180" height="320" class="s-sky"/><rect y="' + (g || 232) + '" width="180" height="' + (320 - (g || 232)) + '" class="s-ground"/>'; }
+  function person(x, y, s, cls, o) {
+    o = o || {}; var h = o.h || 110 * s, r = 12 * s, w = 26 * s, t = y + r + 3 * s;
+    var b = '<path d="M' + (x - w) + ' ' + (t + h) + ' L' + (x - w) + ' ' + (t + 16 * s) + ' Q' + (x - w) + ' ' + t + ' ' + x + ' ' + t + ' Q' + (x + w) + ' ' + t + ' ' + (x + w) + ' ' + (t + 16 * s) + ' L' + (x + w) + ' ' + (t + h) + ' Z" class="s-' + cls + '"/>';
+    b += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="s-' + cls + '"/>';
+    if (!o.back) {
+      var ey = y - 1 * s + (o.down ? 3 * s : 0);
+      b += '<circle cx="' + (x - 4.2 * s) + '" cy="' + ey + '" r="' + 1.5 * s + '" class="s-face"/><circle cx="' + (x + 4.2 * s) + '" cy="' + ey + '" r="' + 1.5 * s + '" class="s-face"/>';
+      if (o.smile) b += '<path d="M' + (x - 4 * s) + ' ' + (y + 5 * s) + ' Q' + x + ' ' + (y + 9 * s) + ' ' + (x + 4 * s) + ' ' + (y + 5 * s) + '" style="stroke:#fff;stroke-width:' + 1.3 * s + ';fill:none;stroke-linecap:round"/>';
+    }
+    return b;
+  }
+  function car(x, y, w) {
+    var h = w * 0.3;
+    return '<path d="M' + (x + w * 0.2) + ' ' + y + ' L' + (x + w * 0.3) + ' ' + (y - h * 0.62) + ' L' + (x + w * 0.66) + ' ' + (y - h * 0.62) + ' L' + (x + w * 0.8) + ' ' + y + ' Z" class="s-glass"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h * 0.62 + '" rx="' + h * 0.2 + '" class="s-car"/>' +
+      '<circle cx="' + (x + w * 0.22) + '" cy="' + (y + h * 0.62) + '" r="' + h * 0.26 + '" class="s-wheel"/><circle cx="' + (x + w * 0.78) + '" cy="' + (y + h * 0.62) + '" r="' + h * 0.26 + '" class="s-wheel"/>';
+  }
+  function tag(x, y, t) { var w = t.length * 7.4 + 12; return '<rect x="' + (x - w / 2) + '" y="' + (y - 12) + '" width="' + w + '" height="17" rx="8.5" class="s-tagbg"/><text x="' + x + '" y="' + (y + 0.5) + '" text-anchor="middle" class="s-tag">' + t + '</text>'; }
+  function phone(x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + w * 0.14 + '" class="s-phone"/><rect x="' + (x + w * 0.1) + '" y="' + (y + h * 0.08) + '" width="' + w * 0.8 + '" height="' + h * 0.84 + '" rx="' + w * 0.08 + '" class="s-screen"/>'; }
+  function arrow(d, head) { return '<path d="' + d + '" class="s-arrow"/><path d="' + head + '" class="s-arrow"/>'; }
+
+
+  function zone(x, y, w, h, t) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" class="s-zone"/><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" class="s-zoneline"/>' + (t ? tag(x + w / 2, y + h / 2 + 4, t) : ''); }
+  var him = person(42, 120, 1.15, 'presenter', { h: 150 });
+  var SHOTS = [
+    { t: [0, 2], who: 'presenter', shot: 'Wide, he is on the left', say: null, label: 'No line',
+      act: '<b>He checks his phone, then looks straight up.</b> He stands on his mark on the left. The right side stays empty. Hold 2 seconds before he moves.',
+      svg: bg() + zone(78, 150, 96, 92, 'KEEP EMPTY') + person(42, 120, 1.15, 'presenter', { h: 150, down: true }) + phone(52, 176, 12, 20) },
+    { t: [2, 3.5], who: 'presenter', shot: 'Tilt up to the sky', say: null, label: 'No line',
+      act: '<b>Tilt up at the speed of his head until only sky is in the picture.</b> Hold the sky for 2 seconds. We add the falling car as a small dot.',
+      svg: '<rect width="180" height="320" class="s-sky"/><circle cx="118" cy="120" r="5" class="s-dark"/>' + arrow('M30 210 V110', 'M20 124 L30 110 L40 124') + tag(100, 170, 'ONLY SKY') },
+    { t: [3.5, 6], who: 'presenter', shot: 'Tilt down to the bay', say: null, label: 'No line',
+      act: '<b>Tilt down with his head to the empty bay.</b> He looks at the tape mark on the ground. Stop with him on the left and the empty space on the right. Do not move after you stop.',
+      svg: bg() + zone(78, 150, 96, 92, 'CAR LANDS HERE') + him + arrow('M126 60 V136', 'M116 122 L126 136 L136 122') },
+    { t: [6, 8], who: 'presenter', shot: 'Hold, camera still', say: null, label: 'No line',
+      act: '<b>He brushes dust off his shoulder and glances at the space.</b> Calm face. Keep the camera still for 3 full seconds. This drawing shows the finished picture with the car added.',
+      svg: bg() + car(70, 196, 112) + '<path d="M70 238 q-10 -6 -16 2 M184 236 q8 -8 14 0" class="s-ink"/>' + him + tag(126, 172, 'ADDED LATER') },
+    { t: [8, 13], who: 'presenter', shot: 'Chest up, to camera', say: 'That one\'s taken. Tell us the car you want, and we\'ll find it at auction in Japan.',
+      act: '<b>Looks into the lens, thumb over his shoulder on "that one".</b> Stand so the bay is behind the camera and no empty space shows. Film all three versions of the line.',
+      svg: bg() + person(90, 112, 2.2, 'presenter', { h: 230, smile: true }) + '<path d="M18 107 H56 M124 107 H162" class="s-safeline"/>' + tag(40, 96, 'EYES') },
+    { t: [13, 15], who: 'presenter', shot: 'End card', say: null, label: 'We make this',
+      act: '<b>Nothing to film.</b> We add the logo, the phone number and the website.',
+      svg: '<rect width="180" height="320" class="s-dark"/><rect x="40" y="120" width="100" height="34" rx="4" class="s-presenter"/><text x="90" y="142" text-anchor="middle" class="s-tag">MONSOOR</text><text x="90" y="182" text-anchor="middle" class="s-tag">0434 137 393</text>' }
+  ];
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem('skydrop-shots') || '{}'); } catch (e) {}
+  var board = document.getElementById('board');
+  SHOTS.forEach(function (s, i) {
+    var n = i + 1, c = document.createElement('article');
+    c.className = 'card'; c.id = 'shot-' + n;
+    c.innerHTML = '<svg viewBox="0 0 180 320" role="img" aria-label="Sketch of shot ' + n + ': ' + s.shot + '">' + s.svg + SAFE + '</svg>' +
+      '<div class="meta"><div class="top"><span class="num">' + n + '</span><span class="time">' + s.t[0] + '–' + s.t[1] + ' s</span><span class="shot">' + s.shot + '</span></div>' +
+      (s.say ? '<p class="say"><span class="who presenter">He says</span>“' + s.say + '”</p>' : '<p class="say"><span class="who presenter">' + s.label + '</span></p>') +
+      '<p class="do">' + s.act + '</p>' + (n < 6 ? '<label class="done"><input type="checkbox" id="done-' + n + '"' + (saved[n] ? ' checked' : '') + '> Filmed</label>' : '') + '</div>';
+    board.appendChild(c);
+    var inp = c.querySelector('input');
+    if (inp) inp.addEventListener('change', function (e) { saved[n] = e.target.checked; try { localStorage.setItem('skydrop-shots', JSON.stringify(saved)); } catch (err) {} });
+  });
+
+  var PAIRS = [
+    { cap: '<b>Leave room.</b> He stands on the left third. The car needs the rest of the picture.',
+      bad: [bg() + person(90, 120, 1.15, 'presenter', { h: 150 }), 'In the middle'], ok: [bg() + zone(78, 150, 96, 92) + him, 'On the left'] },
+    { cap: '<b>Clean sky.</b> Wires, trees and signs cut across the falling car and ruin the effect.',
+      bad: ['<rect width="180" height="320" class="s-sky"/><path d="M0 90 Q90 130 180 80 M0 120 Q90 160 180 110" class="s-ink"/><rect x="140" y="60" width="8" height="260" class="s-dark"/><circle cx="30" cy="250" r="46" class="s-seller"/>', 'Wires and trees'], ok: ['<rect width="180" height="320" class="s-sky"/>', 'Only sky'] },
+    { cap: '<b>Empty landing space.</b> Nothing parked, nobody standing, nothing lying on the ground there.',
+      bad: [bg() + him + car(74, 200, 100), 'Something there'], ok: [bg() + zone(78, 150, 96, 92) + him, 'Empty'] },
+    { cap: '<b>Light.</b> Sun behind him makes a dark shape. Put the sun behind the camera.',
+      bad: [bg() + '<circle cx="128" cy="76" r="34" class="s-sun"/>' + person(42, 120, 1.15, 'darkfig', { h: 150, back: true }), 'Sun behind him'], ok: [bg() + him + '<circle cx="150" cy="286" r="16" class="s-sun"/>', 'Sun behind camera'] },
+    { cap: '<b>Level.</b> Keep the ground flat across the picture at the start and at the end of the move.',
+      bad: ['<rect width="180" height="320" class="s-sky"/><g transform="rotate(9 90 200)"><rect x="-60" y="232" width="300" height="140" class="s-ground"/>' + him + '</g>', 'Tilted sideways'], ok: [bg() + him, 'Level'] }
+  ];
+  var pairs = document.getElementById('pairs');
+  PAIRS.forEach(function (q) {
+    var d = document.createElement('div'); d.className = 'pair';
+    d.innerHTML = '<div class="row"><div class="mini bad p"><svg viewBox="0 0 180 320" role="img" aria-label="Mistake: ' + q.bad[1] + '">' + q.bad[0] + '</svg>\u2717 ' + q.bad[1] + '</div><div class="mini ok p"><svg viewBox="0 0 180 320" role="img" aria-label="Correct: ' + q.ok[1] + '">' + q.ok[0] + '</svg>\u2713 ' + q.ok[1] + '</div></div><p>' + q.cap + '</p>';
+    pairs.appendChild(d);
+  });
+})();
+</script>

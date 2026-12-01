@@ -40,7 +40,7 @@ Message: one is already booked, and the next one could be yours.
 | 2 | 2–3.5 s | Camera tilts up with his look. Empty blue sky. A small dot. | Wind, faint whistle rising. | none |
 | 3 | 3.5–6 s | The dot is a C-HR. The camera tilts down with his head as it falls. It lands on its wheels beside him. Dust. The suspension bounces once. | Whistle, heavy thud, a car alarm chirp. | none |
 | 4 | 6–8 s | He has not moved. He brushes dust off his shoulder and looks at the car. | Silence, then a small "hm". | "1 booked." |
-| 5 | 8–13 s | He turns to camera and taps the roof. | "That one's taken. Tell us the car you want and we'll find it at auction in Japan." | "Pre-order your Japanese import" |
+| 5 | 8–13 s | He turns to camera, thumb over his shoulder (tight shot, so the missing car is not in the picture). | "That one's taken. Tell us the car you want and we'll find it at auction in Japan." | "Pre-order your Japanese import" |
 | 6 | 13–15 s | End card. | Room tone. | Logo, Import · Buy · Sell, 0434 137 393, monsoormotors.com.au |
 
 Small line at the bottom of shot 3 or 4: "Visual effect. Our cars arrive by ship." It keeps the joke honest and adds to it.

@@ -1,3 +1,8 @@
+## 1 Dec 2026: C-HR Sky Drop shoot guide and script
+- **Did:** built the visual shoot guide for the Sky Drop reel: the one rule (leave the landing space empty), the main camera move drawn to scale with the spoken count, a 6-shot storyboard with script, three versions of the line, top-down map, order to film (60 min), five right-and-wrong picture pairs, tips, what to send back. Shot 5 changed to a tight shot because the car is not there on the day.
+- **Files:** `Ad Planner/C-HR Sky Drop/CHR-Sky-Drop-Shoot-Guide.html`, `.pdf`, `CHR-Sky-Drop-Concept.md`; copies in `Monsoor Motors/Ad Planner/C-HR Sky Drop/` and the PDF in Downloads.
+- **Next:** Arfan confirms who is on camera and the booked car's colour; crew films; re-quote Higgsfield with the real clip before generating.
+
 ## 1 Dec 2026: C-HR "Sky Drop" pre-order reel concept and Higgsfield cost
 - **Did:** got live Higgsfield quotes for the falling-car shot (Seedance 2.5, 6 s: draft 18, 720p 42, 1080p 96 credits; Kling 4.0 fallback 18.75) and wrote the full concept: 15 s reel, series format, how to film the plate, two effect methods, prompt, checks. No credits spent. Also copied the E02 shoot guide PDF to Downloads.
 - **Files:** `Ad Planner/C-HR Sky Drop/CHR-Sky-Drop-Concept.md`; copy at `Monsoor Motors/Ad Planner/C-HR Sky Drop/C-HR Sky Drop Concept 2026-12-01.md`.
