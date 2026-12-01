@@ -1,3 +1,8 @@
+## 1 Dec 2026: C-HR Sky Drop, version 2 shoot guide and confirmed details
+- **Did:** rebuilt the shoot guide to version 2 (9 shots, about 22 s, 70 min): phone message opening, drop, BOOKED tag, selling line, "you see the auction sheet before we bid", message IMPORT, loop ending. Added full script and a what-to-bring list. Recorded Arfan's confirmations: Michael Brodie on camera, the booked C-HR is black with the body kit, benefit line B. Effect prompt updated to the black kitted car with its three auction photos as references.
+- **Files:** `Ad Planner/C-HR Sky Drop/CHR-Sky-Drop-Shoot-Guide.html`, `.pdf`, `CHR-Sky-Drop-Concept.md`; copies in `Monsoor Motors/Ad Planner/C-HR Sky Drop/` and the PDF in Downloads.
+- **Next:** Arfan sends the PDF to the team and prints the example auction sheet and BOOKED tag; after the shoot, upload the plate and car photos, re-quote, then generate drafts.
+
 ## 1 Dec 2026: C-HR Sky Drop concept, version 2
 - **Did:** rebuilt the whole concept: customer message opening ("Is my C-HR here yet?"), the drop, BOOKED tag and "Booked: 1", selling line ("The next one doesn't have a name on it yet"), one benefit line (three options, needs confirming), keyword action (message IMPORT), loop ending ("Who's next?"). Added full script, props, five-reel series plan, caption, saved reply, edit plan, checks and what to measure. Higgsfield cost unchanged (about 150 credits).
 - **Files:** `Ad Planner/C-HR Sky Drop/CHR-Sky-Drop-Concept.md`; copy at `Monsoor Motors/Ad Planner/C-HR Sky Drop/C-HR Sky Drop Concept 2026-12-01.md`.

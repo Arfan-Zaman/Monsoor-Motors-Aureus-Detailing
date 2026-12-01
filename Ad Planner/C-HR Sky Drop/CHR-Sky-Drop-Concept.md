@@ -16,7 +16,7 @@ Audience: people in Perth thinking about a hybrid or a Japanese import, who do n
 
 A customer asks "Is my C-HR here yet?" He says "Any second now", looks up, and it drops out of the sky beside him. That one is booked. The next one has no name on it yet.
 
-## 3. The reel, beat by beat (about 18 seconds)
+## 3. The reel, beat by beat (about 22 seconds with the benefit line; the shoot guide has the final timings)
 
 | # | Time | Picture | He says | On screen | Sound |
 |---|---|---|---|---|---|
@@ -49,27 +49,21 @@ Small line under beat 3: "Visual effect. Our cars arrive by ship."
 
 Research behind these choices (Aubrium study of 1,000+ viral car-sales reels, Oct 2026): skits travelled 58× the creator's followers against 13× for talking heads; relatable and curiosity hooks went furthest; 75% used their own sound; 83% carried text. It is a vendor study of reels that already went viral, so it is direction, not a promise.
 
-## 5. The benefit line (needs Arfan's answer)
+## 5. The benefit line (confirmed by Arfan, 1 Dec 2026)
 
-Only one of these goes in, and only if it is true for every pre-order:
+**"And you see the auction sheet before we bid."** On screen: "See the sheet first". He holds up a printed example sheet.
 
-| Option | Spoken line | On screen |
-|---|---|---|
-| A | "You choose the colour, the grade and the kilometres." | "You choose the car" |
-| B | "You see the auction sheet before we bid." | "See the sheet first" |
-| C | "You know the full price before it ships." | "Price agreed first" |
-
-If none can be promised, the reel runs without a benefit line and is 2 seconds shorter. Film all three so the choice can be made in the edit.
+This is a promise for every pre-order, so every pre-order customer must be shown the auction sheet before Monsoor bids. It also links this reel to the auction sheet guide reel.
 
 ## 6. Full script (what he says, in order)
 
 1. "Any second now."
 2. "That one's taken."
 3. "The next one doesn't have a name on it yet. Tell us the car you want. We find it at auction in Japan and bring it to Perth."
-4. (benefit A, B or C)
+4. "And you see the auction sheet before we bid."
 5. "Message us the word IMPORT."
 
-Total: about 40 words without the benefit, about 50 with it. Delivery: calm and dry, as if this happens every week. No price, no delivery date, no finance.
+Total: about 50 words. Delivery: calm and dry, as if this happens every week. No price, no delivery date, no finance.
 
 Spare versions of line 3, to film as alternatives:
 - "That was somebody else's. Yours hasn't been picked yet. Tell us what you want and we'll find it in Japan."
@@ -77,9 +71,10 @@ Spare versions of line 3, to film as alternatives:
 
 ## 7. Props and people
 
-- One person on camera (to be confirmed), Monsoor shirt if there is one.
+- On camera: Michael Brodie (confirmed by Arfan, 1 Dec 2026). Monsoor shirt if there is one.
 - His phone (screen not shown; the message bubble is a graphic we add).
 - A key tag or card with BOOKED written in thick marker, large enough to read at arm's length.
+- A printed copy of the example auction sheet from the E01 reel (not a real customer's sheet).
 - Camera operator, and one person to count out loud for the main move.
 - Clip-on microphone.
 
@@ -140,9 +135,9 @@ Balance: 1,370.59 credits (Ultra plan). Version 2 still has one effect shot, so 
 **Method A (preferred):** upload the last 6 seconds of the main move (sky, tilt down, hold on the bay) and a photo of the booked C-HR to Seedance 2.5 in video edit mode. It keeps him and the camera move and adds the car.
 
 Prompt:
-> Edit the reference video and keep everything in it exactly as filmed: the same man, his face, clothes and movement, the same handheld camera tilt up to the sky and back down, the same yard, light and colours. Add one thing only: a white compact hybrid SUV matching the reference image falls from high in the clear sky, small at first, growing as it drops, staying level with wheels down. As the camera tilts down following the man's head, the car lands on the empty bitumen beside him on its four wheels with a heavy, real impact: the suspension compresses and rebounds once, a short puff of dust spreads from the tyres, the man's shirt and hair move slightly from the air. The car then sits still, parked, clean and undamaged. Real weight and real speed, natural motion blur, correct shadow growing on the ground before impact, reflections of the sky on the paint. No number plate text, no logos, no extra people, no text on screen, no change to the car's colour or shape.
+> Edit the reference video and keep everything in it exactly as filmed: the same man, his face, clothes and movement, the same handheld camera tilt up to the sky and back down, the same yard, light and colours. Add one thing only: a black compact hybrid SUV with a sporty body kit, black alloy wheels and a roof spoiler, matching the reference images falls from high in the clear sky, small at first, growing as it drops, staying level with wheels down. As the camera tilts down following the man's head, the car lands on the empty bitumen beside him on its four wheels with a heavy, real impact: the suspension compresses and rebounds once, a short puff of dust spreads from the tyres, the man's shirt and hair move slightly from the air. The car then sits still, parked, clean and undamaged. Real weight and real speed, natural motion blur, correct shadow growing on the ground before impact, reflections of the sky on the paint. No number plate text, no logos, no extra people, no text on screen, no change to the car's colour or shape.
 
-Change "white" to the booked car's real colour.
+The booked car is black with a body kit, black wheels and a roof spoiler. Reference photos: `Monsoor Motors/Facebook/Cover Photos/Source Images/C-HR-auction-front.jpg`, `C-HR-auction-rear-1.jpg`, `C-HR-auction-rear-2.jpg`. Upload them to the Higgsfield project Monsoor Motors, Cars folder, before generating. A black car on a bright day needs clear sky reflections to read well, so film in good light.
 
 **Method B (fallback):** a real sky frame as the start, a real empty-bay frame with the C-HR placed in it as the end, and Kling 4.0 makes the fall between them. He is not in that clip, so we cut from him looking up, to the fall, to his close shot.
 
@@ -172,8 +167,9 @@ Change "white" to the booked car's real colour.
 - How many viewers are still watching at second 6 (after the landing).
 - Comments naming a car.
 
-## 15. Still needed from Arfan
-1. Who is on camera.
-2. The booked C-HR's colour and grade, and which photos match it.
-3. Which benefit line (A, B, C or none) is true.
-4. OK on the keyword IMPORT and the saved reply.
+## 15. Confirmed and still open
+Confirmed 1 Dec 2026: Michael Brodie is on camera; the booked C-HR is black with the body kit (auction photos are in the project); the benefit line is "You see the auction sheet before we bid."
+
+Still open:
+1. OK on the keyword IMPORT and the saved reply wording.
+2. Whether the three photos above are the exact booked car or the same model and colour. The car in the video must match the real one.

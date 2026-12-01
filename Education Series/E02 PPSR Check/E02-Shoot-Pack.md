@@ -1,6 +1,6 @@
 # Car Smarts E02: "The $2 check before you pay for a used car"
 
-Shoot pack for Mickel Brodie. Written 1 Dec 2026. Status: draft for approval, nothing filmed.
+Shoot pack for Michael Brodie. Written 1 Dec 2026. Status: draft for approval, nothing filmed.
 Format: live action at the yard, 9:16 vertical, about 40 seconds. We add the on-screen graphics, captions and sound after the shoot.
 
 ## 1. Why this topic (research, 1 Dec 2026)
