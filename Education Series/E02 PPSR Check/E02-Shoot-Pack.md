@@ -117,7 +117,7 @@ Camera: phone or camera held vertical, 9:16, 4K or 1080p, 25 or 30 fps (keep the
 **Do not show:** readable number plates (park so the plate is out of frame, or we blur it), a real VIN, a real PPSR certificate, any customer's car without the owner's OK, or any real bank screen.
 
 ### Sound
-- Clip-on or wireless mic on whoever speaks. Phone-speaker distance audio will not be usable.
+- The crew is using a microphone (confirmed 1 Dec 2026). Clip it on whoever speaks; the buyer has lines in shots 1 and 10, so move the mic or use two. Test and listen back before the real takes.
 - Record 30 seconds of silence at the location (room tone). We need it under the edit.
 - Record each line again as audio only, close to the mic, as a backup.
 - Stop for passing trucks and planes.
