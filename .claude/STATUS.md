@@ -1,3 +1,8 @@
+## 1 Dec 2026: E01 v3 copied to the Monsoor Motors folder
+- **Did:** copied the finished Car Smarts E01 reel, cover and captions into the main Monsoor Motors folder so they are easy to find.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-01-car-smarts-e01-auction-sheet/` (reel mp4, cover png, captions md). Source stays in `Education Series/E01 Auction Sheet/` on this branch.
+- **Next:** post with the AI label on and the cover uploaded; then E02 (grades).
+
 ## 1 Dec 2026: E01 v3 cover (thumbnail)
 - **Did:** designed the reel cover: "3 CHECKS before you buy a Japanese import", the example sheet with the grade circled and a "Don't trust the grade alone" tag, Monsoor logo. 1080x1920; headline, grade and tag sit inside the centre square for the profile grid.
 - **Files:** `Education Series/E01 Auction Sheet/E01-v3-Cover.png`, `E01-v3-Cover.html`, `build_e01_cover.py`.
