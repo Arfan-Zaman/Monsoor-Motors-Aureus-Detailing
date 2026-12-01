@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 1 Dec 2026: subscription purchase list for the owner
+
+**What I did**
+- Made a one-page purchase list on the Monsoor letterhead: Higgsfield Ultra monthly (US$129) and Claude Max 5x monthly (US$100), total US$229 a month. Prices are the official list prices, checked 1 Dec 2026.
+
+**Files changed**
+- `Purchases/Monsoor-Motors-Subscription-Purchase-List-Dec-2026.pdf` and `.docx` (new)
+- `Tools/make_purchase_list.py` (new), playbook sections 4, 5 and 8
+
+**What's next**
+- Arfan sends the PDF to the owner. Add AUD amounts or purchase dates from the receipts if the owner asks.
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**

@@ -83,6 +83,9 @@
 - `Social Media Calendar/Weekly-Social-Calendar.html`: day-by-day count of static posts and videos (posting 4 days: Mon, Wed, Fri, Sat, all between 5 and 8:30 pm Perth; each business 2 videos + 4–6 statics a week: Monsoor 5 static, videos Wed/Sat; Aureus 4 static, videos Mon/Fri) only (owner asked to keep just the "what to post each day" table; the dated 4-week plan was removed, still in git history). Published (private) at https://claude.ai/artifact/MMmN4vcyPAr3dKavoG2JsT
 - `Social Media Calendar/Weekly-Social-Calendar.pdf`: one-page A4 landscape PDF of the same table (printed with headless Chrome; Montserrat installed locally)
 
+### Subscription purchase list (for the owner)
+- `Purchases/Monsoor-Motors-Subscription-Purchase-List-Dec-2026.pdf` (and `.docx`): Higgsfield Ultra monthly US$129 and Claude Max 5x monthly US$100, total US$229 a month. Official list prices checked 1 Dec 2026.
+
 ### Working / older versions
 - `Ready Posts/Facebook Cover/`: earlier cover drafts (plain navy, studio, showroom versions) + `_safe-zone-check.jpg`
 
@@ -98,6 +101,7 @@ Run with: `/opt/miniconda3/bin/python -I "Tools/<script>.py"`
 | `make_facebook_cover.py` | Builds the Facebook cover at 3280×1440 from `Source Images/Showroom-C-HR-source.webp`: softened cars, bottom fade, services, contacts, watermark, Perth badge, licence line. Outputs to `Ready Posts/Facebook Cover/`; copy the PNG to `Facebook/Cover Photos/` when final. |
 | `showroom_cover_v2.py` | Helper used by the cover script (car softening + shared settings). Keep it next to the others. |
 | `docx_to_pdf.sh` | Exports a Word document to PDF through Microsoft Word (keeps Montserrat and the exact layout). Usage: `Tools/docx_to_pdf.sh "path/file.docx"`; the PDF is saved next to it. |
+| `make_purchase_list.py` | Builds the subscription purchase list for the owner on the Monsoor letterhead (navy table, orange total). Edit `ITEMS`, `DOC_DATE` and `OUT` at the top, run it, then export with `docx_to_pdf.sh`. Output goes in `Purchases/`. |
 
 Cutting a car out of its background: macOS built-in subject detection (Vision) via a small Swift tool. Ask Claude to set it up again if needed.
 
@@ -211,6 +215,11 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - To-do next: owner confirms C-HR and Golf stock/prices, finance wording, drive-away inclusions, holiday hours, customer permissions; then schedule week 1 in Meta Business Suite.
 
 <!-- Next entry template:
+### 1 Dec 2026 (Tue)
+- What we made / changed: Subscription purchase list for the owner on the Monsoor letterhead. Two items: Higgsfield Ultra (monthly, US$129, 3,000 credits) and Claude Max 5x (monthly, US$100). Total US$229 a month. Prices are official list prices (Higgsfield live pricing and Anthropic help centre), not the receipt amounts.
+- Files: `Purchases/Monsoor-Motors-Subscription-Purchase-List-Dec-2026.pdf` and `.docx`; new tool `Tools/make_purchase_list.py`.
+- To-do next: Arfan to send the PDF to the owner. If the owner wants AUD amounts or purchase dates, add them from the receipts.
+
 ### YYYY-MM-DD (Day)
 - What we made / changed:
 - Files:
