@@ -1,3 +1,8 @@
+## 1 Dec 2026: E02 visual shoot guide
+- **Did:** built a visual shoot guide for the PPSR episode: story in four parts, cast, to-scale timeline, an 11-shot storyboard with a drawn 9:16 frame for each shot, a top-down map of camera positions, framing rules, three hooks, sound and light notes, do-not-show list. Exported to PDF and published as a private page.
+- **Files:** `Education Series/E02 PPSR Check/E02-Shoot-Guide.html`, `E02-Shoot-Guide.pdf`; copy at `Monsoor Motors/Ad Planner/Educational/E02 PPSR Check Shoot Guide 2026-12-01.pdf`. Page: https://claude.ai/artifact/KjEkGuphycyMn6ELTbYT4P
+- **Next:** Arfan approves and sends the PDF to Mickel Brodie; recheck the $2 fee on shoot day; edit when footage arrives.
+
 ## 1 Dec 2026: E02 chosen and shoot pack written
 - **Did:** researched which car reels travel (skits and warning/relatable hooks far ahead of talking heads and tours) and WA buyer rules; chose E02 "The $2 check before you pay for a used car" (PPSR) as a live-action skit plus lesson; wrote the script, three test hooks, shot list, sound notes and edit plan for Mickel Brodie.
 - **Files:** `Education Series/E02 PPSR Check/E02-Shoot-Pack.md`; copy at `Monsoor Motors/Ad Planner/Educational/E02 PPSR Check Shoot Pack 2026-12-01.md`.

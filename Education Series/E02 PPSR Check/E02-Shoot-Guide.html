@@ -1,0 +1,352 @@
+<title>The $2 Check Shoot Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a call sheet. Summary strip, to-scale timeline, then one card per shot with a drawn 9:16 frame beside the line and the camera note. */
+:root {
+  --bg: #F7F5F2; --surface: #FFFFFF; --line: #DDD8D0; --fg: #0F2747; --muted: #5B6779;
+  --accent: #FF5F15; --accent-ink: #B8400A;
+  --presenter: #FF5F15; --buyer: #2F7FD6; --seller: #8A93A0;
+  --sky: #E6EEF7; --ground: #D9D3C8; --car: #F3F5F8; --car-line: #44536A; --glass: #B9CCE0; --dark: #22324A;
+  --ok: #1C7C54; --no: #B4232A;
+  --display: "Montserrat", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0A1B33; --surface: #12284A; --line: #2A4268; --fg: #F2EFEA; --muted: #A9B6C9;
+  --accent: #FF7A3D; --accent-ink: #FFA273;
+  --presenter: #FF7A3D; --buyer: #5CA4F0; --seller: #9AA6B6;
+  --sky: #1A3358; --ground: #25303F; --car: #D9E0EA; --car-line: #0A1B33; --glass: #7F9CBD; --dark: #060F1E;
+  --ok: #58C79A; --no: #FF8A8F; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0A1B33; --surface: #12284A; --line: #2A4268; --fg: #F2EFEA; --muted: #A9B6C9;
+  --accent: #FF7A3D; --accent-ink: #FFA273;
+  --presenter: #FF7A3D; --buyer: #5CA4F0; --seller: #9AA6B6;
+  --sky: #1A3358; --ground: #25303F; --car: #D9E0EA; --car-line: #0A1B33; --glass: #7F9CBD; --dark: #060F1E;
+  --ok: #58C79A; --no: #FF8A8F; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-weight: 900; font-size: clamp(28px, 6vw, 46px); line-height: 1.05; letter-spacing: -.02em; }
+h1 em { font-style: normal; color: var(--accent); }
+h2 { font-weight: 800; font-size: 22px; }
+h3 { font-weight: 700; font-size: 15px; }
+p { margin: 0; }
+.eyebrow { font-family: var(--display); font-weight: 700; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.lede { color: var(--muted); max-width: 62ch; font-size: 16px; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.sub { color: var(--muted); max-width: 68ch; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 2px solid var(--fg); border-bottom: 1px solid var(--line); }
+.facts div { padding: 12px 14px 12px 0; }
+.facts dt { font-size: 12px; color: var(--muted); }
+.facts dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: 17px; }
+
+.story { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.story li { list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.story { padding: 0; margin: 0; }
+.story .t { font-family: var(--display); font-weight: 800; font-size: 12px; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.story b { font-family: var(--display); font-weight: 800; }
+
+.cast { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.role { display: flex; gap: 12px; align-items: flex-start; }
+.dot { flex: none; width: 18px; height: 18px; border-radius: 50%; margin-top: 3px; }
+.dot.presenter { background: var(--presenter); } .dot.buyer { background: var(--buyer); } .dot.seller { background: var(--seller); }
+.role p { color: var(--muted); font-size: 14px; }
+
+/* timeline, to scale */
+.tl { display: flex; gap: 2px; height: 46px; }
+.tl a { flex-basis: 0; min-width: 0; display: flex; align-items: center; justify-content: center; border-radius: 4px; font-family: var(--display); font-weight: 800; font-size: 13px; color: #fff; text-decoration: none; }
+.tl a:focus-visible, .card input:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.tl .presenter { background: var(--presenter); } .tl .buyer { background: var(--buyer); }
+.tl-axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; break-inside: avoid; scroll-margin-top: 16px; }
+.card svg { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); }
+.card .meta { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.num { font-family: var(--display); font-weight: 900; font-size: 22px; line-height: 1; }
+.time { font-family: var(--display); font-weight: 700; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.shot { font-family: var(--display); font-weight: 700; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+.say { font-size: 16px; font-weight: 600; line-height: 1.35; }
+.say .who { display: block; font-family: var(--display); font-weight: 800; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.who.presenter { color: var(--accent-ink); } .who.buyer { color: var(--buyer); }
+.do { font-size: 14px; color: var(--muted); }
+.do b { color: var(--fg); font-weight: 600; }
+.done { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: auto; }
+.done input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.panel svg { width: 100%; height: auto; display: block; }
+.frameguide { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; align-items: center; }
+ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+ul.plain li { max-width: 64ch; }
+.yes b { color: var(--ok); } .nope b { color: var(--no); }
+.hooks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.hooks .panel p { font-size: 15px; }
+.hooks .panel q { font-weight: 600; quotes: "\201C" "\201D"; }
+.foot { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+
+/* drawing classes */
+.s-sky { fill: var(--sky); } .s-ground { fill: var(--ground); }
+.s-car { fill: var(--car); stroke: var(--car-line); stroke-width: 1.6; } .s-glass { fill: var(--glass); stroke: var(--car-line); stroke-width: 1.2; }
+.s-wheel { fill: var(--dark); } .s-dark { fill: var(--dark); }
+.s-presenter { fill: var(--presenter); } .s-buyer { fill: var(--buyer); } .s-seller { fill: var(--seller); }
+.s-face { fill: #fff; } .s-ink { stroke: var(--car-line); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+.s-phone { fill: var(--dark); stroke: #fff; stroke-width: 1.4; } .s-screen { fill: var(--glass); }
+.s-safe { fill: var(--dark); opacity: .16; } .s-safeline { stroke: var(--dark); stroke-width: 1; stroke-dasharray: 4 3; opacity: .55; fill: none; }
+.s-arrow { stroke: var(--no); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-tag { font-family: var(--display); font-weight: 800; font-size: 11px; fill: #fff; }
+.s-tagbg { fill: var(--dark); opacity: .88; }
+.s-label { font-family: var(--display); font-weight: 700; font-size: 12px; fill: var(--fg); }
+.s-small { font-family: var(--body); font-weight: 500; font-size: 11px; fill: var(--muted); }
+.s-cam { fill: var(--fg); } .s-cone { fill: var(--accent); opacity: .18; }
+
+@media (max-width: 420px) { .card { grid-template-columns: 118px minmax(0, 1fr); gap: 12px; } .say { font-size: 15px; } }
+@media print { body { background: #fff; } .wrap { gap: 26px; padding-block: 0; } .done { display: none; } section { break-inside: auto; } .panel, .story li { break-inside: avoid; } }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:12px">
+    <span class="eyebrow">Monsoor Motors · Car Smarts episode 2 · Shoot guide</span>
+    <h1>The <em>$2 check</em> before you pay for a used car</h1>
+    <p class="lede">A 40-second reel. It opens with a short skit: a buyer is about to pay a private seller, and our presenter stops them. Then the presenter explains the check, and the skit finishes with a small joke. You film it. We add the on-screen text, captions and sound afterwards.</p>
+    <dl class="facts" style="margin:0">
+      <div><dt>Final length</dt><dd>About 40 s</dd></div>
+      <div><dt>Shape</dt><dd>Vertical 9:16</dd></div>
+      <div><dt>Shots to film</dt><dd>11 + cutaways</dd></div>
+      <div><dt>People on camera</dt><dd>3 (or 2)</dd></div>
+      <div><dt>Time needed</dt><dd>About 90 min</dd></div>
+    </dl>
+  </header>
+
+  <section>
+    <h2>The story in four parts</h2>
+    <ol class="story">
+      <li><span class="t">0–4 s</span><b>The mistake</b><span>A buyer is about to transfer $14,000 for a car. The presenter stops the phone.</span></li>
+      <li><span class="t">4–31 s</span><b>The lesson</b><span>The presenter explains the PPSR search: what it shows, what you need, where to do it.</span></li>
+      <li><span class="t">31–35 s</span><b>The honest limit</b><span>It does not replace an inspection. The car door closes.</span></li>
+      <li><span class="t">35–41 s</span><b>The payoff</b><span>The buyer checks: there is finance on the car. The seller is already walking away.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Who is on camera</h2>
+    <div class="cast">
+      <div class="role"><span class="dot presenter"></span><div><h3>Presenter</h3><p>The Monsoor person. Calm and helpful, like explaining to a mate. Monsoor shirt if there is one. Wears the microphone.</p></div></div>
+      <div class="role"><span class="dot buyer"></span><div><h3>Buyer</h3><p>Friendly, a bit rushed. Holds a phone. Two short lines.</p></div></div>
+      <div class="role"><span class="dot seller"></span><div><h3>Seller</h3><p>Filmed from behind only. No lines. If you only have two people, skip the seller and film the buyer alone beside the car.</p></div></div>
+    </div>
+    <p class="sub">Bring: one clean car, a phone for the buyer (home screen only), a car key, a clip-on microphone. Everyone filmed must agree to be posted.</p>
+  </section>
+
+  <section>
+    <h2>Timeline, drawn to scale</h2>
+    <p class="sub">Each block is one shot and its width is its length. The shots are different lengths on purpose. Tap a number to jump to that shot.</p>
+    <div class="tl" id="tl"></div>
+    <div class="tl-axis"><span>0 s</span><span>10 s</span><span>20 s</span><span>30 s</span><span>41 s</span></div>
+    <div class="key"><span><i style="background:var(--buyer)"></i>Buyer speaks</span><span><i style="background:var(--presenter)"></i>Presenter speaks</span></div>
+  </section>
+
+  <section>
+    <h2>Storyboard: shot by shot</h2>
+    <p class="sub">Each drawing shows what the phone screen should look like. The grey bands at the top and bottom are covered by the app, so keep faces and hands out of them. The line in bold is what the person says.</p>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section>
+    <h2>Where everyone stands</h2>
+    <div class="two">
+      <div class="panel">
+        <h3>Seen from above</h3>
+        <svg viewBox="0 0 360 300" role="img" aria-label="Top-down plan of the car, the three people and four camera positions">
+          <rect x="110" y="30" width="96" height="190" rx="22" class="s-car"/>
+          <rect x="124" y="72" width="68" height="34" rx="8" class="s-glass"/><rect x="124" y="150" width="68" height="28" rx="8" class="s-glass"/>
+          <text x="158" y="52" text-anchor="middle" class="s-small">front</text>
+          <path d="M252 290 L206 206 L286 196 Z" class="s-cone"/>
+          <circle cx="238" cy="212" r="11" class="s-buyer"/><text x="238" y="216" text-anchor="middle" class="s-tag">B</text>
+          <circle cx="262" cy="248" r="11" class="s-seller"/><text x="262" y="252" text-anchor="middle" class="s-tag">S</text>
+          <circle cx="306" cy="204" r="11" class="s-presenter"/><text x="306" y="208" text-anchor="middle" class="s-tag">P</text>
+          <path d="M294 206 L256 210" class="s-arrow"/><path d="M262 205 L255 210 L262 215" class="s-arrow"/>
+          <rect x="243" y="278" width="20" height="14" rx="3" class="s-cam"/><text x="270" y="290" class="s-label">Camera 1</text>
+          <rect x="222" y="232" width="14" height="10" rx="2" class="s-cam"/><text x="176" y="246" class="s-label" text-anchor="end"></text>
+          <circle cx="60" cy="40" r="11" class="s-presenter"/><text x="60" y="44" text-anchor="middle" class="s-tag">P</text>
+          <rect x="24" y="78" width="20" height="14" rx="3" class="s-cam"/><text x="12" y="108" class="s-label">Camera 3</text>
+          <path d="M34 78 L46 54" class="s-ink"/>
+          <rect x="62" y="150" width="20" height="14" rx="3" class="s-cam"/><text x="12" y="180" class="s-label">Camera 4</text>
+          <path d="M82 157 L108 140" class="s-ink"/>
+          <text x="216" y="262" class="s-small" text-anchor="end">Camera 2: step in</text>
+          <text x="216" y="276" class="s-small" text-anchor="end">close on the phone</text>
+        </svg>
+        <ul class="plain">
+          <li><b>Camera 1</b> (shots 1 and 10): behind the seller's shoulder, looking at the buyer.</li>
+          <li><b>Camera 2</b> (shot 2): same spot, step in close on the phone.</li>
+          <li><b>Camera 3</b> (shots 3, 4, 8, 11): presenter near the front corner of the car, car behind them.</li>
+          <li><b>Camera 4</b> (shots 7 and 9): at the driver's door.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>How to frame every shot</h3>
+        <div class="frameguide">
+          <svg viewBox="0 0 180 320" role="img" aria-label="Phone frame with the top and bottom areas to keep clear">
+            <rect width="180" height="320" rx="10" class="s-sky"/>
+            <rect width="180" height="42" class="s-safe"/><rect y="253" width="180" height="67" class="s-safe"/>
+            <path d="M0 42 H180 M0 253 H180" class="s-safeline"/>
+            <circle cx="90" cy="118" r="24" class="s-presenter"/><path d="M40 250 Q40 160 90 156 Q140 160 140 250 Z" class="s-presenter"/>
+            <circle cx="82" cy="115" r="2.6" class="s-face"/><circle cx="98" cy="115" r="2.6" class="s-face"/>
+            <text x="90" y="26" text-anchor="middle" class="s-tag" style="fill:var(--fg)">keep clear</text>
+            <text x="90" y="292" text-anchor="middle" class="s-tag" style="fill:var(--fg)">keep clear</text>
+          </svg>
+          <ul class="plain">
+            <li>Hold the phone upright. Never sideways.</li>
+            <li>Keep faces and hands in the middle band.</li>
+            <li>Eyes about one third down from the top.</li>
+            <li>Handheld is good. Stand still and breathe; no walking shots.</li>
+            <li>Lock focus and exposure before each take.</li>
+            <li>Same setting for every shot: 4K or 1080p, 30 frames per second.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Film the opening three ways</h2>
+    <p class="sub">The first three seconds decide whether people keep watching. Filming three openings takes five extra minutes and lets us test which one works.</p>
+    <div class="hooks">
+      <div class="panel"><span class="eyebrow">Hook A · the skit (shots 1 and 2)</span><p>Buyer: <q>Sweet. Sending you the fourteen grand now.</q><br>Presenter: <q>Whoa. Did you do the two-dollar check?</q></p></div>
+      <div class="panel"><span class="eyebrow">Hook B · warning</span><p>Presenter alone, to camera, hand up: <q>Stop. Don't pay for a used car until you've done this two-dollar check.</q></p></div>
+      <div class="panel"><span class="eyebrow">Hook C · relatable</span><p>Buyer whispers to camera, seller in the background: <q>POV: you're about to buy a car off Marketplace and your mate asks if it's got finance owing.</q></p></div>
+    </div>
+    <div class="panel"><span class="eyebrow">One extra line (film it, we decide later)</span><p>Presenter: <q>Buying from a licensed dealer in WA? The dealer has to sell it with no money owing. Buying privately, it's on you.</q></p></div>
+  </section>
+
+  <section>
+    <h2>Sound, light and what not to show</h2>
+    <div class="two">
+      <div class="panel yes">
+        <h3>Do</h3>
+        <ul class="plain">
+          <li><b>Microphone:</b> clip-on or wireless mic on whoever is speaking.</li>
+          <li><b>Room tone:</b> record 30 seconds of silence at the spot. We need it under the edit.</li>
+          <li><b>Backup audio:</b> record every line once more, close to the mic, no camera needed.</li>
+          <li><b>Light:</b> morning or late afternoon. Face towards the light, not away from it.</li>
+          <li><b>Takes:</b> three of every shot. Keep rolling two seconds after each line.</li>
+          <li><b>Place:</b> a car park corner or the side of the yard for the skit, so it looks like a private sale.</li>
+        </ul>
+      </div>
+      <div class="panel nope">
+        <h3>Don't</h3>
+        <ul class="plain">
+          <li><b>No number plates.</b> Park so the plate is out of frame.</li>
+          <li><b>No real VIN</b> or build plate in focus. We add an example one.</li>
+          <li><b>No bank app</b> or real PPSR certificate on the phone screen.</li>
+          <li><b>No Monsoor sign</b> behind the skit. It is fine behind the presenter's last line.</li>
+          <li><b>No customer cars</b> without the owner's OK.</li>
+          <li><b>No music</b> playing nearby, and stop for trucks and planes.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What to send back</h2>
+    <ul class="plain">
+      <li>Every take, uncut, as the original files. Use AirDrop, Google Drive or a USB stick. WhatsApp shrinks the video, so do not send it that way.</li>
+      <li>The 30 seconds of room tone and the audio-only lines.</li>
+      <li>A short note saying which takes felt best.</li>
+    </ul>
+    <p class="foot">On the day, check the search fee is still $2 at ppsr.gov.au, because the price is said out loud. Do not say the search shows accidents, service history or kilometres; it does not. Questions: Monsoor Motors, 0434 137 393.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var SAFE = '<rect width="180" height="42" class="s-safe"/><rect y="253" width="180" height="67" class="s-safe"/><path d="M0 42 H180 M0 253 H180" class="s-safeline"/>';
+  function bg(g) { return '<rect width="180" height="320" class="s-sky"/><rect y="' + (g || 232) + '" width="180" height="' + (320 - (g || 232)) + '" class="s-ground"/>'; }
+  function person(x, y, s, cls, o) {
+    o = o || {}; var h = o.h || 110 * s, r = 12 * s, w = 26 * s, t = y + r + 3 * s;
+    var b = '<path d="M' + (x - w) + ' ' + (t + h) + ' L' + (x - w) + ' ' + (t + 16 * s) + ' Q' + (x - w) + ' ' + t + ' ' + x + ' ' + t + ' Q' + (x + w) + ' ' + t + ' ' + (x + w) + ' ' + (t + 16 * s) + ' L' + (x + w) + ' ' + (t + h) + ' Z" class="s-' + cls + '"/>';
+    b += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="s-' + cls + '"/>';
+    if (!o.back) {
+      var ey = y - 1 * s + (o.down ? 3 * s : 0);
+      b += '<circle cx="' + (x - 4.2 * s) + '" cy="' + ey + '" r="' + 1.5 * s + '" class="s-face"/><circle cx="' + (x + 4.2 * s) + '" cy="' + ey + '" r="' + 1.5 * s + '" class="s-face"/>';
+      if (o.smile) b += '<path d="M' + (x - 4 * s) + ' ' + (y + 5 * s) + ' Q' + x + ' ' + (y + 9 * s) + ' ' + (x + 4 * s) + ' ' + (y + 5 * s) + '" style="stroke:#fff;stroke-width:' + 1.3 * s + ';fill:none;stroke-linecap:round"/>';
+    }
+    return b;
+  }
+  function car(x, y, w) {
+    var h = w * 0.3;
+    return '<path d="M' + (x + w * 0.2) + ' ' + y + ' L' + (x + w * 0.3) + ' ' + (y - h * 0.62) + ' L' + (x + w * 0.66) + ' ' + (y - h * 0.62) + ' L' + (x + w * 0.8) + ' ' + y + ' Z" class="s-glass"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h * 0.62 + '" rx="' + h * 0.2 + '" class="s-car"/>' +
+      '<circle cx="' + (x + w * 0.22) + '" cy="' + (y + h * 0.62) + '" r="' + h * 0.26 + '" class="s-wheel"/><circle cx="' + (x + w * 0.78) + '" cy="' + (y + h * 0.62) + '" r="' + h * 0.26 + '" class="s-wheel"/>';
+  }
+  function tag(x, y, t) { var w = t.length * 7.4 + 12; return '<rect x="' + (x - w / 2) + '" y="' + (y - 12) + '" width="' + w + '" height="17" rx="8.5" class="s-tagbg"/><text x="' + x + '" y="' + (y + 0.5) + '" text-anchor="middle" class="s-tag">' + t + '</text>'; }
+  function phone(x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + w * 0.14 + '" class="s-phone"/><rect x="' + (x + w * 0.1) + '" y="' + (y + h * 0.08) + '" width="' + w * 0.8 + '" height="' + h * 0.84 + '" rx="' + w * 0.08 + '" class="s-screen"/>'; }
+  function arrow(d, head) { return '<path d="' + d + '" class="s-arrow"/><path d="' + head + '" class="s-arrow"/>'; }
+
+  var SHOTS = [
+    { t: [0, 2], who: 'buyer', shot: 'Two-shot, waist up', say: 'Sweet. Sending you the fourteen grand now.',
+      act: '<b>Buyer faces the camera</b>, thumb moving to the phone. Seller stands close to the camera with their back to it.',
+      svg: bg() + car(20, 168, 210) + person(112, 112, 1.15, 'buyer', { h: 150 }) + phone(92, 168, 15, 26) + person(26, 150, 2.1, 'seller', { back: true, h: 220 }) + tag(118, 84, 'BUYER') + tag(42, 230, 'SELLER') },
+    { t: [2, 4], who: 'presenter', shot: 'Close-up on the phone', say: 'Whoa. Did you do the two-dollar check?',
+      act: '<b>The presenter\'s hand comes in from the side</b> and covers the phone. Phone shows the home screen only. Hold one second after.',
+      svg: bg(320) + '<rect x="44" y="176" width="92" height="150" rx="34" class="s-buyer"/>' + phone(56, 84, 68, 136) + '<rect x="96" y="118" width="110" height="38" rx="19" class="s-presenter" transform="rotate(-10 150 137)"/>' + arrow('M168 92 L132 116', 'M144 106 L132 116 L147 119') + tag(90, 64, 'HAND STOPS IT') },
+    { t: [4, 9], who: 'presenter', shot: 'Chest up, to camera', say: 'It\'s called a PPSR search. Two dollars, two minutes, on your phone. It tells you three things.',
+      act: '<b>Presenter looks into the lens</b>, car soft behind. Hold up three fingers on "three things".',
+      svg: bg() + '<g opacity=".55">' + car(-40, 170, 260) + '</g>' + person(90, 112, 2.2, 'presenter', { h: 230, smile: true }) + '<path d="M18 107 H56 M124 107 H162" class="s-safeline"/>' + tag(40, 96, 'EYES') },
+    { t: [9, 14], who: 'presenter', shot: 'Medium, beside the car', say: 'One. Money owing. If the last owner still has a loan on this car, it can be repossessed. From you.',
+      act: '<b>Tap the bonnet on "this car".</b> Point to the lens on "from you". Stay still two seconds after.',
+      svg: bg() + car(46, 196, 170) + person(44, 100, 1.25, 'presenter', { h: 150 }) + '<path d="M70 150 L104 192" style="stroke:var(--presenter);stroke-width:9;stroke-linecap:round"/><path d="M110 180 L116 174 M116 190 L124 188 M104 176 L104 168" class="s-arrow"/>' + tag(124, 160, 'TAP') },
+    { t: [14, 17], who: 'presenter', shot: 'Detail, slow move', say: 'Two. Whether it\'s been written off.',
+      act: '<b>Move the camera slowly along the door</b> towards the wheel arch. Real speed, no zoom. The line is recorded separately.',
+      svg: '<rect width="180" height="320" class="s-car" style="stroke:none"/><path d="M0 96 H180 M66 96 V320 M0 150 Q90 138 180 150" class="s-ink"/><circle cx="150" cy="300" r="74" class="s-wheel"/><circle cx="150" cy="300" r="36" class="s-glass"/>' + arrow('M26 190 H120', 'M108 180 L120 190 L108 200') + tag(74, 222, 'SLOW · 4 S') },
+    { t: [17, 19], who: 'presenter', shot: 'Detail', say: 'Three. Whether it\'s stolen.',
+      act: '<b>A key in an open hand</b>, then the hand closes. Three seconds is enough.',
+      svg: bg(320) + '<rect x="30" y="150" width="120" height="190" rx="46" class="s-seller"/><rect x="84" y="92" width="12" height="74" rx="3" class="s-dark"/><rect x="96" y="104" width="10" height="6" class="s-dark"/><rect x="96" y="118" width="7" height="6" class="s-dark"/><circle cx="90" cy="184" r="22" class="s-dark"/><circle cx="90" cy="184" r="8" class="s-seller"/>' + tag(90, 70, 'KEY') },
+    { t: [19, 25], who: 'presenter', shot: 'At the driver\'s door', say: 'All you need is the VIN. It\'s on the rego papers and on the car itself.',
+      act: '<b>Open the door and point at the plate</b> on the door frame. Keep the plate soft or slightly turned away; we add an example number.',
+      svg: bg(320) + '<rect x="96" y="0" width="84" height="320" class="s-car" style="stroke-width:1.6"/><rect x="0" y="0" width="96" height="320" class="s-dark"/><rect x="110" y="140" width="46" height="28" rx="3" class="s-glass" style="stroke-dasharray:4 3"/><text x="133" y="158" text-anchor="middle" class="s-tag" style="fill:var(--car-line)">VIN</text><path d="M20 250 L98 166" style="stroke:var(--presenter);stroke-width:16;stroke-linecap:round"/>' + tag(104, 120, 'KEEP SOFT') },
+    { t: [25, 31], who: 'presenter', shot: 'Chest up, to camera', say: 'Do it the day you buy, on the official site, ppsr.gov.au. Other sites charge a lot more for the same search.',
+      act: '<b>Hold the phone up beside your face</b>, screen towards the camera but not readable. Say the website slowly.',
+      svg: bg() + '<g opacity=".55">' + car(-40, 170, 260) + '</g>' + person(78, 116, 2.0, 'presenter', { h: 220 }) + '<path d="M118 210 L140 170" style="stroke:var(--presenter);stroke-width:13;stroke-linecap:round"/>' + phone(126, 112, 30, 54) },
+    { t: [31, 35], who: 'presenter', shot: 'Door closes', say: 'It won\'t tell you how the car drives, so still get it inspected.',
+      act: '<b>Say the line, then shut the door.</b> We cut on the sound of the door, so film it twice.',
+      svg: bg(270) + '<rect x="-10" y="70" width="200" height="190" rx="18" class="s-car"/><path d="M30 86 L52 132 H150 V86 Z" class="s-glass"/><path d="M26 70 V260 M156 70 V260" class="s-ink"/><rect x="118" y="150" width="26" height="8" rx="4" class="s-dark"/>' + arrow('M52 200 Q96 226 138 200', 'M124 198 L138 200 L132 213') + tag(90, 240, 'CUT ON SLAM') },
+    { t: [35, 38], who: 'buyer', shot: 'Two-shot, buyer close', say: '...There\'s finance on it.',
+      act: '<b>Buyer reads the phone, then slowly looks up.</b> In the background the seller is already walking away. Let it run five seconds.',
+      svg: bg() + car(-70, 176, 190) + person(36, 150, 0.62, 'seller', { back: true, h: 66 }) + arrow('M24 196 H4', 'M12 189 L4 196 L12 203') + person(118, 120, 2.0, 'buyer', { h: 220, down: true }) + phone(70, 184, 24, 44) + tag(46, 132, 'WALKS OFF') },
+    { t: [38, 41], who: 'presenter', shot: 'Chest up, to camera', say: 'Two dollars. Send this to someone about to buy a car.',
+      act: '<b>Small smile, straight to the lens.</b> The Monsoor sign can be behind you here. Hold three seconds after the line for the end card.',
+      svg: bg() + '<rect x="22" y="52" width="136" height="30" rx="4" class="s-dark"/><text x="90" y="72" text-anchor="middle" class="s-tag">MONSOOR MOTORS</text>' + person(90, 124, 2.2, 'presenter', { h: 230, smile: true }) }
+  ];
+
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem('e02-shots') || '{}'); } catch (e) {}
+  var board = document.getElementById('board'), tl = document.getElementById('tl');
+  SHOTS.forEach(function (s, i) {
+    var n = i + 1, id = 'shot-' + n;
+    var a = document.createElement('a');
+    a.href = '#' + id; a.className = s.who; a.style.flexGrow = s.t[1] - s.t[0]; a.textContent = n;
+    a.setAttribute('aria-label', 'Shot ' + n + ', ' + s.t[0] + ' to ' + s.t[1] + ' seconds');
+    tl.appendChild(a);
+    var c = document.createElement('article');
+    c.className = 'card'; c.id = id;
+    c.innerHTML = '<svg viewBox="0 0 180 320" role="img" aria-label="Sketch of shot ' + n + ': ' + s.shot + '">' + s.svg + SAFE + '</svg>' +
+      '<div class="meta"><div class="top"><span class="num">' + n + '</span><span class="time">' + s.t[0] + '–' + s.t[1] + ' s</span><span class="shot">' + s.shot + '</span></div>' +
+      '<p class="say"><span class="who ' + s.who + '">' + s.who + '</span>“' + s.say + '”</p><p class="do">' + s.act + '</p>' +
+      '<label class="done"><input type="checkbox" id="done-' + n + '"' + (saved[n] ? ' checked' : '') + '> Filmed, 3 takes</label></div>';
+    board.appendChild(c);
+    c.querySelector('input').addEventListener('change', function (e) {
+      saved[n] = e.target.checked; try { localStorage.setItem('e02-shots', JSON.stringify(saved)); } catch (err) {}
+    });
+  });
+})();
+</script>
