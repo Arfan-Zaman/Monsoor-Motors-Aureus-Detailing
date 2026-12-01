@@ -219,6 +219,7 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - What we made / changed: Subscription purchase list for the owner on the Monsoor letterhead. Two items: Higgsfield Ultra (monthly, US$129, 3,000 credits) and Claude Max 5x (monthly, US$100). Total US$229 a month. Prices are official list prices (Higgsfield live pricing and Anthropic help centre), not the receipt amounts.
 - Files: `Purchases/Monsoor-Motors-Subscription-Purchase-List-Dec-2026.pdf` and `.docx`; new tool `Tools/make_purchase_list.py`.
 - Later the same day: prices converted to AUD (A$344.07 a month at 1.5025), with the USD price shown small underneath.
+- Renewal dates added: Higgsfield Ultra renews about 20 Dec 2026 (worked out from the credit reset on 20 Nov 2026 in the Higgsfield transaction history, not from a billing page). Claude Max 5x renewal still to be confirmed from claude.ai Settings → Billing.
 - To-do next: Arfan to send the PDF to the owner. If the owner wants AUD amounts or purchase dates, add them from the receipts.
 
 ### YYYY-MM-DD (Day)

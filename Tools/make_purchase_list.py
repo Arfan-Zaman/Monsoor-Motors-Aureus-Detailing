@@ -22,14 +22,14 @@ DOC_DATE = "1 December 2026"
 ABN = "31 695 324 193"
 USD_TO_AUD = 1.5025  # mid-market rate on DOC_DATE; update when the list is rebuilt
 
-# (item, provider, plan, billing, what it is used for, price in USD)
+# (item, provider, plan, billing, what it is used for, price in USD, next renewal)
 ITEMS = [
     ("Higgsfield", "Higgsfield AI", "Ultra", "Monthly",
      "AI video and image generation for reels, ads and social posts. "
-     "Includes 3,000 credits each month.", 129.00),
+     "Includes 3,000 credits each month.", 129.00, "about 20 Dec 2026"),
     ("Claude", "Anthropic", "Max 5x", "Monthly",
      "AI assistant for marketing content, documents, website work and "
-     "day-to-day business tasks.", 100.00),
+     "day-to-day business tasks.", 100.00, "to be confirmed"),
 ]
 
 NAVY = RGBColor(0x0F, 0x27, 0x47)
@@ -183,7 +183,7 @@ def main():
 
     total = 0.0
     total_aud = 0.0
-    for n, (item, provider, plan, billing, use, price) in enumerate(ITEMS, 1):
+    for n, (item, provider, plan, billing, use, price, renews) in enumerate(ITEMS, 1):
         cells = t.add_row().cells
         cell_text(cells[0], str(n), 9.5, False, GREY)
         cell_text(cells[1], item, 10, True)
@@ -194,6 +194,9 @@ def main():
         p = cells[2].add_paragraph()
         p.paragraph_format.space_after = Pt(0)
         run(p, billing + " billing", 8.5, False, GREY)
+        p = cells[2].add_paragraph()
+        p.paragraph_format.space_after = Pt(0)
+        run(p, "Renews: " + renews, 8.5, False, GREY)
         cell_text(cells[3], use, 9, False, NAVY)
         aud = round(price * USD_TO_AUD, 2)
         cell_text(cells[4], f"A${aud:,.2f}", 10, True, NAVY, WD_ALIGN_PARAGRAPH.RIGHT)

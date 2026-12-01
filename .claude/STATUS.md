@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 1 Dec 2026: renewal dates on the purchase list
+
+**What I did**
+- Added a renewal line under each plan: Higgsfield Ultra renews about 20 Dec 2026 (from the credit reset on 20 Nov in the transaction history); Claude Max 5x is marked "to be confirmed".
+
+**Files changed**
+- `Purchases/Monsoor-Motors-Subscription-Purchase-List-Dec-2026.pdf` and `.docx`, `Tools/make_purchase_list.py`, playbook section 8
+
+**What's next**
+- Get the Claude Max renewal date from claude.ai Settings → Billing and put it in `ITEMS`. Then Arfan sends the PDF to the owner.
+
+---
+
 ## 1 Dec 2026: purchase list converted to AUD
 
 **What I did**
