@@ -4,6 +4,25 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: black and white/black-roof C-HR photos ready; 1,000-followers reel planned
+
+**What I did**
+- Found the other two C-HRs' auction photos in the Monsoor Mama WhatsApp chat (black C-HR, 30 Nov; white C-HR with black roof, JU Hiroshima lot 3019, 11 Nov).
+- Upscaled 12 photos to 4K in Higgsfield (24 credits), cut out 4 exteriors (4 credits), all filed in Monsoor Motors > Cars.
+- Corrected every photo: auto white balance (black car's yellow cast removed), exposure, clarity; plates blurred, auction driver hidden, garbled HYBRID / C-HR badges restored from the originals. Then the Tokyo film grade with grain.
+- Wrote the reel plan and fixed caption wording for approval. Nothing rendered yet.
+
+**Files changed**
+- `Cars/Toyota C-HR Hybrid (black)/` and `Cars/Toyota C-HR Hybrid (white black roof)/`: source, upscaled, corrected, graded, cutout
+- `Ready Posts/2026-12-03 C-HR Trio 1000 Followers/Reel-Plan.md`
+- `Tools/photo_correct.py`, `Tools/tokyo_film_grade.py`, `Tools/chr_trio_fix.py`, `Tools/chr_trio_cutouts.py`
+- Playbook section 5, generation log, `.claude/STATUS.md`
+
+**What's next**
+- Arfan to approve the reel plan (voice or no voice) and confirm: black C-HR booked or available, white/black-roof C-HR bought, km/grade from both auction sheets. Then build and render the reel.
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**
