@@ -1,3 +1,8 @@
+## 3 Dec 2026: white C-HR price plan
+- **Did:** researched live carsales/carsguide listings (15 imported 2018–19 C-HR hybrids at 80–140k km, middle $24,970; local 2020 Koba Hybrids at similar km about $27–29k). Set pre-sale $24,990 EGC with $1,000 refundable deposit, advertised $25,990 EGC, floor $23,990. Margin table for cost $18–21k; value-adds instead of discounts; trade-in and finance notes (credit licence check before "easy finance").
+- **Files:** `Cars/Toyota C-HR Hybrid (white bronze)/CHR-White-Pricing.md`; copy in Ready Posts folder.
+- **Next:** Arfan confirms the price, the real landed cost and the finance partner; then add the price to the carousel and captions.
+
 ## 3 Dec 2026: white C-HR "Spec scan" reel and carousel, v1 made
 - **Did:** Arfan picked the "Spec scan" futuristic look, reel + carousel, and a gentle, confident female voice. Cut the car out of five upscaled photos, hid the auction driver, generated two voice takes, music and four sound effects (about 25 credits, approved). Built the 30.5 s animated reel in HyperFrames (hook "Not sold new in Australia", AU petrol vs JP hybrid, Mode-Bruno, spec callouts, interior, 106,000 km counter, Japan to Perth route, end card) and a matching 6-slide carousel. Mastered to -14 LUFS.
 - **Files:** `Cars/Toyota C-HR Hybrid (white bronze)/CHR-White-Spec-Scan-Reel.mp4` (not in git), `reel/index.html`, `carousel/carousel.html` and slides, `CHR-White-Reel-Script.md`; copies in `Monsoor Motors/Ready Posts/2026-12-03 C-HR White Mode-Bruno/`.
