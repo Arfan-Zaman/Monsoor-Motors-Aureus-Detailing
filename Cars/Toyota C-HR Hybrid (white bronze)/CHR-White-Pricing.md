@@ -52,10 +52,25 @@ Give value that costs Monsoor less than it is worth to the buyer, so the price c
 - **Pre-sale price:** $24,990, $1,000 off the yard price for committing before seeing it.
 - **Our win:** the car is sold before it lands, which saves floor time and holding cost.
 
-## 6. Trade-ins
-- **Any trade-in accepted.** Value it separately from this car's price, and show the buyer both numbers.
-- **Write-down:** the trade-in value is what Monsoor would pay for that car (the "we buy cars" service), not a hidden cut to the C-HR price.
+## 6. Trade-ins (eligibility conditions, set 3 Dec 2026)
+
+A trade-in is accepted when all of these are true:
+1. **Ownership:** the person trading in is the registered owner, shows photo ID, and the rego papers match.
+2. **Clear title:** a PPSR check is clear. If it shows money owing, the buyer gives a written payout figure from the lender; Monsoor pays the lender and takes it off the trade-in value. The car is never written off or listed as stolen.
+3. **Registered and road-legal:** the car is currently registered, or we agree in writing that we take it unregistered.
+4. **Runs and drives:** it runs and drives under its own power. A non-runner is valued as a non-runner, not refused outright.
+5. **Disclosure:** the owner discloses known faults, accident repairs, flood or hail damage and warning lights. A fault found later that was not disclosed means the value is reworked.
+6. **Keys and papers:** all keys, and any service books or receipts the owner has.
+7. **Inspection and test drive:** the value is confirmed only after Monsoor inspects and test-drives the car. Online or phone figures are estimates only.
+8. **Validity:** a confirmed trade-in value is valid for 7 days, and only if the car's km and condition do not change.
+
+How the trade-in is handled:
+- **Separate value:** value the trade-in separately from this car's price, show the buyer both numbers, and put both on the contract.
+- **Buy price:** the trade-in value is what Monsoor would pay for that car (the "we buy cars" service), not a hidden cut to the C-HR price.
 - **Floor:** with a trade-in, the C-HR price still does not go below the floor.
+- **Pre-sale:** the buyer can lock in the trade-in value with the $1,000 deposit. It is re-checked on handover day for km and condition only.
+
+Ad wording: "Trade-ins welcome (conditions apply: clear title, inspection and test drive)".
 
 ## 7. Finance: check before saying "easy finance"
 - **Credit licence:** arranging car finance needs an Australian Credit Licence, or working through a licensed broker or lender as their representative.
@@ -67,7 +82,7 @@ Give value that costs Monsoor less than it is worth to the buyer, so the price c
 >
 > Pre-sale: $24,990 + government charges, with a $1,000 refundable deposit while it is on its way. $25,990 + government charges once it lands.
 >
-> Auction sheet shown before you pay a deposit. Trade-ins welcome. Finance available.
+> Auction sheet shown before you pay a deposit. Trade-ins welcome (conditions apply). Finance available.
 >
 > Monsoor Motors · 530 Albany Highway, Victoria Park · 0434 137 393 · MD32748
 
