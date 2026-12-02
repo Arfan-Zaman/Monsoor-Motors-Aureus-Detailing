@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Monsoor Motors display board, concept-led set (602 x 207 cm)</title>
+<style>
+/* 1 cm = 5 px, so the board is 3010 x 1035 px. Open with ?c=8, ?c=9 or ?c=10 to show one board only. */
+@font-face{font-family:"Montserrat";src:url("../Brand Kit/00 Fonts/Montserrat-Variable.ttf");font-weight:100 900}
+:root{--navy:#0F2747;--orange:#FF5F15;--white:#F7F5F2;--deep:#C2410C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:"Montserrat",sans-serif}
+.board{position:relative;width:3010px;height:1035px;overflow:hidden;margin:0 0 40px;background:radial-gradient(1900px 1200px at 55% 40%,#FF7426 0%,var(--orange) 55%,#F04E08 100%)}
+.abs{position:absolute}
+.b9{font-weight:900;letter-spacing:-.01em;line-height:1;white-space:nowrap}
+.sh{text-shadow:0 6px 0 rgba(15,39,71,.18)}
+
+/* ---------- 8. Number plate: the phone number is the plate ---------- */
+#c8 .disc{left:-90px;top:-73px;width:1180px;height:1180px;border-radius:50%;background:radial-gradient(circle at 55% 40%,#1b3a66,var(--navy) 65%);box-shadow:0 0 0 40px rgba(15,39,71,.28),0 0 0 88px rgba(15,39,71,.12)}
+#c8 .logo{left:115px;top:215px;width:770px}
+#c8 .head{left:1250px;top:92px;font-size:72px;font-weight:800;color:var(--navy);white-space:nowrap}
+#c8 .plate{left:1240px;top:212px;width:1670px;height:590px;border-radius:56px;background:var(--white);box-shadow:0 16px 0 rgba(15,39,71,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--navy)}
+#c8 .plate::before{content:"";position:absolute;inset:22px;border:12px solid var(--navy);border-radius:38px}
+#c8 .plate .t{font-size:38px;font-weight:800;letter-spacing:.14em;color:var(--deep)}
+#c8 .plate .n{font-size:214px;margin:26px 0 30px}
+#c8 .plate .s{font-size:76px}
+#c8 .plate .s i{font-style:normal;color:var(--orange);padding:0 14px}
+#c8 .bolt{width:30px;height:30px;border-radius:50%;background:var(--navy);top:88px}
+#c8 .w{left:1250px;top:850px;font-size:50px;font-weight:800;color:var(--navy);white-space:nowrap}
+#c8 .w i{font-style:normal;color:var(--white);padding:0 18px}
+#c8 .lic{left:1250px;top:938px;font-size:30px;font-weight:700;color:var(--navy);letter-spacing:.05em}
+
+/* ---------- 9. Open road: the number is painted on the road ---------- */
+#c9 .sky{left:0;top:0;width:3010px;height:720px;overflow:hidden}
+#c9 .sun{left:190px;top:270px;width:880px;height:880px;border-radius:50%;background:var(--white);box-shadow:0 0 0 44px rgba(247,245,242,.34),0 0 0 100px rgba(247,245,242,.16)}
+#c9 .car{left:160px;top:334px;width:900px}
+#c9 .name{left:1262px;top:104px;font-size:150px;font-weight:700;color:var(--navy);white-space:nowrap;line-height:1}
+#c9 .serv{left:1262px;top:306px;font-size:116px;color:var(--white)}
+#c9 .serv i{font-style:normal;color:var(--navy);padding:0 16px}
+#c9 .tag{left:1266px;top:476px;font-size:54px;font-weight:600;color:var(--navy)}
+#c9 .lic{left:1266px;top:590px;font-size:30px;font-weight:700;color:var(--navy);letter-spacing:.05em}
+#c9 .road{left:0;top:720px;width:3010px;height:315px;background:linear-gradient(#12305a,var(--navy) 40%,#0a1c35);color:var(--white)}
+#c9 .edge{left:0;top:22px;width:3010px;height:9px;background:var(--white)}
+#c9 .dash{left:0;top:158px;width:1160px;height:20px;background:repeating-linear-gradient(90deg,var(--white) 0 140px,transparent 140px 240px)}
+#c9 .road .n{left:1254px;top:92px;font-size:150px}
+#c9 .road .w{left:2330px;top:104px;font-size:42px;font-weight:800;line-height:1.35;white-space:nowrap}
+#c9 .road .w span{display:block;font-size:34px;font-weight:600;color:#FFB48C}
+
+/* ---------- 10. Japan to Perth: the import journey ---------- */
+#c10 .pill{left:100px;top:70px;width:900px;height:250px;border-radius:40px;background:var(--navy);display:flex;align-items:center;justify-content:center}
+#c10 .pill img{width:810px}
+#c10 .serv{right:100px;top:140px;font-size:110px;color:var(--navy)}
+#c10 .serv i{font-style:normal;color:var(--white);padding:0 14px}
+#c10 svg.route{left:0;top:0;width:3010px;height:1035px}
+#c10 .car{left:1265px;top:128px;width:480px}
+#c10 .lbl{font-size:40px;font-weight:800;letter-spacing:.16em;color:var(--navy);width:300px;text-align:center}
+#c10 .head{left:0;top:522px;width:3010px;text-align:center;font-size:124px}
+#c10 .head .a{color:var(--navy)}
+#c10 .head .b{color:var(--white);display:block;margin-top:14px}
+#c10 .band{left:0;top:822px;width:3010px;height:213px;background:var(--navy);color:var(--white)}
+#c10 .band .n{left:100px;top:38px;font-size:140px}
+#c10 .band .w{right:100px;top:44px;text-align:right;font-size:54px;font-weight:800;line-height:1.3}
+#c10 .band .w span{display:block;font-size:34px;font-weight:600;color:#FFB48C}
+</style>
+</head>
+<body>
+
+<div class="board" id="c8">
+  <div class="abs disc"></div>
+  <img class="abs logo" src="../Brand Kit/01 Logo/Monsoor-Logo-White.svg" alt="Monsoor Motors">
+  <div class="abs head">Your local Perth car dealer</div>
+  <div class="abs plate">
+    <div class="abs bolt" style="left:84px"></div><div class="abs bolt" style="right:84px"></div>
+    <div class="t">CALL · MONSOOR MOTORS · VICTORIA PARK WA</div>
+    <div class="n b9">0434 137 393</div>
+    <div class="s b9">IMPORT<i>·</i>BUY<i>·</i>SELL</div>
+  </div>
+  <div class="abs w">monsoormotors.com.au<i>·</i>530 Albany Hwy, Victoria Park</div>
+  <div class="abs lic">LICENSED MOTOR VEHICLE DEALER · MD32748</div>
+</div>
+
+<div class="board" id="c9">
+  <div class="abs sky">
+    <div class="abs sun"></div>
+    <img class="abs car" src="../Brand Kit/01 Logo/Monsoor-Icon-Navy.svg" alt="">
+  </div>
+  <div class="abs name">MONSOOR MOTORS</div>
+  <div class="abs serv b9 sh">IMPORT<i>·</i>BUY<i>·</i>SELL</div>
+  <div class="abs tag">Built on trust. Driven by community!</div>
+  <div class="abs lic">LICENSED MOTOR VEHICLE DEALER · MD32748</div>
+  <div class="abs road">
+    <div class="abs edge"></div>
+    <div class="abs dash"></div>
+    <div class="abs n b9">0434 137 393</div>
+    <div class="abs w">monsoormotors.com.au<span>530 Albany Hwy, Victoria Park</span></div>
+  </div>
+</div>
+
+<div class="board" id="c10">
+  <svg class="abs route" viewBox="0 0 3010 1035">
+    <path d="M220 640 Q1505 60 2790 640" fill="none" stroke="#F7F5F2" stroke-width="12" stroke-dasharray="46 34" stroke-linecap="round"/>
+    <circle cx="220" cy="640" r="112" fill="rgba(247,245,242,.3)"/>
+    <circle cx="220" cy="640" r="78" fill="#F7F5F2"/>
+    <path d="M2790 668 C2740 590 2712 556 2712 512 a78 78 0 1 1 156 0 C2868 556 2840 590 2790 668Z" fill="#0F2747"/>
+    <circle cx="2790" cy="512" r="30" fill="#F7F5F2"/>
+  </svg>
+  <div class="abs pill"><img src="../Brand Kit/01 Logo/Monsoor-Logo-Horizontal-White.svg" alt="Monsoor Motors"></div>
+  <div class="abs serv b9">IMPORT<i>·</i>BUY<i>·</i>SELL</div>
+  <img class="abs car" src="../Brand Kit/01 Logo/Monsoor-Icon-White.svg" alt="">
+  <div class="abs lbl" style="left:70px;top:762px">JAPAN</div>
+  <div class="abs lbl" style="left:2640px;top:690px">PERTH</div>
+  <div class="abs head b9"><span class="a">HAND-PICKED IN JAPAN.</span><span class="b sh">DRIVEN IN PERTH.</span></div>
+  <div class="abs band">
+    <div class="abs n b9">0434 137 393</div>
+    <div class="abs w">monsoormotors.com.au<span>530 Albany Hwy, Victoria Park · Licensed dealer MD32748</span></div>
+  </div>
+</div>
+
+<script>
+const c=new URLSearchParams(location.search).get('c');
+if(c){document.body.style.background='none';document.querySelectorAll('.board').forEach(b=>{if(b.id!=='c'+c)b.remove();else b.style.margin='0'})}
+</script>
+</body>
+</html>

@@ -4,6 +4,21 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 2 Dec 2026: display board, concept-led designs
+
+**What I did**
+- Owner asked for more conceptual designs after looking at other boards. Looked at real dealer fascia signs and billboards (hero car, one direct headline, sweeping shapes), then built three idea-led orange designs: Orange-8 number plate (the phone number is the plate), Orange-9 open road (number painted on the road), Orange-10 Japan to Perth (the import journey).
+- Orange-9 and Orange-10 use the logo's car shape on its own as a graphic; Orange-9 sets the name in Montserrat rather than the logo lockup. Both need the owner's OK.
+
+**Files changed**
+- `Display Board/concepts-orange-3.html`, `Display Board/Orange-8.png` to `Orange-10.png`
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner picks from Orange-1 to Orange-10. Optional: add a real hero car photo (needs a high-resolution photo). Then confirm the printer's file spec and build the print-ready file at 602 × 207 cm.
+
+---
+
 ## 2 Dec 2026: display board, four more orange concepts
 
 **What I did**
