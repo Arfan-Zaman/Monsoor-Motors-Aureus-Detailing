@@ -1,3 +1,8 @@
+## 3 Dec 2026: white C-HR Hybrid "Mode-Bruno", photos upscaled, research and reel script; first carousel rejected
+- **Did:** upscaled the 8 auction photos to 4K in Higgsfield (16 credits). Researched the car and how it is sold (Japan-only Mode-Bruno edition; Australia had no hybrid C-HR in 2019). Wrote the reel script and content plan. Built a film-strip carousel with a Tokyo film grade; Arfan rejected it ("so bad") and asked for a modern, futuristic, high-end animated template. Carousel removed.
+- **Files:** `Cars/Toyota C-HR Hybrid (white bronze)/source/`, `upscaled/`, `graded/`, `CHR-White-Reel-Script.md`; `Tools/tokyo_film_grade.py`; generation log.
+- **Next:** Arfan picks a design direction for the animated piece; then build it, quote voice and music credits, and generate after his OK.
+
 ## 1 Dec 2026: C-HR Sky Drop, version 2 shoot guide and confirmed details
 - **Did:** rebuilt the shoot guide to version 2 (9 shots, about 22 s, 70 min): phone message opening, drop, BOOKED tag, selling line, "you see the auction sheet before we bid", message IMPORT, loop ending. Added full script and a what-to-bring list. Recorded Arfan's confirmations: Michael Brodie on camera, the booked C-HR is black with the body kit, benefit line B. Effect prompt updated to the black kitted car with its three auction photos as references.
 - **Files:** `Ad Planner/C-HR Sky Drop/CHR-Sky-Drop-Shoot-Guide.html`, `.pdf`, `CHR-Sky-Drop-Concept.md`; copies in `Monsoor Motors/Ad Planner/C-HR Sky Drop/` and the PDF in Downloads.
