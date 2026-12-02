@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: display board, sunburst concept chosen and refined
+
+**What I did**
+- The boss chose the sunburst concept (Orange-5). Rebuilt it as a premium version using the canvas-design skill: sun resting on a navy horizon strip, narrower rays that fade out, hairline rings, deeper orange toward the edges, equal 28 cm margins, phone as the hero on the right, licence and address moved into the base strip. Content unchanged; content edits come next.
+
+**Files changed**
+- `Display Board/Sunburst-Premium.html`, `Display Board/Sunburst-Premium.png`, `Display Board/Sunburst-Design-Philosophy.md`
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner edits the content (wording, what goes where). Then confirm the printer's file spec and build the print-ready file at 602 × 207 cm.
+
+---
+
 ## 2 Dec 2026: display board, concept-led designs
 
 **What I did**
