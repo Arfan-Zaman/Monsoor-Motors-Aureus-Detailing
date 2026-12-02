@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --navy: #0f2747; --deep: #060d1b; --orange: #ff5f15; --warm: #f7f5f2; --muted: #c3cfdf; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; color: var(--warm); }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .layer img { width: 1080px; height: 1920px; object-fit: cover; display: block; }
+      .shade { position: absolute; left: 0; right: 0; top: 0; height: 760px; background: linear-gradient(to bottom, rgba(6,13,27,.78), rgba(6,13,27,.35) 60%, transparent); }
+      .tx { position: absolute; left: 120px; top: 330px; width: 840px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; letter-spacing: .18em; color: var(--orange); text-transform: uppercase; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+      .h1 { font-weight: 900; font-size: 104px; line-height: .96; letter-spacing: -.035em; text-shadow: 0 6px 30px rgba(0,0,0,.55); }
+      .h2 { font-weight: 800; font-size: 70px; line-height: 1.02; letter-spacing: -.02em; text-shadow: 0 6px 30px rgba(0,0,0,.55); }
+      .o { color: var(--orange); }
+      .mask { overflow: hidden; display: block; padding-bottom: 8px; }
+      .mask > * { display: block; }
+      .chip { display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 30px; letter-spacing: .1em; padding: 14px 24px; border: 2px solid var(--orange); border-radius: 999px; background: rgba(6,13,27,.7); white-space: nowrap; }
+      .tag { position: absolute; font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: .12em; padding: 8px 14px; border-radius: 8px; background: rgba(6,13,27,.7); border: 1px solid rgba(247,245,242,.3); }
+      .streak { position: absolute; top: -200px; left: 0; width: 260px; height: 2400px; background: linear-gradient(90deg, transparent, rgba(255,240,220,.35), transparent); mix-blend-mode: screen; }
+      .glass { position: absolute; border-radius: 30px; background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.04)); border: 2px solid rgba(247,245,242,.28); box-shadow: 0 40px 100px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.3); backdrop-filter: blur(20px); overflow: hidden; }
+      .shine { position: absolute; top: -20%; left: 0; width: 40%; height: 140%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.25), transparent); }
+      #flash { background: #fff; mix-blend-mode: overlay; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.6" data-width="1080" data-height="1920">
+
+      <video id="vA" class="clip" src="assets/scenes/k1-bowser.mp4" muted playsinline data-start="0" data-duration="3.0" data-track-index="1" style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <div id="sA" class="full clip" data-start="0" data-duration="3.0" data-track-index="2">
+        <div class="shade"></div>
+        <div class="tx">
+          <div class="kicker">Perth · unleaded</div>
+          <div class="mask" style="margin-top:14px"><div id="aH" class="h1">Over <span class="o">$2</span><br />a litre?</div></div>
+        </div>
+      </div>
+
+      <div id="sB" class="full clip" data-start="2.9" data-duration="6.6" data-track-index="3">
+        <div id="bBg" class="layer"><img src="assets/scenes/B-street-bg.jpg" alt="" /></div>
+        <div id="bLady" class="layer"><img src="assets/scenes/B-street-lady.png" alt="" /></div>
+        <div class="shade" style="height:900px; background:linear-gradient(to bottom, rgba(6,13,27,.9), rgba(6,13,27,.6) 55%, transparent)"></div>
+        <div class="tx">
+          <div id="bK" class="kicker">Meet the hybrid that sips</div>
+          <div class="mask" style="margin-top:14px"><div id="bH" class="h1">5.2 <span class="o">L/100 km</span></div></div>
+          <div id="bC" class="chip" style="margin-top:20px">Real-world driving</div>
+        </div>
+        <div id="bReal" class="tag" style="left:620px; top:1150px">REAL CAR</div>
+      </div>
+
+      <div id="sC" class="full clip" data-start="9.4" data-duration="5.2" data-track-index="4">
+        <div id="cBg" class="layer"><img src="assets/scenes/C-yard-bg.jpg" alt="" /></div>
+        <div id="cStreak" class="streak"></div>
+        <div class="shade"></div>
+        <div class="tx">
+          <div class="kicker">2019 · Toyota</div>
+          <div class="mask" style="margin-top:14px"><div id="cH" class="h1">C-HR <span class="o">Hybrid</span></div></div>
+          <div id="cC" class="chip" style="margin-top:20px">Japan-only special edition</div>
+        </div>
+        <div class="tag" style="left:120px; top:1150px">REAL CAR · ARRIVING IN PERTH</div>
+      </div>
+
+      <div id="sD" class="full clip" data-start="14.5" data-duration="2.7" data-track-index="5">
+        <div id="dBg" class="layer"><img src="assets/scenes/D-sheet-bg.jpg" alt="" /></div>
+        <div id="dLady" class="layer">
+          <img src="assets/scenes/D-sheet-lady.png" alt="" />
+          <div id="dPaper" style="position:absolute; left:96px; top:1130px; width:190px; text-align:center; color:#0f2747">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:17px; font-weight:700; letter-spacing:.06em; background:#ff5f15; color:#060d1b; padding:5px 0">AUCTION SHEET</div>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:18px; margin-top:18px">GRADE</div>
+            <div style="font-weight:900; font-size:84px; color:#ff5f15; line-height:1">4</div>
+          </div>
+        </div>
+        <div class="shade"></div>
+        <div class="tx">
+          <div class="kicker">Buying an import?</div>
+          <div class="mask" style="margin-top:14px"><div id="dH" class="h2">See the auction sheet<br /><span class="o">before you pay.</span></div></div>
+        </div>
+      </div>
+
+      <div id="sE" class="full clip" data-start="17.1" data-duration="8.5" data-track-index="6">
+        <div id="eBg" class="layer"><img src="assets/scenes/E-river-bg.jpg" alt="" /></div>
+        <div id="eLady" class="layer"><img src="assets/scenes/E-river-lady.png" alt="" /></div>
+        <div id="eCard" class="glass" style="left:120px; top:300px; width:620px; height:380px">
+          <div id="eShine" class="shine"></div>
+          <div style="position:absolute; left:40px; top:34px" class="kicker">Book it now</div>
+          <div id="ePrice" style="position:absolute; left:36px; top:92px; font-weight:900; font-size:132px; letter-spacing:-.04em; line-height:1">$25,990</div>
+          <div style="position:absolute; left:40px; top:236px; font-size:30px; font-weight:600">+ government charges</div>
+          <div style="position:absolute; left:40px; top:296px; font-size:26px; color:var(--muted)">$25,990 once it lands in Perth</div>
+        </div>
+        <div id="eRef" class="chip" style="position:absolute; left:120px; top:712px; font-size:32px">✓ Fully refundable booking</div>
+        <div id="eEnd" style="position:absolute; left:120px; top:812px; width:600px">
+          <img src="assets/img/Monsoor-Logo-Horizontal-White.png" alt="Monsoor Motors" style="width:340px; display:block" />
+          <div style="font-weight:900; font-size:64px; margin-top:14px; text-shadow:0 6px 30px rgba(0,0,0,.6)">0434 137 393</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:22px; color:var(--muted); margin-top:6px">Victoria Park · MD32748</div>
+        </div>
+        <div class="tag" style="left:120px; top:1196px">REAL CAR</div>
+      </div>
+
+      <div id="flash" class="full" style="opacity:0"></div>
+
+      <audio id="vo" class="clip" src="assets/audio/v3-voice-chloe.wav" data-start="0.2" data-duration="24" data-track-index="10" data-volume="1" data-fade-out="0.1"></audio>
+      <audio id="music" class="clip" src="assets/audio/v2-music.mp3" data-start="0" data-duration="25.6" data-track-index="11" data-volume="0.18" data-fade-in="0.3" data-fade-out="1.6"></audio>
+      <audio id="fx1" class="clip" src="assets/audio/sfx-scan.mp3" data-start="2.85" data-duration="1.6" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="fx2" class="clip" src="assets/audio/sfx-tick.mp3" data-start="5.1" data-duration="0.7" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx3" class="clip" src="assets/audio/sfx-scan.mp3" data-start="9.35" data-duration="1.6" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="fx4" class="clip" src="assets/audio/sfx-tick.mp3" data-start="14.5" data-duration="0.7" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx5" class="clip" src="assets/audio/sfx-boom.mp3" data-start="17.1" data-duration="2.5" data-track-index="14" data-volume="0.45"></audio>
+      <audio id="fx6" class="clip" src="assets/audio/sfx-tick.mp3" data-start="21.2" data-duration="0.7" data-track-index="13" data-volume="0.45"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", X = "expo.out", NI = { immediateRender: false };
+
+      [2.9, 9.4, 14.5, 17.1].forEach((t) => tl.fromTo("#flash", { opacity: 0 }, { keyframes: [{ opacity: 0.55, duration: 0.08 }, { opacity: 0, duration: 0.35 }], ...NI }, t));
+
+      tl.fromTo("#aH", { scale: 0.96, transformOrigin: "0% 50%" }, { scale: 1.02, duration: 3.0, ease: "none" }, 0);
+
+      tl.fromTo("#bBg", { scale: 1.0 }, { scale: 1.07, duration: 6.6, ease: "none" }, 2.9);
+      tl.fromTo("#bLady", { x: -60, scale: 1.0 }, { x: 0, scale: 1.03, duration: 6.6, ease: "power1.out" }, 2.9);
+      tl.fromTo("#bK", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 2.95);
+      tl.fromTo("#bH", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: X }, 5.05);
+      tl.fromTo("#bC", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 6.4);
+      tl.fromTo("#bReal", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.4);
+
+      tl.fromTo("#cBg", { scale: 1.08 }, { scale: 1.0, duration: 5.2, ease: "power1.out" }, 9.4);
+      tl.fromTo("#cStreak", { x: -400 }, { x: 1400, duration: 1.4, ease: "power2.inOut" }, 9.8);
+      tl.fromTo("#sC .kicker", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 9.45);
+      tl.fromTo("#cH", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: X }, 9.5);
+      tl.fromTo("#cC", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 12.0);
+
+      tl.fromTo("#dBg", { scale: 1.0 }, { scale: 1.05, duration: 2.7, ease: "none" }, 14.5);
+      tl.fromTo("#dLady", { y: 80 }, { y: 0, duration: 0.7, ease: X }, 14.5);
+      tl.fromTo("#sD .kicker", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 14.55);
+      tl.fromTo("#dH", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: X }, 14.6);
+
+      tl.fromTo("#eBg", { scale: 1.06 }, { scale: 1.0, duration: 8.5, ease: "power1.out" }, 17.1);
+      tl.fromTo("#eLady", { x: 80 }, { x: 0, duration: 0.8, ease: X }, 17.1);
+      tl.fromTo("#eCard", { opacity: 0, y: 50, rotationX: 16, transformPerspective: 900 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.8, ease: X }, 17.2);
+      const pr = { v: 25990 };
+      tl.fromTo(pr, { v: 25990 }, { v: 24970, duration: 1.4, ease: E, onUpdate: () => { document.getElementById("ePrice").textContent = "$" + Math.round(pr.v).toLocaleString("en-AU"); } }, 18.2);
+      tl.fromTo("#eShine", { x: -300 }, { x: 1000, duration: 1.1, ease: "power2.inOut" }, 19.6);
+      tl.fromTo("#eRef", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 21.1);
+      tl.fromTo("#eEnd", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 22.5);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

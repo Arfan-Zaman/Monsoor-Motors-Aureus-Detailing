@@ -5,147 +5,252 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      :root { --navy: #0f2747; --deep: #060d1b; --orange: #ff5f15; --warm: #f7f5f2; --muted: #c3cfdf; }
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
-      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; color: var(--warm); }
-      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-      .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-      .layer img { width: 1080px; height: 1920px; object-fit: cover; display: block; }
-      .shade { position: absolute; left: 0; right: 0; top: 0; height: 760px; background: linear-gradient(to bottom, rgba(6,13,27,.78), rgba(6,13,27,.35) 60%, transparent); }
-      .tx { position: absolute; left: 120px; top: 330px; width: 840px; }
-      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; letter-spacing: .18em; color: var(--orange); text-transform: uppercase; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
-      .h1 { font-weight: 900; font-size: 104px; line-height: .96; letter-spacing: -.035em; text-shadow: 0 6px 30px rgba(0,0,0,.55); }
-      .h2 { font-weight: 800; font-size: 70px; line-height: 1.02; letter-spacing: -.02em; text-shadow: 0 6px 30px rgba(0,0,0,.55); }
-      .o { color: var(--orange); }
-      .mask { overflow: hidden; display: block; padding-bottom: 8px; }
-      .mask > * { display: block; }
-      .chip { display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 30px; letter-spacing: .1em; padding: 14px 24px; border: 2px solid var(--orange); border-radius: 999px; background: rgba(6,13,27,.7); white-space: nowrap; }
-      .tag { position: absolute; font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: .12em; padding: 8px 14px; border-radius: 8px; background: rgba(6,13,27,.7); border: 1px solid rgba(247,245,242,.3); }
-      .streak { position: absolute; top: -200px; left: 0; width: 260px; height: 2400px; background: linear-gradient(90deg, transparent, rgba(255,240,220,.35), transparent); mix-blend-mode: screen; }
-      .glass { position: absolute; border-radius: 30px; background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.04)); border: 2px solid rgba(247,245,242,.28); box-shadow: 0 40px 100px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.3); backdrop-filter: blur(20px); overflow: hidden; }
-      .shine { position: absolute; top: -20%; left: 0; width: 40%; height: 140%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.25), transparent); }
-      #flash { background: #fff; mix-blend-mode: overlay; }
+      :root { --navy:#0f2747; --deep:#060d1b; --orange:#ff5f15; --warm:#f7f5f2; --muted:#c3cfdf; --line:rgba(159,176,200,.22); }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:var(--deep); }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; font-family:"Montserrat",sans-serif; color:var(--warm); }
+      .abs { position:absolute; }
+      .full { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+      #bg { inset:0; background:radial-gradient(110% 65% at 50% 62%, #18406f 0%, var(--navy) 36%, var(--deep) 82%); }
+      #floor-wrap { left:-540px; right:-540px; top:1150px; height:900px; perspective:700px; overflow:hidden; }
+      #floor { position:absolute; inset:0; transform:rotateX(72deg); transform-origin:50% 0;
+        background-image:linear-gradient(var(--line) 2px,transparent 2px),linear-gradient(90deg,var(--line) 2px,transparent 2px);
+        background-size:120px 120px; -webkit-mask-image:linear-gradient(to bottom,#000,transparent 72%); mask-image:linear-gradient(to bottom,#000,transparent 72%); }
+      #horizon { left:0; right:0; top:1148px; height:3px; background:linear-gradient(90deg,transparent,var(--orange) 30%,var(--orange) 70%,transparent); box-shadow:0 0 40px 6px rgba(255,95,21,.35); }
+      #glow { left:90px; top:620px; width:900px; height:900px; border-radius:50%; background:radial-gradient(closest-side, rgba(255,95,21,.20), transparent); }
+      #vig { inset:0; background:radial-gradient(130% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.6) 100%); }
+      #fx { left:0; top:0; }
+
+      #logo { left:120px; top:300px; width:230px; }
+      #pg { right:120px; top:316px; font-family:"JetBrains Mono",monospace; font-size:26px; letter-spacing:.16em; color:var(--muted); }
+      .bar { position:absolute; top:356px; height:4px; border-radius:2px; background:rgba(247,245,242,.2); }
+      .bar i { position:absolute; left:0; top:0; bottom:0; width:100%; background:var(--orange); transform-origin:0 50%; }
+
+      .slide { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+      .tx { position:absolute; left:120px; top:400px; width:840px; }
+      .kicker { font-family:"JetBrains Mono",monospace; font-size:28px; letter-spacing:.18em; color:var(--orange); text-transform:uppercase; }
+      .h1 { font-weight:900; font-size:104px; line-height:.96; letter-spacing:-.035em; }
+      .h2 { font-weight:800; font-size:70px; line-height:1.02; letter-spacing:-.02em; }
+      .o { color:var(--orange); }
+      .mask { overflow:hidden; display:block; padding-bottom:8px; }
+      .mask > * { display:block; }
+      .chip { display:inline-block; font-family:"JetBrains Mono",monospace; font-size:30px; letter-spacing:.08em; padding:14px 24px; border:2px solid var(--orange); border-radius:999px; background:rgba(6,13,27,.65); white-space:nowrap; }
+      .stack { position:absolute; display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
+      .car { position:absolute; }
+      .car img { display:block; width:100%; }
+      .car .refl { position:absolute; left:0; width:100%; transform:scaleY(-1); opacity:.16; -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.9), transparent 42%); mask-image:linear-gradient(to top, rgba(0,0,0,.9), transparent 42%); }
+      .car .edge { position:absolute; left:0; top:0; width:100%; filter:drop-shadow(0 0 6px rgba(255,95,21,.9)); }
+      .car .sheen { position:absolute; left:0; top:0; width:100%; mix-blend-mode:screen; background:linear-gradient(105deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%) no-repeat; background-size:300% 100%; }
+      .sh { position:absolute; left:6%; right:6%; height:60px; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.75), transparent); }
+      .lady { position:absolute; }
+      .lady img { display:block; width:100%; filter:drop-shadow(0 24px 30px rgba(0,0,0,.45)); }
+      .fsh { position:absolute; height:44px; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.6), transparent); }
+      .tag { position:absolute; font-family:"JetBrains Mono",monospace; font-size:22px; letter-spacing:.12em; padding:8px 14px; border-radius:8px; background:rgba(6,13,27,.7); border:1px solid rgba(247,245,242,.3); }
+      .bubble { position:absolute; background:var(--warm); color:var(--deep); font-weight:800; font-size:44px; line-height:1.1; padding:24px 30px; border-radius:28px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+      .bubble:after { content:""; position:absolute; left:40px; bottom:-14px; width:34px; height:34px; background:var(--warm); transform:rotate(45deg); }
+      .glass { position:absolute; border-radius:30px; background:linear-gradient(160deg, rgba(255,255,255,.15), rgba(255,255,255,.04)); border:2px solid rgba(247,245,242,.26); box-shadow:0 40px 100px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.3); backdrop-filter:blur(18px); overflow:hidden; }
+      .shine { position:absolute; top:-20%; left:0; width:40%; height:140%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.25), transparent); }
+      .streak { position:absolute; top:0; width:220px; height:1920px; background:linear-gradient(90deg, transparent, rgba(255,95,21,.45), rgba(255,255,255,.35), transparent); mix-blend-mode:screen; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="25.6" data-width="1080" data-height="1920">
+      <div id="bg" class="abs"></div>
+      <div id="glow" class="abs"></div>
+      <div id="floor-wrap" class="abs" data-layout-ignore><div id="floor"></div></div>
+      <div id="horizon" class="abs"></div>
+      <canvas id="fx" class="abs" width="1080" height="1920" data-layout-ignore></canvas>
 
-      <video id="vA" class="clip" src="assets/scenes/k1-bowser.mp4" muted playsinline data-start="0" data-duration="3.0" data-track-index="1" style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
-      <div id="sA" class="full clip" data-start="0" data-duration="3.0" data-track-index="2">
-        <div class="shade"></div>
-        <div class="tx">
-          <div class="kicker">Perth · unleaded</div>
-          <div class="mask" style="margin-top:14px"><div id="aH" class="h1">Over <span class="o">$2</span><br />a litre?</div></div>
+      <!-- 1 hook -->
+      <div id="s1" class="slide clip" data-start="0" data-duration="5.0" data-track-index="2" data-layout-allow-overflow>
+        <div class="tx"><div class="kicker">Perth · unleaded</div><div class="mask" style="margin-top:14px"><div id="h1" class="h1">Over <span class="o">$2</span><br />a litre?</div></div></div>
+        <div id="c1" class="car" style="left:300px; top:990px; width:820px">
+          <div class="sh" style="top:440px"></div>
+          <img id="c1p" src="assets/img/car-03-front-34.png" alt="" /><img class="refl" src="assets/img/car-03-front-34.png" alt="" style="top:470px" />
+          <img id="c1e" class="edge" src="assets/img/edge-03-front-34.png" alt="" />
+          <div id="c1s" class="sheen" style="height:476px; -webkit-mask-image:url(assets/img/car-03-front-34.png); -webkit-mask-size:100% 100%; mask-image:url(assets/img/car-03-front-34.png); mask-size:100% 100%"></div>
         </div>
+        <div class="fsh" style="left:40px; top:1730px; width:320px"></div>
+        <div id="l1" class="lady" style="left:60px; top:720px; width:272px"><img src="assets/lady/lady-surprised.png" alt="" /></div>
+        <div id="b1" class="bubble" style="left:390px; top:770px">This one sips.<br /><span class="o">5.2 L/100 km</span></div>
+        <div class="tag" style="left:620px; top:1470px">REAL CAR · AUCTION PHOTO</div>
       </div>
 
-      <div id="sB" class="full clip" data-start="2.9" data-duration="6.6" data-track-index="3">
-        <div id="bBg" class="layer"><img src="assets/scenes/B-street-bg.jpg" alt="" /></div>
-        <div id="bLady" class="layer"><img src="assets/scenes/B-street-lady.png" alt="" /></div>
-        <div class="shade" style="height:900px; background:linear-gradient(to bottom, rgba(6,13,27,.9), rgba(6,13,27,.6) 55%, transparent)"></div>
-        <div class="tx">
-          <div id="bK" class="kicker">Meet the hybrid that sips</div>
-          <div class="mask" style="margin-top:14px"><div id="bH" class="h1">5.2 <span class="o">L/100 km</span></div></div>
-          <div id="bC" class="chip" style="margin-top:20px">Real-world driving</div>
+      <!-- 2 fuel -->
+      <div id="s2" class="slide clip" data-start="4.6" data-duration="4.9" data-track-index="3" data-layout-allow-overflow>
+        <div class="tx"><div class="kicker">Meet the hybrid that sips</div><div class="mask" style="margin-top:14px"><div id="h2" class="h1">5.2 <span class="o">L/100 km</span></div></div></div>
+        <div id="k2" class="stack" style="left:120px; top:640px"><span class="chip">Real-world driving</span><span class="chip">Not the brochure figure</span></div>
+        <div id="c2" class="car" style="left:-50px; top:1090px; width:880px">
+          <div class="sh" style="top:318px"></div>
+          <img src="assets/img/car-05-side.png" alt="" /><img class="refl" src="assets/img/car-05-side.png" alt="" style="top:344px" />
+          <div id="c2s" class="sheen" style="height:348px; -webkit-mask-image:url(assets/img/car-05-side.png); -webkit-mask-size:100% 100%; mask-image:url(assets/img/car-05-side.png); mask-size:100% 100%"></div>
         </div>
-        <div id="bReal" class="tag" style="left:620px; top:1150px">REAL CAR</div>
+        <div class="fsh" style="left:680px; top:1700px; width:360px"></div>
+        <div id="l2" class="lady" style="left:660px; top:660px; width:393px"><img src="assets/lady/lady-present.png" alt="" /></div>
+        <div class="tag" style="left:120px; top:1480px">REAL CAR · AUCTION PHOTO</div>
       </div>
 
-      <div id="sC" class="full clip" data-start="9.4" data-duration="5.2" data-track-index="4">
-        <div id="cBg" class="layer"><img src="assets/scenes/C-yard-bg.jpg" alt="" /></div>
-        <div id="cStreak" class="streak"></div>
-        <div class="shade"></div>
-        <div class="tx">
-          <div class="kicker">2019 · Toyota</div>
-          <div class="mask" style="margin-top:14px"><div id="cH" class="h1">C-HR <span class="o">Hybrid</span></div></div>
-          <div id="cC" class="chip" style="margin-top:20px">Japan-only special edition</div>
+      <!-- 3 the car -->
+      <div id="s3" class="slide clip" data-start="9.2" data-duration="5.4" data-track-index="2" data-layout-allow-overflow>
+        <div class="tx"><div class="kicker">2019 · Japan-only edition</div><div class="mask" style="margin-top:14px"><div id="h3" class="h1">C-HR <span class="o">Hybrid</span></div></div></div>
+        <div class="stack" style="left:120px; top:640px">
+          <span id="p1" class="chip">“Mode-Bruno” edition</span><span id="p2" class="chip">Modellista aero kit</span>
+          <span id="p3" class="chip">Radar cruise · Push start</span><span id="p4" class="chip">106,000 km · Grade 4</span>
         </div>
-        <div class="tag" style="left:120px; top:1150px">REAL CAR · ARRIVING IN PERTH</div>
+        <div id="c3" class="car" style="left:90px; top:1020px; width:960px">
+          <div class="sh" style="top:520px"></div>
+          <img id="c3p" src="assets/img/car-03-front-34.png" alt="" /><img class="refl" src="assets/img/car-03-front-34.png" alt="" style="top:550px" />
+          <img id="c3e" class="edge" src="assets/img/edge-03-front-34.png" alt="" />
+          <div id="c3s" class="sheen" style="height:557px; -webkit-mask-image:url(assets/img/car-03-front-34.png); -webkit-mask-size:100% 100%; mask-image:url(assets/img/car-03-front-34.png); mask-size:100% 100%"></div>
+        </div>
+        <div class="tag" style="left:120px; top:1600px">REAL CAR</div>
       </div>
 
-      <div id="sD" class="full clip" data-start="14.5" data-duration="2.7" data-track-index="5">
-        <div id="dBg" class="layer"><img src="assets/scenes/D-sheet-bg.jpg" alt="" /></div>
-        <div id="dLady" class="layer">
-          <img src="assets/scenes/D-sheet-lady.png" alt="" />
-          <div id="dPaper" style="position:absolute; left:96px; top:1130px; width:190px; text-align:center; color:#0f2747">
-            <div style="font-family:'JetBrains Mono',monospace; font-size:17px; font-weight:700; letter-spacing:.06em; background:#ff5f15; color:#060d1b; padding:5px 0">AUCTION SHEET</div>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:18px; margin-top:18px">GRADE</div>
-            <div style="font-weight:900; font-size:84px; color:#ff5f15; line-height:1">4</div>
+      <!-- 4 auction sheet -->
+      <div id="s4" class="slide clip" data-start="14.4" data-duration="2.8" data-track-index="3" data-layout-allow-overflow>
+        <div class="tx"><div class="kicker">Buying an import?</div><div class="mask" style="margin-top:14px"><div id="h4" class="h2">See the auction sheet<br /><span class="o">before you pay.</span></div></div></div>
+        <div id="c4" class="car" style="left:420px; top:1010px; width:680px">
+          <div class="sh" style="top:370px"></div>
+          <img src="assets/img/car-04-rear-34.png" alt="" /><img class="refl" src="assets/img/car-04-rear-34.png" alt="" style="top:396px" />
+        </div>
+        <div id="l4" class="lady" style="left:40px; top:720px; width:447px">
+          <img src="assets/lady/lady-sheet.png" alt="" />
+          <div style="position:absolute; left:126px; top:420px; width:190px; text-align:center; color:#0f2747">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:18px; font-weight:700; letter-spacing:.05em; background:#ff5f15; color:#060d1b; padding:5px 0">AUCTION SHEET</div>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:20px; margin-top:22px">GRADE</div>
+            <div style="font-weight:900; font-size:96px; color:#ff5f15; line-height:1">4</div>
           </div>
         </div>
-        <div class="shade"></div>
-        <div class="tx">
-          <div class="kicker">Buying an import?</div>
-          <div class="mask" style="margin-top:14px"><div id="dH" class="h2">See the auction sheet<br /><span class="o">before you pay.</span></div></div>
-        </div>
+        <div class="tag" style="left:700px; top:1480px">REAL CAR</div>
       </div>
 
-      <div id="sE" class="full clip" data-start="17.1" data-duration="8.5" data-track-index="6">
-        <div id="eBg" class="layer"><img src="assets/scenes/E-river-bg.jpg" alt="" /></div>
-        <div id="eLady" class="layer"><img src="assets/scenes/E-river-lady.png" alt="" /></div>
-        <div id="eCard" class="glass" style="left:120px; top:300px; width:620px; height:380px">
-          <div id="eShine" class="shine"></div>
-          <div style="position:absolute; left:40px; top:34px" class="kicker">Book it now</div>
-          <div id="ePrice" style="position:absolute; left:36px; top:92px; font-weight:900; font-size:132px; letter-spacing:-.04em; line-height:1">$25,990</div>
-          <div style="position:absolute; left:40px; top:236px; font-size:30px; font-weight:600">+ government charges</div>
-          <div style="position:absolute; left:40px; top:296px; font-size:26px; color:var(--muted)">$25,990 once it lands in Perth</div>
+      <!-- 5 offer -->
+      <div id="s5" class="slide clip" data-start="17.0" data-duration="8.6" data-track-index="2" data-layout-allow-overflow>
+        <div id="o1" class="glass" style="left:120px; top:400px; width:600px; height:360px">
+          <div id="o1s" class="shine"></div>
+          <div class="kicker" style="position:absolute; left:36px; top:32px">Book it now</div>
+          <div id="price" style="position:absolute; left:32px; top:84px; font-weight:900; font-size:124px; letter-spacing:-.04em; line-height:1">$25,990</div>
+          <div style="position:absolute; left:36px; top:222px; font-size:30px; font-weight:600">+ government charges</div>
+          <div style="position:absolute; left:36px; top:280px; font-size:25px; color:var(--muted)">$25,990 once it lands in Perth</div>
         </div>
-        <div id="eRef" class="chip" style="position:absolute; left:120px; top:712px; font-size:32px">✓ Fully refundable booking</div>
-        <div id="eEnd" style="position:absolute; left:120px; top:812px; width:600px">
-          <img src="assets/img/Monsoor-Logo-Horizontal-White.png" alt="Monsoor Motors" style="width:340px; display:block" />
-          <div style="font-weight:900; font-size:64px; margin-top:14px; text-shadow:0 6px 30px rgba(0,0,0,.6)">0434 137 393</div>
-          <div style="font-family:'JetBrains Mono',monospace; font-size:22px; color:var(--muted); margin-top:6px">Victoria Park · MD32748</div>
+        <div id="o2" class="chip" style="position:absolute; left:120px; top:790px; font-size:32px">✓ Fully refundable booking</div>
+        <div id="o3" style="position:absolute; left:120px; top:880px; width:520px">
+          <div style="font-weight:900; font-size:62px">0434 137 393</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:22px; color:var(--muted); margin-top:8px; line-height:1.5">Victoria Park · MD32748<br />Trade-ins welcome (conditions apply)</div>
         </div>
-        <div class="tag" style="left:120px; top:1196px">REAL CAR</div>
+        <div id="c5" class="car" style="left:-20px; top:1150px; width:660px">
+          <div class="sh" style="top:300px"></div>
+          <img src="assets/img/car-03-front-34.png" alt="" /><img class="refl" src="assets/img/car-03-front-34.png" alt="" style="top:330px" />
+          <div id="c5s" class="sheen" style="height:383px; -webkit-mask-image:url(assets/img/car-03-front-34.png); -webkit-mask-size:100% 100%; mask-image:url(assets/img/car-03-front-34.png); mask-size:100% 100%"></div>
+        </div>
+        <div id="l5" class="lady" style="left:610px; top:780px; width:457px"><img src="assets/lady/lady-phone.png" alt="" /></div>
       </div>
 
-      <div id="flash" class="full" style="opacity:0"></div>
+      <div id="streak" class="streak" data-layout-ignore></div>
+      <div id="vig" class="abs"></div>
+
+      <!-- header -->
+      <img id="logo" class="abs" src="assets/img/Monsoor-Logo-Horizontal-White.png" alt="Monsoor Motors" />
+      <div id="pg" class="abs">01 / 05</div>
+      <div class="bar" style="left:120px; width:160px"><i id="pb1"></i></div>
+      <div class="bar" style="left:292px; width:160px"><i id="pb2"></i></div>
+      <div class="bar" style="left:464px; width:160px"><i id="pb3"></i></div>
+      <div class="bar" style="left:636px; width:160px"><i id="pb4"></i></div>
+      <div class="bar" style="left:808px; width:152px"><i id="pb5"></i></div>
 
       <audio id="vo" class="clip" src="assets/audio/v3-voice-chloe.wav" data-start="0.2" data-duration="24" data-track-index="10" data-volume="1" data-fade-out="0.1"></audio>
       <audio id="music" class="clip" src="assets/audio/v2-music.mp3" data-start="0" data-duration="25.6" data-track-index="11" data-volume="0.18" data-fade-in="0.3" data-fade-out="1.6"></audio>
-      <audio id="fx1" class="clip" src="assets/audio/sfx-scan.mp3" data-start="2.85" data-duration="1.6" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="fx2" class="clip" src="assets/audio/sfx-tick.mp3" data-start="5.1" data-duration="0.7" data-track-index="13" data-volume="0.4"></audio>
-      <audio id="fx3" class="clip" src="assets/audio/sfx-scan.mp3" data-start="9.35" data-duration="1.6" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="fx4" class="clip" src="assets/audio/sfx-tick.mp3" data-start="14.5" data-duration="0.7" data-track-index="13" data-volume="0.4"></audio>
-      <audio id="fx5" class="clip" src="assets/audio/sfx-boom.mp3" data-start="17.1" data-duration="2.5" data-track-index="14" data-volume="0.45"></audio>
-      <audio id="fx6" class="clip" src="assets/audio/sfx-tick.mp3" data-start="21.2" data-duration="0.7" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx1" class="clip" src="assets/audio/sfx-scan.mp3" data-start="0.3" data-duration="1.8" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="fx2" class="clip" src="assets/audio/sfx-tick.mp3" data-start="3.0" data-duration="0.7" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx3" class="clip" src="assets/audio/sfx-scan.mp3" data-start="4.6" data-duration="1.4" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx4" class="clip" src="assets/audio/sfx-scan.mp3" data-start="9.2" data-duration="1.8" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="fx5" class="clip" src="assets/audio/sfx-tick.mp3" data-start="11.9" data-duration="0.6" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx6" class="clip" src="assets/audio/sfx-tick.mp3" data-start="12.6" data-duration="0.6" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx7" class="clip" src="assets/audio/sfx-tick.mp3" data-start="13.2" data-duration="0.6" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx8" class="clip" src="assets/audio/sfx-tick.mp3" data-start="13.8" data-duration="0.6" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx9" class="clip" src="assets/audio/sfx-scan.mp3" data-start="14.4" data-duration="1.4" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx10" class="clip" src="assets/audio/sfx-boom.mp3" data-start="17.0" data-duration="2.5" data-track-index="14" data-volume="0.45"></audio>
+      <audio id="fx11" class="clip" src="assets/audio/sfx-tick.mp3" data-start="21.2" data-duration="0.7" data-track-index="13" data-volume="0.45"></audio>
     </div>
 
     <script>
       const tl = gsap.timeline({ paused: true });
-      const E = "power3.out", X = "expo.out", NI = { immediateRender: false };
+      const E = "power3.out", X = "expo.out", NI = { immediateRender: false }, D = 25.6;
 
-      [2.9, 9.4, 14.5, 17.1].forEach((t) => tl.fromTo("#flash", { opacity: 0 }, { keyframes: [{ opacity: 0.55, duration: 0.08 }, { opacity: 0, duration: 0.35 }], ...NI }, t));
+      // particles
+      const cv = document.getElementById("fx"), ctx = cv.getContext("2d");
+      let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const P = Array.from({ length: 80 }, () => ({ x: rnd() * 1080, y: rnd() * 1920, s: 1 + rnd() * 3, v: 16 + rnd() * 55, ph: rnd() * 6.28, o: rnd() < 0.3 }));
+      const fxp = { t: 0 };
+      tl.fromTo(fxp, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: () => {
+        const t = fxp.t; ctx.clearRect(0, 0, 1080, 1920);
+        for (const p of P) { const y = ((p.y - t * p.v) % 1920 + 1920) % 1920, x = p.x + Math.sin(t * .6 + p.ph) * 16, a = .16 + .3 * (.5 + .5 * Math.sin(t * 1.7 + p.ph));
+          ctx.beginPath(); ctx.arc(x, y, p.s, 0, 6.283); ctx.fillStyle = p.o ? `rgba(255,95,21,${a})` : `rgba(247,245,242,${a * .7})`; ctx.fill(); }
+      } }, 0);
+      tl.fromTo("#floor", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 900px", duration: D, ease: "none" }, 0);
 
-      tl.fromTo("#aH", { scale: 0.96, transformOrigin: "0% 50%" }, { scale: 1.02, duration: 3.0, ease: "none" }, 0);
+      // progress bars + page counter
+      const pages = [[0, 4.6], [4.6, 9.2], [9.2, 14.4], [14.4, 17.0], [17.0, 25.6]];
+      pages.forEach(([a, b], i) => {
+        tl.fromTo(`#pb${i + 1}`, { scaleX: 0 }, { scaleX: 1, duration: b - a, ease: "none" }, a);
+        tl.call(() => { document.getElementById("pg").textContent = `0${i + 1} / 05`; }, null, a + 0.001);
+      });
+      tl.call(() => { document.getElementById("pg").textContent = "01 / 05"; }, null, 0);
 
-      tl.fromTo("#bBg", { scale: 1.0 }, { scale: 1.07, duration: 6.6, ease: "none" }, 2.9);
-      tl.fromTo("#bLady", { x: -60, scale: 1.0 }, { x: 0, scale: 1.03, duration: 6.6, ease: "power1.out" }, 2.9);
-      tl.fromTo("#bK", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 2.95);
-      tl.fromTo("#bH", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: X }, 5.05);
-      tl.fromTo("#bC", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 6.4);
-      tl.fromTo("#bReal", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.4);
+      // carousel swipe: outgoing slides left, incoming from the right, with a light streak
+      const swipe = (out, inn, t) => {
+        tl.fromTo(out, { x: 0, skewX: 0, opacity: 1 }, { x: -1080, skewX: 6, opacity: 0.4, duration: 0.55, ease: "power3.inOut", ...NI }, t);
+        tl.fromTo(inn, { x: 1080, skewX: -6 }, { x: 0, skewX: 0, duration: 0.6, ease: "power3.inOut" }, t);
+        tl.fromTo("#streak", { x: 1100, opacity: 1 }, { x: -300, opacity: 0, duration: 0.6, ease: "power2.inOut", ...NI }, t);
+      };
+      tl.fromTo("#streak", { x: 1100, opacity: 0 }, { x: 1100, opacity: 0, duration: 0.01 }, 0);
+      swipe("#s1", "#s2", 4.6); swipe("#s2", "#s3", 9.2); swipe("#s3", "#s4", 14.4); swipe("#s4", "#s5", 17.0);
 
-      tl.fromTo("#cBg", { scale: 1.08 }, { scale: 1.0, duration: 5.2, ease: "power1.out" }, 9.4);
-      tl.fromTo("#cStreak", { x: -400 }, { x: 1400, duration: 1.4, ease: "power2.inOut" }, 9.8);
-      tl.fromTo("#sC .kicker", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 9.45);
-      tl.fromTo("#cH", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: X }, 9.5);
-      tl.fromTo("#cC", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 12.0);
+      const draw = (el, t) => { tl.fromTo(el, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.1, ease: "power2.inOut" }, t); };
+      const breathe = (el, t, dur) => tl.fromTo(el, { y: 0 }, { y: -8, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor(dur / 0.9) - 1) }, t);
 
-      tl.fromTo("#dBg", { scale: 1.0 }, { scale: 1.05, duration: 2.7, ease: "none" }, 14.5);
-      tl.fromTo("#dLady", { y: 80 }, { y: 0, duration: 0.7, ease: X }, 14.5);
-      tl.fromTo("#sD .kicker", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 14.55);
-      tl.fromTo("#dH", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: X }, 14.6);
+      // 1 hook: edge-scan reveal of the car
+      tl.fromTo("#h1", { yPercent: 0 }, { yPercent: 0, duration: 0.01 }, 0);
+      draw("#c1e", 0.0); draw("#c1p", 0.25);
+      tl.fromTo("#c1e", { opacity: 1 }, { opacity: 0, duration: 0.8, ...NI }, 1.7);
+      tl.fromTo("#c1", { scale: 0.97 }, { scale: 1.04, duration: 4.6, ease: "none" }, 0);
+      tl.fromTo("#l1", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: X }, 0.1);
+      breathe("#l1 img", 0.8, 3.6);
+      tl.fromTo("#b1", { opacity: 0, scale: 0.6, transformOrigin: "10% 100%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.6)" }, 3.0);
+      tl.fromTo("#c1s", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 1.2, ease: "power2.inOut" }, 3.1);
 
-      tl.fromTo("#eBg", { scale: 1.06 }, { scale: 1.0, duration: 8.5, ease: "power1.out" }, 17.1);
-      tl.fromTo("#eLady", { x: 80 }, { x: 0, duration: 0.8, ease: X }, 17.1);
-      tl.fromTo("#eCard", { opacity: 0, y: 50, rotationX: 16, transformPerspective: 900 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.8, ease: X }, 17.2);
+      // 2 fuel
+      tl.fromTo("#h2", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: X }, 5.0);
+      tl.fromTo("#k2 .chip", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: E, stagger: 0.5 }, 6.2);
+      tl.fromTo("#c2", { x: 120 }, { x: 0, duration: 4.6, ease: "power1.out" }, 4.6);
+      tl.fromTo("#l2", { x: 60 }, { x: 0, duration: 1.0, ease: X }, 4.7);
+      breathe("#l2 img", 5.6, 3.6);
+      tl.fromTo("#c2s", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 1.2, ease: "power2.inOut" }, 7.6);
+
+      // 3 the car
+      tl.fromTo("#h3", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: X }, 9.5);
+      draw("#c3e", 9.5); draw("#c3p", 9.9);
+      tl.fromTo("#c3e", { opacity: 1 }, { opacity: 0, duration: 0.8, ...NI }, 11.0);
+      tl.fromTo("#c3", { scale: 1.06, y: 30 }, { scale: 1.0, y: 0, duration: 5.2, ease: "power1.out" }, 9.2);
+      ["#p1", "#p2", "#p3", "#p4"].forEach((p, i) => tl.fromTo(p, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, 11.9 + i * 0.6));
+      tl.fromTo("#c3s", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 1.3, ease: "power2.inOut" }, 12.4);
+
+      // 4 auction sheet
+      tl.fromTo("#h4", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: X }, 14.6);
+      tl.fromTo("#l4", { y: 120 }, { y: 0, duration: 0.8, ease: X }, 14.5);
+      tl.fromTo("#c4", { x: 100 }, { x: 0, duration: 2.6, ease: "power1.out" }, 14.4);
+
+      // 5 offer
+      tl.fromTo("#o1", { opacity: 0, y: 50, rotationX: 16, transformPerspective: 900 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.8, ease: X }, 17.2);
       const pr = { v: 25990 };
-      tl.fromTo(pr, { v: 25990 }, { v: 24970, duration: 1.4, ease: E, onUpdate: () => { document.getElementById("ePrice").textContent = "$" + Math.round(pr.v).toLocaleString("en-AU"); } }, 18.2);
-      tl.fromTo("#eShine", { x: -300 }, { x: 1000, duration: 1.1, ease: "power2.inOut" }, 19.6);
-      tl.fromTo("#eRef", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 21.1);
-      tl.fromTo("#eEnd", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 22.5);
+      tl.fromTo(pr, { v: 25990 }, { v: 24970, duration: 1.4, ease: E, onUpdate: () => { document.getElementById("price").textContent = "$" + Math.round(pr.v).toLocaleString("en-AU"); } }, 18.2);
+      tl.fromTo("#o1s", { x: -300 }, { x: 1000, duration: 1.1, ease: "power2.inOut" }, 19.6);
+      tl.fromTo("#o2", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 21.1);
+      tl.fromTo("#o3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 22.5);
+      tl.fromTo("#l5", { x: 80 }, { x: 0, duration: 0.9, ease: X }, 17.1);
+      breathe("#l5 img", 18.0, 7.0);
+      tl.fromTo("#c5", { x: -80 }, { x: 0, duration: 1.0, ease: X }, 17.1);
+      tl.fromTo("#c5s", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 1.3, ease: "power2.inOut" }, 23.0);
 
       window.__timelines["main"] = tl;
       tl.seek(0);
