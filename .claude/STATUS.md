@@ -4,6 +4,21 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: display board, dusk drive made bright (vector version)
+
+**What I did**
+- Owner chose dusk drive and asked for a bright version with real 3D detail, grass, stronger content and a more visible logo. Built a bright vector version: orange-to-gold sky, glowing sun, shaded car on a glossy road, about 5,400 drawn grass blades, IMPORT / BUY / SELL on raised navy plaques standing in the grass, official logo on a white panel, phone number 172 px (about 34 cm tall on the board).
+- Tried to generate a photoreal 3D scene with Higgsfield (GPT Image 2.6, 21:9, 2K, 2 variants, quoted 4 credits; balance 1,197.59). The call was blocked by the permission check, so nothing was generated and no credits were spent. Needs the owner's OK.
+
+**Files changed**
+- `Display Board/build_dusk_bright.py`, `Display Board/Dusk-Drive-Bright.html`, `Display Board/Dusk-Drive-Bright.png`
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner approves the 4-credit image generation (or allows the generate_image tool), then swap the drawn scene for the photoreal one. Then content edits and the print-ready file.
+
+---
+
 ## 3 Dec 2026: display board, three bold sunburst directions
 
 **What I did**
