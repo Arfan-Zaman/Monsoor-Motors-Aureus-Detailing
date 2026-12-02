@@ -28,3 +28,8 @@ HR/
 *.webm
 *.mkv
 Car wash/Reference/breakdown/stems/
+
+# Reel audio stems (voice, music, SFX) stay local
+Ready Posts/**/reel/assets/audio/
+Ready Posts/**/reel/.hyperframes/
+Ready Posts/**/reel/renders/
