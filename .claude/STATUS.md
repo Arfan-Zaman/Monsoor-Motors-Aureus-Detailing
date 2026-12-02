@@ -4,6 +4,23 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: billboard, Perth sunrise concept (no boxes)
+
+**What I did**
+- Owner said the cars looked like they were flying, disliked the boxes, and asked for his original text contents and a new concept. Generated one scene with the three cars parked on a wet promenade in front of the Perth skyline and a large orange rising sun (the logo idea made real), then set all text in upright Montserrat on the navy left side with no boxes.
+- Text used as he asked: Buy. Sell. Import. / Finance · Warranty · Rent-To-Own / phone / website / address / licence. Flagged Rent-To-Own, because he said earlier they do not offer it.
+- Higgsfield spend today: 28 credits.
+- He then asked for "high quality animations, use skills"; asked whether the board is a digital screen or a print.
+
+**Files changed**
+- `Display Board/Billboard-Sunrise.html`, `Billboard-Sunrise.png`, `Display Board/bg/sunrise.png`
+- `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`, `.claude/STATUS.md`
+
+**What's next**
+- Owner answers: printed board or digital screen. Confirm Rent-To-Own. Then print file or animated loop.
+
+---
+
 ## 3 Dec 2026: billboard in the style of the owner's reference
 
 **What I did**
