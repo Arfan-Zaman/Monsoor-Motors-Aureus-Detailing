@@ -32,7 +32,7 @@ body{background:#777;font-family:"Montserrat",sans-serif}
 /* Print: 1:10 scale proof, 602 x 207 mm (1 px = 0.2 mm) */
 @media print{@page{size:602mm 207mm;margin:0}html,body{background:none;width:602mm;height:207mm;overflow:hidden}.board{zoom:.75591}}
 
-/* Buy / Sell / Import treatments: ?v=1 slashes (default), 2 orange Import, 3 lined */
+/* Buy / Sell / Import treatments: ?v=2 orange Import (chosen, default), 1 slashes, 3 lined */
 .serv{display:flex;align-items:center;text-transform:uppercase;font-size:112px;top:392px}
 .v1 .serv u{display:block;width:13px;height:104px;background:var(--orange);transform:skewX(-20deg);margin:0 38px;text-decoration:none}
 .v1 .rule{top:532px;width:1215px;height:14px;clip-path:polygon(0 0,100% 42%,100% 58%,0 100%)}
@@ -64,7 +64,7 @@ body{background:#777;font-family:"Montserrat",sans-serif}
   <div class="abs lic">LICENSED MOTOR VEHICLE DEALER · MD32748</div>
 </div>
 <script>
-const v=new URLSearchParams(location.search).get('v')||'1';
+const v=new URLSearchParams(location.search).get('v')||'2';
 document.body.className='v'+v;
 document.getElementById('serv').innerHTML = v==='2' ? 'Buy<u></u>Sell<u></u><em>Import</em>' : 'Buy<u></u>Sell<u></u>Import';
 </script>
