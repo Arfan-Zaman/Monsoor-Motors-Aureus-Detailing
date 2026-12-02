@@ -31,6 +31,18 @@ body{background:#777;font-family:"Montserrat",sans-serif}
 .lic{right:70px;top:968px;font-size:34px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
 /* Print: 1:10 scale proof, 602 x 207 mm (1 px = 0.2 mm) */
 @media print{@page{size:602mm 207mm;margin:0}html,body{background:none;width:602mm;height:207mm;overflow:hidden}.board{zoom:.75591}}
+
+/* Buy / Sell / Import treatments: ?v=1 slashes (default), 2 orange Import, 3 lined */
+.serv{display:flex;align-items:center;text-transform:uppercase;font-size:112px;top:392px}
+.v1 .serv u{display:block;width:13px;height:104px;background:var(--orange);transform:skewX(-20deg);margin:0 38px;text-decoration:none}
+.v1 .rule{top:532px;width:1215px;height:14px;clip-path:polygon(0 0,100% 42%,100% 58%,0 100%)}
+.v2 .serv u{display:block;width:26px;height:26px;border-radius:50%;background:var(--orange);margin:0 30px;text-decoration:none}
+.v2 .serv em{font-style:normal;color:var(--orange)}
+.v2 .rule{top:532px;width:1215px;height:4px;background:linear-gradient(90deg,var(--orange) 0 230px,rgba(247,245,242,.45) 230px)}
+.v3 .serv{font-size:100px;font-weight:800;letter-spacing:.06em;top:404px}
+.v3 .serv u{display:block;width:22px;height:22px;background:var(--orange);transform:rotate(45deg);margin:0 34px;text-decoration:none}
+.v3 .rule{top:372px;width:1215px;height:5px;background:var(--white);box-shadow:0 160px 0 var(--white)}
+.v3 .more{top:590px}
 </style>
 </head>
 <body>
@@ -40,8 +52,8 @@ body{background:#777;font-family:"Montserrat",sans-serif}
   <div class="abs col">
     <img class="abs logo" src="../Brand Kit/01 Logo/Monsoor-Logo-Horizontal-White.svg" alt="Monsoor Motors">
     <div class="abs tag">Built on trust. Driven by community!</div>
-    <div class="abs serv">Buy<i>.</i> Sell<i>.</i> Import<i>.</i></div>
-    <div class="abs rule"></div>
+    <div class="abs serv" id="serv"></div>
+    <div class="abs rule" id="rule"></div>
     <div class="abs more">Finance<i>·</i>Warranty<i>·</i>Rent-To-Own</div>
     <div class="abs phone">
       <svg viewBox="0 0 24 24"><path fill="#FF5F15" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
@@ -51,5 +63,10 @@ body{background:#777;font-family:"Montserrat",sans-serif}
   </div>
   <div class="abs lic">LICENSED MOTOR VEHICLE DEALER · MD32748</div>
 </div>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'1';
+document.body.className='v'+v;
+document.getElementById('serv').innerHTML = v==='2' ? 'Buy<u></u>Sell<u></u><em>Import</em>' : 'Buy<u></u>Sell<u></u>Import';
+</script>
 </body>
 </html>

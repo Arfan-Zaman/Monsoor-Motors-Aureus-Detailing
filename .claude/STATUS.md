@@ -4,6 +4,21 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: billboard, headline treatments and contact icons
+
+**What I did**
+- Added orange globe and pin icons beside the website and address. Exported a 1:10 scale PDF proof (602 x 207 mm) and copied the image and PDF to Downloads.
+- Owner asked for a better Buy / Sell / Import design. Built three treatments in capitals, no boxes: 1 orange slashes with a tapering speed line (set as default), 2 orange IMPORT with dots, 3 wide-spaced with diamonds between two white lines. Open `Billboard-Sunrise.html?v=1`, `2` or `3`.
+
+**Files changed**
+- `Display Board/Billboard-Sunrise.html`, `Billboard-Sunrise.png`, `-v2.png`, `-v3.png`, `Billboard-Sunrise-headline-options.png`, `Billboard-Sunrise-proof-1to10.pdf`
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner picks a headline treatment and confirms Rent-To-Own. Then upscale the scene (about 3x) and export to the printer's spec.
+
+---
+
 ## 3 Dec 2026: billboard, Perth sunrise concept (no boxes)
 
 **What I did**
