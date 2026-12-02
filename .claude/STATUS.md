@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: billboard version 2, sunburst with the Perth scene
+
+**What I did**
+- Owner asked for a second version: keep the approved sunburst layout (IMPORT. BUY. SELL. left, centre circle, contact right) but act on Monsoor's note that the rays become visual noise at 20-50 m (cut rays by about half, or go solid). Put the Higgsfield Perth sunrise scene with the three cars inside the centre circle, white logo on its sky.
+- Two backgrounds: 12 large soft rays (about half the original count) and solid orange with a soft glow. Phone number changed from white to navy for roadside contrast (white on orange is too faint).
+- Exported PNG and 1:10 PDF proof of each, copied to Downloads.
+
+**Files changed**
+- `Display Board/Sunburst-Scene.html` (?bg=rays or ?bg=solid), `Sunburst-Scene-Big-Rays.png/.pdf`, `Sunburst-Scene-Solid.png/.pdf`
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner/Monsoor pick rays or solid. Print prep for both boards: upscale `bg/sunrise.png` about 3x, printer spec, confirm Rent-To-Own on board 1.
+
+---
+
 ## 3 Dec 2026: billboard final picked, old versions removed
 
 **What I did**
