@@ -1,3 +1,8 @@
+## 3 Dec 2026: white C-HR short anime reel v3 (25.6 s) and anime carousel
+- **Did:** Arfan wanted it shorter, a sweeter voice and a painted anime lady, but with the real car. Made an original anime presenter, a 5-slide carousel of her beside the real car photos, then a 25.6 s reel: animated anime clip at the bowser, then the real car and her composited into three real-looking Perth scenes (edges cleaned, colour and light matched, ground shadows), the offer ($24,970 book now, fully refundable) and contact. Voice: Chloe preset. v1 and v2 reels kept and copied to Downloads.
+- **Files:** `Cars/Toyota C-HR Hybrid (white bronze)/CHR-White-Reel-v3-Anime-Short.mp4` (not in git), `reel/index.html` (v2 kept as `reel/v2-offer.html.txt`), `build_scenes.py`, `scenes/`, `anime/`, `carousel/carousel-anime.html`; `Tools/composite_scene.py`.
+- **Next:** Arfan reviews. Credits for this round about 110. AI label on when posting.
+
 ## 3 Dec 2026: white C-HR offer reel v2 and 7-slide carousel
 - **Did:** Arfan set the booking price at $24,970 (+ govt charges), $25,990 when it lands, refundable booking. Built a 52.5 s reel: cartoon Perth driver shocked at the bowser, edge-scan car reveal, real-world 5.2 L/100 km gauge (RACV) and weekly cost estimate, AU petrol vs JP hybrid, Mode-Bruno callouts, 106,000 km, import worry solved by the auction sheet, offer card, refundable shield, end card. New voice and music (~15 credits, approved). 7-slide carousel and caption to match.
 - **Files:** `Cars/Toyota C-HR Hybrid (white bronze)/CHR-White-Reel-v2-Offer.mp4` (not in git), `reel/index.html`, `carousel/`, `CHR-White-v2-Caption.md`; copies in Ready Posts.
