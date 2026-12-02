@@ -1,0 +1,5 @@
+[INFO] [Compiler] Fetched 11 font face(s) for "Montserrat" from Google Fonts (cached to /Users/mdarfanuzzaman/.cache/hyperframes/fonts/montserrat)
+[INFO] [Compiler] Fetched 10 font face(s) for "JetBrains Mono" from Google Fonts (cached to /Users/mdarfanuzzaman/.cache/hyperframes/fonts/jetbrains-mono)
+[INFO] [Compiler] font_resolution mode=open families=2 resolved=2 unresolved_required=0 unresolved_optional=0 bundled_faces_only=0 css_lookups=2 css_cache_hit=0 css_failed=0 files=21 files_cache_hit=21 files_fetched=0 files_failed=0 files_errored=0
+[INFO] [Compiler] Injected deterministic @font-face rules for 2 requested font families
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)")

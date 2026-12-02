@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: C-HR trio "984 → 1,000" reel rendered
+
+**What I did**
+- Voice-over with Arfan's chosen Higgsfield preset voice (7a6845a2). Take 2 re-voiced on his note: she opens curious ("Okay... can I tell you something?"), with a small laugh at the low km and warm, sincere promises (10.4 credits for both takes).
+- Built the reel in HyperFrames: dark silhouette tease, follower counter 970 → 984, three silhouettes lit up on "three", black C-HR with orange rim light, real odometer photo counting to 13,857 km, white/black-roof C-HR, Mode-Bruno, three promise cards, C-HR vs Aqua vote, end card. 34 s, 1080×1920.
+- Restored the odometer's EV light (the upscaler had garbled it). Film grain, -14 LUFS master.
+
+**Files changed**
+- `Ready Posts/2026-12-03 C-HR Trio 1000 Followers/`: final reel MP4 (local only, not in git), `reel/index.html`, `Caption.md`, `Reel-Plan.md`
+- `Tools/chr_trio_fix.py`, black C-HR graded photos, generation log, `.claude/STATUS.md`
+
+**What's next**
+- Arfan to watch and approve, then post 5–8:30 pm Perth with the AI label on. Still to confirm: black C-HR booked or available, its km on the auction sheet, white/black-roof C-HR details.
+
+---
+
 ## 3 Dec 2026: black and white/black-roof C-HR photos ready; 1,000-followers reel planned
 
 **What I did**

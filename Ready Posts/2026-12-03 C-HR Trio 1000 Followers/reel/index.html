@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --navy:#0f2747; --deep:#060d1b; --orange:#ff5f15; --warm:#f7f5f2; --muted:#9fb0c8; --line:rgba(159,176,200,.22); --mono:"JetBrains Mono", monospace; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:var(--deep); }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; font-family:"Montserrat", sans-serif; color:var(--warm); }
+      .abs { position:absolute; }
+      .full { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+      #bg { inset:0; background:radial-gradient(120% 70% at 50% 58%, #15335c 0%, var(--navy) 32%, var(--deep) 78%); }
+      #floor-wrap { left:-540px; right:-540px; top:1180px; height:1000px; perspective:700px; overflow:hidden; }
+      #floor { position:absolute; inset:0; transform:rotateX(72deg); transform-origin:50% 0;
+        background-image:linear-gradient(var(--line) 2px, transparent 2px), linear-gradient(90deg, var(--line) 2px, transparent 2px);
+        background-size:120px 120px; -webkit-mask-image:linear-gradient(to bottom,#000,transparent 70%); mask-image:linear-gradient(to bottom,#000,transparent 70%); }
+      #horizon { left:0; right:0; top:1178px; height:3px; background:linear-gradient(90deg,transparent,var(--orange) 30%,var(--orange) 70%,transparent); box-shadow:0 0 40px 6px rgba(255,95,21,.35); }
+      #vignette { inset:0; background:radial-gradient(130% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.62) 100%); pointer-events:none; }
+      .leak { width:900px; height:900px; border-radius:50%; background:radial-gradient(closest-side, rgba(255,95,21,.38), rgba(255,95,21,.10) 55%, transparent); mix-blend-mode:screen; opacity:0; }
+      #flash { inset:0; background:#fff; opacity:0; mix-blend-mode:screen; }
+
+      .kicker { font-family:var(--mono); font-size:28px; letter-spacing:.2em; color:var(--orange); text-transform:uppercase; }
+      .h1 { font-weight:800; font-size:96px; line-height:.98; letter-spacing:-.03em; }
+      .h2 { font-weight:800; font-size:68px; line-height:1.04; letter-spacing:-.02em; }
+      .sub { font-weight:500; font-size:34px; color:var(--muted); line-height:1.3; }
+      .o { color:var(--orange); }
+      .mask { overflow:hidden; display:block; padding-bottom:8px; }
+      .mask > * { display:block; }
+      .tx { left:110px; top:330px; width:860px; }
+      .chip { display:inline-block; font-family:var(--mono); font-size:28px; letter-spacing:.12em; padding:14px 24px; border:2px solid var(--orange); border-radius:999px; background:rgba(255,95,21,.14); white-space:nowrap; }
+
+      .rig { position:absolute; }
+      .rig img { display:block; width:100%; }
+      .rig img.sil { filter:brightness(var(--b,0.04)); }
+      .rig .refl { position:absolute; left:0; width:100%; transform:scaleY(-1); opacity:.16; -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.9), transparent 45%); mask-image:linear-gradient(to top, rgba(0,0,0,.9), transparent 45%); }
+      .rig .edge { position:absolute; left:0; top:0; width:100%; filter:brightness(0) drop-shadow(0 0 2px #ff7a3d) drop-shadow(0 0 6px #ff5f15) drop-shadow(0 0 18px rgba(255,95,21,.8)); opacity:0; mix-blend-mode:screen; }
+      .rig .sheen { position:absolute; left:0; top:0; width:100%; mix-blend-mode:screen; background:linear-gradient(105deg, transparent 40%, rgba(255,255,255,.5) 50%, transparent 60%) no-repeat; background-size:300% 100%; background-position:120% 0; }
+      .shadow { position:absolute; left:6%; right:6%; height:70px; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.8), transparent); }
+
+      .photo { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+      .scrim { inset:0; background:linear-gradient(to bottom, rgba(6,13,27,.85) 0%, rgba(6,13,27,.15) 30%, rgba(6,13,27,.1) 60%, rgba(6,13,27,.9) 100%); }
+
+      .glass { position:absolute; border-radius:30px; background:linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border:2px solid rgba(247,245,242,.24);
+        box-shadow:0 40px 100px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.28); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); overflow:hidden; }
+      .glass .shine { position:absolute; top:-20%; left:0; width:40%; height:140%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent); }
+      .card { left:120px; width:840px; height:190px; padding:34px 40px; display:flex; align-items:center; gap:30px; }
+      .card .n { font-family:var(--mono); font-size:30px; color:var(--orange); letter-spacing:.1em; }
+      .card .t { font-weight:800; font-size:48px; line-height:1.08; letter-spacing:-.01em; }
+
+      .digit { display:inline-block; width:.62em; text-align:center; }
+      #counter { font-weight:900; font-size:260px; letter-spacing:-.04em; line-height:1; font-variant-numeric:tabular-nums; }
+      .bar { height:22px; border-radius:11px; background:rgba(247,245,242,.12); overflow:hidden; }
+      .bar i { display:block; height:100%; width:0; background:var(--orange); border-radius:11px; }
+      .vote { position:absolute; left:110px; width:860px; height:310px; padding:34px 40px; }
+      .vote .lbl { font-weight:900; font-size:96px; letter-spacing:-.03em; line-height:1; }
+      .vote .hint { font-family:var(--mono); font-size:26px; letter-spacing:.16em; color:var(--muted); margin-top:14px; }
+      #end-bg { inset:0; background:radial-gradient(90% 60% at 50% 42%, #163763 0%, var(--navy) 45%, var(--deep) 100%); }
+      .aiLabel { right:44px; top:132px; font-family:var(--mono); font-size:28px; letter-spacing:.14em; color:rgba(247,245,242,.78); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34" data-width="1080" data-height="1920">
+      <div id="bg" class="abs"></div>
+      <div id="world" class="full" data-layout-ignore data-layout-allow-overflow>
+        <div id="floor-wrap" class="abs"><div id="floor"></div></div>
+        <div id="horizon" class="abs"></div>
+
+        <!-- S0 tease: silhouette, curiosity -->
+        <div id="s0" class="full clip" data-start="0" data-duration="2.65" data-track-index="2">
+          <div id="r0" class="rig" style="left:110px; top:980px; width:860px">
+            <img src="assets/img/bk-front-cut.png" alt="" style="filter:brightness(0)" />
+            <img id="r0edge" class="edge" src="assets/img/bk-front-cut.png" alt="" style="opacity:1" />
+          </div>
+          <div class="abs tx" style="top:420px">
+            <div class="mask"><div id="s0h" class="h1">Can I tell you<br /><span class="o">something?</span></div></div>
+          </div>
+        </div>
+
+        <!-- S1 hook: follower counter -->
+        <div id="s1" class="full clip" data-start="2.6" data-duration="3.85" data-track-index="2">
+          <div class="abs" style="left:0; width:1080px; top:500px; text-align:center">
+            <div class="kicker" id="s1k">Followers · @monsoormotors</div>
+            <div id="counter" style="margin-top:20px"><span id="cnt">970</span></div>
+            <div class="mask" style="margin-top:10px"><div id="s1h" class="h2"><span class="o">16</span> away from 1,000, Perth.</div></div>
+          </div>
+          <div class="abs" style="left:190px; width:700px; top:1010px"><div class="bar"><i id="s1bar"></i></div></div>
+        </div>
+
+        <!-- S2 three cars line-up -->
+        <div id="s2" class="full clip" data-start="6.4" data-duration="4.65" data-track-index="2">
+          <div class="abs tx">
+            <div class="kicker" id="s2k">Japanese auction</div>
+            <div class="mask" style="margin-top:18px"><div id="s2q" class="h1">Guess what<br />we <span class="o">found?</span></div></div>
+          </div>
+          <div class="abs tx" style="top:385px">
+            <div class="mask"><div id="s2h" class="h1">Three C-HR<br /><span class="o">hybrids.</span></div></div>
+          </div>
+          <div id="r2a" class="rig" style="left:-60px; top:1010px; width:520px"><div class="shadow" style="top:300px"></div><img src="assets/img/mb-front-cut.png" alt="" class="sil" /></div>
+          <div id="r2c" class="rig" style="left:620px; top:1010px; width:520px"><div class="shadow" style="top:340px"></div><img src="assets/img/wb-front-cut.png" alt="" class="sil" style="transform:scaleX(-1)" /></div>
+          <div id="r2b" class="rig" style="left:250px; top:1050px; width:600px"><div class="shadow" style="top:400px"></div><img src="assets/img/bk-front-cut.png" alt="" class="sil" /></div>
+        </div>
+
+        <!-- S3 black C-HR -->
+        <div id="s3" class="full clip" data-start="11.0" data-duration="1.4" data-track-index="2">
+          <div class="abs tx">
+            <div class="kicker">The black one</div>
+            <div class="mask" style="margin-top:18px"><div id="s3h" class="h1">Body kit.<br />Spoiler. <span class="o">Hybrid.</span></div></div>
+          </div>
+          <div id="r3" class="rig" style="left:70px; top:950px; width:940px">
+            <div class="shadow" style="top:630px"></div>
+            <img id="r3img" src="assets/img/bk-front-cut.png" alt="" />
+            <img class="refl" src="assets/img/bk-front-cut.png" alt="" style="top:672px" />
+            <img id="r3edge" class="edge" src="assets/img/bk-front-cut.png" alt="" />
+            <div id="r3sheen" class="sheen" style="height:675px; -webkit-mask-image:url(assets/img/bk-front-cut.png); -webkit-mask-size:100% 100%; mask-image:url(assets/img/bk-front-cut.png); mask-size:100% 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S3b odometer photo (real) -->
+      <div id="s3b" class="full clip" data-start="12.35" data-duration="2.0" data-track-index="3" style="overflow:hidden">
+        <div id="odoWrap" class="full">
+          <img class="photo" src="assets/img/bk-odo.jpg" alt="" style="object-position:58% 50%" />
+          <div id="odoRing" class="abs" style="left:330px; top:1162px; width:210px; height:96px; border:4px solid var(--orange); border-radius:20px; box-shadow:0 0 30px rgba(255,95,21,.6)"></div>
+        </div>
+        <div data-layout-ignore class="abs scrim"></div>
+        <div class="abs" style="left:110px; top:330px; width:860px">
+          <div class="kicker">Auction odometer photo</div>
+          <div class="mask" style="margin-top:18px"><div id="odoH" class="h1"><span id="odoN">0</span> km</div></div>
+          <div id="odoS" class="sub" style="margin-top:20px; color:var(--warm)">Yep. You heard that right.</div>
+        </div>
+      </div>
+
+      <!-- S4 white / black roof -->
+      <div id="s4" class="full clip" data-start="14.3" data-duration="1.2" data-track-index="2">
+        <div class="abs tx">
+          <div class="kicker">2018 · ZYX10 hybrid</div>
+          <div class="mask" style="margin-top:18px"><div id="s4h" class="h1">White.<br />Black roof.<br /><span class="o">Body kit.</span></div></div>
+        </div>
+        <div id="r4" class="rig" style="left:80px; top:1000px; width:930px">
+          <div class="shadow" style="top:540px"></div>
+          <img src="assets/img/wb-front-cut.png" alt="" />
+          <img class="refl" src="assets/img/wb-front-cut.png" alt="" style="top:578px" />
+          <img id="r4edge" class="edge" src="assets/img/wb-front-cut.png" alt="" />
+          <div id="r4sheen" class="sheen" style="height:581px; -webkit-mask-image:url(assets/img/wb-front-cut.png); -webkit-mask-size:100% 100%; mask-image:url(assets/img/wb-front-cut.png); mask-size:100% 100%"></div>
+        </div>
+      </div>
+      <div id="s4b" class="full clip" data-start="15.1" data-duration="0.8" data-track-index="3" style="overflow:hidden">
+        <img id="wbP" class="photo" src="assets/img/wb-front2.jpg" alt="" style="object-position:62% 50%" />
+        <div data-layout-ignore class="abs scrim"></div>
+        <div class="abs" style="left:110px; top:1280px"><span class="chip">Full body kit</span></div>
+      </div>
+
+      <!-- S5 Mode-Bruno -->
+      <div id="s5a" class="full clip" data-start="15.85" data-duration="0.9" data-track-index="3" style="overflow:hidden">
+        <img id="mbTop" class="photo" src="assets/img/mb-top.jpg" alt="" style="object-position:50% 50%" />
+        <div data-layout-ignore class="abs scrim"></div>
+      </div>
+      <div id="s5b" class="full clip" data-start="16.75" data-duration="0.8" data-track-index="3" style="overflow:hidden">
+        <img id="mbRear" class="photo" src="assets/img/mb-rear.jpg" alt="" style="object-position:48% 50%" />
+        <div data-layout-ignore class="abs scrim"></div>
+      </div>
+      <div id="s5c" class="full clip" data-start="17.55" data-duration="1.35" data-track-index="2">
+        <div id="r5" class="rig" style="left:70px; top:1000px; width:940px">
+          <div class="shadow" style="top:560px"></div>
+          <img src="assets/img/mb-front-cut.png" alt="" />
+          <img class="refl" src="assets/img/mb-front-cut.png" alt="" style="top:592px" />
+          <img id="r5edge" class="edge" src="assets/img/mb-front-cut.png" alt="" />
+        </div>
+      </div>
+      <div id="s5t" class="full clip" data-start="15.85" data-duration="3.05" data-track-index="4">
+        <div class="abs tx">
+          <div class="kicker">Japan-only edition</div>
+          <div class="mask" style="margin-top:18px"><div id="s5h" class="h1">Mode-Bruno.</div></div>
+          <div id="s5s" class="sub" style="margin-top:20px">White pearl · dark brown roof · on its way</div>
+        </div>
+      </div>
+
+      <!-- S6 promise cards -->
+      <div id="s6" class="full clip" data-start="18.85" data-duration="6.75" data-track-index="2" style="overflow:hidden">
+        <img id="s6bg" class="photo" src="assets/img/bk-rear.jpg" alt="" style="object-position:50% 50%; filter:brightness(.55) saturate(.9)" />
+        <div data-layout-ignore class="abs scrim"></div>
+        <div class="abs tx" style="left:130px"><div class="kicker">Every car. Every time.</div><div class="mask" style="margin-top:18px"><div id="s6h" class="h2">How we bring<br />them in</div></div></div>
+        <div id="c1" class="glass card" style="top:620px"><div data-layout-ignore class="shine"></div><div class="n">01</div><div class="t">Auction sheet<br /><span class="o">before you pay</span></div></div>
+        <div id="c2" class="glass card" style="top:840px"><div data-layout-ignore class="shine"></div><div class="n">02</div><div class="t">Refundable deposit<br /><span class="o">while it ships</span></div></div>
+        <div id="c3" class="glass card" style="top:1060px"><div data-layout-ignore class="shine"></div><div class="n">03</div><div class="t">Finance + warranty<br /><span class="o">one yard</span></div></div>
+      </div>
+
+      <!-- S7 vote -->
+      <div id="s7" class="full clip" data-start="25.5" data-duration="5.15" data-track-index="2">
+        <div class="abs tx" style="top:300px"><div class="kicker">You pick</div><div class="mask" style="margin-top:18px"><div id="s7h" class="h2">Which do we<br />bring <span class="o">next?</span></div></div></div>
+        <div id="v1" class="glass vote" style="top:640px"><div data-layout-ignore class="shine"></div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end"><div class="lbl">C-HR</div><img src="assets/img/bk-side-cut.png" alt="" style="width:400px; margin-bottom:-6px" /></div>
+          <div class="hint">COMMENT “C-HR”</div><div class="bar" style="margin-top:22px"><i id="vb1"></i></div></div>
+        <div id="v2" class="glass vote" style="top:980px"><div data-layout-ignore class="shine"></div>
+          <div class="lbl">AQUA</div><div class="hint">COMMENT “AQUA”</div><div class="bar" style="margin-top:22px"><i id="vb2"></i></div></div>
+        <div id="s7s" class="abs sub" style="left:110px; top:1330px; width:860px">We'll DM you specs and a price guide.</div>
+      </div>
+
+      <!-- S8 end card -->
+      <div id="s8" class="full clip" data-start="30.6" data-duration="3.4" data-track-index="5">
+        <div id="end-bg" class="abs"></div>
+        <div class="abs" style="left:0; width:1080px; top:520px; text-align:center">
+          <img id="eLogo" src="assets/img/Monsoor-Logo-White.png" alt="Monsoor Motors" style="width:520px" />
+          <div class="mask" style="margin-top:40px"><div id="eH" class="h2">Pre-order <span class="o">yours.</span></div></div>
+          <div id="ePh" style="font-weight:900; font-size:84px; letter-spacing:-.02em; margin-top:40px">0434 137 393</div>
+          <div id="eAd" class="sub" style="margin-top:18px">530 Albany Hwy, Victoria Park<br />MD32748</div>
+        </div>
+      </div>
+
+      <div id="leak1" data-layout-ignore class="abs leak" style="left:-300px; top:200px"></div>
+      <div id="leak2" data-layout-ignore class="abs leak" style="left:500px; top:1100px"></div>
+      <div id="flash" data-layout-ignore class="abs"></div>
+      <div id="vignette" data-layout-ignore class="abs"></div>
+      <img id="wm" src="assets/img/Monsoor-Logo-Horizontal-White.png" alt="" class="abs" style="left:44px; top:120px; width:250px; opacity:.55" />
+      <div class="abs aiLabel">AI VOICE</div>
+
+      <audio id="vo" class="clip" src="assets/audio/vo.wav" data-start="0.3" data-duration="30" data-track-index="10" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/audio/v2-music.mp3" data-start="0" data-duration="34" data-track-index="11" data-volume="0.16" data-fade-in="1.5" data-fade-out="2"></audio>
+      <audio id="fx0" class="clip" src="assets/audio/sfx-counter-loud.mp3" data-start="2.7" data-duration="1.6" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx1" class="clip" src="assets/audio/sfx-boom.mp3" data-start="10.2" data-duration="2.2" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx2" class="clip" src="assets/audio/sfx-scan.mp3" data-start="11.0" data-duration="1.4" data-track-index="14" data-volume="0.3"></audio>
+      <audio id="fx3" class="clip" src="assets/audio/sfx-counter-loud.mp3" data-start="12.45" data-duration="1.3" data-track-index="12" data-volume="0.28"></audio>
+      <audio id="fx4" class="clip" src="assets/audio/sfx-tick.mp3" data-start="14.3" data-duration="0.7" data-track-index="15" data-volume="0.4"></audio>
+      <audio id="fx5" class="clip" src="assets/audio/sfx-tick.mp3" data-start="15.85" data-duration="0.7" data-track-index="16" data-volume="0.4"></audio>
+      <audio id="fx6" class="clip" src="assets/audio/sfx-tick.mp3" data-start="16.75" data-duration="0.7" data-track-index="15" data-volume="0.35"></audio>
+      <audio id="fx7" class="clip" src="assets/audio/sfx-scan.mp3" data-start="17.55" data-duration="1.2" data-track-index="14" data-volume="0.3"></audio>
+      <audio id="fx8" class="clip" src="assets/audio/sfx-tick.mp3" data-start="18.9" data-duration="0.7" data-track-index="16" data-volume="0.4"></audio>
+      <audio id="fx9" class="clip" src="assets/audio/sfx-tick.mp3" data-start="22.0" data-duration="0.7" data-track-index="15" data-volume="0.4"></audio>
+      <audio id="fx10" class="clip" src="assets/audio/sfx-tick.mp3" data-start="23.85" data-duration="0.7" data-track-index="16" data-volume="0.4"></audio>
+      <audio id="fx11" class="clip" src="assets/audio/sfx-boom.mp3" data-start="30.6" data-duration="2.5" data-track-index="13" data-volume="0.45"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", X = "expo.out", NI = { immediateRender: false };
+      const num = (el, a, b, t, d, fmt) => { const o = { v: a }; tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "power2.out", onUpdate: () => { document.getElementById(el).textContent = fmt(Math.round(o.v)); } }, t); };
+
+      // camera breathing on the whole world + light leaks + cut flashes
+      tl.fromTo("#world", { x: -8, y: 0, scale: 1.0 }, { x: 8, y: -6, scale: 1.025, duration: 34, ease: "sine.inOut" }, 0);
+      tl.fromTo("#leak1", { opacity: 0, x: 0, y: 0 }, { keyframes: [{ opacity: 0.9, x: 200, duration: 1.6 }, { opacity: 0, x: 380, duration: 1.6 }], ...NI }, 9.9);
+      tl.fromTo("#leak2", { opacity: 0, x: 0 }, { keyframes: [{ opacity: 0.8, x: -220, duration: 1.4 }, { opacity: 0, x: -420, duration: 1.4 }], ...NI }, 15.6);
+      tl.fromTo("#leak1", { opacity: 0, x: 0, y: 0 }, { keyframes: [{ opacity: 0.7, y: 300, duration: 1.4 }, { opacity: 0, y: 600, duration: 1.4 }], ...NI }, 30.2);
+      [2.62, 10.2, 12.35, 14.3, 18.85, 30.6].forEach((t) => tl.fromTo("#flash", { opacity: 0 }, { keyframes: [{ opacity: 0.35, duration: 0.06 }, { opacity: 0, duration: 0.3 }], ...NI }, t));
+
+      // S0 tease: dark, slow push on a silhouette, rim light breathes
+      tl.fromTo("#r0", { scale: 0.92, y: 30 }, { scale: 1.0, y: 0, duration: 2.65, ease: "power1.out" }, 0);
+      tl.fromTo("#r0edge", { opacity: 0.15 }, { keyframes: [{ opacity: 0.75, duration: 1.0 }, { opacity: 0.35, duration: 1.0 }], ...NI }, 0.2);
+      tl.fromTo("#s0h", { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: X }, 0.35);
+
+      // S1 counter
+      tl.fromTo("#s1k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 2.65);
+      num("cnt", 970, 984, 2.7, 1.6, (v) => v.toLocaleString("en-AU"));
+      tl.fromTo("#counter", { scale: 0.92 }, { scale: 1, duration: 1.6, ease: E }, 2.7);
+      tl.fromTo("#s1h", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: X }, 3.3);
+      tl.fromTo("#s1bar", { width: "0%" }, { width: "98.4%", duration: 1.6, ease: "power2.out" }, 2.7);
+      tl.fromTo("#s1h .o", { scale: 1 }, { keyframes: [{ scale: 1.25, duration: 0.15 }, { scale: 1, duration: 0.35 }], ...NI }, 5.55);
+
+      // S2 mystery silhouettes -> reveal on "three"
+      tl.fromTo("#s2k", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.45);
+      tl.fromTo("#s2q", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: X }, 6.5);
+      tl.fromTo("#r2a", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: E }, 6.9);
+      tl.fromTo("#r2c", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: E }, 7.2);
+      tl.fromTo("#r2b", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: E }, 7.5);
+      tl.to(["#r2a", "#r2b", "#r2c"], { x: "+=14", duration: 4.0, ease: "sine.inOut" }, 7.0);
+      tl.to("#s2q", { yPercent: -110, duration: 0.4, ease: "power2.in" }, 9.95);
+      tl.fromTo("#s2h", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: X }, 10.25);
+      tl.fromTo("#s2 .sil", { "--b": 0.04 }, { "--b": 1, duration: 0.5, stagger: 0.12, ease: "power2.out" }, 10.2);
+
+      // S3 black car glides in, edge light + sheen
+      tl.fromTo("#r3", { x: 520, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: X }, 11.0);
+      tl.fromTo("#s3h", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: X }, 11.1);
+      tl.fromTo("#r3edge", { opacity: 0 }, { keyframes: [{ opacity: 0.85, duration: 0.25 }, { opacity: 0, duration: 0.6 }], ...NI }, 11.5);
+      tl.fromTo("#r3sheen", { backgroundPosition: "120% 0" }, { backgroundPosition: "-60% 0", duration: 0.9, ease: "power2.inOut" }, 11.4);
+
+      // S3b odometer
+      tl.fromTo("#odoWrap", { scale: 1.0, transformOrigin: "62% 56%" }, { scale: 1.16, duration: 2.0, ease: "power1.out" }, 12.35);
+      tl.fromTo("#odoH", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: X }, 12.4);
+      num("odoN", 0, 13857, 12.45, 1.0, (v) => v.toLocaleString("en-AU"));
+      tl.fromTo("#odoRing", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 12.9);
+      tl.fromTo("#odoS", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 13.4);
+
+      // S4 white black-roof
+      tl.fromTo("#r4", { x: -560, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: X }, 14.3);
+      tl.fromTo("#s4h", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: X }, 14.35);
+      tl.fromTo("#r4edge", { opacity: 0 }, { keyframes: [{ opacity: 0.8, duration: 0.2 }, { opacity: 0, duration: 0.5 }], ...NI }, 14.8);
+      tl.fromTo("#r4sheen", { backgroundPosition: "120% 0" }, { backgroundPosition: "-60% 0", duration: 0.8, ease: "power2.inOut" }, 14.7);
+      tl.fromTo("#wbP", { scale: 1.12, x: 30 }, { scale: 1.05, x: -10, duration: 0.8, ease: "power1.out" }, 15.1);
+      tl.fromTo("#s4b .chip", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 15.15);
+
+      // S5 Mode-Bruno
+      tl.fromTo("#mbTop", { scale: 1.06 }, { scale: 1.13, duration: 0.9, ease: "none" }, 15.85);
+      tl.fromTo("#mbRear", { scale: 1.12, x: 20 }, { scale: 1.05, x: -10, duration: 0.8, ease: "none" }, 16.75);
+      tl.fromTo("#r5", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: X }, 17.55);
+      tl.fromTo("#r5edge", { opacity: 0 }, { keyframes: [{ opacity: 0.8, duration: 0.25 }, { opacity: 0, duration: 0.5 }], ...NI }, 17.8);
+      tl.fromTo("#s5h", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: X }, 15.95);
+      tl.fromTo("#s5s", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 15.9);
+
+      // S6 cards on the VO beats
+      tl.fromTo("#s6bg", { scale: 1.1 }, { scale: 1.0, duration: 6.75, ease: "power1.out" }, 18.85);
+      tl.fromTo("#s6h", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: X }, 18.9);
+      [["#c1", 19.0], ["#c2", 22.0], ["#c3", 23.85]].forEach(([id, t]) => {
+        tl.fromTo(id, { opacity: 0, y: 60, rotationX: 18, transformPerspective: 900 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.7, ease: X }, t);
+        tl.fromTo(id + " .shine", { x: -400 }, { x: 1100, duration: 1.0, ease: "power2.inOut" }, t + 0.35);
+      });
+
+      // S7 vote
+      tl.fromTo("#s7h", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: X }, 25.55);
+      tl.fromTo("#s7s", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 26.1);
+      tl.fromTo("#v1", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.6, ease: X }, 27.55);
+      tl.fromTo("#v2", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.6, ease: X }, 28.2);
+      tl.fromTo("#vb1", { width: "0%" }, { width: "52%", duration: 1.6, ease: "power2.inOut" }, 27.9);
+      tl.fromTo("#vb2", { width: "0%" }, { width: "48%", duration: 1.6, ease: "power2.inOut" }, 28.5);
+
+      // S8 end card
+      tl.fromTo("#eLogo", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: X }, 30.65);
+      tl.fromTo("#eH", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: X }, 31.0);
+      tl.fromTo("#ePh", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 31.4);
+      tl.fromTo("#eAd", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 31.8);
+      tl.to("#wm", { opacity: 0, duration: 0.3 }, 30.6);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

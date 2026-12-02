@@ -1,6 +1,6 @@
 # "984 → 1,000" C-HR trio pre-order reel: plan for approval
 
-Written 3 Dec 2026. Status: **plan only, nothing rendered.** Photos are ready (below).
+Written 3 Dec 2026. Status: **built** with a female preset voice (7a6845a2, Arfan's pick), curious and warm. Final script below; the shot table further down is the first plan, timings moved to fit the voice.
 
 ## The cars (real auction photos, upscaled 4K, corrected, Tokyo film grade)
 | Car | Photos | Facts we can show | Still to confirm |
@@ -33,7 +33,12 @@ People are tired of buying a used car blind. Three real C-HRs, each shown the wa
 **Look:** same system as the white C-HR reel (navy #0F2747, orange #FF5F15 accent only, warm white, Montserrat, grid floor, glass cards), plus a light film-grain layer, gentle camera drift, orange light leaks. Shot lengths vary (1–5 s). Brand colours only.
 **Build:** HyperFrames on this Mac (free), rendered 1080×1920, 30 fps.
 
-## Sound and cost
+## Final voice-over (take 2, 30 s)
+> Okay... can I tell you something? We're sixteen people away from a thousand. Sixteen! So, guess what we found at auction in Japan? Three C-HR hybrids. This black one... under fourteen thousand k's. Yep, you heard that right. White, black roof, full body kit. And the Japan-only Mode-Bruno, already on its way. With every car, you see the auction sheet before you pay a cent. Your deposit's refundable while it ships. Finance and warranty, one yard. So... help us pick the next one? C-HR, or Aqua? Tell us in the comments.
+
+Final cut (34 s): 0–2.6 dark tease, a black C-HR silhouette with an orange rim light · 2.6–6.4 follower counter 970 → 984 · 6.4–11 three silhouettes, "Guess what we found?", lit up on "three" · 11–14.3 black C-HR, then the odometer photo counting to 13,857 · 14.3–15.9 white/black roof · 15.9–18.9 Mode-Bruno · 18.9–25.5 three promise cards · 25.5–30.6 the vote · 30.6–34 end card.
+
+## Sound and cost (first plan)
 - **Option A, no voice (free):** music from the white C-HR reel (original Higgsfield track) + SFX already in the project.
 - **Option B, Arfan's locked voice (about 6–8 credits)**, about 45 words: "We're sixteen away from a thousand, Perth. Three C-HR hybrids, straight from Japanese auction. This one? Thirteen thousand k's. You see the auction sheet before you pay a cent. Deposit's refundable while it ships. So, which do we bring next: C-HR or Aqua? Comment below."
 - Credits spent so far today on this job: 24 (12 upscales) + 4 (cut-outs) = **28**.
