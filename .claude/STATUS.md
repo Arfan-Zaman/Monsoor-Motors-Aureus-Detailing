@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: sunburst version 2 made sun-safe
+
+**What I did**
+- Owner said it would look overexposed in Perth sun. Removed every pale tint on the orange (light rays, pale halo); rays and edges now go darker in deep orange #C2410C. Deepened the scene in the circle (sky and water darker, more contrast; car colours unchanged) and made the address and licence text heavier.
+- Ran a glare simulation on before and after (`Display Board/Sun-Test-Sunburst.png`): the old board washed to peach and pale blue, the new one keeps its orange and navy. Added the sun test and PDF-check lessons to the `display-board-design` skill.
+- Re-exported both versions (PNG and 1:10 PDF) to Downloads.
+
+**Files changed**
+- `Display Board/Sunburst-Scene.html`, `Sunburst-Scene-Big-Rays/Solid.png/.pdf`, `bg/sunrise-circle.png`, `Sun-Test-Sunburst.png`
+- `.claude/skills/display-board-design/SKILL.md`, `.claude/STATUS.md`
+
+**What's next**
+- Pick rays or solid. Tell the printer: matte or satin anti-glare laminate and UV-stable inks. Upscale the scene about 3x for print.
+
+---
+
 ## 3 Dec 2026: billboard version 2, sunburst with the Perth scene
 
 **What I did**

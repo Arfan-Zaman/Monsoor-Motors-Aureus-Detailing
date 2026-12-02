@@ -64,6 +64,8 @@ What premium dealer boards have in common:
 3. **Greyscale test:** does all text still read?
 4. Word count 9 or fewer in the main line. Nothing overlaps, nothing within 10 cm of the edge.
 5. Colours are brand colours only.
+6. **Sun test:** simulate glare on the PNG (`rgb = min(rgb*1.25, 1)*0.72 + 0.30`, values 0–1) and look again. Pale tints, light rays and mid-blue skies turn pastel; use darker shades (deep orange #C2410C, deeper navy) for rays, edges and photo skies instead of lighter ones. Learned 3 Dec 2026 on the sunburst board.
+7. **Check the PDF, not only the screen:** Chrome's PDF export drops CSS masks and backdrop blur. Bake fades into the image (alpha) and avoid blur-based glass. Render the PDF with `pdftoppm` to check (the Mac `sips` preview is unreliable).
 
 ## 8. Build
 - Preview: HTML/SVG at 3010 × 1035 px, rendered with headless Chrome (see `Display Board/` for working files and the command in `.claude/STATUS.md` history).
