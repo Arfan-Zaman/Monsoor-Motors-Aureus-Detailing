@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>C-HR World Carousel</title>
+<style>
+  @font-face { font-family: "Montserrat"; src: url("../../../Brand Kit/00 Fonts/Montserrat-Variable.ttf"); font-weight: 100 900; }
+  :root { --navy:#0f2747; --deep:#060d1b; --orange:#ff5f15; --warm:#f7f5f2; --muted:#d3dceb; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#222; font-family:"Montserrat",sans-serif; color:var(--warm); }
+  .slide { position:relative; width:1080px; height:1350px; overflow:hidden; background:#000; }
+  .bg { position:absolute; inset:0; width:1080px; height:1350px; object-fit:cover; }
+  .shade { position:absolute; left:0; right:0; top:0; height:620px; background:linear-gradient(to bottom, rgba(6,13,27,.82), rgba(6,13,27,.45) 55%, transparent); }
+  .shadeb { position:absolute; left:0; right:0; bottom:0; height:420px; background:linear-gradient(to top, rgba(6,13,27,.85), rgba(6,13,27,.4) 60%, transparent); }
+  .logo { position:absolute; left:60px; top:52px; width:220px; }
+  .pg { position:absolute; right:60px; top:66px; font-family:"JetBrains Mono",Menlo,monospace; font-size:24px; letter-spacing:.16em; color:var(--muted); }
+  .txt { position:absolute; left:60px; top:150px; width:960px; }
+  .kicker { font-family:"JetBrains Mono",Menlo,monospace; font-size:28px; letter-spacing:.18em; color:var(--orange); text-transform:uppercase; text-shadow:0 2px 12px rgba(0,0,0,.6); }
+  .h1 { font-weight:900; font-size:108px; line-height:.95; letter-spacing:-.035em; margin-top:14px; text-shadow:0 6px 30px rgba(0,0,0,.5); }
+  .h2 { font-weight:800; font-size:72px; line-height:1.02; letter-spacing:-.02em; margin-top:14px; text-shadow:0 6px 30px rgba(0,0,0,.5); }
+  .o { color:var(--orange); }
+  .chip { display:inline-block; font-family:"JetBrains Mono",Menlo,monospace; font-size:28px; letter-spacing:.08em; padding:14px 22px; border:2px solid var(--orange); border-radius:999px; background:rgba(6,13,27,.72); white-space:nowrap; }
+  .row { position:absolute; left:60px; right:60px; display:flex; flex-wrap:wrap; gap:14px; }
+  .note { position:absolute; left:60px; bottom:34px; font-family:"JetBrains Mono",Menlo,monospace; font-size:18px; letter-spacing:.06em; color:rgba(247,245,242,.75); }
+  .swipe { position:absolute; right:60px; bottom:34px; font-family:"JetBrains Mono",Menlo,monospace; font-size:24px; letter-spacing:.16em; }
+  .glass { position:absolute; border-radius:28px; background:linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.05)); border:2px solid rgba(247,245,242,.28); box-shadow:0 40px 100px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.3); backdrop-filter:blur(18px); }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <img class="bg" src="../world/w1-4k.jpg"><div class="shade"></div><div class="shadeb"></div>
+  <img class="logo" src="../reel/assets/img/Monsoor-Logo-Horizontal-White.png"><div class="pg">01 / 05</div>
+  <div class="txt"><div class="kicker">Perth · unleaded</div><div class="h1">Over <span class="o">$2</span><br>a litre?</div></div>
+  <div class="row" style="bottom:110px"><span class="chip">This hybrid sips about 5.2 L/100 km</span></div>
+  <div class="note">2019 Toyota C-HR Hybrid · Monsoor Motors</div><div class="swipe">SWIPE →</div>
+</section>
+
+<section class="slide">
+  <img class="bg" src="../world/w2-4k.jpg"><div class="shade"></div><div class="shadeb"></div>
+  <img class="logo" src="../reel/assets/img/Monsoor-Logo-Horizontal-White.png"><div class="pg">02 / 05</div>
+  <div class="txt"><div class="kicker">Meet the hybrid that sips</div><div class="h1">5.2 <span class="o">L/100 km</span></div></div>
+  <div class="row" style="bottom:110px"><span class="chip">Real-world driving, not the brochure</span></div>
+  <div class="note">RACV road test of the C-HR Hybrid</div>
+</section>
+
+<section class="slide">
+  <img class="bg" src="../world/w3-4k.jpg"><div class="shade"></div><div class="shadeb"></div>
+  <img class="logo" src="../reel/assets/img/Monsoor-Logo-Horizontal-White.png"><div class="pg">03 / 05</div>
+  <div class="txt"><div class="kicker">2019 · Toyota · Japan-only</div><div class="h1">C-HR <span class="o">Hybrid</span></div></div>
+  <div class="row" style="bottom:100px">
+    <span class="chip">“Mode-Bruno” edition</span><span class="chip">Modellista aero kit</span>
+    <span class="chip">Radar cruise · Push start</span><span class="chip">106,000 km · Grade 4</span>
+  </div>
+</section>
+
+<section class="slide">
+  <img class="bg" src="../world/w4-4k.jpg"><div class="shade"></div>
+  <img class="logo" src="../reel/assets/img/Monsoor-Logo-Horizontal-White.png"><div class="pg">04 / 05</div>
+  <div class="txt"><div class="kicker">Buying an import?</div><div class="h2">See the auction sheet<br><span class="o">before you pay.</span></div></div>
+  <div id="paper" style="position:absolute; left:314px; top:512px; width:116px; text-align:center; color:#0f2747; transform:rotate(-2deg)">
+    <div style="font-family:'JetBrains Mono',Menlo,monospace; font-size:12px; font-weight:700; letter-spacing:.03em; background:#ff5f15; color:#060d1b; padding:3px 0">AUCTION SHEET</div>
+    <div style="font-family:'JetBrains Mono',Menlo,monospace; font-size:13px; margin-top:16px">GRADE</div>
+    <div style="font-weight:900; font-size:66px; color:#ff5f15; line-height:1">4</div>
+  </div>
+</section>
+
+<section class="slide">
+  <img class="bg" src="../world/w5-4k.jpg"><div class="shade" style="height:760px"></div><div class="shadeb"></div>
+  <img class="logo" src="../reel/assets/img/Monsoor-Logo-Horizontal-White.png"><div class="pg">05 / 05</div>
+  <div class="glass" style="left:60px; top:150px; width:600px; padding:30px 36px">
+    <div class="kicker">Book it now</div>
+    <div style="font-weight:900; font-size:120px; letter-spacing:-.04em; line-height:1; margin-top:8px">$24,970</div>
+    <div style="font-size:28px; font-weight:600; margin-top:6px">+ government charges</div>
+    <div style="font-size:24px; color:var(--muted); margin-top:6px">$25,990 once it lands in Perth</div>
+  </div>
+  <div class="row" style="top:540px"><span class="chip" style="font-size:30px">✓ Fully refundable booking</span></div>
+  <div style="position:absolute; left:60px; bottom:60px; width:960px">
+    <div style="font-weight:900; font-size:60px; text-shadow:0 6px 30px rgba(0,0,0,.6)">0434 137 393</div>
+    <div style="font-family:'JetBrains Mono',Menlo,monospace; font-size:20px; letter-spacing:.06em; color:var(--muted); margin-top:8px; line-height:1.5">Trade-ins welcome (conditions apply) · Finance available<br>530 Albany Hwy, Victoria Park · MD32748</div>
+  </div>
+</section>
+
+</body>
+</html>

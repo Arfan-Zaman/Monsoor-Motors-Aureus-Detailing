@@ -1,3 +1,8 @@
+## 3 Dec 2026: white C-HR carousel v4, presenter in the Perth world
+- **Did:** Arfan rejected the pasted car (too small, wrong angle) and wanted a carousel with her in the scenes we built. Rendered each slide as one scene (car from the real photos as strict references, her painted in the same light), upscaled to 4K, fixed slide 2 (car was on the grass), added text: petrol hook, 5.2 L/100 km real-world, C-HR Hybrid features, auction sheet grade 4, offer $24,970 refundable.
+- **Files:** `Cars/Toyota C-HR Hybrid (white bronze)/carousel/carousel-world.html`, `CHR-World-Carousel-1..5.jpg`, `world/`; copies in Downloads and Ready Posts.
+- **Next:** Arfan reviews. Optionally rebuild reel v3 from these scenes.
+
 ## 3 Dec 2026: white C-HR short anime reel v3 (25.6 s) and anime carousel
 - **Did:** Arfan wanted it shorter, a sweeter voice and a painted anime lady, but with the real car. Made an original anime presenter, a 5-slide carousel of her beside the real car photos, then a 25.6 s reel: animated anime clip at the bowser, then the real car and her composited into three real-looking Perth scenes (edges cleaned, colour and light matched, ground shadows), the offer ($24,970 book now, fully refundable) and contact. Voice: Chloe preset. v1 and v2 reels kept and copied to Downloads.
 - **Files:** `Cars/Toyota C-HR Hybrid (white bronze)/CHR-White-Reel-v3-Anime-Short.mp4` (not in git), `reel/index.html` (v2 kept as `reel/v2-offer.html.txt`), `build_scenes.py`, `scenes/`, `anime/`, `carousel/carousel-anime.html`; `Tools/composite_scene.py`.
