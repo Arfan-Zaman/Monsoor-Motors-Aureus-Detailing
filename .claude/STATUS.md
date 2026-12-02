@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 2 Dec 2026: display board concepts (602 × 207 cm)
+
+**What I did**
+- Built three first-look concepts for the Monsoor Motors display board at the true 602 × 207 cm shape: 1 Big sunrise, 2 Diagonal two-tone, 3 Centre glow. All vector (logo SVG + Montserrat), so the chosen one scales to print size.
+
+**Files changed**
+- `Display Board/concepts.html`, `Display Board/Concept-1.png`, `Concept-2.png`, `Concept-3.png`
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner picks a concept (or a mix). Then confirm where the board hangs, viewing distance and the printer's file spec (bleed, PDF), and build the print-ready file.
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**
