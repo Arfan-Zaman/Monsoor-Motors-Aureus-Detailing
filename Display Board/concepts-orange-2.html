@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Monsoor Motors display board, orange base, set 2 (602 x 207 cm)</title>
+<style>
+/* 1 cm = 5 px, so the board is 3010 x 1035 px. Open with ?c=4 ... ?c=7 to show one board only. */
+@font-face{font-family:"Montserrat";src:url("../Brand Kit/00 Fonts/Montserrat-Variable.ttf");font-weight:100 900}
+:root{--navy:#0F2747;--orange:#FF5F15;--white:#F7F5F2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:"Montserrat",sans-serif}
+.board{position:relative;width:3010px;height:1035px;overflow:hidden;margin:0 0 40px;background:radial-gradient(1900px 1200px at 55% 40%,#FF7426 0%,var(--orange) 55%,#F04E08 100%)}
+.abs{position:absolute}
+.b9{font-weight:900;letter-spacing:-.01em;line-height:1;white-space:nowrap}
+.sh{text-shadow:0 6px 0 rgba(15,39,71,.18)}
+
+/* ---------- 4. Big type + navy band ---------- */
+#c4 .pill{left:100px;top:70px;width:1200px;height:330px;border-radius:44px;background:var(--navy);display:flex;align-items:center;justify-content:center}
+#c4 .pill img{width:1090px}
+#c4 .tag{right:110px;top:150px;text-align:right;color:var(--navy);font-size:60px;font-weight:700;line-height:1.3}
+#c4 .tag small{display:block;font-size:34px;font-weight:700;letter-spacing:.05em;margin-top:18px}
+#c4 .serv{left:96px;top:452px;font-size:268px;color:var(--navy)}
+#c4 .serv i{font-style:normal;color:var(--white);padding:0 34px}
+#c4 .band{left:0;top:760px;width:3010px;height:275px;background:var(--navy);color:var(--white)}
+#c4 .band .n{left:100px;top:52px;font-size:176px}
+#c4 .band .w{right:110px;top:62px;text-align:right;font-size:66px;font-weight:800;line-height:1.3}
+#c4 .band .w span{display:block;font-size:46px;font-weight:600;color:#FFB48C}
+
+/* ---------- 5. Sunburst ---------- */
+#c5{background:repeating-conic-gradient(from 3deg at 50% 87%,rgba(255,255,255,.13) 0 6deg,transparent 6deg 12deg),radial-gradient(1700px 1100px at 50% 87%,#FF8A45 0%,var(--orange) 55%,#EE4C06 100%)}
+#c5 .sun{left:755px;top:150px;width:1500px;height:1500px;border-radius:50%;background:var(--white);box-shadow:0 0 0 40px rgba(247,245,242,.35),0 0 0 90px rgba(247,245,242,.16)}
+#c5 .logo{left:1125px;top:255px;width:760px}
+#c5 .left{left:130px;top:190px}
+#c5 .left b{display:block;font-size:150px;font-weight:900;color:var(--navy);line-height:1;letter-spacing:-.02em;margin-bottom:46px}
+#c5 .left b::after{content:".";color:var(--white)}
+#c5 .right{right:120px;top:200px;text-align:right;color:var(--navy)}
+#c5 .right .s{font-size:52px;font-weight:800;letter-spacing:.2em}
+#c5 .right .n{font-size:106px;margin:22px 0 30px;color:var(--white)}
+#c5 .right .w{font-size:52px;font-weight:800}
+#c5 .right .a{font-size:40px;font-weight:600;margin-top:22px;line-height:1.35}
+#c5 .right .l{font-size:27px;font-weight:700;letter-spacing:.05em;margin-top:150px;line-height:1.45}
+
+/* ---------- 6. Chevron ---------- */
+#c6 .ch3{inset:0;background:rgba(15,39,71,.22);clip-path:polygon(0 0,1370px 0,1610px 50%,1370px 100%,0 100%)}
+#c6 .ch2{inset:0;background:var(--white);clip-path:polygon(0 0,1270px 0,1510px 50%,1270px 100%,0 100%)}
+#c6 .ch1{inset:0;background:linear-gradient(160deg,#173560,var(--navy) 55%,#0a1c35);clip-path:polygon(0 0,1180px 0,1420px 50%,1180px 100%,0 100%)}
+#c6 .logo{left:150px;top:170px;width:880px}
+#c6 .serv{left:1730px;top:150px;font-size:116px;color:var(--navy)}
+#c6 .serv i{font-style:normal;color:var(--white);padding:0 16px}
+#c6 .n{left:1722px;top:320px;font-size:174px;color:var(--white)}
+#c6 .w{left:1730px;top:560px;font-size:72px;font-weight:800;color:var(--navy)}
+#c6 .a{left:1730px;top:668px;font-size:50px;font-weight:700;color:var(--navy)}
+#c6 .lic{left:1730px;top:880px;font-size:34px;font-weight:700;color:var(--navy);letter-spacing:.05em}
+
+/* ---------- 7. Three discs ---------- */
+#c7 .panel{left:90px;top:90px;width:1010px;height:855px;border-radius:48px;background:var(--white);box-shadow:0 14px 0 rgba(15,39,71,.2)}
+#c7 .logo{left:185px;top:130px;width:820px}
+#c7 .lic{left:90px;top:860px;width:1010px;text-align:center;font-size:30px;font-weight:700;color:#5B6675;letter-spacing:.05em}
+#c7 .discs{left:1200px;top:70px;display:flex;gap:90px}
+#c7 .disc{width:500px;height:500px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1b3a66,var(--navy) 70%);box-shadow:0 0 0 14px var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--white);text-align:center}
+#c7 .disc b{font-size:100px;font-weight:900;letter-spacing:-.02em;line-height:1}
+#c7 .disc b::after{content:"";display:block;width:110px;height:12px;background:var(--orange);margin:26px auto 24px}
+#c7 .disc span{font-size:36px;font-weight:600;line-height:1.25}
+#c7 .n{left:1192px;top:640px;font-size:170px;color:var(--white)}
+#c7 .w{left:1200px;top:850px;font-size:50px;font-weight:800;color:var(--navy);white-space:nowrap}
+#c7 .w i{font-style:normal;color:var(--white);padding:0 18px}
+</style>
+</head>
+<body>
+
+<div class="board" id="c4">
+  <div class="abs pill"><img src="../Brand Kit/01 Logo/Monsoor-Logo-Horizontal-White.svg" alt="Monsoor Motors"></div>
+  <div class="abs tag">Built on trust.<br>Driven by community!<small>LICENSED MOTOR VEHICLE DEALER · MD32748</small></div>
+  <div class="abs serv b9">IMPORT<i>·</i>BUY<i>·</i>SELL</div>
+  <div class="abs band">
+    <div class="abs n b9">0434 137 393</div>
+    <div class="abs w">monsoormotors.com.au<span>530 Albany Hwy, Victoria Park</span></div>
+  </div>
+</div>
+
+<div class="board" id="c5">
+  <div class="abs sun"></div>
+  <img class="abs logo" src="../Brand Kit/01 Logo/Monsoor-Logo-Navy.svg" alt="Monsoor Motors">
+  <div class="abs left"><b>IMPORT</b><b>BUY</b><b>SELL</b></div>
+  <div class="abs right">
+    <div class="s">CALL US</div>
+    <div class="n b9 sh">0434 137 393</div>
+    <div class="w">monsoormotors.com.au</div>
+    <div class="a">530 Albany Hwy<br>Victoria Park WA 6100</div>
+    <div class="l">LICENSED MOTOR VEHICLE DEALER<br>MD32748</div>
+  </div>
+</div>
+
+<div class="board" id="c6">
+  <div class="abs ch3"></div><div class="abs ch2"></div><div class="abs ch1"></div>
+  <img class="abs logo" src="../Brand Kit/01 Logo/Monsoor-Logo-White.svg" alt="Monsoor Motors">
+  <div class="abs serv b9">IMPORT<i>·</i>BUY<i>·</i>SELL</div>
+  <div class="abs n b9 sh">0434 137 393</div>
+  <div class="abs w">monsoormotors.com.au</div>
+  <div class="abs a">530 Albany Hwy, Victoria Park</div>
+  <div class="abs lic">LICENSED MOTOR VEHICLE DEALER · MD32748</div>
+</div>
+
+<div class="board" id="c7">
+  <div class="abs panel"></div>
+  <img class="abs logo" src="../Brand Kit/01 Logo/Monsoor-Logo-Navy.svg" alt="Monsoor Motors">
+  <div class="abs lic">LICENSED MOTOR VEHICLE DEALER · MD32748</div>
+  <div class="abs discs">
+    <div class="disc"><b>IMPORT</b><span>Hand-picked<br>from Japan</span></div>
+    <div class="disc"><b>BUY</b><span>Quality used cars<br>Finance available</span></div>
+    <div class="disc"><b>SELL</b><span>Fair offers<br>on your car</span></div>
+  </div>
+  <div class="abs n b9 sh">0434 137 393</div>
+  <div class="abs w">monsoormotors.com.au<i>·</i>530 Albany Hwy, Victoria Park</div>
+</div>
+
+<script>
+const c=new URLSearchParams(location.search).get('c');
+if(c){document.body.style.background='none';document.querySelectorAll('.board').forEach(b=>{if(b.id!=='c'+c)b.remove();else b.style.margin='0'})}
+</script>
+</body>
+</html>

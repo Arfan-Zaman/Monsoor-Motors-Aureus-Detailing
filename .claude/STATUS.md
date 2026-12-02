@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 2 Dec 2026: display board, four more orange concepts
+
+**What I did**
+- Owner asked for more examples. Added Orange-4 big type + navy band, Orange-5 sunburst, Orange-6 chevron, Orange-7 three discs. All use the official logo unchanged.
+
+**Files changed**
+- `Display Board/concepts-orange-2.html`, `Display Board/Orange-4.png` to `Orange-7.png`
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner picks one of Orange-1 to Orange-7. Then confirm the printer's file spec and build the print-ready file at 602 × 207 cm.
+
+---
+
 ## 2 Dec 2026: display board, orange-base concepts
 
 **What I did**
