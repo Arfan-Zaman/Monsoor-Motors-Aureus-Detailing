@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: sunburst version 2, big rays chosen
+
+**What I did**
+- Owner chose the big-rays background for version 2 (`Sunburst-Scene.html?bg=rays`, the default). Priced the print upscale of the scene: Higgsfield 4K upscale of job 57fcfd39 costs 2 credits (2688 to about 3840 px wide, about 27 dpi across the circle at full size). Waiting for his OK.
+
+**Files changed**
+- `.claude/STATUS.md`
+
+**What's next**
+- On his OK: upscale, re-grade, rebuild the circle image and export print files for both boards. Get the printer's spec (bleed, file type, outlined text) and ask for matte laminate and UV inks.
+
+---
+
 ## 3 Dec 2026: sunburst version 2 made sun-safe
 
 **What I did**
