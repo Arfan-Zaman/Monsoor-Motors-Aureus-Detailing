@@ -4,6 +4,23 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: billboard in the style of the owner's reference
+
+**What I did**
+- Owner sent a second reference (logo over a Perth sky, three cars, slanted Buy · Sell · Import bar, contact block, three feature icons) and asked for it with Higgsfield, Montserrat, brand colours only, Perth in the background and the official logo.
+- Generated a Perth skyline background in navy, warm white and orange only (one recompose to clear sky for the logo), then built the board in HTML: official logo SVG, the three-car cutout with floor reflection, all text live in Montserrat. Nothing is baked into the image.
+- Checked at full size: no overlaps, phone digits about 20 cm tall, services bar letters about 18 cm.
+- Higgsfield spend today: 24 credits in total (8 on this background).
+
+**Files changed**
+- `Display Board/Billboard.html`, `Display Board/Billboard.png`, `Display Board/bg/`
+- `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`, `.claude/STATUS.md`
+
+**What's next**
+- Owner approves or edits content ("Finance Available" needs his confirmation). Then upscale the background and cars for 602 × 207 cm and export to the printer's spec.
+
+---
+
 ## 3 Dec 2026: display board, three showroom options with the real cars
 
 **What I did**
