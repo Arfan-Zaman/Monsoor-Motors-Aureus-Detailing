@@ -1,0 +1,78 @@
+---
+name: display-board-design
+description: Use for any Monsoor Motors or Aureus Detailing outdoor board, banner, fascia sign or billboard (large print read from a distance). Gives the legibility numbers, contrast rules for our brand colours, the car-dealer layout pattern, sun and glare rules, and the checks to run before showing a design.
+---
+
+# Display board and outdoor banner design
+
+Written 3 Dec 2026 from online research (sources at the bottom) after five rejected rounds on the 602 × 207 cm Monsoor board. Use it with `canvas-design` or `frontend-design` for the craft, and `aureus-video-studio` for any Higgsfield image.
+
+## 1. Confirm before building
+Describe the layout, colours and each element in words and get a yes first (owner's rule, 3 Dec 2026). Brand colours only: navy #0F2747, orange #FF5F15, warm white #F7F5F2 and their tints and shades. A real car keeps its real colours.
+
+## 2. Three things only
+An outdoor board is read in about 7 seconds. It carries:
+1. **One image** that makes people look (for a dealer: one real car).
+2. **One line** that says what we do, 9 words or fewer.
+3. **The business name** (the official logo), plus one way to reach us (phone).
+
+Everything else (address, licence, website, tagline) is small print in one quiet strip, or left off. Long service lists belong on the website.
+
+## 3. Letter height
+Rule of thumb: 1 cm of letter height reads from about 3.6 m (30 ft per inch). Outdoor industry table:
+
+| Read from | Letter height |
+|---|---|
+| 30–60 m | 10–20 cm |
+| 60–90 m | 20–25 cm |
+| 90–105 m | 25–38 cm |
+| 105–150 m | 38–50 cm |
+
+On the 602 × 207 cm board (preview scale 5 px = 1 cm): main line capitals 35 cm or more (175 px), phone digits 25 cm or more (125 px), nothing under 8 cm (40 px) except the licence line. Heavy weights (700–900), no thin strokes, no script. Mixed case reads further than all capitals for a phrase; capitals are fine for one or two short words.
+
+## 4. Contrast with our colours
+Research target is about 12:1 between text and its background.
+
+| Pair | Ratio | Use |
+|---|---|---|
+| Warm white on navy | 13.8:1 | Main text. Best pair we have |
+| Navy on warm white | 13.8:1 | Main text, logo panels |
+| Navy on orange | 4.9:1 | Large shapes or very large words only |
+| Warm white on orange | 2.8:1 | **Never for text.** It washes out in sun |
+| Orange on navy | 4.9:1 | Accent shapes, one short word, underlines |
+
+So orange is a field or a shape, never the background of white text. Never put text over a busy part of a photo; give it a flat navy or white area.
+
+## 5. Bright sun
+- Dark navy holds in full sun. Large pale or orange-yellow gradients look over-exposed.
+- Keep photos slightly under-exposed with deep shadows; avoid white skies, glow and lens flare.
+- No fine gradients, thin lines or small detail: they vanish at distance.
+- Ask the printer for UV-stable inks and a matte or satin laminate (gloss glares). Orange fades fastest, so it should not carry key information.
+
+## 6. The car-dealer pattern
+What premium dealer boards have in common:
+- **One hero car**, three-quarter front view, cut out cleanly, filling 40–50% of the width, sitting on a ground line with a real contact shadow. Wheels turned slightly towards the viewer.
+- The car faces **into** the board, towards the text.
+- A calm, dark or plain background with one brand shape behind the car (for us: the orange sun from the logo).
+- Logo large and unmodified on a flat area, top left or in its own panel.
+- One line, one phone number. Lots of empty space. Restraint is what reads as premium; clutter, stickers, bursts and many fonts read as cheap.
+- Real stock only: never change a car's colour, condition or features. Blank or blur plates.
+
+## 7. Checks before showing a design
+1. **Brevity test:** shrink the preview to about 28 cm wide, look for 5 seconds from 2 m. Can you recall the car, the line, the name and the phone?
+2. **Squint test:** blurred, are there only three or four blocks?
+3. **Greyscale test:** does all text still read?
+4. Word count 9 or fewer in the main line. Nothing overlaps, nothing within 10 cm of the edge.
+5. Colours are brand colours only.
+
+## 8. Build
+- Preview: HTML/SVG at 3010 × 1035 px, rendered with headless Chrome (see `Display Board/` for working files and the command in `.claude/STATUS.md` history).
+- Logo, type and shapes stay vector. An image model may make only the photo; never bake the logo or text into a generated image.
+- Print file: ask the printer for bleed, safe area, file type and resolution before exporting. Large format is normally vector PDF with photos at 25–50 dpi at full size.
+
+## Sources
+- Lamar Advertising, "Creating effective out of home ads" and "Letter height guide" (hosted by Oregon DOT): https://oregon.gov/odot/Get-Involved/Documents/Billboard-Design-Tips.pdf
+- FHWA sign legibility research (30 ft per inch, 12:1 contrast, mixed case): https://www.fhwa.dot.gov/publications/research/safety/15027/004.cfm
+- FedEx Office business sign design guide: https://www.office.fedex.com/default/hub/business-sign-design-guide
+- Easy Signs, building signage dos and don'ts: https://www.easysigns.com/news/details/building-signage
+- Third-party skills looked at but **not installed** (unreviewed sources): `banner-design` in github.com/nextlevelbuilder/ui-ux-pro-max-skill, and "automotive-dealer-roadside-signage" on claudskills.com. Already installed and official: `higgsfield-brandkit/references/posters-banners.md`.

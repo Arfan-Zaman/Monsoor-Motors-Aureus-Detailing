@@ -4,6 +4,23 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: display board, online research and new design skill
+
+**What I did**
+- Owner rejected the Gen Z board and asked for online research and a skill. Researched outdoor legibility (letter height, contrast, word count), sun and glare, and how car dealers lay out banners.
+- Wrote our own project skill from it: `display-board-design`. Key finding: white text on our orange is only 2.8:1 contrast, which is why the orange boards looked washed out; navy with warm white is 13.8:1.
+- Did not install the third-party banner skills found online (unreviewed sources); noted them in the skill.
+- Put one research-based design to the owner in words for a yes before building.
+
+**Files changed**
+- `.claude/skills/display-board-design/SKILL.md`
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner says yes or changes the proposal, and saves the four white C-HR photos into `Cars/`. Then one Higgsfield hero image (about 3 credits each, needs his OK), build the board, content edits, print file.
+
+---
+
 ## 3 Dec 2026: display board, Gen Z bold direction
 
 **What I did**
