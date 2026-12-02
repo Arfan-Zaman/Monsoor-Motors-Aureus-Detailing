@@ -4,6 +4,24 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: display board, three showroom options with the real cars
+
+**What I did**
+- Owner sent the current banner as the look to follow and asked for options with the white C-HR, a black Harrier Hybrid (newer 2020+ shape) and the black C-HR, in brand colours.
+- Found his four white C-HR photos in Downloads and saved them to `Cars/`. Made a three-car studio image on Higgsfield (white C-HR matched to those photos, black C-HR from the existing element, generic newer Harrier), cut it out, and built three boards: 1 white showroom wall, 2 sunrise behind the cars, 3 orange stage.
+- Higgsfield spend this session: 16 credits (4 unused scenery, 12 on the car line-up). Logged in GENERATION-LOG.
+- Left "Finance - Warranty - Rent-To-Own" off (no rent-to-own; finance and warranty not confirmed). Second line is "Your local Perth car dealer."
+
+**Files changed**
+- `Display Board/Showroom.html`, `Showroom-1.png` to `Showroom-3.png`, `Display Board/cars/`
+- `Cars/Toyota C-HR (white, bronze roof)/` (four photos)
+- `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`, `.claude/STATUS.md`
+
+**What's next**
+- Owner picks an option and confirms the second line (finance and warranty or not). A real Harrier photo if he wants the stock car shown exactly. Then the print file: upscale the car image and get the printer's spec.
+
+---
+
 ## 3 Dec 2026: display board, online research and new design skill
 
 **What I did**
