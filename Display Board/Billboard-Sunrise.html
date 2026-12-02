@@ -26,7 +26,9 @@ body{background:#777;font-family:"Montserrat",sans-serif}
 .phone b{font-size:160px;font-weight:900;letter-spacing:-.015em;line-height:1}
 .foot{left:6px;top:918px;font-size:46px;font-weight:700;white-space:nowrap}
 .foot i{font-style:normal;color:var(--orange);padding:0 22px;font-weight:800}
-.lic{right:70px;top:968px;font-size:34px;font-weight:700;letter-spacing:.08em;white-space:nowrap;text-shadow:0 2px 10px rgba(3,9,20,.9)}
+.lic{right:70px;top:968px;font-size:34px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+/* Print: 1:10 scale proof, 602 x 207 mm (1 px = 0.2 mm) */
+@media print{@page{size:602mm 207mm;margin:0}html,body{background:none;width:602mm;height:207mm;overflow:hidden}.board{zoom:.75591}}
 </style>
 </head>
 <body>
