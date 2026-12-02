@@ -6,388 +6,485 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       :root {
-        --navy: #0f2747;
-        --deep: #060d1b;
-        --orange: #ff5f15;
-        --warm: #f7f5f2;
-        --muted: #9fb0c8;
-        --line: rgba(159, 176, 200, 0.22);
-        --display: "Montserrat", sans-serif;
-        --mono: "JetBrains Mono", monospace;
+        --navy: #0f2747; --deep: #060d1b; --orange: #ff5f15; --warm: #f7f5f2; --muted: #9fb0c8;
+        --line: rgba(159, 176, 200, 0.22); --mono: "JetBrains Mono", monospace;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
-      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: var(--display); color: var(--warm); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; color: var(--warm); }
       .abs { position: absolute; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
 
-      /* ---------- stage ---------- */
       #bg { inset: 0; background: radial-gradient(120% 70% at 50% 58%, #15335c 0%, var(--navy) 32%, var(--deep) 78%); }
       #floor-wrap { left: -540px; right: -540px; top: 1080px; height: 1100px; perspective: 700px; overflow: hidden; }
-      #floor {
-        position: absolute; inset: 0;
-        transform: rotateX(72deg); transform-origin: 50% 0;
-        background-image:
-          linear-gradient(var(--line) 2px, transparent 2px),
-          linear-gradient(90deg, var(--line) 2px, transparent 2px);
-        background-size: 120px 120px;
-        -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
-        mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
-      }
+      #floor { position: absolute; inset: 0; transform: rotateX(72deg); transform-origin: 50% 0;
+        background-image: linear-gradient(var(--line) 2px, transparent 2px), linear-gradient(90deg, var(--line) 2px, transparent 2px);
+        background-size: 120px 120px; -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%); mask-image: linear-gradient(to bottom, #000, transparent 70%); }
       #horizon { left: 0; right: 0; top: 1078px; height: 3px; background: linear-gradient(90deg, transparent, var(--orange) 30%, var(--orange) 70%, transparent); box-shadow: 0 0 40px 6px rgba(255, 95, 21, 0.35); }
-      #vignette { inset: 0; background: radial-gradient(130% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%); }
+      #vignette { inset: 0; background: radial-gradient(130% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.6) 100%); }
+      #fx { left: 0; top: 0; }
 
-      /* HUD */
-      .hud { font-family: var(--mono); font-size: 28px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+      .hud { font-family: var(--mono); font-size: 24px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
       .corner { width: 54px; height: 54px; border-color: rgba(247, 245, 242, 0.35); border-style: solid; }
-      #c-tl { left: 120px; top: 288px; border-width: 3px 0 0 3px; }
-      #c-tr { left: 906px; top: 288px; border-width: 3px 3px 0 0; }
-      #c-bl { left: 120px; top: 1194px; border-width: 0 0 3px 3px; }
-      #c-br { left: 906px; top: 1194px; border-width: 0 3px 3px 0; }
-      #logo-top { left: 120px; top: 300px; width: 250px; }
-      #hud-file { left: 196px; top: 296px; font-size: 24px; }
-      #hud-rec { right: 196px; top: 296px; text-align: right; font-size: 24px; }
+      #c-tl { left: 120px; top: 288px; border-width: 3px 0 0 3px; } #c-tr { left: 906px; top: 288px; border-width: 3px 3px 0 0; }
+      #c-bl { left: 120px; top: 1194px; border-width: 0 0 3px 3px; } #c-br { left: 906px; top: 1194px; border-width: 0 3px 3px 0; }
+      #hud-l { left: 196px; top: 296px; } #hud-r { right: 196px; top: 296px; text-align: right; }
       .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); margin-right: 10px; vertical-align: 2px; box-shadow: 0 0 12px var(--orange); }
 
-      /* cars */
-      .car { left: 0; top: 0; width: 1080px; height: 1920px; }
-      .car .rig { position: absolute; }
-      .car img { display: block; width: 100%; }
-      .car .refl { position: absolute; left: 0; width: 100%; transform: scaleY(-1); opacity: 0.18;
-        -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.9), transparent 45%);
-        mask-image: linear-gradient(to top, rgba(0,0,0,0.9), transparent 45%); }
-      .shadow { position: absolute; left: 6%; right: 6%; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,0.75), transparent); }
-      #rig-front { left: 70px; top: 760px; width: 940px; }
-      #rig-side { left: 90px; top: 860px; width: 900px; }
-      #rig-rear { left: 110px; top: 780px; width: 860px; }
-
-      /* scan beam */
-      #beam { left: 0; top: 700px; width: 6px; height: 640px; background: var(--orange); box-shadow: 0 0 30px 10px rgba(255, 95, 21, 0.55), 0 0 120px 40px rgba(255, 95, 21, 0.18); border-radius: 3px; }
-
-      /* type */
       .kicker { font-family: var(--mono); font-size: 28px; letter-spacing: 0.2em; color: var(--orange); text-transform: uppercase; }
-      .h1 { font-weight: 800; font-size: 92px; line-height: 0.98; letter-spacing: -0.03em; }
-      .h2 { font-weight: 800; font-size: 64px; line-height: 1.02; letter-spacing: -0.02em; }
+      .h1 { font-weight: 800; font-size: 88px; line-height: 0.98; letter-spacing: -0.03em; }
+      .h2 { font-weight: 800; font-size: 64px; line-height: 1.04; letter-spacing: -0.02em; }
       .sub { font-weight: 500; font-size: 32px; color: var(--muted); line-height: 1.3; }
+      .src { font-family: var(--mono); font-size: 22px; letter-spacing: 0.06em; color: #c3cfdf; }
       .o { color: var(--orange); }
-      .mask { overflow: hidden; display: block; }
-      .mask > span { display: block; }
+      .mask { overflow: hidden; display: block; padding-bottom: 6px; }
+      .mask > * { display: block; }
+      .tx { left: 120px; top: 372px; width: 790px; }
 
-      #big2019 { left: 0; width: 1080px; top: 330px; text-align: center; font-weight: 900; font-size: 430px; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 2px rgba(159, 176, 200, 0.28); line-height: 1; }
+      .rig { position: absolute; }
+      .rig img { display: block; width: 100%; }
+      .rig .refl { position: absolute; left: 0; width: 100%; transform: scaleY(-1); opacity: 0.18;
+        -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.9), transparent 45%); mask-image: linear-gradient(to top, rgba(0,0,0,.9), transparent 45%); }
+      .rig .edge { position: absolute; left: 0; top: 0; width: 100%; filter: drop-shadow(0 0 6px rgba(255,95,21,.9)); }
+      .rig .sheen { position: absolute; left: 0; top: 0; width: 100%; mix-blend-mode: screen;
+        background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%) no-repeat; background-size: 300% 100%; }
+      .shadow { position: absolute; left: 6%; right: 6%; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), transparent); }
+      #beam { left: 0; top: 640px; width: 6px; height: 700px; background: var(--orange); border-radius: 3px; box-shadow: 0 0 30px 10px rgba(255,95,21,.55), 0 0 120px 40px rgba(255,95,21,.18); }
 
-      /* S1 */
-      #s1-text { left: 120px; top: 420px; width: 780px; }
-      /* S2 table */
-      #s2-text { left: 150px; top: 400px; width: 720px; }
-      .row { display: flex; justify-content: space-between; align-items: baseline; padding: 26px 0; border-top: 2px solid rgba(247,245,242,0.18); }
-      .row .k { font-family: var(--mono); font-size: 28px; letter-spacing: 0.14em; color: var(--muted); }
-      .row .v { font-weight: 800; font-size: 44px; letter-spacing: -0.01em; position: relative; }
+      .row { display: flex; justify-content: space-between; align-items: baseline; padding: 24px 0; border-top: 2px solid rgba(247,245,242,.18); }
+      .row .k { font-family: var(--mono); font-size: 28px; letter-spacing: .14em; color: var(--muted); }
+      .row .v { font-weight: 800; font-size: 44px; position: relative; }
       .strike { position: absolute; left: -6px; right: -6px; top: 52%; height: 4px; background: var(--orange); transform-origin: 0 50%; }
-      /* S3 */
-      #s3-text { left: 120px; top: 400px; width: 780px; }
-      #s3-hybrid { font-weight: 900; font-size: 150px; letter-spacing: -0.04em; line-height: 1; }
-      #s3-bar { height: 8px; width: 420px; background: var(--orange); margin-top: 14px; transform-origin: 0 50%; box-shadow: 0 0 24px rgba(255,95,21,0.6); }
-      #s3-title { margin-top: 40px; }
-      /* S4 callouts */
-      #s4-svg { left: 0; top: 0; width: 1080px; height: 1920px; }
-      .tag { font-weight: 700; font-size: 34px; letter-spacing: 0.02em; white-space: nowrap; }
-      .tag small { display: block; font-family: var(--mono); font-weight: 400; font-size: 28px; letter-spacing: 0.16em; color: var(--orange); margin-bottom: 6px; }
-      #t1 { left: 120px; top: 372px; }
-      #t2 { left: 120px; top: 532px; }
-      #t3 { left: 120px; top: 692px; }
-      /* S4b interior */
-      #s4b { left: 0; top: 0; width: 1080px; height: 1920px; }
-      .pane { position: absolute; overflow: hidden; border-radius: 22px; border: 2px solid rgba(247,245,242,0.25); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
-      .pane img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      #pane-seat { left: 120px; top: 530px; width: 500px; height: 600px; }
-      #pane-wheel { left: 520px; top: 720px; width: 380px; height: 410px; }
-      #s4b-text { left: 120px; top: 372px; width: 780px; }
-      #chips { left: 120px; top: 1140px; display: flex; gap: 16px; }
-      .chip { font-family: var(--mono); font-size: 28px; letter-spacing: 0.12em; padding: 14px 20px; border: 2px solid var(--orange); border-radius: 999px; color: var(--warm); background: rgba(255,95,21,0.12); }
-      /* S5 */
-      #s5-text { left: 0; width: 1080px; top: 380px; text-align: center; }
-      #km { font-weight: 900; font-size: 168px; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
-      #km-unit { font-family: var(--mono); font-size: 34px; letter-spacing: 0.3em; color: var(--orange); margin-top: 18px; }
-      /* S6 route */
-      #s6-text { left: 120px; top: 372px; width: 780px; }
-      #route { left: 120px; top: 560px; width: 840px; height: 200px; }
-      .node { font-family: var(--mono); font-size: 24px; letter-spacing: 0.16em; }
-      #status { left: 120px; top: 780px; font-family: var(--mono); font-size: 28px; letter-spacing: 0.16em; padding: 12px 20px; border-radius: 999px; background: rgba(255,95,21,0.15); border: 2px solid var(--orange); }
-      /* S7 end card */
-      #end-bg { inset: 0; background: radial-gradient(90% 60% at 50% 45%, #163763 0%, var(--navy) 45%, var(--deep) 100%); }
-      #end { left: 0; width: 1080px; top: 0; height: 1920px; }
-      #end-logo { left: 290px; top: 360px; width: 500px; }
-      #end-text { left: 150px; width: 720px; top: 820px; text-align: center; }
-      #end-phone { font-weight: 800; font-size: 70px; letter-spacing: 0.01em; margin-top: 28px; }
-      #end-small { font-family: var(--mono); font-size: 28px; letter-spacing: 0.12em; color: var(--muted); margin-top: 40px; line-height: 1.7; }
-      #end-car { left: 190px; top: 1330px; width: 700px; }
+
+      .tag { font-weight: 700; font-size: 34px; white-space: nowrap; }
+      .tag small { display: block; font-family: var(--mono); font-weight: 400; font-size: 26px; letter-spacing: .16em; color: var(--orange); margin-bottom: 4px; }
+      .chip { font-family: var(--mono); font-size: 28px; letter-spacing: .12em; padding: 14px 22px; border: 2px solid var(--orange); border-radius: 999px; background: rgba(255,95,21,.12); white-space: nowrap; }
+
+      .glass { border-radius: 28px; background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03)); border: 2px solid rgba(247,245,242,.22);
+        box-shadow: 0 40px 100px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25); backdrop-filter: blur(18px); overflow: hidden; }
+      .glass .shine { position: absolute; top: -20%; left: 0; width: 40%; height: 140%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent); }
+
+      #end-bg { inset: 0; background: radial-gradient(90% 60% at 50% 42%, #163763 0%, var(--navy) 45%, var(--deep) 100%); }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="30.5" data-width="1080" data-height="1920">
-      <!-- base -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="52.5" data-width="1080" data-height="1920">
       <div id="bg" class="abs"></div>
-      <div id="floor-wrap" class="abs" data-layout-ignore><div id="floor"></div></div>
-      <div id="horizon" class="abs"></div>
-      <div id="big2019" class="abs clip" data-start="0" data-duration="8.3" data-track-index="1" data-layout-ignore>2019</div>
+      <div id="world" class="full" data-layout-ignore data-layout-allow-overflow>
+        <div id="floor-wrap" class="abs"><div id="floor"></div></div>
+        <div id="horizon" class="abs"></div>
 
-      <!-- cars -->
-      <div id="car-front" class="abs car clip" data-start="0" data-duration="8.4" data-track-index="2" data-layout-allow-overflow data-layout-ignore>
-        <div id="rig-front" class="rig">
-          <div class="shadow" style="top: 455px"></div>
-          <img src="assets/img/car-03-front-34.png" alt="" />
-          <img class="refl" src="assets/img/car-03-front-34.png" alt="" style="top: 538px" />
+        <!-- S1 problem: fuel (character) -->
+        <div id="s1" class="full clip" data-start="0" data-duration="5.3" data-track-index="2">
+          <div class="abs tx">
+            <div class="kicker">Perth · unleaded</div>
+            <div class="mask" style="margin-top:18px"><div id="s1-h1" class="h1">Over <span class="o">$2</span><br />a litre.</div></div>
+            <div id="s1-src" class="src" style="margin-top:20px">Metro average 205.9 c/L · FuelWatch, Nov 2026</div>
+          </div>
+          <svg id="scene-fuel" class="abs" style="left:0; top:640px" width="1080" height="620" viewBox="0 0 1080 620">
+            <g id="pump">
+              <rect x="640" y="70" width="250" height="500" rx="26" fill="#13305a" stroke="rgba(247,245,242,.25)" stroke-width="3"/>
+              <rect x="640" y="70" width="250" height="70" rx="26" fill="#ff5f15"/>
+              <text x="765" y="118" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="34" fill="#060d1b">ULP</text>
+              <rect x="668" y="168" width="194" height="150" rx="12" fill="#04101f" stroke="rgba(255,95,21,.5)" stroke-width="2"/>
+              <text x="684" y="205" font-family="JetBrains Mono" font-size="20" fill="#9fb0c8">$ SALE</text>
+              <text id="pump-dollars" x="850" y="248" text-anchor="end" font-family="JetBrains Mono" font-size="40" font-weight="700" fill="#ff5f15">0.00</text>
+              <text x="684" y="296" font-family="JetBrains Mono" font-size="20" fill="#9fb0c8">$/L</text>
+              <text x="850" y="298" text-anchor="end" font-family="JetBrains Mono" font-size="30" fill="#f7f5f2">2.059</text>
+              <rect x="700" y="350" width="130" height="16" rx="8" fill="rgba(247,245,242,.15)"/>
+              <path d="M 640 400 C 560 400, 600 450, 600 430" fill="none" stroke="#0b1d36" stroke-width="16" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(300 90)"><g id="guy">
+              <ellipse cx="60" cy="505" rx="150" ry="18" fill="rgba(0,0,0,.45)"/>
+              <rect x="-10" y="360" width="56" height="140" rx="22" fill="#1b2f4d"/>
+              <rect x="72" y="360" width="56" height="140" rx="22" fill="#1b2f4d"/>
+              <path d="M -40 200 Q -46 160 0 150 L 120 150 Q 166 160 160 200 L 150 380 L -30 380 Z" fill="#f7f5f2"/>
+              <path d="M 40 150 L 60 205 L 80 150" fill="none" stroke="#ff5f15" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M 150 190 Q 220 240 280 300" fill="none" stroke="#f7f5f2" stroke-width="44" stroke-linecap="round"/>
+              <circle cx="286" cy="306" r="24" fill="#c98e6b"/>
+              <rect x="280" y="296" width="70" height="26" rx="10" fill="#0b1d36"/>
+              <path d="M -30 190 Q -70 260 -50 330" fill="none" stroke="#f7f5f2" stroke-width="44" stroke-linecap="round"/>
+              <circle cx="-48" cy="338" r="24" fill="#c98e6b"/>
+              <g id="guy-head">
+                <rect x="38" y="110" width="44" height="50" rx="16" fill="#b67b5a"/>
+                <circle cx="60" cy="70" r="74" fill="#c98e6b"/>
+                <path d="M -12 60 Q -10 -14 62 -8 Q 136 -6 134 58 Q 120 26 92 30 Q 60 8 30 30 Q 4 26 -12 60 Z" fill="#2a1d16"/>
+                <g id="brows"><rect x="18" y="44" width="30" height="7" rx="3" fill="#2a1d16"/><rect x="74" y="44" width="30" height="7" rx="3" fill="#2a1d16"/></g>
+                <g id="eyes"><circle cx="34" cy="70" r="8" fill="#0b1d36"/><circle cx="88" cy="70" r="8" fill="#0b1d36"/></g>
+                <ellipse id="mouth-o" cx="62" cy="112" rx="12" ry="15" fill="#0b1d36"/>
+                <path id="sweat" d="M 138 40 Q 148 62 138 72 Q 128 62 138 40 Z" fill="#7fd0ff" opacity="0"/>
+              </g>
+            </g></g>
+          </svg>
         </div>
-      </div>
-      <div id="car-side" class="abs car clip" data-start="8.3" data-duration="8.9" data-track-index="2" data-layout-allow-overflow data-layout-ignore>
-        <div id="rig-side" class="rig">
-          <div class="shadow" style="top: 325px"></div>
-          <img src="assets/img/car-05-side.png" alt="" />
-          <img class="refl" src="assets/img/car-05-side.png" alt="" style="top: 352px" />
+
+        <!-- cars -->
+        <div id="car-a" class="full clip" data-start="5.1" data-duration="10.0" data-track-index="3">
+          <div id="rig-a" class="rig" style="left:70px; top:760px; width:940px">
+            <div class="shadow" style="top:455px"></div>
+            <img id="a-photo" src="assets/img/car-03-front-34.png" alt="" />
+            <img class="refl" src="assets/img/car-03-front-34.png" alt="" style="top:538px" />
+            <img id="a-edge" class="edge" src="assets/img/edge-03-front-34.png" alt="" />
+            <div id="a-sheen" class="sheen" style="height:545px; -webkit-mask-image:url(assets/img/car-03-front-34.png); -webkit-mask-size:100% 100%; mask-image:url(assets/img/car-03-front-34.png); mask-size:100% 100%"></div>
+          </div>
         </div>
-      </div>
-      <div id="car-front2" class="abs car clip" data-start="19.9" data-duration="2.5" data-track-index="2" data-layout-allow-overflow data-layout-ignore>
-        <div id="rig-front2" class="rig" style="left: 70px; top: 760px; width: 940px">
-          <div class="shadow" style="top: 455px"></div>
-          <img src="assets/img/car-03-front-34.png" alt="" />
-          <img class="refl" src="assets/img/car-03-front-34.png" alt="" style="top: 538px" />
+        <div id="car-b" class="full clip" data-start="15.0" data-duration="13.8" data-track-index="3">
+          <div id="rig-b" class="rig" style="left:90px; top:860px; width:900px">
+            <div class="shadow" style="top:325px"></div>
+            <img src="assets/img/car-05-side.png" alt="" />
+            <img class="refl" src="assets/img/car-05-side.png" alt="" style="top:352px" />
+            <img id="b-edge" class="edge" src="assets/img/edge-05-side.png" alt="" />
+            <div id="b-sheen" class="sheen" style="height:356px; -webkit-mask-image:url(assets/img/car-05-side.png); -webkit-mask-size:100% 100%; mask-image:url(assets/img/car-05-side.png); mask-size:100% 100%"></div>
+          </div>
         </div>
-      </div>
-      <div id="car-rear" class="abs car clip" data-start="22.3" data-duration="4.3" data-track-index="2" data-layout-allow-overflow data-layout-ignore>
-        <div id="rig-rear" class="rig">
-          <div class="shadow" style="top: 470px"></div>
-          <img src="assets/img/car-04-rear-34.png" alt="" />
-          <img class="refl" src="assets/img/car-04-rear-34.png" alt="" style="top: 500px" />
+        <div id="car-c" class="full clip" data-start="33.6" data-duration="13.6" data-track-index="3">
+          <div id="rig-c" class="rig" style="left:150px; top:880px; width:780px">
+            <div class="shadow" style="top:425px"></div>
+            <img src="assets/img/car-04-rear-34.png" alt="" />
+            <img class="refl" src="assets/img/car-04-rear-34.png" alt="" style="top:455px" />
+            <div id="c-sheen" class="sheen" style="height:457px; -webkit-mask-image:url(assets/img/car-04-rear-34.png); -webkit-mask-size:100% 100%; mask-image:url(assets/img/car-04-rear-34.png); mask-size:100% 100%"></div>
+          </div>
         </div>
+        <div id="beam" class="abs clip" data-start="5.1" data-duration="12" data-track-index="4"></div>
       </div>
 
-      <div id="beam" class="abs clip" data-start="0" data-duration="26.4" data-track-index="3" data-layout-ignore></div>
+      <canvas id="fx" class="abs" width="1080" height="1920" data-layout-ignore></canvas>
       <div id="vignette" class="abs"></div>
 
-      <!-- HUD -->
-      <div id="hud" class="abs clip" data-start="0" data-duration="26.4" data-track-index="4" style="inset: 0">
+      <div id="hud" class="full clip" data-start="5.1" data-duration="42" data-track-index="5">
         <div id="c-tl" class="abs corner"></div><div id="c-tr" class="abs corner"></div>
         <div id="c-bl" class="abs corner"></div><div id="c-br" class="abs corner"></div>
-        <div id="hud-file" class="abs hud">C-HR Hybrid · 2019 · JDM</div>
-        <div id="hud-rec" class="abs hud"><span class="dot"></span>Spec scan</div>
+        <div id="hud-l" class="abs hud">C-HR Hybrid · 2019 · JDM</div>
+        <div id="hud-r" class="abs hud"><span class="dot"></span>Spec scan</div>
       </div>
 
-      <!-- S1 hook -->
-      <div id="s1" class="abs clip" data-start="0" data-duration="4.6" data-track-index="5" style="inset: 0">
-        <div id="s1-text" class="abs">
-          <div class="kicker">2019 · Toyota C-HR Hybrid</div>
-          <div class="h1" style="margin-top: 22px">
-            <span class="mask"><span id="s1-l1">Not sold new</span></span>
-            <span class="mask"><span id="s1-l2">in <span class="o">Australia.</span></span></span>
-          </div>
-          <div id="s1-bar" style="height: 8px; width: 380px; margin-top: 20px; background: var(--orange); transform-origin: 0 50%"></div>
-          <div id="s1-sub" class="sub" style="margin-top: 22px">Not as a hybrid.</div>
+      <!-- S2 reveal -->
+      <div id="s2" class="full clip" data-start="5.3" data-duration="3.9" data-track-index="6">
+        <div class="abs tx">
+          <div class="kicker">Uses less of it</div>
+          <div class="mask" style="margin-top:16px"><div id="s2-h" class="h1">2019 Toyota<br /><span class="o">C-HR Hybrid</span></div></div>
         </div>
       </div>
 
-      <!-- S2 comparison -->
-      <div id="s2" class="abs clip" data-start="4.6" data-duration="3.8" data-track-index="5" style="inset: 0">
-        <div id="s2-text" class="abs">
+      <!-- S3 fuel truth -->
+      <div id="s3" class="full clip" data-start="9.2" data-duration="5.8" data-track-index="6">
+        <div id="s3-panel" class="abs glass" style="left:120px; top:360px; width:780px; height:470px">
+          <div class="shine" id="s3-shine"></div>
+          <div class="abs kicker" style="left:44px; top:36px">Real-world fuel use</div>
+          <svg id="gauge" class="abs" style="left:24px; top:90px" width="420" height="300" viewBox="0 0 420 300">
+            <path d="M 50 250 A 160 160 0 0 1 370 250" fill="none" stroke="rgba(247,245,242,.14)" stroke-width="22" stroke-linecap="round"/>
+            <path id="g-arc" d="M 50 250 A 160 160 0 0 1 370 250" fill="none" stroke="#ff5f15" stroke-width="22" stroke-linecap="round"/>
+            <g id="g-needle"><line x1="210" y1="250" x2="210" y2="110" stroke="#f7f5f2" stroke-width="6" stroke-linecap="round"/></g>
+            <circle cx="210" cy="250" r="14" fill="#f7f5f2"/>
+            <text x="50" y="292" font-family="JetBrains Mono" font-size="22" fill="#9fb0c8" text-anchor="middle">0</text>
+            <text x="370" y="292" font-family="JetBrains Mono" font-size="22" fill="#9fb0c8" text-anchor="middle">10</text>
+          </svg>
+          <div class="abs" style="left:430px; top:110px; width:330px">
+            <div style="font-weight:900; font-size:120px; letter-spacing:-.04em; line-height:1"><span id="lnum">0.0</span></div>
+            <div class="kicker" style="color:var(--warm); margin-top:8px">L / 100 km</div>
+          </div>
+          <div id="s3-badge" class="abs chip" style="left:430px; top:300px; font-size:24px">Not the brochure</div>
+          <div id="s3-src" class="abs src" style="left:44px; top:405px; width:700px">RACV road test, C-HR Hybrid: 5.2 L/100 km</div>
+        </div>
+        <div id="s3-week" class="abs" style="left:120px; top:860px; width:760px">
+          <div class="row"><span class="k">PER WEEK · HYBRID</span><span class="v o">≈ $27</span></div>
+          <div class="row" style="border-bottom:2px solid rgba(247,245,242,.18)"><span class="k">SMALL PETROL SUV</span><span class="v" style="color:var(--muted)">≈ $39</span></div>
+          <div class="src" style="margin-top:14px">Estimate: 250 km/week, $2.06/L,<br />small petrol SUV at 7.5 L/100 km</div>
+        </div>
+      </div>
+
+      <!-- S4 AU vs JP -->
+      <div id="s4" class="full clip" data-start="15.0" data-duration="6.3" data-track-index="6">
+        <div class="abs tx" style="width:720px; left:150px">
           <div class="kicker">C-HR · model year 2019</div>
-          <div style="margin-top: 30px">
-            <div id="row-au" class="row"><span class="k">AUSTRALIA</span><span class="v">1.2 turbo · petrol<span id="strike" class="strike"></span></span></div>
-            <div id="row-jp" class="row" style="border-bottom: 2px solid rgba(247,245,242,0.18)"><span class="k">JAPAN</span><span class="v o">1.8 hybrid</span></div>
+          <div style="margin-top:22px">
+            <div id="row-au" class="row"><span class="k">AUSTRALIA</span><span class="v">Petrol only<span id="strike" class="strike"></span></span></div>
+            <div id="row-jp" class="row" style="border-bottom:2px solid rgba(247,245,242,.18)"><span class="k">JAPAN</span><span class="v o">Hybrid</span></div>
           </div>
+          <div class="mask" style="margin-top:34px"><div id="s4-t" class="h2">G “Mode-Bruno”</div></div>
+          <div id="s4-s" class="sub" style="margin-top:8px">Japan-only special edition</div>
         </div>
       </div>
 
-      <!-- S3 hybrid + edition -->
-      <div id="s3" class="abs clip" data-start="8.4" data-duration="5.3" data-track-index="5" style="inset: 0">
-        <div id="s3-text" class="abs">
-          <div class="kicker">Built in Japan</div>
-          <div class="mask" style="margin-top: 10px"><div id="s3-hybrid">HYBRID</div></div>
-          <div id="s3-bar"></div>
-          <div id="s3-title">
-            <div class="mask" style="padding-bottom: 8px"><div id="s3-t1" class="h2">G “Mode-Bruno”</div></div>
-            <div id="s3-t2" class="sub" style="margin-top: 12px">Japan-only special edition</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- S4 exterior callouts -->
-      <div id="s4" class="abs clip" data-start="13.7" data-duration="3.5" data-track-index="5" style="inset: 0">
-        <svg id="s4-svg" class="abs" viewBox="0 0 1080 1920" data-layout-ignore>
-          <g fill="none" stroke="#ff5f15" stroke-width="3">
+      <!-- S5 callouts -->
+      <div id="s5" class="full clip" data-start="21.3" data-duration="4.95" data-track-index="6">
+        <svg class="full" viewBox="0 0 1080 1920" data-layout-ignore>
+          <g id="s5-lines" fill="none" stroke="#ff5f15" stroke-width="3">
             <path id="l1" d="M 380 432 L 520 432 L 520 1010" />
-            <path id="l2" d="M 380 592 L 640 592 L 640 876" />
-            <path id="l3" d="M 520 752 L 760 752 L 760 1142" />
+            <path id="l2" d="M 380 572 L 640 572 L 640 876" />
+            <path id="l3" d="M 560 712 L 760 712 L 760 1142" />
           </g>
-          <g fill="#ff5f15">
-            <circle id="d1" cx="520" cy="1010" r="9" />
-            <circle id="d2" cx="640" cy="876" r="9" />
-            <circle id="d3" cx="760" cy="1142" r="9" />
+          <g id="s5-dots" fill="#ff5f15"><circle id="d1" cx="520" cy="1010" r="9"/><circle id="d2" cx="640" cy="876" r="9"/><circle id="d3" cx="760" cy="1142" r="9"/></g>
+        </svg>
+        <div id="s5-call"><div id="t1" class="abs tag" style="left:120px; top:372px"><small>01 · Paint</small>White pearl</div>
+        <div id="t2" class="abs tag" style="left:120px; top:512px"><small>02 · Roof</small>Dark brown</div>
+        <div id="t3" class="abs tag" style="left:120px; top:652px"><small>03 · Body</small>Modellista aero kit</div></div>
+        <div class="abs" style="left:120px; top:440px; width:780px; display:flex; flex-direction:column; align-items:flex-start; gap:22px">
+          <span id="chip1" class="chip" style="font-size:40px; padding:18px 30px">Radar cruise</span><span id="chip2" class="chip" style="font-size:40px; padding:18px 30px">Push start</span>
+        </div>
+      </div>
+      <div id="s5b" class="full clip" data-start="26.0" data-duration="2.8" data-track-index="7">
+        <div class="abs" style="left:120px; top:372px; width:840px; text-align:center">
+          <div class="kicker">Odometer · auction grade 4</div>
+          <div id="km" style="font-weight:900; font-size:168px; letter-spacing:-.05em; line-height:1; margin-top:16px">0</div>
+          <div class="kicker" style="letter-spacing:.3em; margin-top:14px; color:var(--warm)">KILOMETRES</div>
+        </div>
+      </div>
+
+      <!-- S6 import worry (character) -->
+      <div id="s6" class="full clip" data-start="28.8" data-duration="4.9" data-track-index="6">
+        <div id="s6-bg" class="abs" style="inset:0; background: radial-gradient(90% 60% at 50% 55%, #14325b, #060d1b 80%)"></div>
+        <div class="abs tx">
+          <div class="kicker">Buying an import?</div>
+          <div class="mask" style="margin-top:16px"><div id="s6-h" class="h2">See the auction sheet <span class="o">before you pay.</span></div></div>
+        </div>
+        <svg class="abs" style="left:0; top:700px; overflow:visible" width="1080" height="600" viewBox="0 0 1080 600">
+          <g id="q-marks" font-family="Montserrat" font-weight="900" fill="#ff5f15">
+            <text id="q1" x="250" y="110" font-size="80">?</text><text id="q2" x="330" y="70" font-size="60">?</text><text id="q3" x="180" y="60" font-size="50">?</text>
           </g>
+          <g transform="translate(220 140)"><g id="guy2">
+            <ellipse cx="60" cy="445" rx="150" ry="18" fill="rgba(0,0,0,.45)"/>
+            <path d="M -40 200 Q -46 160 0 150 L 120 150 Q 166 160 160 200 L 150 440 L -30 440 Z" fill="#f7f5f2"/>
+            <path d="M 40 150 L 60 205 L 80 150" fill="none" stroke="#ff5f15" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M 150 190 Q 230 230 300 210" fill="none" stroke="#f7f5f2" stroke-width="44" stroke-linecap="round"/><circle cx="306" cy="208" r="24" fill="#c98e6b"/>
+            <path d="M -30 190 Q -70 260 -50 330" fill="none" stroke="#f7f5f2" stroke-width="44" stroke-linecap="round"/>
+            <circle cx="-48" cy="338" r="24" fill="#c98e6b"/>
+            <g id="guy2-head">
+              <rect x="38" y="110" width="44" height="50" rx="16" fill="#b67b5a"/>
+              <circle cx="60" cy="70" r="74" fill="#c98e6b"/>
+              <path d="M -12 60 Q -10 -14 62 -8 Q 136 -6 134 58 Q 120 26 92 30 Q 60 8 30 30 Q 4 26 -12 60 Z" fill="#2a1d16"/>
+              <g id="brows2"><rect x="18" y="40" width="30" height="7" rx="3" fill="#2a1d16" transform="rotate(12 33 43)"/><rect x="74" y="40" width="30" height="7" rx="3" fill="#2a1d16" transform="rotate(-12 89 43)"/></g>
+              <circle cx="34" cy="70" r="8" fill="#0b1d36"/><circle cx="88" cy="70" r="8" fill="#0b1d36"/>
+              <path id="m2-flat" d="M 44 112 L 80 112" stroke="#0b1d36" stroke-width="7" stroke-linecap="round"/>
+              <path id="m2-smile" d="M 40 104 Q 62 128 84 104" fill="none" stroke="#0b1d36" stroke-width="7" stroke-linecap="round" opacity="0"/>
+            </g>
+          </g></g>
+          <g id="sheet">
+            <rect x="560" y="60" width="330" height="440" rx="14" fill="#f7f5f2" stroke="#ff5f15" stroke-width="3"/>
+            <rect x="560" y="60" width="330" height="64" rx="14" fill="#ff5f15"/><rect x="560" y="100" width="330" height="24" fill="#ff5f15"/>
+            <text x="700" y="102" text-anchor="middle" font-family="JetBrains Mono" font-size="28" font-weight="700" fill="#060d1b" letter-spacing="2">AUCTION SHEET</text>
+            <g stroke="#0f2747" stroke-opacity=".25" stroke-width="2"><line x1="590" y1="160" x2="860" y2="160"/><line x1="590" y1="200" x2="860" y2="200"/><line x1="590" y1="240" x2="800" y2="240"/></g>
+            <rect x="590" y="270" width="150" height="190" rx="8" fill="none" stroke="#0f2747" stroke-opacity=".4" stroke-width="2"/>
+            <path d="M 610 300 h 110 v 130 h -110 Z" fill="none" stroke="#0f2747" stroke-opacity=".35" stroke-width="2"/>
+            <text x="805" y="330" text-anchor="middle" font-family="JetBrains Mono" font-size="28" font-weight="700" fill="#0f2747">GRADE</text>
+            <text x="805" y="410" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="88" fill="#ff5f15">4</text>
+          </g>
+          <g id="tick"><circle cx="880" cy="70" r="40" fill="#ff5f15"/><path d="M 860 70 l 14 14 l 26 -28" fill="none" stroke="#060d1b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
         </svg>
-        <div id="t1" class="abs tag"><small>01 · Paint</small>White pearl</div>
-        <div id="t2" class="abs tag"><small>02 · Roof</small>Dark brown</div>
-        <div id="t3" class="abs tag"><small>03 · Body</small>Modellista aero kit</div>
       </div>
 
-      <!-- S4b interior -->
-      <div id="s4b" class="abs clip" data-start="17.1" data-duration="2.9" data-track-index="5">
-        <div id="s4b-text" class="abs">
-          <div class="kicker">Inside</div>
-          <div class="h2" style="margin-top: 14px">Brown interior</div>
-        </div>
-        <div id="pane-seat" class="pane"><img src="assets/img/int-08-seat.jpg" alt="" /></div>
-        <div id="pane-wheel" class="pane"><img src="assets/img/int-06-steering.jpg" alt="" /></div>
-        <div id="chips" class="abs">
-          <span id="chip1" class="chip">Radar cruise</span>
-          <span id="chip2" class="chip">Push start</span>
-        </div>
-      </div>
-
-      <!-- S5 km -->
-      <div id="s5" class="abs clip" data-start="19.9" data-duration="2.5" data-track-index="5" style="inset: 0">
-        <div id="s5-text" class="abs">
-          <div class="kicker">Odometer</div>
-          <div id="km" style="margin-top: 20px">0</div>
-          <div id="km-unit">KILOMETRES</div>
-        </div>
-      </div>
-
-      <!-- S6 route -->
-      <div id="s6" class="abs clip" data-start="22.3" data-duration="4.2" data-track-index="5" style="inset: 0">
-        <div id="s6-text" class="abs">
-          <div class="kicker">Bought at auction</div>
-          <div class="mask" style="margin-top: 14px"><div id="s6-h" class="h2">Coming to <span class="o">Perth.</span></div></div>
-        </div>
-        <svg id="route" class="abs" viewBox="0 0 840 200" data-layout-ignore>
-          <path id="route-base" d="M 30 60 C 300 0, 560 200, 810 140" fill="none" stroke="rgba(159,176,200,0.35)" stroke-width="3" stroke-dasharray="4 12" />
-          <path id="route-line" d="M 30 60 C 300 0, 560 200, 810 140" fill="none" stroke="#ff5f15" stroke-width="4" />
-          <circle cx="30" cy="60" r="10" fill="#f7f5f2" />
-          <circle id="route-end" cx="810" cy="140" r="12" fill="#ff5f15" />
-          <text x="30" y="110" class="node" fill="#9fb0c8" font-family="JetBrains Mono" font-size="22" letter-spacing="3">JAPAN</text>
-          <text x="810" y="190" class="node" fill="#f7f5f2" font-family="JetBrains Mono" font-size="22" letter-spacing="3" text-anchor="end">PERTH</text>
-        </svg>
-        <div id="status" class="abs"><span class="dot"></span>ON ITS WAY</div>
-      </div>
-
-      <!-- S7 end card -->
-      <div id="s7" class="abs clip" data-start="26.4" data-duration="4.1" data-track-index="6" style="inset: 0">
-        <div id="end-bg" class="abs"></div>
-        <div id="end" class="abs">
-          <img id="end-logo" class="abs" src="assets/img/Monsoor-Logo-White.png" alt="Monsoor Motors" />
-          <div id="end-text" class="abs">
-            <div id="end-k" class="kicker">2019 C-HR Hybrid · Mode-Bruno</div>
-            <div class="mask" style="margin-top: 22px"><div id="end-h" class="h2">Message us for<br />first look.</div></div>
-            <div id="end-phone">0434 137 393</div>
-            <div id="end-small">530 Albany Hwy, Victoria Park WA<br />Dealer licence MD32748</div>
+      <!-- S7 offer -->
+      <div id="s7" class="full clip" data-start="33.6" data-duration="9.8" data-track-index="6">
+        <div class="abs tx"><div class="kicker">The offer</div></div>
+        <div id="p-card" class="abs glass" style="left:120px; top:430px; width:770px; height:420px">
+          <div class="shine" id="p-shine"></div>
+          <div id="p-row1" class="abs" style="left:44px; top:40px; width:680px; display:flex; justify-content:space-between; align-items:baseline">
+            <span class="kicker" style="color:var(--muted)">When it lands</span>
+            <span style="font-weight:800; font-size:52px; color:var(--muted)">$25,990</span>
           </div>
-          <img id="end-car" class="abs" src="assets/img/car-03-front-34.png" alt="" data-layout-ignore />
+          <div class="abs" style="left:44px; top:128px; width:680px; height:2px; background:rgba(247,245,242,.18)"></div>
+          <div id="p-row2" class="abs" style="left:44px; top:156px; width:680px">
+            <span class="kicker">Book it now</span>
+            <div id="p-big" style="font-weight:900; font-size:140px; letter-spacing:-.04em; line-height:1; margin-top:8px">$25,990</div>
+            <div class="sub" style="margin-top:8px; color:var(--warm)">+ government charges</div>
+          </div>
         </div>
+        <div id="p-save" class="abs chip" style="left:120px; top:880px">Save $1,020 by booking</div>
+      </div>
+
+      <!-- S8 refundable -->
+      <div id="s8" class="full clip" data-start="43.4" data-duration="3.8" data-track-index="6">
+        <div class="abs" style="inset:0; background: rgba(6,13,27,.6)"></div>
+        <svg id="shield" class="abs" style="left:390px; top:330px" width="300" height="340" viewBox="0 0 300 340">
+          <path id="sh-path" d="M 150 14 L 272 60 L 272 160 Q 272 270 150 326 Q 28 270 28 160 L 28 60 Z" fill="rgba(255,95,21,.12)" stroke="#ff5f15" stroke-width="8" stroke-linejoin="round"/>
+          <path id="sh-tick" d="M 96 170 l 38 38 l 74 -84" fill="none" stroke="#f7f5f2" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="abs" style="left:150px; top:700px; width:720px; text-align:center">
+          <div class="mask"><div id="s8-h" class="h2" style="font-size:58px">Booking money is<br /><span class="o">fully refundable</span></div></div>
+          <div id="s8-s" class="sub" style="margin-top:18px">if the car has any issue,<br />or isn’t what you expected.</div>
+        </div>
+      </div>
+
+      <!-- S9 end card -->
+      <div id="s9" class="full clip" data-start="47.2" data-duration="5.3" data-track-index="8">
+        <div id="end-bg" class="abs"></div>
+        <img id="end-logo" class="abs" src="assets/img/Monsoor-Logo-White.png" alt="Monsoor Motors" style="left:310px; top:320px; width:460px" />
+        <div class="abs" style="left:150px; width:720px; top:760px; text-align:center">
+          <div id="end-k" class="kicker">Book now · $24,970</div>
+          <div class="mask" style="margin-top:20px"><div id="end-h" class="h2" style="font-size:58px">Message Monsoor<br />Motors today.</div></div>
+          <div id="end-phone" style="font-weight:800; font-size:70px; margin-top:24px">0434 137 393</div>
+          <div id="end-gc" class="src" style="font-size:22px; margin-top:10px">Price excludes government charges</div>
+          <div id="end-small" class="src" style="font-size:22px; margin-top:26px; line-height:1.6">Trade-ins welcome (conditions apply)<br />530 Albany Hwy, Victoria Park · MD32748</div>
+        </div>
+        <img id="end-car" class="abs" src="assets/img/car-03-front-34.png" alt="" data-layout-ignore style="left:190px; top:1330px; width:700px" />
       </div>
 
       <!-- audio -->
-      <audio id="vo" class="clip" src="assets/audio/voice-B-tamsin.wav" data-start="0.2" data-duration="28" data-track-index="10" data-volume="1" data-fade-out="0.08"></audio>
-      <audio id="music" class="clip" src="assets/audio/music-1.mp3" data-start="0" data-duration="30.5" data-track-index="11" data-volume="0.22" data-fade-in="0.3" data-fade-out="1.6"></audio>
-      <audio id="fx-scan1" class="clip" src="assets/audio/sfx-scan.mp3" data-start="0.2" data-duration="2.5" data-track-index="12" data-volume="0.45"></audio>
-      <audio id="fx-boom1" class="clip" src="assets/audio/sfx-boom.mp3" data-start="10.65" data-duration="3" data-track-index="13" data-volume="0.6"></audio>
-      <audio id="fx-t1" class="clip" src="assets/audio/sfx-tick.mp3" data-start="13.8" data-duration="0.8" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="fx-t2" class="clip" src="assets/audio/sfx-tick.mp3" data-start="14.7" data-duration="0.8" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="fx-t3" class="clip" src="assets/audio/sfx-tick.mp3" data-start="15.6" data-duration="0.8" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="fx-t4" class="clip" src="assets/audio/sfx-tick.mp3" data-start="18.1" data-duration="0.8" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="fx-t5" class="clip" src="assets/audio/sfx-tick.mp3" data-start="19.1" data-duration="0.7" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="fx-count" class="clip" src="assets/audio/sfx-counter.mp3" data-start="19.95" data-duration="2.2" data-track-index="12" data-volume="3" data-fade-out="0.3"></audio>
-      <audio id="fx-scan2" class="clip" src="assets/audio/sfx-scan.mp3" data-start="22.3" data-duration="2.5" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="fx-boom2" class="clip" src="assets/audio/sfx-boom.mp3" data-start="26.4" data-duration="3" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="vo" class="clip" src="assets/audio/v2-voice-A.wav" data-start="0.2" data-duration="50" data-track-index="10" data-volume="1" data-fade-out="0.12"></audio>
+      <audio id="music" class="clip" src="assets/audio/v2-music.mp3" data-start="0" data-duration="52.5" data-track-index="11" data-volume="0.2" data-fade-in="0.3" data-fade-out="2"></audio>
+      <audio id="fx-count1" class="clip" src="assets/audio/sfx-counter-loud.mp3" data-start="0.4" data-duration="2.6" data-track-index="12" data-volume="0.35" data-fade-out="0.3"></audio>
+      <audio id="fx-scan1" class="clip" src="assets/audio/sfx-scan.mp3" data-start="5.3" data-duration="2.5" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx-t0" class="clip" src="assets/audio/sfx-tick.mp3" data-start="13.4" data-duration="0.8" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="fx-boom1" class="clip" src="assets/audio/sfx-boom.mp3" data-start="18.0" data-duration="3" data-track-index="14" data-volume="0.55"></audio>
+      <audio id="fx-t1" class="clip" src="assets/audio/sfx-tick.mp3" data-start="21.5" data-duration="0.8" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-t2" class="clip" src="assets/audio/sfx-tick.mp3" data-start="22.35" data-duration="0.8" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-t3" class="clip" src="assets/audio/sfx-tick.mp3" data-start="23.3" data-duration="0.8" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-t4" class="clip" src="assets/audio/sfx-tick.mp3" data-start="24.25" data-duration="0.8" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-t5" class="clip" src="assets/audio/sfx-tick.mp3" data-start="25.3" data-duration="0.6" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-count2" class="clip" src="assets/audio/sfx-counter-loud.mp3" data-start="26.1" data-duration="2.2" data-track-index="13" data-volume="0.4" data-fade-out="0.3"></audio>
+      <audio id="fx-t6" class="clip" src="assets/audio/sfx-tick.mp3" data-start="32.2" data-duration="0.8" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="fx-boom2" class="clip" src="assets/audio/sfx-boom.mp3" data-start="38.0" data-duration="3" data-track-index="14" data-volume="0.55"></audio>
+      <audio id="fx-scan2" class="clip" src="assets/audio/sfx-scan.mp3" data-start="43.5" data-duration="2.5" data-track-index="13" data-volume="0.35"></audio>
+      <audio id="fx-boom3" class="clip" src="assets/audio/sfx-boom.mp3" data-start="47.2" data-duration="3" data-track-index="14" data-volume="0.45"></audio>
     </div>
 
     <script>
       const tl = gsap.timeline({ paused: true });
-      const E = "power3.out", E2 = "power2.inOut";
+      const E = "power3.out", E2 = "power2.inOut", X = "expo.out";
+      const NI = { immediateRender: false };
+      const D = 52.5;
 
-      // ambient: floor drifts toward camera, whole film
-      tl.fromTo("#floor", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 960px", duration: 30.5, ease: "none" }, 0);
+      // particles: seeded, driven by timeline time
+      const cv = document.getElementById("fx"), ctx = cv.getContext("2d");
+      let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const P = Array.from({ length: 90 }, () => ({ x: rnd() * 1080, y: rnd() * 1920, s: 1 + rnd() * 3.2, v: 18 + rnd() * 60, ph: rnd() * 6.28, o: rnd() < 0.25 }));
+      const drawFx = (t) => {
+        ctx.clearRect(0, 0, 1080, 1920);
+        for (const p of P) {
+          const y = ((p.y - t * p.v) % 1920 + 1920) % 1920;
+          const x = p.x + Math.sin(t * 0.6 + p.ph) * 18;
+          const a = 0.18 + 0.32 * (0.5 + 0.5 * Math.sin(t * 1.7 + p.ph));
+          ctx.beginPath(); ctx.arc(x, y, p.s, 0, 6.283);
+          ctx.fillStyle = p.o ? `rgba(255,95,21,${a})` : `rgba(247,245,242,${a * 0.7})`; ctx.fill();
+        }
+      };
+      const fxp = { t: 0 };
+      tl.fromTo(fxp, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: () => drawFx(fxp.t) }, 0);
+      tl.fromTo("#floor", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 1500px", duration: D, ease: "none" }, 0);
 
-      // ---------- S1 hook (frame 0 already shows car + headline) ----------
-      tl.fromTo("#rig-front", { scale: 1, x: 0 }, { scale: 1.07, x: -14, duration: 8.4, ease: "none" }, 0);
-      tl.fromTo("#big2019", { opacity: 0.55, y: 0 }, { opacity: 1, y: -30, duration: 8.3, ease: "none" }, 0);
-      tl.fromTo("#beam", { x: 60, opacity: 1 }, { x: 1020, duration: 1.6, ease: E2 }, 0.25);
-      tl.fromTo("#beam", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 1.8);
-      tl.fromTo("#s1-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: E2 }, 2.3);
-      tl.fromTo("#s1-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 2.9);
-      tl.fromTo("#s1-text", { opacity: 1, y: 0 }, { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, 4.25);
-
-      // ---------- S2 comparison ----------
-      tl.fromTo("#s2-text .kicker", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 4.65);
-      tl.fromTo("#row-au", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: E }, 4.75);
-      tl.fromTo("#car-front .rig img", { opacity: 1 }, { opacity: 0.45, duration: 0.6 }, 5.0);
-      tl.fromTo("#strike", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: E2 }, 7.35);
-      tl.fromTo("#row-au", { opacity: 1 }, { opacity: 0.45, duration: 0.3, immediateRender: false }, 7.7);
-      tl.fromTo("#row-jp", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: E }, 7.9);
-
-      // ---------- S3 side car slides in, HYBRID ----------
-      tl.fromTo("#rig-side", { x: 700, opacity: 0 }, { x: 0, opacity: 1, duration: 1.0, ease: "expo.out" }, 8.3);
-      tl.fromTo("#rig-side", { scale: 1 }, { scale: 1.04, duration: 8.4, ease: "none", immediateRender: false }, 8.4);
-      tl.fromTo("#s3-text .kicker", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 8.45);
-      tl.fromTo("#s3-hybrid", { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: "expo.out" }, 10.65);
-      tl.fromTo("#s3-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: E2 }, 10.8);
-      tl.fromTo("#beam", { x: 60, opacity: 1 }, { x: 1020, duration: 1.1, ease: E2, immediateRender: false }, 10.65);
-      tl.fromTo("#beam", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 11.75);
-      tl.fromTo("#s3-t1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 11.4);
-      tl.fromTo("#s3-t2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 11.7);
-      tl.fromTo("#s3-text", { opacity: 1 }, { opacity: 0, duration: 0.25 }, 13.5);
-
-      // ---------- S4 callouts ----------
       const draw = (sel, t, d = 0.45) => {
-        const p = document.querySelector(sel); const L = p.getTotalLength();
-        p.style.strokeDasharray = L;
+        const p = document.querySelector(sel); const L = p.getTotalLength(); p.style.strokeDasharray = L;
         tl.fromTo(sel, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: E2 }, t);
       };
-      [["#t1", "#l1", "#d1", 13.8], ["#t2", "#l2", "#d2", 14.7], ["#t3", "#l3", "#d3", 15.6]].forEach(([t, l, d, s]) => {
-        tl.fromTo(t, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: E }, s);
+      const shake = (t) => tl.fromTo("#world", { x: 0, y: 0 }, { keyframes: [{ x: -8, y: 6, duration: 0.04 }, { x: 7, y: -5, duration: 0.04 }, { x: -4, y: 3, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }], ...NI }, t);
+
+      // S1 fuel shock
+      tl.fromTo("#guy", { y: 0 }, { y: -6, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+      const pump = { v: 0 };
+      tl.fromTo(pump, { v: 0 }, { v: 78.4, duration: 3.6, ease: "power1.in", onUpdate: () => { document.getElementById("pump-dollars").textContent = pump.v.toFixed(2); } }, 0.3);
+      tl.fromTo("#mouth-o", { scaleY: 0.4, svgOrigin: "62 112" }, { scaleY: 1.15, svgOrigin: "62 112", duration: 0.35, ease: "back.out(3)" }, 1.4);
+      tl.fromTo("#brows", { y: 0 }, { y: -12, duration: 0.25, ease: E }, 1.4);
+      tl.fromTo("#eyes", { scale: 1, svgOrigin: "61 70" }, { scale: 1.35, svgOrigin: "61 70", duration: 0.25, ease: "back.out(3)" }, 1.4);
+      tl.fromTo("#sweat", { opacity: 0, y: -10 }, { opacity: 1, y: 30, duration: 1.2, ease: "power1.in" }, 2.0);
+      tl.fromTo("#guy-head", { rotation: 0, svgOrigin: "60 150" }, { rotation: -6, svgOrigin: "60 150", duration: 0.3, ease: E }, 1.4);
+      tl.fromTo("#s1-src", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.9);
+      tl.fromTo("#s1", { opacity: 1 }, { opacity: 0, duration: 0.3, ...NI }, 5.0);
+
+      // S2 car reveal with edge scan
+      tl.fromTo("#a-edge", { clipPath: "inset(0 100% 0 0)", opacity: 1 }, { clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: E2 }, 5.2);
+      tl.fromTo("#a-photo", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.5, ease: E2 }, 5.55);
+      tl.fromTo("#a-edge", { opacity: 1 }, { opacity: 0, duration: 0.9, ...NI }, 6.9);
+      tl.fromTo("#beam", { x: 60, opacity: 1 }, { x: 1020, duration: 1.3, ease: E2 }, 5.2);
+      tl.fromTo("#beam", { opacity: 1 }, { opacity: 0, duration: 0.25, ...NI }, 6.5);
+      tl.fromTo("#a-sheen", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 1.3, ease: E2 }, 7.3);
+      tl.fromTo("#rig-a", { scale: 0.96, y: 30 }, { scale: 1.06, y: 0, duration: 9.8, ease: "none" }, 5.1);
+      tl.fromTo("#s2 .kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 5.35);
+      tl.fromTo("#s2-h", { yPercent: 105 }, { yPercent: 0, duration: 0.6, ease: X }, 7.3);
+      tl.fromTo("#s2", { opacity: 1 }, { opacity: 0, duration: 0.25, ...NI }, 8.95);
+
+      // S3 real-world fuel
+      tl.fromTo("#rig-a", { opacity: 1 }, { opacity: 0.28, duration: 0.5, ...NI }, 9.1);
+      tl.fromTo("#s3-panel", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: X }, 9.25);
+      tl.fromTo("#s3-shine", { x: -400 }, { x: 1300, duration: 1.2, ease: E2 }, 9.6);
+      const arcL = document.getElementById("g-arc").getTotalLength(); document.getElementById("g-arc").style.strokeDasharray = arcL;
+      tl.fromTo("#g-arc", { strokeDashoffset: arcL }, { strokeDashoffset: arcL * (1 - 0.52), duration: 1.6, ease: E }, 10.6);
+      tl.fromTo("#g-needle", { rotation: -90, svgOrigin: "210 250" }, { rotation: -90 + 180 * 0.52, svgOrigin: "210 250", duration: 1.6, ease: "elastic.out(1, 0.6)" }, 10.6);
+      const ln = { v: 0 };
+      tl.fromTo(ln, { v: 0 }, { v: 5.2, duration: 1.4, ease: E, onUpdate: () => { document.getElementById("lnum").textContent = ln.v.toFixed(1); } }, 10.7);
+      tl.fromTo("#s3-src", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 12.2);
+      tl.fromTo("#s3-badge", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 13.2);
+      tl.fromTo("#s3-week", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 13.4);
+      tl.fromTo("#s3", { opacity: 1 }, { opacity: 0, duration: 0.3, ...NI }, 14.75);
+
+      // S4 AU vs JP
+      tl.fromTo("#rig-b", { x: 760, opacity: 0 }, { x: 0, opacity: 1, duration: 1.0, ease: X }, 15.0);
+      tl.fromTo("#rig-b", { scale: 1 }, { scale: 1.04, duration: 13.4, ease: "none", ...NI }, 15.1);
+      tl.fromTo("#b-edge", { opacity: 0.9, clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.9, ease: E2 }, 15.2);
+      tl.fromTo("#b-edge", { opacity: 0.9 }, { opacity: 0, duration: 0.6, ...NI }, 16.2);
+      tl.fromTo("#s4 .kicker", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 15.1);
+      tl.fromTo("#row-au", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: E }, 15.3);
+      tl.fromTo("#strike", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: E2 }, 17.3);
+      tl.fromTo("#row-au", { opacity: 1 }, { opacity: 0.45, duration: 0.3, ...NI }, 17.7);
+      tl.fromTo("#row-jp", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: E }, 18.0);
+      shake(18.05);
+      tl.fromTo("#b-sheen", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 1.2, ease: E2 }, 18.1);
+      tl.fromTo("#s4-t", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: X }, 19.6);
+      tl.fromTo("#s4-s", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 19.7);
+      tl.fromTo("#s4", { opacity: 1 }, { opacity: 0, duration: 0.25, ...NI }, 21.1);
+
+      // S5 callouts
+      [["#t1", "#l1", "#d1", 21.45], ["#t2", "#l2", "#d2", 22.3], ["#t3", "#l3", "#d3", 23.25]].forEach(([t, l, d, s]) => {
+        tl.fromTo(t, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, s);
         draw(l, s + 0.05);
         tl.fromTo(d, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, s + 0.45);
       });
-      tl.fromTo("#rig-side", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 16.9);
-
-      // ---------- S4b interior ----------
-      tl.fromTo("#s4b-text", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 17.15);
-      tl.fromTo("#pane-seat", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 17.15);
-      tl.fromTo("#pane-seat img", { scale: 1.12 }, { scale: 1.0, duration: 2.8, ease: "none" }, 17.15);
-      tl.fromTo("#pane-wheel", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 17.55);
-      tl.fromTo("#pane-wheel img", { scale: 1.15 }, { scale: 1.02, duration: 2.4, ease: "none" }, 17.55);
-      tl.fromTo("#chip1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 18.1);
-      tl.fromTo("#chip2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 19.1);
-      tl.fromTo("#s4b", { opacity: 1 }, { opacity: 0, duration: 0.25 }, 19.7);
-
-      // ---------- S5 km counter ----------
-      tl.fromTo("#rig-front2", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, 19.9);
-      tl.fromTo("#s5-text", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 19.9);
+      tl.fromTo(["#s5-call", "#s5-lines", "#s5-dots"], { opacity: 1 }, { opacity: 0, duration: 0.25 }, 24.0);
+      tl.fromTo("#chip1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 24.25);
+      tl.fromTo("#chip2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 25.3);
+      tl.fromTo("#s5", { opacity: 1 }, { opacity: 0, duration: 0.2, ...NI }, 26.0);
+      tl.fromTo("#s5b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 26.0);
       const km = { v: 0 };
-      tl.fromTo(km, { v: 0 }, {
-        v: 106000, duration: 1.7, ease: "power3.out",
-        onUpdate: () => { document.getElementById("km").textContent = Math.round(km.v / 100) * 100 === 106000 ? "106,000" : Math.round(km.v).toLocaleString("en-AU"); },
-      }, 20.0);
-      tl.fromTo("#s5-text", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 22.05);
+      tl.fromTo(km, { v: 0 }, { v: 106000, duration: 1.6, ease: "power3.out", onUpdate: () => { document.getElementById("km").textContent = (km.v > 105950 ? 106000 : Math.round(km.v)).toLocaleString("en-AU"); } }, 26.1);
+      tl.fromTo("#rig-b", { opacity: 1 }, { opacity: 0, duration: 0.3, ...NI }, 28.45);
+      tl.fromTo("#s5b", { opacity: 1 }, { opacity: 0, duration: 0.25, ...NI }, 28.5);
 
-      // ---------- S6 route ----------
-      tl.fromTo("#rig-rear", { x: -500, opacity: 0 }, { x: 0, opacity: 1, duration: 1.0, ease: "expo.out" }, 22.3);
-      tl.fromTo("#rig-rear", { scale: 1 }, { scale: 1.05, duration: 4.0, ease: "none", immediateRender: false }, 22.4);
-      tl.fromTo("#s6-text .kicker", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 22.45);
-      tl.fromTo("#route", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 22.6);
-      draw("#route-line", 22.7, 2.2);
-      tl.fromTo("#route-end", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(3)" }, 24.85);
-      tl.fromTo("#s6-h", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out" }, 24.85);
-      tl.fromTo("#status", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 25.0);
+      // S6 import worry
+      tl.fromTo("#s6-bg", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 28.8);
+      tl.fromTo("#s6 .kicker", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 28.9);
+      tl.fromTo("#guy2", { x: -300, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: X }, 28.85);
+      ["#q1", "#q2", "#q3"].forEach((q, i) => tl.fromTo(q, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(3)" }, 29.2 + i * 0.18));
+      tl.fromTo("#guy2-head", { rotation: 0, svgOrigin: "60 150" }, { rotation: 7, svgOrigin: "60 150", duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 29.3);
+      tl.fromTo("#sheet", { x: 400, opacity: 0, rotation: 12, svgOrigin: "725 280" }, { x: 0, opacity: 1, rotation: -4, svgOrigin: "725 280", duration: 0.8, ease: X }, 30.6);
+      tl.fromTo("#s6-h", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: X }, 30.6);
+      tl.fromTo("#q-marks", { opacity: 1 }, { opacity: 0, duration: 0.3, ...NI }, 31.0);
+      tl.fromTo("#m2-flat", { opacity: 1 }, { opacity: 0, duration: 0.15 }, 31.4);
+      tl.fromTo("#m2-smile", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 31.4);
+      tl.fromTo("#brows2", { y: 0 }, { y: -6, duration: 0.2 }, 31.4);
+      tl.fromTo("#tick", { scale: 0, svgOrigin: "880 70" }, { scale: 1, svgOrigin: "880 70", duration: 0.4, ease: "back.out(3)" }, 32.2);
+      tl.fromTo("#s6", { opacity: 1 }, { opacity: 0, duration: 0.3, ...NI }, 33.4);
 
-      // HUD in at 0, out before end card
-      tl.fromTo("#hud", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 26.1);
+      // S7 offer
+      tl.fromTo("#rig-c", { x: -500, opacity: 0 }, { x: 0, opacity: 0.55, duration: 1.0, ease: X }, 33.6);
+      tl.fromTo("#rig-c", { scale: 1 }, { scale: 1.05, duration: 13.4, ease: "none", ...NI }, 33.7);
+      tl.fromTo("#s7 .kicker", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 33.7);
+      tl.fromTo("#p-card", { opacity: 0, y: 60, rotationX: 18, transformPerspective: 900 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.8, ease: X }, 33.8);
+      tl.fromTo("#p-row1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 34.6);
+      tl.fromTo("#p-row2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: X }, 36.8);
+      const pr = { v: 25990 };
+      tl.fromTo(pr, { v: 25990 }, { v: 24970, duration: 1.1, ease: E, onUpdate: () => { document.getElementById("p-big").textContent = "$" + Math.round(pr.v).toLocaleString("en-AU"); } }, 37.6);
+      shake(38.6);
+      tl.fromTo("#p-shine", { x: -400 }, { x: 1300, duration: 1.2, ease: E2 }, 38.7);
+      tl.fromTo("#p-save", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 40.9);
+      tl.fromTo("#c-sheen", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 1.4, ease: E2 }, 41.3);
+      tl.fromTo("#s7", { opacity: 1 }, { opacity: 0, duration: 0.3, ...NI }, 43.2);
 
-      // ---------- S7 end card ----------
-      tl.fromTo("#end-bg", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 26.4);
-      tl.fromTo("#end-logo", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, 26.45);
-      tl.fromTo("#end-k", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 26.6);
-      tl.fromTo("#end-h", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out" }, 26.6);
-      tl.fromTo("#end-phone", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 27.3);
-      tl.fromTo("#end-small", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 27.6);
-      tl.fromTo("#end-car", { opacity: 0, y: 60 }, { opacity: 0.95, y: 0, duration: 0.9, ease: "expo.out" }, 26.7);
-      tl.fromTo("#end-car", { scale: 1 }, { scale: 1.04, duration: 3.2, ease: "none", immediateRender: false }, 27.3);
+      // S8 refundable
+      draw("#sh-path", 43.5, 0.8);
+      draw("#sh-tick", 44.2, 0.4);
+      tl.fromTo("#shield", { scale: 0.85, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.8, ease: X }, 43.5);
+      tl.fromTo("#s8-h", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: X }, 43.7);
+      tl.fromTo("#s8-s", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 44.4);
+      tl.fromTo("#hud", { opacity: 1 }, { opacity: 0, duration: 0.3, ...NI }, 46.8);
+
+      // S9 end
+      tl.fromTo("#end-bg", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 47.2);
+      tl.fromTo("#end-logo", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.7, ease: X }, 47.25);
+      tl.fromTo("#end-h", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: X }, 47.35);
+      tl.fromTo("#end-k", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 47.6);
+      tl.fromTo("#end-phone", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 48.0);
+      tl.fromTo(["#end-small", "#end-gc"], { opacity: 0 }, { opacity: 1, duration: 0.45 }, 48.4);
+      tl.fromTo("#end-car", { opacity: 0, y: 60 }, { opacity: 0.95, y: 0, duration: 0.9, ease: X }, 47.6);
+      tl.fromTo("#end-car", { scale: 1 }, { scale: 1.04, duration: 4.3, ease: "none", ...NI }, 48.2);
 
       window.__timelines["main"] = tl;
       tl.seek(0);

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --navy: #0f2747;
+        --deep: #060d1b;
+        --orange: #ff5f15;
+        --warm: #f7f5f2;
+        --muted: #9fb0c8;
+        --line: rgba(159, 176, 200, 0.22);
+        --display: "Montserrat", sans-serif;
+        --mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: var(--display); color: var(--warm); }
+      .abs { position: absolute; }
+
+      /* ---------- stage ---------- */
+      #bg { inset: 0; background: radial-gradient(120% 70% at 50% 58%, #15335c 0%, var(--navy) 32%, var(--deep) 78%); }
+      #floor-wrap { left: -540px; right: -540px; top: 1080px; height: 1100px; perspective: 700px; overflow: hidden; }
+      #floor {
+        position: absolute; inset: 0;
+        transform: rotateX(72deg); transform-origin: 50% 0;
+        background-image:
+          linear-gradient(var(--line) 2px, transparent 2px),
+          linear-gradient(90deg, var(--line) 2px, transparent 2px);
+        background-size: 120px 120px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
+        mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
+      }
+      #horizon { left: 0; right: 0; top: 1078px; height: 3px; background: linear-gradient(90deg, transparent, var(--orange) 30%, var(--orange) 70%, transparent); box-shadow: 0 0 40px 6px rgba(255, 95, 21, 0.35); }
+      #vignette { inset: 0; background: radial-gradient(130% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%); }
+
+      /* HUD */
+      .hud { font-family: var(--mono); font-size: 28px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+      .corner { width: 54px; height: 54px; border-color: rgba(247, 245, 242, 0.35); border-style: solid; }
+      #c-tl { left: 120px; top: 288px; border-width: 3px 0 0 3px; }
+      #c-tr { left: 906px; top: 288px; border-width: 3px 3px 0 0; }
+      #c-bl { left: 120px; top: 1194px; border-width: 0 0 3px 3px; }
+      #c-br { left: 906px; top: 1194px; border-width: 0 3px 3px 0; }
+      #logo-top { left: 120px; top: 300px; width: 250px; }
+      #hud-file { left: 196px; top: 296px; font-size: 24px; }
+      #hud-rec { right: 196px; top: 296px; text-align: right; font-size: 24px; }
+      .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); margin-right: 10px; vertical-align: 2px; box-shadow: 0 0 12px var(--orange); }
+
+      /* cars */
+      .car { left: 0; top: 0; width: 1080px; height: 1920px; }
+      .car .rig { position: absolute; }
+      .car img { display: block; width: 100%; }
+      .car .refl { position: absolute; left: 0; width: 100%; transform: scaleY(-1); opacity: 0.18;
+        -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.9), transparent 45%);
+        mask-image: linear-gradient(to top, rgba(0,0,0,0.9), transparent 45%); }
+      .shadow { position: absolute; left: 6%; right: 6%; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,0.75), transparent); }
+      #rig-front { left: 70px; top: 760px; width: 940px; }
+      #rig-side { left: 90px; top: 860px; width: 900px; }
+      #rig-rear { left: 110px; top: 780px; width: 860px; }
+
+      /* scan beam */
+      #beam { left: 0; top: 700px; width: 6px; height: 640px; background: var(--orange); box-shadow: 0 0 30px 10px rgba(255, 95, 21, 0.55), 0 0 120px 40px rgba(255, 95, 21, 0.18); border-radius: 3px; }
+
+      /* type */
+      .kicker { font-family: var(--mono); font-size: 28px; letter-spacing: 0.2em; color: var(--orange); text-transform: uppercase; }
+      .h1 { font-weight: 800; font-size: 92px; line-height: 0.98; letter-spacing: -0.03em; }
+      .h2 { font-weight: 800; font-size: 64px; line-height: 1.02; letter-spacing: -0.02em; }
+      .sub { font-weight: 500; font-size: 32px; color: var(--muted); line-height: 1.3; }
+      .o { color: var(--orange); }
+      .mask { overflow: hidden; display: block; }
+      .mask > span { display: block; }
+
+      #big2019 { left: 0; width: 1080px; top: 330px; text-align: center; font-weight: 900; font-size: 430px; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 2px rgba(159, 176, 200, 0.28); line-height: 1; }
+
+      /* S1 */
+      #s1-text { left: 120px; top: 420px; width: 780px; }
+      /* S2 table */
+      #s2-text { left: 150px; top: 400px; width: 720px; }
+      .row { display: flex; justify-content: space-between; align-items: baseline; padding: 26px 0; border-top: 2px solid rgba(247,245,242,0.18); }
+      .row .k { font-family: var(--mono); font-size: 28px; letter-spacing: 0.14em; color: var(--muted); }
+      .row .v { font-weight: 800; font-size: 44px; letter-spacing: -0.01em; position: relative; }
+      .strike { position: absolute; left: -6px; right: -6px; top: 52%; height: 4px; background: var(--orange); transform-origin: 0 50%; }
+      /* S3 */
+      #s3-text { left: 120px; top: 400px; width: 780px; }
+      #s3-hybrid { font-weight: 900; font-size: 150px; letter-spacing: -0.04em; line-height: 1; }
+      #s3-bar { height: 8px; width: 420px; background: var(--orange); margin-top: 14px; transform-origin: 0 50%; box-shadow: 0 0 24px rgba(255,95,21,0.6); }
+      #s3-title { margin-top: 40px; }
+      /* S4 callouts */
+      #s4-svg { left: 0; top: 0; width: 1080px; height: 1920px; }
+      .tag { font-weight: 700; font-size: 34px; letter-spacing: 0.02em; white-space: nowrap; }
+      .tag small { display: block; font-family: var(--mono); font-weight: 400; font-size: 28px; letter-spacing: 0.16em; color: var(--orange); margin-bottom: 6px; }
+      #t1 { left: 120px; top: 372px; }
+      #t2 { left: 120px; top: 532px; }
+      #t3 { left: 120px; top: 692px; }
+      /* S4b interior */
+      #s4b { left: 0; top: 0; width: 1080px; height: 1920px; }
+      .pane { position: absolute; overflow: hidden; border-radius: 22px; border: 2px solid rgba(247,245,242,0.25); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+      .pane img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      #pane-seat { left: 120px; top: 530px; width: 500px; height: 600px; }
+      #pane-wheel { left: 520px; top: 720px; width: 380px; height: 410px; }
+      #s4b-text { left: 120px; top: 372px; width: 780px; }
+      #chips { left: 120px; top: 1140px; display: flex; gap: 16px; }
+      .chip { font-family: var(--mono); font-size: 28px; letter-spacing: 0.12em; padding: 14px 20px; border: 2px solid var(--orange); border-radius: 999px; color: var(--warm); background: rgba(255,95,21,0.12); }
+      /* S5 */
+      #s5-text { left: 0; width: 1080px; top: 380px; text-align: center; }
+      #km { font-weight: 900; font-size: 168px; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+      #km-unit { font-family: var(--mono); font-size: 34px; letter-spacing: 0.3em; color: var(--orange); margin-top: 18px; }
+      /* S6 route */
+      #s6-text { left: 120px; top: 372px; width: 780px; }
+      #route { left: 120px; top: 560px; width: 840px; height: 200px; }
+      .node { font-family: var(--mono); font-size: 24px; letter-spacing: 0.16em; }
+      #status { left: 120px; top: 780px; font-family: var(--mono); font-size: 28px; letter-spacing: 0.16em; padding: 12px 20px; border-radius: 999px; background: rgba(255,95,21,0.15); border: 2px solid var(--orange); }
+      /* S7 end card */
+      #end-bg { inset: 0; background: radial-gradient(90% 60% at 50% 45%, #163763 0%, var(--navy) 45%, var(--deep) 100%); }
+      #end { left: 0; width: 1080px; top: 0; height: 1920px; }
+      #end-logo { left: 290px; top: 360px; width: 500px; }
+      #end-text { left: 150px; width: 720px; top: 820px; text-align: center; }
+      #end-phone { font-weight: 800; font-size: 70px; letter-spacing: 0.01em; margin-top: 28px; }
+      #end-small { font-family: var(--mono); font-size: 28px; letter-spacing: 0.12em; color: var(--muted); margin-top: 40px; line-height: 1.7; }
+      #end-car { left: 190px; top: 1330px; width: 700px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.5" data-width="1080" data-height="1920">
+      <!-- base -->
+      <div id="bg" class="abs"></div>
+      <div id="floor-wrap" class="abs" data-layout-ignore><div id="floor"></div></div>
+      <div id="horizon" class="abs"></div>
+      <div id="big2019" class="abs clip" data-start="0" data-duration="8.3" data-track-index="1" data-layout-ignore>2019</div>
+
+      <!-- cars -->
+      <div id="car-front" class="abs car clip" data-start="0" data-duration="8.4" data-track-index="2" data-layout-allow-overflow data-layout-ignore>
+        <div id="rig-front" class="rig">
+          <div class="shadow" style="top: 455px"></div>
+          <img src="assets/img/car-03-front-34.png" alt="" />
+          <img class="refl" src="assets/img/car-03-front-34.png" alt="" style="top: 538px" />
+        </div>
+      </div>
+      <div id="car-side" class="abs car clip" data-start="8.3" data-duration="8.9" data-track-index="2" data-layout-allow-overflow data-layout-ignore>
+        <div id="rig-side" class="rig">
+          <div class="shadow" style="top: 325px"></div>
+          <img src="assets/img/car-05-side.png" alt="" />
+          <img class="refl" src="assets/img/car-05-side.png" alt="" style="top: 352px" />
+        </div>
+      </div>
+      <div id="car-front2" class="abs car clip" data-start="19.9" data-duration="2.5" data-track-index="2" data-layout-allow-overflow data-layout-ignore>
+        <div id="rig-front2" class="rig" style="left: 70px; top: 760px; width: 940px">
+          <div class="shadow" style="top: 455px"></div>
+          <img src="assets/img/car-03-front-34.png" alt="" />
+          <img class="refl" src="assets/img/car-03-front-34.png" alt="" style="top: 538px" />
+        </div>
+      </div>
+      <div id="car-rear" class="abs car clip" data-start="22.3" data-duration="4.3" data-track-index="2" data-layout-allow-overflow data-layout-ignore>
+        <div id="rig-rear" class="rig">
+          <div class="shadow" style="top: 470px"></div>
+          <img src="assets/img/car-04-rear-34.png" alt="" />
+          <img class="refl" src="assets/img/car-04-rear-34.png" alt="" style="top: 500px" />
+        </div>
+      </div>
+
+      <div id="beam" class="abs clip" data-start="0" data-duration="26.4" data-track-index="3" data-layout-ignore></div>
+      <div id="vignette" class="abs"></div>
+
+      <!-- HUD -->
+      <div id="hud" class="abs clip" data-start="0" data-duration="26.4" data-track-index="4" style="inset: 0">
+        <div id="c-tl" class="abs corner"></div><div id="c-tr" class="abs corner"></div>
+        <div id="c-bl" class="abs corner"></div><div id="c-br" class="abs corner"></div>
+        <div id="hud-file" class="abs hud">C-HR Hybrid · 2019 · JDM</div>
+        <div id="hud-rec" class="abs hud"><span class="dot"></span>Spec scan</div>
+      </div>
+
+      <!-- S1 hook -->
+      <div id="s1" class="abs clip" data-start="0" data-duration="4.6" data-track-index="5" style="inset: 0">
+        <div id="s1-text" class="abs">
+          <div class="kicker">2019 · Toyota C-HR Hybrid</div>
+          <div class="h1" style="margin-top: 22px">
+            <span class="mask"><span id="s1-l1">Not sold new</span></span>
+            <span class="mask"><span id="s1-l2">in <span class="o">Australia.</span></span></span>
+          </div>
+          <div id="s1-bar" style="height: 8px; width: 380px; margin-top: 20px; background: var(--orange); transform-origin: 0 50%"></div>
+          <div id="s1-sub" class="sub" style="margin-top: 22px">Not as a hybrid.</div>
+        </div>
+      </div>
+
+      <!-- S2 comparison -->
+      <div id="s2" class="abs clip" data-start="4.6" data-duration="3.8" data-track-index="5" style="inset: 0">
+        <div id="s2-text" class="abs">
+          <div class="kicker">C-HR · model year 2019</div>
+          <div style="margin-top: 30px">
+            <div id="row-au" class="row"><span class="k">AUSTRALIA</span><span class="v">1.2 turbo · petrol<span id="strike" class="strike"></span></span></div>
+            <div id="row-jp" class="row" style="border-bottom: 2px solid rgba(247,245,242,0.18)"><span class="k">JAPAN</span><span class="v o">1.8 hybrid</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S3 hybrid + edition -->
+      <div id="s3" class="abs clip" data-start="8.4" data-duration="5.3" data-track-index="5" style="inset: 0">
+        <div id="s3-text" class="abs">
+          <div class="kicker">Built in Japan</div>
+          <div class="mask" style="margin-top: 10px"><div id="s3-hybrid">HYBRID</div></div>
+          <div id="s3-bar"></div>
+          <div id="s3-title">
+            <div class="mask" style="padding-bottom: 8px"><div id="s3-t1" class="h2">G “Mode-Bruno”</div></div>
+            <div id="s3-t2" class="sub" style="margin-top: 12px">Japan-only special edition</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S4 exterior callouts -->
+      <div id="s4" class="abs clip" data-start="13.7" data-duration="3.5" data-track-index="5" style="inset: 0">
+        <svg id="s4-svg" class="abs" viewBox="0 0 1080 1920" data-layout-ignore>
+          <g fill="none" stroke="#ff5f15" stroke-width="3">
+            <path id="l1" d="M 380 432 L 520 432 L 520 1010" />
+            <path id="l2" d="M 380 592 L 640 592 L 640 876" />
+            <path id="l3" d="M 520 752 L 760 752 L 760 1142" />
+          </g>
+          <g fill="#ff5f15">
+            <circle id="d1" cx="520" cy="1010" r="9" />
+            <circle id="d2" cx="640" cy="876" r="9" />
+            <circle id="d3" cx="760" cy="1142" r="9" />
+          </g>
+        </svg>
+        <div id="t1" class="abs tag"><small>01 · Paint</small>White pearl</div>
+        <div id="t2" class="abs tag"><small>02 · Roof</small>Dark brown</div>
+        <div id="t3" class="abs tag"><small>03 · Body</small>Modellista aero kit</div>
+      </div>
+
+      <!-- S4b interior -->
+      <div id="s4b" class="abs clip" data-start="17.1" data-duration="2.9" data-track-index="5">
+        <div id="s4b-text" class="abs">
+          <div class="kicker">Inside</div>
+          <div class="h2" style="margin-top: 14px">Brown interior</div>
+        </div>
+        <div id="pane-seat" class="pane"><img src="assets/img/int-08-seat.jpg" alt="" /></div>
+        <div id="pane-wheel" class="pane"><img src="assets/img/int-06-steering.jpg" alt="" /></div>
+        <div id="chips" class="abs">
+          <span id="chip1" class="chip">Radar cruise</span>
+          <span id="chip2" class="chip">Push start</span>
+        </div>
+      </div>
+
+      <!-- S5 km -->
+      <div id="s5" class="abs clip" data-start="19.9" data-duration="2.5" data-track-index="5" style="inset: 0">
+        <div id="s5-text" class="abs">
+          <div class="kicker">Odometer</div>
+          <div id="km" style="margin-top: 20px">0</div>
+          <div id="km-unit">KILOMETRES</div>
+        </div>
+      </div>
+
+      <!-- S6 route -->
+      <div id="s6" class="abs clip" data-start="22.3" data-duration="4.2" data-track-index="5" style="inset: 0">
+        <div id="s6-text" class="abs">
+          <div class="kicker">Bought at auction</div>
+          <div class="mask" style="margin-top: 14px"><div id="s6-h" class="h2">Coming to <span class="o">Perth.</span></div></div>
+        </div>
+        <svg id="route" class="abs" viewBox="0 0 840 200" data-layout-ignore>
+          <path id="route-base" d="M 30 60 C 300 0, 560 200, 810 140" fill="none" stroke="rgba(159,176,200,0.35)" stroke-width="3" stroke-dasharray="4 12" />
+          <path id="route-line" d="M 30 60 C 300 0, 560 200, 810 140" fill="none" stroke="#ff5f15" stroke-width="4" />
+          <circle cx="30" cy="60" r="10" fill="#f7f5f2" />
+          <circle id="route-end" cx="810" cy="140" r="12" fill="#ff5f15" />
+          <text x="30" y="110" class="node" fill="#9fb0c8" font-family="JetBrains Mono" font-size="22" letter-spacing="3">JAPAN</text>
+          <text x="810" y="190" class="node" fill="#f7f5f2" font-family="JetBrains Mono" font-size="22" letter-spacing="3" text-anchor="end">PERTH</text>
+        </svg>
+        <div id="status" class="abs"><span class="dot"></span>ON ITS WAY</div>
+      </div>
+
+      <!-- S7 end card -->
+      <div id="s7" class="abs clip" data-start="26.4" data-duration="4.1" data-track-index="6" style="inset: 0">
+        <div id="end-bg" class="abs"></div>
+        <div id="end" class="abs">
+          <img id="end-logo" class="abs" src="assets/img/Monsoor-Logo-White.png" alt="Monsoor Motors" />
+          <div id="end-text" class="abs">
+            <div id="end-k" class="kicker">2019 C-HR Hybrid · Mode-Bruno</div>
+            <div class="mask" style="margin-top: 22px"><div id="end-h" class="h2">Message us for<br />first look.</div></div>
+            <div id="end-phone">0434 137 393</div>
+            <div id="end-small">530 Albany Hwy, Victoria Park WA<br />Dealer licence MD32748</div>
+          </div>
+          <img id="end-car" class="abs" src="assets/img/car-03-front-34.png" alt="" data-layout-ignore />
+        </div>
+      </div>
+
+      <!-- audio -->
+      <audio id="vo" class="clip" src="assets/audio/voice-B-tamsin.wav" data-start="0.2" data-duration="28" data-track-index="10" data-volume="1" data-fade-out="0.08"></audio>
+      <audio id="music" class="clip" src="assets/audio/music-1.mp3" data-start="0" data-duration="30.5" data-track-index="11" data-volume="0.22" data-fade-in="0.3" data-fade-out="1.6"></audio>
+      <audio id="fx-scan1" class="clip" src="assets/audio/sfx-scan.mp3" data-start="0.2" data-duration="2.5" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="fx-boom1" class="clip" src="assets/audio/sfx-boom.mp3" data-start="10.65" data-duration="3" data-track-index="13" data-volume="0.6"></audio>
+      <audio id="fx-t1" class="clip" src="assets/audio/sfx-tick.mp3" data-start="13.8" data-duration="0.8" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-t2" class="clip" src="assets/audio/sfx-tick.mp3" data-start="14.7" data-duration="0.8" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-t3" class="clip" src="assets/audio/sfx-tick.mp3" data-start="15.6" data-duration="0.8" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-t4" class="clip" src="assets/audio/sfx-tick.mp3" data-start="18.1" data-duration="0.8" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-t5" class="clip" src="assets/audio/sfx-tick.mp3" data-start="19.1" data-duration="0.7" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-count" class="clip" src="assets/audio/sfx-counter.mp3" data-start="19.95" data-duration="2.2" data-track-index="12" data-volume="3" data-fade-out="0.3"></audio>
+      <audio id="fx-scan2" class="clip" src="assets/audio/sfx-scan.mp3" data-start="22.3" data-duration="2.5" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="fx-boom2" class="clip" src="assets/audio/sfx-boom.mp3" data-start="26.4" data-duration="3" data-track-index="13" data-volume="0.5"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", E2 = "power2.inOut";
+
+      // ambient: floor drifts toward camera, whole film
+      tl.fromTo("#floor", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 960px", duration: 30.5, ease: "none" }, 0);
+
+      // ---------- S1 hook (frame 0 already shows car + headline) ----------
+      tl.fromTo("#rig-front", { scale: 1, x: 0 }, { scale: 1.07, x: -14, duration: 8.4, ease: "none" }, 0);
+      tl.fromTo("#big2019", { opacity: 0.55, y: 0 }, { opacity: 1, y: -30, duration: 8.3, ease: "none" }, 0);
+      tl.fromTo("#beam", { x: 60, opacity: 1 }, { x: 1020, duration: 1.6, ease: E2 }, 0.25);
+      tl.fromTo("#beam", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 1.8);
+      tl.fromTo("#s1-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: E2 }, 2.3);
+      tl.fromTo("#s1-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 2.9);
+      tl.fromTo("#s1-text", { opacity: 1, y: 0 }, { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, 4.25);
+
+      // ---------- S2 comparison ----------
+      tl.fromTo("#s2-text .kicker", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 4.65);
+      tl.fromTo("#row-au", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: E }, 4.75);
+      tl.fromTo("#car-front .rig img", { opacity: 1 }, { opacity: 0.45, duration: 0.6 }, 5.0);
+      tl.fromTo("#strike", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: E2 }, 7.35);
+      tl.fromTo("#row-au", { opacity: 1 }, { opacity: 0.45, duration: 0.3, immediateRender: false }, 7.7);
+      tl.fromTo("#row-jp", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: E }, 7.9);
+
+      // ---------- S3 side car slides in, HYBRID ----------
+      tl.fromTo("#rig-side", { x: 700, opacity: 0 }, { x: 0, opacity: 1, duration: 1.0, ease: "expo.out" }, 8.3);
+      tl.fromTo("#rig-side", { scale: 1 }, { scale: 1.04, duration: 8.4, ease: "none", immediateRender: false }, 8.4);
+      tl.fromTo("#s3-text .kicker", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 8.45);
+      tl.fromTo("#s3-hybrid", { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: "expo.out" }, 10.65);
+      tl.fromTo("#s3-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: E2 }, 10.8);
+      tl.fromTo("#beam", { x: 60, opacity: 1 }, { x: 1020, duration: 1.1, ease: E2, immediateRender: false }, 10.65);
+      tl.fromTo("#beam", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 11.75);
+      tl.fromTo("#s3-t1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 11.4);
+      tl.fromTo("#s3-t2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 11.7);
+      tl.fromTo("#s3-text", { opacity: 1 }, { opacity: 0, duration: 0.25 }, 13.5);
+
+      // ---------- S4 callouts ----------
+      const draw = (sel, t, d = 0.45) => {
+        const p = document.querySelector(sel); const L = p.getTotalLength();
+        p.style.strokeDasharray = L;
+        tl.fromTo(sel, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: E2 }, t);
+      };
+      [["#t1", "#l1", "#d1", 13.8], ["#t2", "#l2", "#d2", 14.7], ["#t3", "#l3", "#d3", 15.6]].forEach(([t, l, d, s]) => {
+        tl.fromTo(t, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: E }, s);
+        draw(l, s + 0.05);
+        tl.fromTo(d, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, s + 0.45);
+      });
+      tl.fromTo("#rig-side", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 16.9);
+
+      // ---------- S4b interior ----------
+      tl.fromTo("#s4b-text", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 17.15);
+      tl.fromTo("#pane-seat", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 17.15);
+      tl.fromTo("#pane-seat img", { scale: 1.12 }, { scale: 1.0, duration: 2.8, ease: "none" }, 17.15);
+      tl.fromTo("#pane-wheel", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 17.55);
+      tl.fromTo("#pane-wheel img", { scale: 1.15 }, { scale: 1.02, duration: 2.4, ease: "none" }, 17.55);
+      tl.fromTo("#chip1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 18.1);
+      tl.fromTo("#chip2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 19.1);
+      tl.fromTo("#s4b", { opacity: 1 }, { opacity: 0, duration: 0.25 }, 19.7);
+
+      // ---------- S5 km counter ----------
+      tl.fromTo("#rig-front2", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, 19.9);
+      tl.fromTo("#s5-text", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 19.9);
+      const km = { v: 0 };
+      tl.fromTo(km, { v: 0 }, {
+        v: 106000, duration: 1.7, ease: "power3.out",
+        onUpdate: () => { document.getElementById("km").textContent = Math.round(km.v / 100) * 100 === 106000 ? "106,000" : Math.round(km.v).toLocaleString("en-AU"); },
+      }, 20.0);
+      tl.fromTo("#s5-text", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 22.05);
+
+      // ---------- S6 route ----------
+      tl.fromTo("#rig-rear", { x: -500, opacity: 0 }, { x: 0, opacity: 1, duration: 1.0, ease: "expo.out" }, 22.3);
+      tl.fromTo("#rig-rear", { scale: 1 }, { scale: 1.05, duration: 4.0, ease: "none", immediateRender: false }, 22.4);
+      tl.fromTo("#s6-text .kicker", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 22.45);
+      tl.fromTo("#route", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 22.6);
+      draw("#route-line", 22.7, 2.2);
+      tl.fromTo("#route-end", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(3)" }, 24.85);
+      tl.fromTo("#s6-h", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out" }, 24.85);
+      tl.fromTo("#status", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 25.0);
+
+      // HUD in at 0, out before end card
+      tl.fromTo("#hud", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 26.1);
+
+      // ---------- S7 end card ----------
+      tl.fromTo("#end-bg", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 26.4);
+      tl.fromTo("#end-logo", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, 26.45);
+      tl.fromTo("#end-k", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 26.6);
+      tl.fromTo("#end-h", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out" }, 26.6);
+      tl.fromTo("#end-phone", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 27.3);
+      tl.fromTo("#end-small", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 27.6);
+      tl.fromTo("#end-car", { opacity: 0, y: 60 }, { opacity: 0.95, y: 0, duration: 0.9, ease: "expo.out" }, 26.7);
+      tl.fromTo("#end-car", { scale: 1 }, { scale: 1.04, duration: 3.2, ease: "none", immediateRender: false }, 27.3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

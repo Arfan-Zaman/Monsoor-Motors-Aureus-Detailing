@@ -1,3 +1,8 @@
+## 3 Dec 2026: white C-HR offer reel v2 and 7-slide carousel
+- **Did:** Arfan set the booking price at $24,970 (+ govt charges), $25,990 when it lands, refundable booking. Built a 52.5 s reel: cartoon Perth driver shocked at the bowser, edge-scan car reveal, real-world 5.2 L/100 km gauge (RACV) and weekly cost estimate, AU petrol vs JP hybrid, Mode-Bruno callouts, 106,000 km, import worry solved by the auction sheet, offer card, refundable shield, end card. New voice and music (~15 credits, approved). 7-slide carousel and caption to match.
+- **Files:** `Cars/Toyota C-HR Hybrid (white bronze)/CHR-White-Reel-v2-Offer.mp4` (not in git), `reel/index.html`, `carousel/`, `CHR-White-v2-Caption.md`; copies in Ready Posts.
+- **Next:** Arfan reviews; confirm the finance partner; post with the AI label on.
+
 ## 3 Dec 2026: white C-HR price plan
 - **Did:** researched live carsales/carsguide listings (15 imported 2018–19 C-HR hybrids at 80–140k km, middle $24,970; local 2020 Koba Hybrids at similar km about $27–29k). Set pre-sale $24,990 EGC with $1,000 refundable deposit, advertised $25,990 EGC, floor $23,990. Margin table for cost $18–21k; value-adds instead of discounts; trade-in and finance notes (credit licence check before "easy finance").
 - **Files:** `Cars/Toyota C-HR Hybrid (white bronze)/CHR-White-Pricing.md`; copy in Ready Posts folder.
