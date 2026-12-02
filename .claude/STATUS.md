@@ -4,6 +4,21 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: display board, three bold sunburst directions
+
+**What I did**
+- Owner said the premium sunburst did not look premium and asked for bolder designs. Built three with the frontend-design skill: Bold-1 showroom dawn (giant logo car in front of a glowing sun on a glossy navy floor), Bold-2 poster burst (hard rays, 3D type, logo in a white disc), Bold-3 dusk drive (navy-to-orange sunset, striped sun, grid road).
+- Bold-1 and Bold-3 use the logo's car shape as a large graphic; Bold-1 sets the name in Montserrat instead of the logo lockup. Bold-3 is mostly navy at the top, so it bends the "orange base" request. All need the owner's OK.
+
+**Files changed**
+- `Display Board/build_sunburst_bold.py`, `Display Board/Sunburst-Bold.html`, `Display Board/Sunburst-Bold-1.png` to `Sunburst-Bold-3.png`
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner picks a direction, then content edits, then the print-ready file at 602 × 207 cm.
+
+---
+
 ## 3 Dec 2026: display board, sunburst concept chosen and refined
 
 **What I did**
