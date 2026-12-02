@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 2 Dec 2026: display board, orange-base concepts
+
+**What I did**
+- Owner asked for orange as the base colour. Rebuilt the three concepts on Sunset Orange: Orange-1 navy disc, Orange-2 diagonal, Orange-3 all orange. Orange-3 uses a recoloured logo (white sun) because the normal orange sun disappears on orange; needs the owner's OK.
+
+**Files changed**
+- `Display Board/concepts-orange.html`, `Display Board/Orange-1.png`, `Orange-2.png`, `Orange-3.png`, `Display Board/logo-for-orange-stacked.svg`
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner picks one. Then confirm the printer's file spec and build the print-ready file at 602 × 207 cm.
+
+---
+
 ## 2 Dec 2026: display board concepts (602 × 207 cm)
 
 **What I did**
