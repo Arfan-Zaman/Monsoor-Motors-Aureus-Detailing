@@ -4,6 +4,21 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: billboard final picked, old versions removed
+
+**What I did**
+- Owner chose headline option 2 (BUY · SELL in white, IMPORT in orange). Copied the final image and 1:10 PDF proof to Downloads.
+- On his request, removed all earlier board versions from `Display Board/` (concepts, orange, sunburst, dusk drive, Gen Z, showroom, first billboard, build scripts, old car cutouts and Perth plates). They stay in git history (before this commit) and in the Higgsfield project. Moved the two old Orange-4/5 copies in Downloads to the Trash.
+
+**Files changed**
+- `Display Board/` now holds only `Billboard-Sunrise.html`, `.png`, `-proof-1to10.pdf` and `bg/sunrise.png`
+- `.claude/STATUS.md`
+
+**What's next**
+- Confirm Rent-To-Own. Price and run a 3x upscale of `bg/sunrise.png`. Get the printer's spec (bleed, file type, outlined text) and export the print file.
+
+---
+
 ## 3 Dec 2026: billboard, headline treatments and contact icons
 
 **What I did**
