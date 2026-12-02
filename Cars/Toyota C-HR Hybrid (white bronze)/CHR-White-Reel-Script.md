@@ -1,6 +1,6 @@
 # White C-HR Hybrid "Mode-Bruno": reel script and content plan
 
-Written 3 Dec 2026. Status: script for approval. No voice, music or video generated yet.
+Written 3 Dec 2026. Status: v1 made 3 Dec 2026 in the "Spec scan" look (Arfan chose it after rejecting the film-strip carousel). Reel: `CHR-White-Spec-Scan-Reel.mp4` (30.5 s, 1080×1920, -14 LUFS). Carousel: `carousel/CHR-White-Carousel-1.jpg` to `-6.jpg`. Animation source: `reel/index.html` (HyperFrames). Voice used: preset Tamsin (take B); take A (Elena) is in `audio/` as the alternative.
 Car: 2019 Toyota C-HR Hybrid G "Mode-Bruno", Modellista aero kit, white pearl with dark brown roof, 106,000 km. In Japan now.
 
 ## 1. What the research says (3 Dec 2026)
@@ -50,10 +50,10 @@ Car: 2019 Toyota C-HR Hybrid G "Mode-Bruno", Modellista aero kit, white pearl wi
 | 20–26 s | Rear three-quarter, hold. A small map line draws from Japan to Perth. | "Bought at auction. Coming to Perth." | Ship horn, far away |
 | 26–30 s | Navy end card: logo, "Message us for first look", 0434 137 393. | | Music ends on one note |
 
-**Voice:** Arfan's locked voice, as in the other Monsoor videos. Say if you want one of the preset voices instead.
-**Music:** an original track made in Higgsfield (no copied music): slow Japanese city-pop feel, soft drums, warm bass, about 13 dB under the voice.
-**Sound:** shutter clicks, film advance, quiet city tone, one ship horn.
-**Pictures:** the eight real photos, graded. Movement is slow pans and push-ins made on this Mac, so the real car is never redrawn by AI. Shot lengths vary on purpose.
+**Voice:** a knowledgeable, confident, gentle woman (Arfan's choice, 3 Dec 2026). Seed Audio preset Tamsin, take B.
+**Music:** original ElevenLabs Music v2.5 track made in Higgsfield: minimal electronic pulse, soft synth pads, about 13 dB under the voice.
+**Sound:** scan sweep, data ticks on each spec, a soft boom on "hybrid" and on the end card, a counter on the kilometres.
+**Pictures:** the real auction photos, upscaled, background removed, auction staff hidden behind darkened glass, plates blurred. All motion is animation on the real photos; the car is never redrawn by AI.
 
 **Optional second reel (10 s, no voice):** photos cut to the beat, text "2019 C-HR Hybrid. Japan-only edition. Coming to Perth."
 

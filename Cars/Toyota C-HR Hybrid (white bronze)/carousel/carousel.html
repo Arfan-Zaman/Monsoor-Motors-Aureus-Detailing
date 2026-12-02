@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>C-HR Spec Scan Carousel</title>
+<style>
+  @font-face { font-family: "Montserrat"; src: url("../../../Brand Kit/00 Fonts/Montserrat-Variable.ttf"); font-weight: 100 900; }
+  :root { --navy:#0f2747; --deep:#060d1b; --orange:#ff5f15; --warm:#f7f5f2; --muted:#9fb0c8; --line:rgba(159,176,200,0.22); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#222; font-family:"Montserrat",sans-serif; color:var(--warm); }
+  .slide { position:relative; width:1080px; height:1350px; overflow:hidden; margin-bottom:20px;
+    background: radial-gradient(120% 75% at 50% 62%, #15335c 0%, var(--navy) 34%, var(--deep) 80%); }
+  .floor-wrap { position:absolute; left:-540px; right:-540px; top:900px; height:700px; perspective:700px; overflow:hidden; }
+  .floor { position:absolute; inset:0; transform:rotateX(72deg); transform-origin:50% 0;
+    background-image:linear-gradient(var(--line) 2px,transparent 2px),linear-gradient(90deg,var(--line) 2px,transparent 2px);
+    background-size:120px 120px; -webkit-mask-image:linear-gradient(to bottom,#000,transparent 70%); }
+  .horizon { position:absolute; left:0; right:0; top:898px; height:3px; background:linear-gradient(90deg,transparent,var(--orange) 30%,var(--orange) 70%,transparent); box-shadow:0 0 40px 6px rgba(255,95,21,.35); }
+  .vig { position:absolute; inset:0; background:radial-gradient(130% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%); }
+  .corner { position:absolute; width:54px; height:54px; border:0 solid rgba(247,245,242,.35); }
+  .tl { left:64px; top:64px; border-width:3px 0 0 3px; } .tr { right:64px; top:64px; border-width:3px 3px 0 0; }
+  .bl { left:64px; bottom:64px; border-width:0 0 3px 3px; } .br { right:64px; bottom:64px; border-width:0 3px 3px 0; }
+  .hud { position:absolute; top:76px; font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:22px; letter-spacing:.14em; color:var(--muted); text-transform:uppercase; }
+  .hud.l { left:140px; } .hud.r { right:140px; }
+  .dot { display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--orange); margin-right:10px; vertical-align:2px; box-shadow:0 0 12px var(--orange); }
+  .pg { position:absolute; bottom:78px; right:140px; font-family:"JetBrains Mono",Menlo,monospace; font-size:22px; letter-spacing:.16em; color:var(--muted); }
+  .swipe { position:absolute; bottom:78px; left:140px; font-family:"JetBrains Mono",Menlo,monospace; font-size:22px; letter-spacing:.16em; color:var(--warm); }
+  .txt { position:absolute; left:100px; top:170px; width:880px; }
+  .kicker { font-family:"JetBrains Mono",Menlo,monospace; font-size:26px; letter-spacing:.2em; color:var(--orange); text-transform:uppercase; }
+  .h1 { font-weight:800; font-size:96px; line-height:.98; letter-spacing:-.03em; margin-top:22px; }
+  .h2 { font-weight:800; font-size:70px; line-height:1.02; letter-spacing:-.02em; margin-top:18px; }
+  .sub { font-weight:500; font-size:34px; color:var(--muted); line-height:1.3; margin-top:22px; }
+  .o { color:var(--orange); }
+  .bar { height:8px; width:380px; background:var(--orange); margin-top:24px; box-shadow:0 0 24px rgba(255,95,21,.6); }
+  .car { position:absolute; }
+  .car img { display:block; width:100%; }
+  .car .refl { position:absolute; left:0; width:100%; transform:scaleY(-1); opacity:.18; -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 45%); }
+  .shadow { position:absolute; left:6%; right:6%; height:60px; border-radius:50%; background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent); }
+  .beam { position:absolute; width:6px; background:var(--orange); border-radius:3px; box-shadow:0 0 30px 10px rgba(255,95,21,.55),0 0 120px 40px rgba(255,95,21,.18); }
+  .big { position:absolute; left:0; width:100%; text-align:center; font-weight:900; font-size:420px; letter-spacing:-.06em; color:transparent; -webkit-text-stroke:2px rgba(159,176,200,.25); line-height:1; }
+  .row { display:flex; justify-content:space-between; align-items:baseline; padding:28px 0; border-top:2px solid rgba(247,245,242,.18); }
+  .row .k { font-family:"JetBrains Mono",Menlo,monospace; font-size:26px; letter-spacing:.14em; color:var(--muted); }
+  .row .v { font-weight:800; font-size:48px; position:relative; }
+  .strike { position:absolute; left:-6px; right:-6px; top:52%; height:4px; background:var(--orange); }
+  .tag { position:absolute; font-weight:700; font-size:34px; white-space:nowrap; }
+  .tag small { display:block; font-family:"JetBrains Mono",Menlo,monospace; font-weight:400; font-size:24px; letter-spacing:.16em; color:var(--orange); margin-bottom:6px; }
+  .pane { position:absolute; overflow:hidden; border-radius:22px; border:2px solid rgba(247,245,242,.25); box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  .pane img { width:100%; height:100%; object-fit:cover; display:block; }
+  .chips { position:absolute; display:flex; gap:16px; flex-wrap:wrap; }
+  .chip { font-family:"JetBrains Mono",Menlo,monospace; font-size:26px; letter-spacing:.12em; padding:14px 22px; border:2px solid var(--orange); border-radius:999px; background:rgba(255,95,21,.12); }
+  .km { font-weight:900; font-size:200px; letter-spacing:-.05em; line-height:1; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide" id="s1">
+  <div class="floor-wrap"><div class="floor"></div></div><div class="horizon"></div>
+  <div class="big" style="top:150px">2019</div>
+  <div class="car" style="left:60px; top:560px; width:960px">
+    <div class="shadow" style="top:465px"></div>
+    <img src="../reel/assets/img/car-03-front-34.png"><img class="refl" src="../reel/assets/img/car-03-front-34.png" style="top:550px">
+  </div>
+  <div class="beam" style="left:720px; top:520px; height:560px"></div>
+  <div class="vig"></div>
+  <div class="txt">
+    <div class="kicker">2019 · Toyota C-HR Hybrid</div>
+    <div class="h1">Not sold new<br>in <span class="o">Australia.</span></div>
+    <div class="sub">Not as a hybrid. We just bought one in Japan.</div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="hud l">JDM · spec scan</div><div class="hud r"><span class="dot"></span>01 / 06</div>
+  <div class="swipe">SWIPE →</div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2">
+  <div class="floor-wrap"><div class="floor"></div></div><div class="horizon"></div>
+  <div class="car" style="left:90px; top:720px; width:900px">
+    <div class="shadow" style="top:325px"></div>
+    <img src="../reel/assets/img/car-05-side.png"><img class="refl" src="../reel/assets/img/car-05-side.png" style="top:352px">
+  </div>
+  <div class="vig"></div>
+  <div class="txt">
+    <div class="kicker">C-HR · model year 2019</div>
+    <div style="margin-top:36px">
+      <div class="row" style="opacity:.55"><span class="k">AUSTRALIA</span><span class="v">1.2 turbo · petrol<span class="strike"></span></span></div>
+      <div class="row" style="border-bottom:2px solid rgba(247,245,242,.18)"><span class="k">JAPAN</span><span class="v o">1.8 hybrid</span></div>
+    </div>
+    <div class="sub" style="margin-top:30px">Toyota Australia added the hybrid in December 2019.</div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="hud l">Why this one</div><div class="hud r"><span class="dot"></span>02 / 06</div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3">
+  <div class="floor-wrap"><div class="floor"></div></div><div class="horizon"></div>
+  <div class="car" style="left:90px; top:780px; width:900px">
+    <div class="shadow" style="top:325px"></div>
+    <img src="../reel/assets/img/car-05-side.png"><img class="refl" src="../reel/assets/img/car-05-side.png" style="top:352px">
+  </div>
+  <svg style="position:absolute; inset:0" viewBox="0 0 1080 1350" width="1080" height="1350">
+    <g fill="none" stroke="#ff5f15" stroke-width="3">
+      <path d="M 420 486 L 520 486 L 520 930" /><path d="M 420 616 L 640 616 L 640 796" /><path d="M 560 746 L 760 746 L 760 1062" />
+    </g>
+    <g fill="#ff5f15"><circle cx="520" cy="930" r="9"/><circle cx="640" cy="796" r="9"/><circle cx="760" cy="1062" r="9"/></g>
+  </svg>
+  <div class="vig"></div>
+  <div class="txt">
+    <div class="kicker">Japan-only special edition</div>
+    <div class="h2">G “Mode-Bruno”</div>
+  </div>
+  <div class="tag" style="left:100px; top:430px"><small>01 · Paint</small>White pearl</div>
+  <div class="tag" style="left:100px; top:560px"><small>02 · Roof</small>Dark brown</div>
+  <div class="tag" style="left:100px; top:690px"><small>03 · Body</small>Modellista aero kit</div>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="hud l">Outside</div><div class="hud r"><span class="dot"></span>03 / 06</div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4">
+  <div class="horizon" style="top:1010px"></div>
+  <div class="vig"></div>
+  <div class="txt">
+    <div class="kicker">Inside</div>
+    <div class="h2">Brown interior</div>
+  </div>
+  <div class="pane" style="left:100px; top:420px; width:540px; height:600px"><img src="../reel/assets/img/int-08-seat.jpg"></div>
+  <div class="pane" style="left:540px; top:600px; width:440px; height:440px"><img src="../reel/assets/img/int-06-steering.jpg"></div>
+  <div class="chips" style="left:100px; top:1090px">
+    <span class="chip">Half-leather seats</span><span class="chip">Radar cruise</span><span class="chip">Push start</span>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="hud l">Cabin</div><div class="hud r"><span class="dot"></span>04 / 06</div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5">
+  <div class="floor-wrap"><div class="floor"></div></div><div class="horizon"></div>
+  <div class="car" style="left:110px; top:640px; width:860px">
+    <div class="shadow" style="top:470px"></div>
+    <img src="../reel/assets/img/car-04-rear-34.png"><img class="refl" src="../reel/assets/img/car-04-rear-34.png" style="top:500px">
+  </div>
+  <div class="vig"></div>
+  <div class="txt" style="text-align:center">
+    <div class="kicker">Odometer</div>
+    <div class="km" style="margin-top:20px">106,000</div>
+    <div class="kicker" style="letter-spacing:.3em; margin-top:16px; font-size:32px">KILOMETRES</div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="hud l">1.8 hybrid · FWD</div><div class="hud r"><span class="dot"></span>05 / 06</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6" style="background:radial-gradient(90% 60% at 50% 40%,#163763 0%,var(--navy) 45%,var(--deep) 100%)">
+  <img src="../reel/assets/img/Monsoor-Logo-White.png" style="position:absolute; left:340px; top:150px; width:400px">
+  <svg style="position:absolute; left:140px; top:610px" width="800" height="150" viewBox="0 0 800 150">
+    <path d="M 20 40 C 280 -10, 520 160, 780 110" fill="none" stroke="#ff5f15" stroke-width="4"/>
+    <circle cx="20" cy="40" r="10" fill="#f7f5f2"/><circle cx="780" cy="110" r="12" fill="#ff5f15"/>
+  </svg>
+  <div style="position:absolute; left:140px; top:690px; font-family:'JetBrains Mono',Menlo,monospace; font-size:24px; letter-spacing:.16em; color:var(--muted)">JAPAN</div>
+  <div style="position:absolute; right:140px; top:770px; font-family:'JetBrains Mono',Menlo,monospace; font-size:24px; letter-spacing:.16em">PERTH</div>
+  <div style="position:absolute; left:100px; width:880px; top:850px; text-align:center">
+    <div class="h2" style="font-size:66px">Coming to <span class="o">Perth.</span><br>Message us for first look.</div>
+    <div style="font-weight:800; font-size:72px; margin-top:30px">0434 137 393</div>
+    <div style="font-family:'JetBrains Mono',Menlo,monospace; font-size:24px; letter-spacing:.12em; color:var(--muted); margin-top:28px; line-height:1.7">530 Albany Hwy, Victoria Park WA · MD32748</div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="hud l">Import · Buy · Sell</div><div class="hud r"><span class="dot"></span>06 / 06</div>
+</section>
+
+</body>
+</html>

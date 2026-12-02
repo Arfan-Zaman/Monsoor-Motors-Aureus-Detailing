@@ -31,3 +31,12 @@ Car wash/Reference/breakdown/stems/
 
 # Education Series: voice and audio stems stay local (CLAUDE.md git rules)
 Education Series/**/audio/
+
+# White C-HR reel: audio stems, big cut-outs, render cache (audio never in git)
+Cars/**/audio/
+Cars/**/reel/assets/audio/
+Cars/**/reel/.hyperframes/
+Cars/**/reel/node_modules/
+Cars/**/reel/renders/
+Cars/**/cutout/
+Cars/**/carousel/*.png

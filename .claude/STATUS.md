@@ -1,3 +1,8 @@
+## 3 Dec 2026: white C-HR "Spec scan" reel and carousel, v1 made
+- **Did:** Arfan picked the "Spec scan" futuristic look, reel + carousel, and a gentle, confident female voice. Cut the car out of five upscaled photos, hid the auction driver, generated two voice takes, music and four sound effects (about 25 credits, approved). Built the 30.5 s animated reel in HyperFrames (hook "Not sold new in Australia", AU petrol vs JP hybrid, Mode-Bruno, spec callouts, interior, 106,000 km counter, Japan to Perth route, end card) and a matching 6-slide carousel. Mastered to -14 LUFS.
+- **Files:** `Cars/Toyota C-HR Hybrid (white bronze)/CHR-White-Spec-Scan-Reel.mp4` (not in git), `reel/index.html`, `carousel/carousel.html` and slides, `CHR-White-Reel-Script.md`; copies in `Monsoor Motors/Ready Posts/2026-12-03 C-HR White Mode-Bruno/`.
+- **Next:** Arfan reviews. Open: price, arrival month, auction grade; turn the AI label on when posting (AI voice and music).
+
 ## 3 Dec 2026: white C-HR Hybrid "Mode-Bruno", photos upscaled, research and reel script; first carousel rejected
 - **Did:** upscaled the 8 auction photos to 4K in Higgsfield (16 credits). Researched the car and how it is sold (Japan-only Mode-Bruno edition; Australia had no hybrid C-HR in 2019). Wrote the reel script and content plan. Built a film-strip carousel with a Tokyo film grade; Arfan rejected it ("so bad") and asked for a modern, futuristic, high-end animated template. Carousel removed.
 - **Files:** `Cars/Toyota C-HR Hybrid (white bronze)/source/`, `upscaled/`, `graded/`, `CHR-White-Reel-Script.md`; `Tools/tokyo_film_grade.py`; generation log.
