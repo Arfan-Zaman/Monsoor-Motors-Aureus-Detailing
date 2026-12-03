@@ -27,3 +27,23 @@ Replace the woman with the man in [@face front] [@body front]: same face, blonde
 - A woman crouching in a dress maps oddly onto a man in a suit. If the pose looks wrong, add: "adapt the pose naturally for a man in a suit, crouching the same way".
 - If his face drifts, re-run with only [@face front] + [@body front].
 - Rights: only post a swap built on footage Monsoor owns or has permission to use. Another creator's reel is fine for a private test, not for a public ad.
+
+## Combined: character swap + billboard background (4 Dec 2026)
+
+Setup in Objects swap:
+- Video: the woman's clip trimmed to her part only (about the first 5 s; cut off the old-man meme clip).
+- References: @MrPuncture (or his face front + body front images) and the background image "Monsoor Billboard C - Same Angle as Video, with Sedan 4K.png".
+
+Prompt:
+
+Replace the woman in the video with @MrPuncture, and replace the background with [@Monsoor Billboard C].
+
+Character: replace her whole figure (face, hair, body and clothes) with @MrPuncture exactly as he looks: platinum blonde sculpted quiff with undercut, round nose, blue eyes, waxed handlebar moustache twisted into tight upward curls, brass aviator goggles pushed up in his hair, navy double-breasted suit with two orange racing stripes, checkered-flag scarf, brown driving gloves, cropped trousers, white socks, white sneakers. He crouches beside the car and copies her exact movements, timing, head turns and hand gestures, adapted naturally for a man in a suit.
+
+Background: remove the dark building and green cars and use [@Monsoor Billboard C] behind him: the tall roadside billboard showing the orange Monsoor Motors banner against a bright open blue sky. Keep the grey sedan exactly where it is and the same camera angle, height, lens and framing as the original video. Relight everything to match bright natural daylight from that sky: soft sun on his face and suit, matching reflections on the car paint, his shadow on the asphalt.
+
+Quality: photoreal, sharp skin, hair and fabric texture, billboard text crisp and unchanged, his face and outfit identical in every frame, no morphing, no flicker, no extra people, no added text.
+
+Short version:
+
+Replace the woman with @MrPuncture (blonde quiff, twisted handlebar moustache, goggles in hair, navy suit with orange stripes, driving gloves, white sneakers), copying her exact crouch, moves and timing. Replace the background with [@Monsoor Billboard C]: Monsoor Motors billboard against bright open sky, grey sedan kept in place, same camera angle. Bright natural daylight on him and the car, real shadow on the ground. Photoreal, sharp, identical in every frame, no morphing, no flicker.
