@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 4 Dec 2026: banner type, Finance/Warranty pills, bigger 3D phone number
+- **Did:** applied the playbook type hierarchy (headline ExtraBold 800, sub-heading Bold 700, address SemiBold 600). Finance and Warranty are now navy pills (warm-white ExtraBold text, orange tick, white edge); Rent to own a quieter ticked line below. Phone number 118 to 132 px (26 cm) Black with a white and navy 3D edge, clear of the circle's ring. PDF and sun test checked.
+- **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced.
+- **Next:** owner review; 4K upscale of the cutout before print (2 credits).
+
 ## 3 Dec 2026: banner, smaller cars, bigger logo, white light in the circle
 - **Did:** cars 1200 to 1000 px wide (240 to 200 cm), white logo 700 to 880 px (140 to 176 cm), added a soft warm-white studio light (radial, up to 58%) in the middle of the navy circle behind the cars, light floor and horizon moved to the new ground line. PDF and sun test checked.
 - **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced.
