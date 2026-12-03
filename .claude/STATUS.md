@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 4 Dec 2026: banner, phone top right, long shadow on Import/Buy/Sell
+- **Did:** phone moved from the circle to the top right as the biggest pill (126 px warm-white digits, about 25 cm, orange phone icon, white edge), centred on the IMPORT row. Finance / Warranty / Rent to own stacked under it (620 px pills), last pill ending on the SELL baseline. IMPORT/BUY/SELL get a flat long shadow in deep copper #8A300A (tried an offset white outline first: read as double vision, dropped). Cars back to 1050 px in the circle. Phone pill clear of the ring. PDF and sun test checked.
+- **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced.
+- **Next:** owner review; 4K upscale of the cutout before print (2 credits).
+
 ## 4 Dec 2026: banner rebuilt around the six services
 - **Did:** Montserrat set modern (tight tracking, ExtraBold 800 headline, Bold 700 pills, no 3D edges; owner chose this over Plus Jakarta Sans). Left: IMPORT. BUY. SELL. at 200 px (40 cm). Right: Finance / Warranty / Rent to own as three equal navy pills (76 px text, orange ticks) on the same three rows. Logo 880 to 960 px (192 cm). Phone moved into the bottom of the circle in warm white with an orange phone icon. Website bottom left, address bottom right. Alignment measured: left edges 132, right edges 2878, row-1 caps and pill-1 top both at 108, all bottom baselines at 935, website 10 cm clear of the ring. PDF and sun test checked.
 - **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced.

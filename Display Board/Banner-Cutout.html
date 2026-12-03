@@ -24,28 +24,33 @@ body{background:#777;font-family:"Montserrat",sans-serif}
 .disc .light{left:0;top:0;width:1400px;height:900px;
   background:radial-gradient(560px 300px at 700px 470px,rgba(247,245,242,.55) 0%,rgba(247,245,242,.24) 45%,rgba(247,245,242,0) 100%),
              radial-gradient(760px 420px at 700px 250px,rgba(247,245,242,.12) 0%,rgba(247,245,242,0) 100%)}
-.disc .floor{left:0;top:540px;width:1400px;height:400px;
+.disc .floor{left:0;top:569px;width:1400px;height:400px;
   background:radial-gradient(560px 130px at 700px 70px,rgba(247,245,242,.14) 0%,rgba(15,39,71,0) 70%),
              linear-gradient(180deg,rgba(8,24,48,0) 0%,rgba(8,24,48,.55) 45%,rgba(8,24,48,.85) 100%)}
-.disc .horizon{left:230px;top:537px;width:940px;height:4px;
+.disc .horizon{left:190px;top:566px;width:1020px;height:4px;
   background:linear-gradient(90deg,rgba(247,245,242,0),rgba(247,245,242,.8) 50%,rgba(247,245,242,0))}
 .disc .logo{left:220px;top:140px;width:960px}
-.disc .cars{left:258px;top:362px;width:885px}
-.disc .phone{left:0;width:1400px;top:629px;display:flex;justify-content:center;align-items:center;gap:30px;
-  color:var(--white);font-size:118px;font-weight:800;letter-spacing:-.025em;line-height:1;white-space:nowrap}
-.disc .phone svg{width:92px;height:92px;flex:none}
+.disc .cars{left:175px;top:365px;width:1050px}
+/* phone: top right, the biggest pill on the board, warm-white digits */
+.call{right:132px;top:96px;width:1000px;height:170px;display:flex;align-items:center;gap:22px;padding:0 0 0 24px;border-radius:999px;
+  color:var(--white);font-size:126px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap;
+  background:linear-gradient(180deg,#1A365D 0%,#0F2747 55%,#0A1A30 100%);box-shadow:inset 0 0 0 5px rgba(247,245,242,.85),0 10px 0 rgba(8,24,48,.3)}
+.call svg{width:118px;height:118px;flex:none}
 
 /* left: Import / Buy / Sell */
 .words{left:132px;top:0}
-.words div{position:absolute;left:0;font-size:var(--cap);font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.words div{position:absolute;left:0;z-index:0;font-size:var(--cap);font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+/* long flat shadow in deep copper: lifts the navy words off the orange, no blur (prints cleanly) */
+.words div{text-shadow:1px 1px 0 #8A300A,2px 2px 0 #8A300A,3px 3px 0 #8A300A,4px 4px 0 #8A300A,5px 5px 0 #8A300A,6px 6px 0 #8A300A,7px 7px 0 #8A300A,8px 8px 0 #8A300A,9px 9px 0 #8A300A,10px 10px 0 #8A300A,11px 11px 0 #8A300A,12px 12px 0 #8A300A,13px 13px 0 #8A300A,14px 14px 0 #8A300A,15px 15px 0 #8A300A,16px 16px 0 #8A300A,17px 17px 0 #8A300A,18px 18px 0 #8A300A,19px 19px 0 #8A300A,20px 20px 0 #8A300A,21px 21px 0 #8A300A,22px 22px 0 #8A300A}
+.words i{text-shadow:1px 1px 0 #8A300A,2px 2px 0 #8A300A,3px 3px 0 #8A300A,4px 4px 0 #8A300A,5px 5px 0 #8A300A,6px 6px 0 #8A300A,7px 7px 0 #8A300A,8px 8px 0 #8A300A,9px 9px 0 #8A300A,10px 10px 0 #8A300A,11px 11px 0 #8A300A,12px 12px 0 #8A300A,13px 13px 0 #8A300A,14px 14px 0 #8A300A,15px 15px 0 #8A300A,16px 16px 0 #8A300A,17px 17px 0 #8A300A,18px 18px 0 #8A300A,19px 19px 0 #8A300A,20px 20px 0 #8A300A,21px 21px 0 #8A300A,22px 22px 0 #8A300A}
 .words i{font-style:normal;color:var(--white)}
 
 /* right: Finance / Warranty / Rent to own, one pill per row, all the same width */
-.pills{right:132px;top:0;width:660px}
-.pills div{position:absolute;right:0;width:660px;height:150px;display:flex;align-items:center;gap:30px;padding:0 0 0 22px;border-radius:999px;
-  font-size:76px;font-weight:700;letter-spacing:-.02em;color:var(--white);white-space:nowrap;
+.pills{right:132px;top:0;width:620px}
+.pills div{position:absolute;right:0;width:620px;height:120px;display:flex;align-items:center;gap:24px;padding:0 0 0 18px;border-radius:999px;
+  font-size:66px;font-weight:700;letter-spacing:-.02em;color:var(--white);white-space:nowrap;
   background:linear-gradient(180deg,#1A365D 0%,#0F2747 55%,#0A1A30 100%);box-shadow:inset 0 0 0 3px rgba(247,245,242,.55)}
-.pills svg{width:106px;height:106px;flex:none}
+.pills svg{width:86px;height:86px;flex:none}
 
 /* bottom line: website left, address right */
 .web,.addr{display:flex;align-items:center;gap:18px;font-size:44px;font-weight:700;letter-spacing:-.015em;white-space:nowrap}
@@ -63,10 +68,11 @@ body{background:#777;font-family:"Montserrat",sans-serif}
     <div class="abs horizon"></div>
     <img class="abs logo" src="../Brand Kit/01 Logo/Monsoor-Logo-Horizontal-White.svg" alt="Monsoor Motors">
     <img class="abs cars" src="cars/three-cars-floor.png" alt="Toyota C-HR, Toyota Harrier Hybrid and Toyota C-HR">
-    <div class="abs phone" id="phone"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="46" fill="#FF5F15"/><path transform="translate(22 22) scale(2)" fill="#F7F5F2" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg><span>0434 137 393</span></div>
   </div>
 
-  <div class="abs words"><div class="r1">IMPORT<i>.</i></div><div class="r2">BUY<i>.</i></div><div class="r3">SELL<i>.</i></div></div>
+  <div class="abs call" id="call"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="46" fill="#FF5F15"/><path transform="translate(22 22) scale(2)" fill="#F7F5F2" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg><span>0434 137 393</span></div>
+
+  <div class="abs words"><div class="r1" data-t="IMPORT.">IMPORT<i>.</i></div><div class="r2" data-t="BUY.">BUY<i>.</i></div><div class="r3" data-t="SELL.">SELL<i>.</i></div></div>
 
   <div class="abs pills">
     <div class="r1"><svg viewBox="0 0 106 106"><circle cx="53" cy="53" r="53" fill="#FF5F15"/><path d="M30 55l15 15 32-34" fill="none" stroke="#F7F5F2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>Finance</div>
@@ -84,8 +90,11 @@ const capTop=0.155*CAP, capH=0.70*CAP;         /* Montserrat: cap top ~0.155 em 
 ['r1','r2','r3'].forEach((r,i)=>{
   const y=TOP+i*ROW;                           /* capital top of this row */
   document.querySelector('.words .'+r).style.top=(y-capTop)+'px';
-  document.querySelector('.pills .'+r).style.top=(y+capH/2-75)+'px';   /* pill centred on the capitals */
 });
+/* right column: phone pill centred on row 1, three pills below it, last pill bottom = SELL baseline */
+const callTop=TOP+capH/2-85, callBot=callTop+170, lastBot=TOP+2*ROW+capH, gap=(lastBot-callBot-3*120)/3;
+document.getElementById('call').style.top=callTop+'px';
+['r1','r2','r3'].forEach((r,i)=>{document.querySelector('.pills .'+r).style.top=(callBot+gap+i*(120+gap))+'px';});
 const BOTTOM=935;                              /* bottom line: last text baseline area */
 const web=document.getElementById('web'), addr=document.getElementById('addr');
 /* measured: these offsets put every bottom baseline (website, address, phone) on y = 935 */
