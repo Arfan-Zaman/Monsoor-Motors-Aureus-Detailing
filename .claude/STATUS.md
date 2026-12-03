@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 4 Dec 2026: banner rebuilt around the six services
+- **Did:** Montserrat set modern (tight tracking, ExtraBold 800 headline, Bold 700 pills, no 3D edges; owner chose this over Plus Jakarta Sans). Left: IMPORT. BUY. SELL. at 200 px (40 cm). Right: Finance / Warranty / Rent to own as three equal navy pills (76 px text, orange ticks) on the same three rows. Logo 880 to 960 px (192 cm). Phone moved into the bottom of the circle in warm white with an orange phone icon. Website bottom left, address bottom right. Alignment measured: left edges 132, right edges 2878, row-1 caps and pill-1 top both at 108, all bottom baselines at 935, website 10 cm clear of the ring. PDF and sun test checked.
+- **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced.
+- **Next:** owner review; 4K upscale of the cutout before print (2 credits).
+
 ## 4 Dec 2026: banner type, Finance/Warranty pills, bigger 3D phone number
 - **Did:** applied the playbook type hierarchy (headline ExtraBold 800, sub-heading Bold 700, address SemiBold 600). Finance and Warranty are now navy pills (warm-white ExtraBold text, orange tick, white edge); Rent to own a quieter ticked line below. Phone number 118 to 132 px (26 cm) Black with a white and navy 3D edge, clear of the circle's ring. PDF and sun test checked.
 - **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced.

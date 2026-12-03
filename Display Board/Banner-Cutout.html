@@ -4,57 +4,54 @@
 <meta charset="utf-8">
 <title>Monsoor Motors banner: solid orange, round showroom with three-car cutout (602 x 207 cm)</title>
 <style>
-/* 1 cm = 5 px, board 3010 x 1035. Premium palette: copper glow on orange, navy disc, warm white. Montserrat.
-   Round part: same circle as the approved sunburst board (centre 1505,905, radius 700), now a navy studio
-   with the cutout cars (cars/three-cars-floor.png: shadows + reflection baked in) and the white logo. */
+/* 1 cm = 5 px, board 3010 x 1035. Premium palette: copper glow on orange, navy circle, warm white. Montserrat only,
+   set modern: tight tracking, clean weights, no 3D edges.
+   Grid: side margins 132 px, top line 110, bottom line 935. Six services: Import/Buy/Sell left, Finance/Warranty/
+   Rent to own right, on the same three rows. Circle (centre 1505,905, r 700): logo, cars, phone. */
 @font-face{font-family:"Montserrat";src:url("../Brand Kit/00 Fonts/Montserrat-Variable.ttf");font-weight:100 900}
-:root{--navy:#0F2747;--deep:#081830;--orange:#FF5F15;--white:#F7F5F2}
+:root{--navy:#0F2747;--deep:#081830;--orange:#FF5F15;--white:#F7F5F2;
+  --top:110px;--row:220px;--cap:200px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#777;font-family:"Montserrat",sans-serif}
 .board{position:relative;width:3010px;height:1035px;overflow:hidden;color:var(--navy);
   background:radial-gradient(1750px 1750px at 1505px 905px,#FF6A22 0%,#F45A12 30%,#E04E10 60%,#C2440E 85%,#B8430F 100%)}
 .abs{position:absolute}
 
-/* the round showroom */
+/* circle */
 .disc{left:805px;top:205px;width:1400px;height:1400px;border-radius:50%;overflow:hidden;
   background:radial-gradient(900px 620px at 700px 420px,#2A4A78 0%,#1A365D 32%,#0F2747 62%,#0A1A30 100%);
   box-shadow:0 0 0 16px var(--white),0 0 0 46px rgba(184,67,15,.75)}
-/* white studio light: a soft warm-white wash in the middle of the navy, brightest behind the cars */
 .disc .light{left:0;top:0;width:1400px;height:900px;
-  background:radial-gradient(620px 330px at 700px 500px,rgba(247,245,242,.58) 0%,rgba(247,245,242,.26) 45%,rgba(247,245,242,0) 100%),
-             radial-gradient(760px 420px at 700px 260px,rgba(247,245,242,.12) 0%,rgba(247,245,242,0) 100%)}
-.disc .floor{left:0;top:575px;width:1400px;height:360px;
-  background:radial-gradient(620px 150px at 700px 90px,rgba(247,245,242,.16) 0%,rgba(15,39,71,0) 70%),
-             linear-gradient(180deg,rgba(8,24,48,0) 0%,rgba(8,24,48,.5) 60%,rgba(8,24,48,.8) 100%)}
-.disc .horizon{left:170px;top:572px;width:1060px;height:4px;
+  background:radial-gradient(560px 300px at 700px 470px,rgba(247,245,242,.55) 0%,rgba(247,245,242,.24) 45%,rgba(247,245,242,0) 100%),
+             radial-gradient(760px 420px at 700px 250px,rgba(247,245,242,.12) 0%,rgba(247,245,242,0) 100%)}
+.disc .floor{left:0;top:540px;width:1400px;height:400px;
+  background:radial-gradient(560px 130px at 700px 70px,rgba(247,245,242,.14) 0%,rgba(15,39,71,0) 70%),
+             linear-gradient(180deg,rgba(8,24,48,0) 0%,rgba(8,24,48,.55) 45%,rgba(8,24,48,.85) 100%)}
+.disc .horizon{left:230px;top:537px;width:940px;height:4px;
   background:linear-gradient(90deg,rgba(247,245,242,0),rgba(247,245,242,.8) 50%,rgba(247,245,242,0))}
-.disc .logo{left:260px;top:118px;width:880px}
-.disc .cars{left:200px;top:382px;width:1000px}
+.disc .logo{left:220px;top:140px;width:960px}
+.disc .cars{left:258px;top:362px;width:885px}
+.disc .phone{left:0;width:1400px;top:629px;display:flex;justify-content:center;align-items:center;gap:30px;
+  color:var(--white);font-size:118px;font-weight:800;letter-spacing:-.025em;line-height:1;white-space:nowrap}
+.disc .phone svg{width:92px;height:92px;flex:none}
 
-.words{left:132px;top:96px}
-/* brand type: headline ExtraBold 800, sub-heading Bold 700, button SemiBold 600 (playbook) */
-.words div{font-size:180px;font-weight:800;letter-spacing:-.015em;line-height:1;margin-bottom:24px;white-space:nowrap;
-  text-shadow:1px 1px 0 var(--white),2px 2px 0 var(--white),3px 3px 0 var(--white),4px 4px 0 var(--white),5px 5px 0 var(--white),
-    6px 6px 0 var(--white),7px 7px 0 var(--white),8px 8px 0 var(--white),9px 9px 0 var(--white),10px 10px 0 var(--white),
-    11px 11px 0 var(--deep),12px 12px 0 var(--deep),13px 13px 0 var(--deep)}
-.words i{font-style:normal;color:var(--white);text-shadow:none}
-/* Finance and Warranty: navy pills with warm-white text and an orange tick; Rent to own quieter below */
-.serv{left:132px;top:722px}
-.serv .hi{display:flex;align-items:center;gap:22px;width:478px;height:90px;padding:0 44px 0 14px;margin-bottom:14px;border-radius:999px;
-  font-size:62px;font-weight:800;letter-spacing:.005em;color:var(--white);white-space:nowrap;
-  background:linear-gradient(180deg,#1A365D 0%,#0F2747 55%,#0A1A30 100%);border:3px solid rgba(247,245,242,.7);
-  box-shadow:0 8px 0 rgba(8,24,48,.35)}
-.serv .hi svg{width:64px;height:64px;flex:none}
-.serv .lo{display:flex;align-items:center;gap:18px;margin:20px 0 0 22px;font-size:48px;font-weight:700;white-space:nowrap}
-.serv .lo svg{width:46px;height:46px;flex:none}
+/* left: Import / Buy / Sell */
+.words{left:132px;top:0}
+.words div{position:absolute;left:0;font-size:var(--cap);font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.words i{font-style:normal;color:var(--white)}
 
-.right{right:120px;top:140px;text-align:right;white-space:nowrap}
-.right .s{font-size:50px;font-weight:700;letter-spacing:.24em;margin-right:-.24em}
-.right .n{font-size:132px;font-weight:900;letter-spacing:-.025em;line-height:1;margin:18px -8px 40px 0;
-  text-shadow:1px 1px 0 var(--white),2px 2px 0 var(--white),3px 3px 0 var(--white),4px 4px 0 var(--white),5px 5px 0 var(--white),
-    6px 6px 0 var(--white),7px 7px 0 var(--white),8px 8px 0 var(--deep),9px 9px 0 var(--deep),10px 10px 0 var(--deep)}
-.right .w{font-size:60px;font-weight:700}
-.right .a{font-size:48px;font-weight:600;line-height:1.3;margin-top:24px}
+/* right: Finance / Warranty / Rent to own, one pill per row, all the same width */
+.pills{right:132px;top:0;width:660px}
+.pills div{position:absolute;right:0;width:660px;height:150px;display:flex;align-items:center;gap:30px;padding:0 0 0 22px;border-radius:999px;
+  font-size:76px;font-weight:700;letter-spacing:-.02em;color:var(--white);white-space:nowrap;
+  background:linear-gradient(180deg,#1A365D 0%,#0F2747 55%,#0A1A30 100%);box-shadow:inset 0 0 0 3px rgba(247,245,242,.55)}
+.pills svg{width:106px;height:106px;flex:none}
+
+/* bottom line: website left, address right */
+.web,.addr{display:flex;align-items:center;gap:18px;font-size:44px;font-weight:700;letter-spacing:-.015em;white-space:nowrap}
+.web{left:132px;font-size:42px;letter-spacing:-.02em}
+.addr{right:132px;font-size:44px;font-weight:600;line-height:1.25;text-align:right}
+.web svg,.addr svg{width:54px;height:54px;flex:none;fill:var(--navy)}
 @media print{@page{size:602mm 207mm;margin:0}html,body{background:none;width:602mm;height:207mm;overflow:hidden}.board{zoom:.75591}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
@@ -66,21 +63,33 @@ body{background:#777;font-family:"Montserrat",sans-serif}
     <div class="abs horizon"></div>
     <img class="abs logo" src="../Brand Kit/01 Logo/Monsoor-Logo-Horizontal-White.svg" alt="Monsoor Motors">
     <img class="abs cars" src="cars/three-cars-floor.png" alt="Toyota C-HR, Toyota Harrier Hybrid and Toyota C-HR">
+    <div class="abs phone" id="phone"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="46" fill="#FF5F15"/><path transform="translate(22 22) scale(2)" fill="#F7F5F2" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg><span>0434 137 393</span></div>
   </div>
 
-  <div class="abs words"><div>IMPORT<i>.</i></div><div>BUY<i>.</i></div><div>SELL<i>.</i></div></div>
-  <div class="abs serv">
-    <div class="hi"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#FF5F15"/><path d="M18 33l9 9 19-20" fill="none" stroke="#F7F5F2" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Finance</div>
-    <div class="hi"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#FF5F15"/><path d="M18 33l9 9 19-20" fill="none" stroke="#F7F5F2" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Warranty</div>
-    <div class="lo"><svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="31" fill="#F7F5F2"/><path d="M17 32l9 9 19-20" fill="none" stroke="#0F2747" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Rent to own</div>
+  <div class="abs words"><div class="r1">IMPORT<i>.</i></div><div class="r2">BUY<i>.</i></div><div class="r3">SELL<i>.</i></div></div>
+
+  <div class="abs pills">
+    <div class="r1"><svg viewBox="0 0 106 106"><circle cx="53" cy="53" r="53" fill="#FF5F15"/><path d="M30 55l15 15 32-34" fill="none" stroke="#F7F5F2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>Finance</div>
+    <div class="r2"><svg viewBox="0 0 106 106"><circle cx="53" cy="53" r="53" fill="#FF5F15"/><path d="M30 55l15 15 32-34" fill="none" stroke="#F7F5F2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>Warranty</div>
+    <div class="r3"><svg viewBox="0 0 106 106"><circle cx="53" cy="53" r="53" fill="#FF5F15"/><path d="M30 55l15 15 32-34" fill="none" stroke="#F7F5F2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>Rent to own</div>
   </div>
 
-  <div class="abs right">
-    <div class="s">CALL US</div>
-    <div class="n">0434 137 393</div>
-    <div class="w">monsoormotors.com.au</div>
-    <div class="a">530 Albany Hwy<br>Victoria Park WA 6100</div>
-  </div>
+  <div class="abs web" id="web"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 010-4h3.38a16.5 16.5 0 000 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 015.07 16zm2.95-8H5.07a7.99 7.99 0 014.33-3.56A15.65 15.65 0 008.02 8zM12 19.96c-.83-1.2-1.480-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66a14.7 14.7 0 010-4h4.68a14.7 14.7 0 010 4zm.26 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.030 8.030 0 01-4.33 3.56zM16.36 14a16.5 16.5 0 000-4h3.38a8.2 8.2 0 010 4h-3.38z"/></svg>monsoormotors.com.au</div>
+  <div class="abs addr" id="addr"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg><span>530 Albany Hwy<br>Victoria Park WA 6100</span></div>
 </div>
+<script>
+/* Align by the visible letters, not the text box: each row's capital tops sit on the grid line. */
+const cs=getComputedStyle(document.documentElement), TOP=parseFloat(cs.getPropertyValue('--top')), ROW=parseFloat(cs.getPropertyValue('--row')), CAP=parseFloat(cs.getPropertyValue('--cap'));
+const capTop=0.155*CAP, capH=0.70*CAP;         /* Montserrat: cap top ~0.155 em below the box top, cap height 0.70 em */
+['r1','r2','r3'].forEach((r,i)=>{
+  const y=TOP+i*ROW;                           /* capital top of this row */
+  document.querySelector('.words .'+r).style.top=(y-capTop)+'px';
+  document.querySelector('.pills .'+r).style.top=(y+capH/2-75)+'px';   /* pill centred on the capitals */
+});
+const BOTTOM=935;                              /* bottom line: last text baseline area */
+const web=document.getElementById('web'), addr=document.getElementById('addr');
+/* measured: these offsets put every bottom baseline (website, address, phone) on y = 935 */
+web.style.top=(BOTTOM-web.offsetHeight+7)+'px'; addr.style.top=(BOTTOM-addr.offsetHeight+13)+'px';
+</script>
 </body>
 </html>
