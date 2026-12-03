@@ -1,3 +1,8 @@
+## 4 Dec 2026: AI influencer is now Mr Puncture, voice Reid
+- **Did:** Arfan renamed him **Mr Puncture** and chose the preset voice **Reid** (seed_audio `66469f5a-10db-586a-bab1-72f6ee66ba69`). Recorded his intro line in Reid; renamed the Higgsfield element 7b3e33d8 and stored the voice on it; registered and logged.
+- **Files:** `Brand Kit/Characters/AI-Influencer-Rally-Dandy/voice-samples/Mr-Puncture-Reid-Intro.mp3` (local only) and ~/Downloads/Mr-Puncture-Reid-Intro.mp3; asset register, generation log, prompt file updated.
+- **Next:** fix the "Monsoor" pronunciation (Reid says "Mansour"); first Mr Puncture reel idea.
+
 ## 4 Dec 2026: AI influencer named Ziggy Throttle; funny voice options
 - **Did:** Arfan named him **Ziggy Throttle**. Plain voices (5 seed_audio presets) were rejected for a funny voice, so I made 6 styled comedy voices with Qwen TTS (style direction + pitch/speed): A posh race commentator, B squeaky cartoon showman, C old radio announcer, D Aussie larrikin, E flamboyant fashion host, F fast auctioneer. About 6 credits in total.
 - **Files:** samples in `Brand Kit/Characters/AI-Influencer-Rally-Dandy/voice-samples/` (now gitignored) and ~/Downloads/Ziggy-Throttle-Funny-Voices; log updated.
