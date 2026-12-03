@@ -65,6 +65,26 @@
       "name": "particle-image-reveal",
       "type": "hyperframes:component",
       "target": "compositions/components/particle-image-reveal.html"
+    },
+    {
+      "name": "screen-flow-carousel",
+      "type": "hyperframes:component",
+      "target": "compositions/components/screen-flow-carousel.html"
+    },
+    {
+      "name": "freeze-frame-dressing",
+      "type": "hyperframes:block",
+      "target": "compositions/freeze-frame-dressing.html"
+    },
+    {
+      "name": "organic-light-leak-overlay",
+      "type": "hyperframes:block",
+      "target": "compositions/organic-light-leak-overlay.html"
+    },
+    {
+      "name": "lens-flare",
+      "type": "hyperframes:block",
+      "target": "compositions/lens-flare.html"
     }
   ]
 }

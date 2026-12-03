@@ -7,7 +7,13 @@
   "compositions/components/gesture-tap.html": "b589375e1a8bd427bb1aff4654725611e5dc12c0e90b7d904dfe58ea741dfaf8",
   "compositions/components/logo-sting.html": "d120e9f7f8e76fc609d3413b94459f64e2112bc2504a8cb71fcfca72e32a99da",
   "compositions/components/particle-image-reveal.html": "39a1c471aa56e145f209704c057a755dabab73787fc48070ab6d0a8140c8b2fd",
+  "compositions/components/screen-flow-carousel.html": "db49f679a66fb4505e07d395bff8188ae568fbfac36a50c94f1e58fcd925e11a",
+  "compositions/freeze-frame-dressing.html": "1b27e4967a44d0337192a5ff2251cc1c01380b41b4b7071c7628cc4cea26775b",
+  "compositions/lens-flare.html": "ae9b707f3275452e87ce6991a9fd223a0757417c44081c46b95c37035d07b604",
+  "compositions/lib/shaders.iife.js": "6ad60b5fe00c6f092ddc9ccc6138743d89401e2886d550b275fc8ce0d0345f2d",
+  "compositions/lib/shaders.THIRD-PARTY-LICENSES.txt": "ace6fbd142afaa20894b285ab6d4e20f164f6ec8557978d23db36197f1bc067c",
   "compositions/light-leak.html": "6f3961d0b875f5c5e0ff5a423dab636613fad0d486e23c5da315ef5d1183359a",
   "compositions/lt-stack-bars.html": "ddc42c2ef46c47543e4bc775a0a75d0c85dbbcb872a2150b9c7ec6e3269fb87a",
+  "compositions/organic-light-leak-overlay.html": "a7cf27b41d5fc99dea3748e94fe93ab04b94ad744aa5eefe030e756b54e495f0",
   "compositions/whip-pan.html": "ecc645dcab00845e2008adb9c87486c2b873341a53d4711d20da6285093f80ac"
 }
