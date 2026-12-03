@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  :root { --navy:#0f2747; --deep:#060d1b; --orange:#ff5f15; --warm:#f7f5f2; --muted:#9fb0c8; --line:rgba(159,176,200,.22); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--deep); }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Montserrat", sans-serif; color:var(--warm); }
+  .abs { position:absolute; }
+  #bg { inset:0; background:radial-gradient(120% 70% at 50% 60%, #1a3d6b 0%, var(--navy) 34%, var(--deep) 80%); }
+  #floor-wrap { left:-540px; right:-540px; top:1120px; height:900px; perspective:700px; overflow:hidden; }
+  #floor { position:absolute; inset:0; transform:rotateX(72deg); transform-origin:50% 0;
+    background-image:linear-gradient(var(--line) 2px, transparent 2px), linear-gradient(90deg, var(--line) 2px, transparent 2px);
+    background-size:120px 120px; -webkit-mask-image:linear-gradient(to bottom,#000,transparent 70%); }
+  #horizon { left:0; right:0; top:1118px; height:3px; background:linear-gradient(90deg,transparent,var(--orange) 25%,var(--orange) 75%,transparent); box-shadow:0 0 50px 10px rgba(255,95,21,.4); }
+  .leak { width:1000px; height:1000px; border-radius:50%; background:radial-gradient(closest-side, rgba(255,95,21,.30), rgba(255,95,21,.08) 55%, transparent); }
+  .car { position:absolute; }
+  .car img { display:block; width:100%; }
+  .car .glow { position:absolute; left:0; top:0; width:100%; filter:brightness(0) drop-shadow(0 0 2px #ff7a3d) drop-shadow(0 0 8px #ff5f15) drop-shadow(0 0 22px rgba(255,95,21,.7)); mix-blend-mode:screen; opacity:.7; }
+  .car .refl { position:absolute; left:0; width:100%; transform:scaleY(-1); opacity:.14; -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.9), transparent 40%); }
+  .shadow { position:absolute; left:5%; right:5%; height:70px; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.85), transparent); }
+  .kicker { font-weight:700; font-size:30px; letter-spacing:.24em; color:var(--orange); text-transform:uppercase; }
+  .h1 { font-weight:900; font-size:132px; line-height:.95; letter-spacing:-.04em; }
+  .o { color:var(--orange); }
+  .chip { display:inline-block; font-weight:700; font-size:34px; letter-spacing:.04em; padding:16px 30px; border:3px solid var(--orange); border-radius:999px; background:rgba(6,13,27,.55); box-shadow:0 0 30px rgba(255,95,21,.35); }
+  #vig { inset:0; background:radial-gradient(130% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.6) 100%); }
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="bg" class="abs"></div>
+  <div class="abs leak" style="left:-380px; top:80px"></div>
+  <div class="abs leak" style="left:460px; top:900px"></div>
+  <div id="floor-wrap" class="abs"><div id="floor"></div></div>
+  <div id="horizon" class="abs"></div>
+
+  <img class="abs" src="assets/img/Monsoor-Logo-Horizontal-White.png" alt="" style="left:50%; transform:translateX(-50%); top:300px; width:330px" />
+
+  <div class="abs" style="left:0; width:1080px; top:430px; text-align:center">
+    <div class="kicker">Straight off Japanese auction</div>
+    <div class="h1" style="margin-top:26px">Guess what<br />we <span class="o">found?</span></div>
+  </div>
+
+  <!-- three real cars: Mode-Bruno left, white/black roof right, black centre front -->
+  <div class="car" style="left:-90px; top:895px; width:560px">
+    <div class="shadow" style="top:322px"></div>
+    <img src="assets/img/mb-front-cut.png" alt="" />
+    <img class="refl" src="assets/img/mb-front-cut.png" alt="" style="top:350px" />
+  </div>
+  <div class="car" style="left:620px; top:895px; width:560px">
+    <div class="shadow" style="top:340px"></div>
+    <img src="assets/img/wb-front-cut.png" alt="" style="transform:scaleX(-1)" />
+    <img class="refl" src="assets/img/wb-front-cut.png" alt="" style="top:350px; transform:scale(-1,-1)" />
+  </div>
+  <div class="car" style="left:190px; top:890px; width:700px">
+    <div class="shadow" style="top:470px"></div>
+    <img src="assets/img/bk-front-cut.png" alt="" />
+    <img class="glow" src="assets/img/bk-front-cut.png" alt="" />
+    <img class="refl" src="assets/img/bk-front-cut.png" alt="" style="top:502px" />
+  </div>
+
+  <div class="abs" style="left:0; width:1080px; top:1450px; text-align:center">
+    <span class="chip">3 C-HR hybrids · <span class="o">13,857 km</span> black one</span>
+  </div>
+  <div id="vig" class="abs"></div>
+</div>
+</body>
+</html>
