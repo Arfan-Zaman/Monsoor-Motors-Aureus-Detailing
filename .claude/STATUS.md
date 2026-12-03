@@ -1,3 +1,8 @@
+## 4 Dec 2026: Mr Puncture backgrounds with the final orange banner
+- **Did:** uploaded the final banner (Display Board/Banner-Cutout.png) and generated two native-4K 9:16 background plates for the Genjutsu swap: A on the building wall, B on a steel sign frame, both under a bright natural sky with an empty forecourt. Banner text checked at full size: all correct. 6 credits.
+- **Files:** `Brand Kit/Characters/AI-Influencer-Rally-Dandy/backgrounds/`; `Monsoor Motors/Mr Puncture/Backgrounds/`.
+- **Next:** use as the scene reference in the swap prompt.
+
 ## 4 Dec 2026: Mr Puncture sheet rebuilt at native 4K
 - **Did:** Arfan found the upscaled sheets soft with faces that didn't match (each face was ~40 px before upscaling). Regenerated 8 views as separate native-4K photos (4 full-body 3072x5504, 4 faces 3584x4800, grey flash), checked at 100% (pores, single moustache hairs, matching faces), assembled the sheet locally at 6284x4893. 24 credits. Added the views to Higgsfield element 7b3e33d8. Old sheets moved to "Old - upscaled, low detail".
 - **Files:** `Brand Kit/Characters/AI-Influencer-Rally-Dandy/native-4k/`; `Monsoor Motors/Mr Puncture/Character Sheets/` (new sheet png + jpg, Individual Views 4K).
