@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --navy:#0f2747; --deep:#060d1b; --orange:#ff5f15; --warm:#f7f5f2; --muted:#c3cfdf; --line:rgba(159,176,200,.22); }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:var(--deep); }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; font-family:"Montserrat",sans-serif; color:var(--warm); }
+      .abs { position:absolute; }
+      .full { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+      .mono { font-family:"JetBrains Mono",monospace; }
+      .o { color:var(--orange); }
+      .mask { overflow:hidden; display:block; padding-bottom:6px; }
+      .mask > * { display:block; }
+
+      /* CCTV */
+      .br { position:absolute; width:70px; height:70px; border:0 solid rgba(247,245,242,.85); }
+      #scan { background:repeating-linear-gradient(to bottom, rgba(255,255,255,.05) 0 2px, transparent 2px 5px); mix-blend-mode:overlay; }
+      #rec { left:120px; top:300px; font-size:28px; letter-spacing:.16em; }
+      #rec i { display:inline-block; width:18px; height:18px; border-radius:50%; background:#ff2b2b; margin-right:12px; vertical-align:1px; box-shadow:0 0 14px #ff2b2b; }
+      #tc { right:120px; top:300px; font-size:28px; letter-spacing:.12em; }
+      #hook { left:120px; top:400px; width:840px; }
+      .hk { font-weight:900; font-size:86px; line-height:.98; letter-spacing:-.03em; text-transform:uppercase; text-shadow:0 6px 30px rgba(0,0,0,.6); }
+      #stamp { left:170px; top:520px; width:740px; text-align:center; }
+      #stamp b { display:inline-block; font-weight:900; font-size:170px; letter-spacing:-.03em; color:var(--warm); background:var(--orange); padding:10px 44px 18px; border-radius:22px; border:8px solid var(--warm); box-shadow:0 30px 80px rgba(0,0,0,.5); }
+      #flash { background:#fff; }
+
+      /* studio panels */
+      .studio { background:radial-gradient(110% 65% at 50% 62%, #18406f 0%, var(--navy) 36%, var(--deep) 82%); overflow:hidden; }
+      .floorw { position:absolute; left:-540px; right:-540px; top:1150px; height:900px; perspective:700px; overflow:hidden; }
+      .floor { position:absolute; inset:0; transform:rotateX(72deg); transform-origin:50% 0; background-image:linear-gradient(var(--line) 2px,transparent 2px),linear-gradient(90deg,var(--line) 2px,transparent 2px); background-size:120px 120px; -webkit-mask-image:linear-gradient(to bottom,#000,transparent 72%); mask-image:linear-gradient(to bottom,#000,transparent 72%); }
+      .hz { position:absolute; left:0; right:0; top:1148px; height:3px; background:linear-gradient(90deg,transparent,var(--orange) 30%,var(--orange) 70%,transparent); box-shadow:0 0 40px 6px rgba(255,95,21,.35); }
+      .car { position:absolute; }
+      .car img { display:block; width:100%; }
+      .car .refl { position:absolute; left:0; width:100%; transform:scaleY(-1); opacity:.15; -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.9), transparent 42%); mask-image:linear-gradient(to top, rgba(0,0,0,.9), transparent 42%); }
+      .car .edge { position:absolute; left:0; top:0; width:100%; filter:drop-shadow(0 0 6px rgba(255,95,21,.9)); }
+      .car .sheen { position:absolute; left:0; top:0; width:100%; mix-blend-mode:screen; background:linear-gradient(105deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%) no-repeat; background-size:300% 100%; }
+      .sh { position:absolute; left:6%; right:6%; height:60px; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.75), transparent); }
+      .big { font-weight:900; font-size:130px; letter-spacing:-.04em; line-height:.95; }
+      .kicker { font-size:28px; letter-spacing:.2em; color:var(--orange); text-transform:uppercase; }
+
+      .glass { position:absolute; border-radius:28px; background:linear-gradient(160deg, rgba(15,39,71,.82), rgba(6,13,27,.78)); border:2px solid rgba(247,245,242,.25); box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.2); backdrop-filter:blur(16px); overflow:hidden; }
+      .shine { position:absolute; top:-20%; left:0; width:40%; height:140%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent); }
+      .chip { display:inline-flex; align-items:center; gap:14px; font-weight:800; font-size:40px; padding:18px 30px; border-radius:999px; background:rgba(6,13,27,.82); border:3px solid var(--orange); box-shadow:0 20px 50px rgba(0,0,0,.45); white-space:nowrap; }
+      .chip.hot { background:var(--orange); color:var(--deep); border-color:var(--warm); }
+      .btn { position:absolute; display:flex; align-items:center; gap:14px; width:270px; height:104px; padding:0 20px; border-radius:26px; background:var(--warm); color:var(--deep); font-weight:900; font-size:40px; letter-spacing:.02em; box-shadow:0 20px 50px rgba(0,0,0,.45); }
+      .btn .ic { width:60px; height:60px; flex:none; border-radius:50%; background:var(--orange); display:flex; align-items:center; justify-content:center; }
+      .ripple { position:absolute; width:120px; height:120px; border-radius:50%; border:6px solid var(--orange); }
+      .finger { position:absolute; width:46px; height:46px; border-radius:50%; background:rgba(247,245,242,.85); box-shadow:0 0 0 10px rgba(247,245,242,.25); }
+
+      /* captions */
+      #cap { left:90px; width:900px; top:1330px; height:150px; display:flex; align-items:center; justify-content:center; text-align:center; }
+      .cw { position:absolute; left:0; right:0; font-weight:900; font-size:62px; line-height:1.05; letter-spacing:-.01em; color:var(--warm); text-shadow:0 4px 0 rgba(6,13,27,.9), 0 0 24px rgba(6,13,27,.8); -webkit-text-stroke:2px rgba(6,13,27,.9); paint-order:stroke fill; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.5" data-width="1080" data-height="1920">
+
+      <video id="vid" class="clip" src="assets/video/clean.mp4" muted playsinline data-start="0" data-duration="22.55" data-track-index="0" style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
+
+      <!-- CCTV "caught" layer 0 - 5.2 -->
+      <div id="cctv" class="full clip" data-start="0" data-duration="5.25" data-track-index="1" data-layout-allow-overflow>
+        <div id="scan" class="full"></div>
+        <div class="full" style="background:radial-gradient(120% 85% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%)"></div>
+        <div class="br" style="left:90px; top:270px; border-width:5px 0 0 5px"></div>
+        <div class="br" style="right:90px; top:270px; border-width:5px 5px 0 0"></div>
+        <div class="br" style="left:90px; top:1450px; border-width:0 0 5px 5px"></div>
+        <div class="br" style="right:90px; top:1450px; border-width:0 5px 5px 0"></div>
+        <div id="rec" class="abs mono"><i id="recdot"></i>REC · CAM 01</div>
+        <div id="tc" class="abs mono">00:00:00:00</div>
+        <div id="hookbg" class="abs" style="left:0; top:372px; width:1080px; height:340px; background:rgba(6,13,27,.93); border-top:4px solid var(--orange); border-bottom:4px solid var(--orange)"></div>
+        <div id="hook" class="abs">
+          <div class="mask"><div id="hk1" class="hk">When the boss</div></div>
+          <div class="mask"><div id="hk2" class="hk">thinks no one's</div></div>
+          <div class="mask"><div id="hk3" class="hk o">watching…</div></div>
+        </div>
+        <div id="stamp" class="abs"><b>CAUGHT!</b></div>
+      </div>
+
+      <!-- Beauty panel 5.3 - 6.85 -->
+      <div id="pB" class="full studio clip" data-start="5.3" data-duration="1.6" data-track-index="2">
+        <div class="floorw"><div class="floor"></div></div><div class="hz"></div>
+        <div class="abs" style="left:120px; top:420px; width:840px">
+          <div class="kicker mono">2019 · Toyota C-HR Hybrid</div>
+          <div class="mask" style="margin-top:12px"><div id="bH" class="big">Beautiful<span class="o">.</span></div></div>
+        </div>
+        <div id="bCar" class="car" style="left:40px; top:880px; width:1000px">
+          <div class="sh" style="top:540px"></div>
+          <img id="bPh" src="assets/img/bruno-front-34.png" alt="" /><img class="refl" src="assets/img/bruno-front-34.png" alt="" style="top:574px" />
+          <img id="bEd" class="edge" src="assets/img/bruno-edge-front-34.png" alt="" />
+          <div id="bSh" class="sheen" style="height:580px; -webkit-mask-image:url(assets/img/bruno-front-34.png); -webkit-mask-size:100% 100%; mask-image:url(assets/img/bruno-front-34.png); mask-size:100% 100%"></div>
+        </div>
+      </div>
+
+      <!-- lower third 6.9 - 11.3 -->
+      <div id="lt" class="glass clip" data-start="6.9" data-duration="4.4" data-track-index="3" style="left:90px; top:1010px; width:900px; height:250px">
+        <div id="ltS" class="shine"></div>
+        <img src="assets/img/bruno-side.png" alt="" style="position:absolute; left:20px; top:60px; width:330px" />
+        <div style="position:absolute; left:380px; top:44px; width:500px">
+          <div class="mono" style="font-size:24px; letter-spacing:.16em; color:var(--orange)">ARRIVING FROM JAPAN</div>
+          <div style="font-weight:900; font-size:52px; line-height:1; margin-top:10px">2019 C-HR Hybrid</div>
+          <div style="font-weight:700; font-size:30px; margin-top:12px; color:var(--muted)">Two-tone · <span class="o">“Mode-Bruno”</span></div>
+        </div>
+        <div id="ltBar" style="position:absolute; left:0; bottom:0; height:8px; width:100%; background:var(--orange); transform-origin:0 50%"></div>
+      </div>
+
+      <!-- pre-order 11.3 - 13.6 -->
+      <div id="po" class="full clip" data-start="11.3" data-duration="2.35" data-track-index="3" data-layout-allow-overflow>
+        <div class="full" style="background:linear-gradient(to bottom, rgba(6,13,27,.85), rgba(6,13,27,.3) 45%, transparent 60%)"></div>
+        <div class="abs" style="left:120px; top:330px; width:840px">
+          <div class="mask"><div id="po1" class="big" style="font-size:150px">PRE-</div></div>
+          <div class="mask"><div id="po2" class="big o" style="font-size:150px">ORDER</div></div>
+          <div id="poBar" style="height:12px; width:560px; background:var(--orange); margin-top:10px; transform-origin:0 50%; box-shadow:0 0 30px rgba(255,95,21,.7)"></div>
+          <div id="po3" style="font-weight:800; font-size:44px; margin-top:22px; text-shadow:0 4px 20px rgba(0,0,0,.6)">Lock yours in before it lands.</div>
+        </div>
+      </div>
+
+      <!-- on the way 13.7 - 16.9 -->
+      <div id="ow" class="full studio clip" data-start="13.65" data-duration="3.25" data-track-index="2">
+        <div class="abs" style="left:120px; top:330px; width:840px">
+          <div class="kicker mono">Two more · on the way</div>
+          <div class="mask" style="margin-top:10px"><div id="owH" class="big" style="font-size:96px">Japan <span class="o">→</span> Perth</div></div>
+        </div>
+        <svg class="abs" style="left:0; top:0; overflow:visible" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+          <path id="route" d="M 640 700 C 900 780, 300 900, 480 1050" fill="none" stroke="#ff5f15" stroke-width="5" stroke-dasharray="14 14" />
+        </svg>
+        <div id="cP" class="car" style="left:40px; top:540px; width:600px">
+          <img src="assets/img/pearl-front-34.png" alt="" />
+          <div class="mono" style="position:absolute; left:40px; top:-20px; font-size:28px; letter-spacing:.14em; padding:8px 16px; border-radius:10px; background:rgba(6,13,27,.75); border:2px solid var(--orange)">PEARL WHITE</div>
+        </div>
+        <div id="cK" class="car" style="left:470px; top:880px; width:570px">
+          <img src="assets/img/black-front-34.png" alt="" />
+          <div class="mono" style="position:absolute; right:40px; top:-10px; font-size:28px; letter-spacing:.14em; padding:8px 16px; border-radius:10px; background:rgba(6,13,27,.75); border:2px solid var(--orange)">BLACK</div>
+        </div>
+      </div>
+
+      <!-- CTA buttons 16.95 - 19.6 -->
+      <div id="cta" class="full clip" data-start="16.95" data-duration="2.65" data-track-index="3" data-layout-allow-overflow>
+        <div class="full" style="background:linear-gradient(to bottom, rgba(6,13,27,.55), transparent 30%, transparent 55%, rgba(6,13,27,.5))"></div>
+        <div id="b1" class="btn" style="left:120px; top:1180px"><span class="ic"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#060d1b"/></svg></span>CALL</div>
+        <div id="b2" class="btn" style="left:405px; top:1180px"><span class="ic"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z" fill="#060d1b"/></svg></span>TEXT</div>
+        <div id="b3" class="btn" style="left:690px; top:1180px"><span class="ic"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#060d1b"/></svg></span>VISIT</div>
+        <div id="r1" class="ripple" style="left:195px; top:1172px"></div><div id="r2" class="ripple" style="left:480px; top:1172px"></div><div id="r3" class="ripple" style="left:765px; top:1172px"></div>
+        <div id="fg" class="finger" style="left:232px; top:1240px"></div>
+      </div>
+
+      <!-- checklist 19.6 - 22.55 -->
+      <div id="ck" class="full clip" data-start="19.6" data-duration="2.95" data-track-index="3" data-layout-allow-overflow>
+        <div class="full" style="background:linear-gradient(to bottom, rgba(6,13,27,.6), transparent 35%)"></div>
+        <div class="abs" style="left:120px; top:340px; display:flex; flex-direction:column; align-items:flex-start; gap:22px">
+          <span id="k1" class="chip"><span class="o">✓</span> Refundable booking</span>
+          <span id="k2" class="chip hot">✓ FINANCE AVAILABLE</span>
+          <span id="k3" class="chip"><span class="o">✓</span> Trade-ins welcome</span>
+        </div>
+      </div>
+
+      <!-- end card 22.55 - 25.5 -->
+      <div id="end" class="full studio clip" data-start="22.5" data-duration="3.0" data-track-index="2">
+        <div class="floorw"><div class="floor"></div></div><div class="hz"></div>
+        <img id="eLogo" src="assets/img/Monsoor-Logo-White.png" alt="Monsoor Motors" style="position:absolute; left:340px; top:300px; width:400px" />
+        <div class="abs" style="left:120px; top:640px; width:840px; text-align:center">
+          <div class="mask"><div id="eH" class="big" style="font-size:96px">Pre-orders <span class="o">open</span></div></div>
+          <div id="eS" style="font-weight:800; font-size:44px; margin-top:14px">Message us “C-HR”</div>
+        </div>
+        <div id="e1" class="car" style="left:-70px; top:940px; width:540px"><img src="assets/img/pearl-front-34.png" alt="" /></div>
+        <div id="e3" class="car" style="left:610px; top:930px; width:540px"><img src="assets/img/black-front-34.png" alt="" /></div>
+        <div id="e2" class="car" style="left:190px; top:1000px; width:700px"><img src="assets/img/bruno-front-34.png" alt="" /></div>
+        <div id="eC" class="abs" style="left:120px; top:1430px; width:840px; text-align:center">
+          <div style="font-weight:900; font-size:64px">0434 137 393</div>
+          <div class="mono" style="font-size:24px; color:var(--muted); margin-top:8px">530 Albany Hwy, Victoria Park · MD32748</div>
+        </div>
+      </div>
+
+      <!-- captions -->
+      <div id="cap" class="abs clip" data-start="0" data-duration="22.55" data-track-index="5" data-layout-allow-overflow>
+        <div id="c1" class="cw">Ah…</div>
+        <div id="c2" class="cw">you <span class="o">caught</span> me</div>
+        <div id="c3" class="cw">Isn't she <span class="o">beautiful?</span></div>
+        <div id="c4" class="cw">That's the Toyota <span class="o">C-HR Hybrid</span></div>
+        <div id="c5" class="cw"><span class="o">two-tone</span>, here at Monsoor Motors</div>
+        <div id="c6" class="cw">if you <span class="o">pre-order</span></div>
+        <div id="c7" class="cw">you can get a really <span class="o">good price</span></div>
+        <div id="c8" class="cw">two others <span class="o">on the way</span></div>
+        <div id="c9" class="cw">the <span class="o">pearl white</span> and the <span class="o">black</span></div>
+        <div id="c10" class="cw">give us a <span class="o">call</span>, send a <span class="o">text</span></div>
+        <div id="c11" class="cw">come down, <span class="o">see us</span></div>
+        <div id="c12" class="cw">we're here to <span class="o">help you</span></div>
+        <div id="c13" class="cw">get you in one of these <span class="o">beauties</span></div>
+      </div>
+
+      <div id="flash" class="full" style="opacity:0"></div>
+
+      <audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="22.55" data-track-index="10" data-volume="1"></audio>
+      <audio id="mus1" class="clip" src="assets/audio/v2-music.mp3" data-start="0" data-duration="22.5" data-track-index="11" data-volume="0.11" data-fade-in="0.4"></audio>
+      <audio id="mus2" class="clip" src="assets/audio/v2-music.mp3" data-start="22.5" data-media-start="22.5" data-duration="3.0" data-track-index="11" data-volume="0.3" data-fade-out="1.2"></audio>
+      <audio id="s1" class="clip" src="assets/audio/sfx-tick.mp3" data-start="0.15" data-duration="0.6" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="s2" class="clip" src="assets/audio/sfx-boom.mp3" data-start="3.55" data-duration="2" data-track-index="13" data-volume="0.55"></audio>
+      <audio id="s3" class="clip" src="assets/audio/sfx-scan.mp3" data-start="5.3" data-duration="1.5" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="s4" class="clip" src="assets/audio/sfx-tick.mp3" data-start="6.95" data-duration="0.6" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="s5" class="clip" src="assets/audio/sfx-boom.mp3" data-start="11.35" data-duration="2" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="s6" class="clip" src="assets/audio/sfx-scan.mp3" data-start="13.65" data-duration="1.4" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="s7" class="clip" src="assets/audio/sfx-tick.mp3" data-start="15.6" data-duration="0.6" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="s8" class="clip" src="assets/audio/sfx-tick.mp3" data-start="16.45" data-duration="0.5" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="s9" class="clip" src="assets/audio/sfx-tick.mp3" data-start="17.45" data-duration="0.4" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="s10" class="clip" src="assets/audio/sfx-tick.mp3" data-start="17.95" data-duration="0.4" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="s11" class="clip" src="assets/audio/sfx-tick.mp3" data-start="18.75" data-duration="0.5" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="s12" class="clip" src="assets/audio/sfx-tick.mp3" data-start="19.7" data-duration="0.5" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="s13" class="clip" src="assets/audio/sfx-tick.mp3" data-start="20.3" data-duration="0.5" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="s14" class="clip" src="assets/audio/sfx-tick.mp3" data-start="21.0" data-duration="0.5" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="s15" class="clip" src="assets/audio/sfx-boom.mp3" data-start="22.5" data-duration="2.5" data-track-index="13" data-volume="0.4"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", X = "expo.out", NI = { immediateRender: false };
+
+      // camera breathing on the footage (subtle push-in), punch on CAUGHT
+      tl.fromTo("#vid", { scale: 1.0 }, { scale: 1.05, duration: 22.55, ease: "none" }, 0);
+      tl.fromTo(["#vid", "#cctv"], { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 10, duration: 0.04 }, { x: 12, y: -8, duration: 0.04 }, { x: -6, y: 5, duration: 0.05 }, { x: 0, y: 0, duration: 0.1 }], ...NI }, 3.6);
+      [[3.6, 0.7], [5.3, 0.45], [11.3, 0.35], [13.65, 0.4], [22.5, 0.45]].forEach(([t, o]) => tl.fromTo("#flash", { opacity: 0 }, { keyframes: [{ opacity: o, duration: 0.06 }, { opacity: 0, duration: 0.3 }], ...NI }, t));
+
+      // CCTV
+      tl.fromTo("#recdot", { opacity: 1 }, { opacity: 0.15, duration: 0.4, yoyo: true, repeat: 11, ease: "steps(1)" }, 0);
+      const tc = { f: 0 };
+      tl.fromTo(tc, { f: 0 }, { f: 157, duration: 5.25, ease: "none", onUpdate: () => {
+        const f = Math.floor(tc.f), s = Math.floor(f / 30), fr = f % 30;
+        document.getElementById("tc").textContent = `00:00:${String(s).padStart(2, "0")}:${String(fr).padStart(2, "0")}`; } }, 0);
+      tl.fromTo("#hk1", { yPercent: 0 }, { yPercent: 0, duration: 0.01 }, 0);
+      tl.fromTo("#hk2", { yPercent: 110 }, { yPercent: 0, duration: 0.35, ease: X }, 0.25);
+      tl.fromTo("#hk3", { yPercent: 110 }, { yPercent: 0, duration: 0.35, ease: X }, 0.55);
+      tl.fromTo(["#hook", "#hookbg"], { opacity: 1 }, { opacity: 0, duration: 0.3, ...NI }, 3.3);
+      tl.fromTo("#stamp", { scale: 2.6, rotation: -14, opacity: 0 }, { scale: 1, rotation: -8, opacity: 1, duration: 0.22, ease: "power4.in" }, 3.55);
+      tl.fromTo("#stamp", { scale: 1, opacity: 1 }, { scale: 1.08, opacity: 0, duration: 0.3, ...NI }, 4.95);
+
+      // Beauty panel: wipe in, edge scan, photo, sheen
+      tl.fromTo("#pB", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.35, ease: "power3.inOut" }, 5.3);
+      tl.fromTo("#bEd", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power2.inOut" }, 5.4);
+      tl.fromTo("#bPh", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power2.inOut" }, 5.6);
+      tl.fromTo("#bEd", { opacity: 1 }, { opacity: 0, duration: 0.4, ...NI }, 6.1);
+      tl.fromTo("#bH", { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: X }, 5.75);
+      tl.fromTo("#bCar", { scale: 0.96 }, { scale: 1.04, duration: 1.6, ease: "none" }, 5.3);
+      tl.fromTo("#bSh", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 0.7, ease: "power2.inOut" }, 6.1);
+      tl.fromTo("#pB", { clipPath: "inset(0 0% 0 0)" }, { clipPath: "inset(0 100% 0 0)", duration: 0.3, ease: "power3.inOut", ...NI }, 6.6);
+
+      // lower third
+      tl.fromTo("#lt", { x: -980 }, { x: 0, duration: 0.6, ease: X }, 6.9);
+      tl.fromTo("#ltBar", { scaleX: 0 }, { scaleX: 1, duration: 4.0, ease: "none" }, 7.0);
+      tl.fromTo("#ltS", { x: -300 }, { x: 1200, duration: 1.0, ease: "power2.inOut" }, 7.6);
+      tl.fromTo("#lt", { x: 0, opacity: 1 }, { x: 980, opacity: 0, duration: 0.35, ease: "power3.in", ...NI }, 10.95);
+
+      // pre-order
+      tl.fromTo("#po1", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: X }, 11.35);
+      tl.fromTo("#po2", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: X }, 11.55);
+      tl.fromTo("#poBar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 11.8);
+      tl.fromTo("#po3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 12.3);
+
+      // on the way
+      tl.fromTo("#ow", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(80% at 50% 50%)", duration: 0.5, ease: "power3.inOut" }, 13.65);
+      tl.fromTo("#owH", { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: X }, 13.8);
+      const rp = document.getElementById("route"); const rl = rp.getTotalLength();
+      tl.fromTo("#route", { strokeDashoffset: rl }, { strokeDashoffset: 0, duration: 2.6, ease: "none" }, 13.9);
+      tl.fromTo("#cP", { x: -700 }, { x: 0, duration: 0.7, ease: X }, 13.9);
+      tl.fromTo("#cK", { x: 700 }, { x: 0, duration: 0.7, ease: X }, 14.3);
+      tl.fromTo("#cP", { scale: 1 }, { keyframes: [{ scale: 1.08, duration: 0.2 }, { scale: 1.0, duration: 0.3 }], ...NI }, 15.6);
+      tl.fromTo("#cK", { scale: 1 }, { keyframes: [{ scale: 1.08, duration: 0.2 }, { scale: 1.0, duration: 0.3 }], ...NI }, 16.45);
+      tl.fromTo("#ow", { clipPath: "circle(80% at 50% 50%)" }, { clipPath: "circle(0% at 50% 50%)", duration: 0.35, ease: "power3.in", ...NI }, 16.55);
+
+      // CTA buttons with tap ripples
+      [["#b1", "#r1", 17.0, 17.45, 0], ["#b2", "#r2", 17.15, 17.95, 285], ["#b3", "#r3", 17.3, 18.75, 570]].forEach(([b, r, tin, ttap, fx]) => {
+        tl.fromTo(b, { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: X }, tin);
+        tl.fromTo(b, { scale: 1 }, { keyframes: [{ scale: 0.92, duration: 0.08 }, { scale: 1.04, duration: 0.12 }, { scale: 1, duration: 0.15 }], ...NI }, ttap);
+        tl.fromTo(b, { backgroundColor: "#f7f5f2" }, { backgroundColor: "#ff5f15", duration: 0.12, ...NI }, ttap);
+        tl.fromTo(r, { scale: 0.3, opacity: 1 }, { scale: 2.6, opacity: 0, duration: 0.5, ease: "power2.out" }, ttap);
+        tl.to("#fg", { x: fx, duration: 0.25, ease: "power2.inOut" }, ttap - 0.27);
+      });
+      tl.fromTo("#fg", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 17.2);
+
+      // checklist
+      ["#k1", "#k2", "#k3"].forEach((k, i) => tl.fromTo(k, { x: -700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: X }, 19.65 + i * 0.65));
+      tl.fromTo("#k2", { boxShadow: "0 0 0 rgba(255,95,21,0)" }, { boxShadow: "0 0 60px rgba(255,95,21,.95)", duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut", ...NI }, 20.6);
+
+      // end card
+      tl.fromTo("#end", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.45, ease: "power3.inOut" }, 22.5);
+      tl.fromTo("#eLogo", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: X }, 22.7);
+      tl.fromTo("#eH", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: X }, 22.85);
+      tl.fromTo("#eS", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 23.2);
+      tl.fromTo("#e1", { x: -500 }, { x: 0, duration: 0.7, ease: X }, 22.9);
+      tl.fromTo("#e3", { x: 500 }, { x: 0, duration: 0.7, ease: X }, 23.0);
+      tl.fromTo("#e2", { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: X }, 23.1);
+      tl.fromTo("#eC", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 23.4);
+
+      // captions: each group pops in and out
+      const caps = [["#c1", 0.05, 0.9], ["#c2", 2.65, 5.1], ["#c3", 5.35, 6.75], ["#c4", 6.8, 9.95], ["#c5", 9.95, 11.25], ["#c6", 11.3, 12.05], ["#c7", 12.05, 13.6], ["#c8", 13.7, 15.15], ["#c9", 15.15, 16.85], ["#c10", 16.9, 18.6], ["#c11", 18.6, 19.55], ["#c12", 19.6, 20.65], ["#c13", 20.65, 22.5]];
+      caps.forEach(([c, a, b]) => {
+        tl.fromTo(c, { opacity: 0, scale: 0.85, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, a);
+        tl.fromTo(c, { opacity: 1 }, { opacity: 0, duration: 0.1, ...NI }, b - 0.1);
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

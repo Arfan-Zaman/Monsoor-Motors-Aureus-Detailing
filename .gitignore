@@ -43,3 +43,10 @@ Cars/**/carousel/*.png
 
 Cars/**/anime/clips/
 Cars/**/world/*.png
+
+Ad Planner/**/work/
+Ad Planner/**/reel/assets/video/
+Ad Planner/**/reel/assets/audio/
+Ad Planner/**/reel/.hyperframes/
+Ad Planner/**/reel/renders/
+Ad Planner/**/reel/node_modules/

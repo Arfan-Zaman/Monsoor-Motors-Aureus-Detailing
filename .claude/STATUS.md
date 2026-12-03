@@ -1,3 +1,8 @@
+## 3 Dec 2026: owner "You caught me" C-HR pre-order reel v1 edited
+- **Did:** Arfan confirmed "two-tone", both other C-HRs on the way, and no price. Cut the dead pan and the word "new", cleaned the voice, hid the banner's Rent-to-Own band and licence line (tracked, his head masked with a local model), and built brand motion graphics in HyperFrames: CCTV "caught" opening and stamp, edge-scan car reveal, lower third, PRE-ORDER, the pearl white and black cut-outs on a Japan to Perth route, tap buttons (Call/Text/Visit), checklist with Finance available highlighted, end card with the three cars, bold captions. 25.5 s, -14.4 LUFS, no credits used.
+- **Files:** `Ad Planner/C-HR Owner Pre-Order Video/` (`reel/index.html`, `reel/SPEC.md`, `cover_banner.py`, plan); reel mp4 not in git; copies in the main Ad Planner folder and Downloads.
+- **Next:** Arfan reviews; confirm licence number (banner MD322748 vs records MD32748); then the 15 s ad cut.
+
 ## 3 Dec 2026: plan for the owner's "You caught me" C-HR pre-order video
 - **Did:** reviewed the raw clip (`Downloads/03_12_2026.mp4`, 25.7 s vertical, owner at the banner). Transcribed with word timings and wrote positioning, a Meta Messages ad plan, a shot-by-shot final edit plan, cut-downs, caption and thumbnail. Flagged: he says "new" (2019 used car), the banner shows Rent-to-Own and licence "MD322748" (records say MD32748).
 - **Files:** `Ad Planner/C-HR Owner Pre-Order Video/Owner-Pre-Order-Video-Plan.md`; copy in the main Ad Planner folder.
