@@ -36,7 +36,7 @@ He is never nasty to people. His sarcasm points at **bad deals, overpriced cars,
 - **Tone:** deadpan, a little nasal-posh, mildly disappointed. Each sentence lands flat, like he's said it a hundred times.
 - **The pause:** a full beat before the punchline. Write it into scripts with "..." so the voice actually pauses.
 - **Rise only for the reveal:** when a car is genuinely good, one word goes up ("Oh. That's... actually nice."), then straight back to bored.
-- **Monsoor pronunciation:** use the spelling picked in the pronunciation test (see the asset register) in every script.
+- **Monsoor pronunciation:** always write it as **"Mon-SOOR"** in voice scripts (chosen by Arfan, 4 Dec 2026). Plain "Monsoor" comes out as "Mansoor".
 
 **Script rules**
 - Start with a sigh or "Right." / "Oh, good." / "Mm."
@@ -110,7 +110,7 @@ A former "pit-lane fashion critic" who quit motorsport because the cars were fas
 > Low kays... perfect paint... *suspiciously* cheap.
 > Psssssssssst...
 > Check the auction sheet. It shows the real mileage from Japan.
-> Mon-soor Motors shows you the sheet *before* they bid.
+> Mon-SOOR Motors shows you the sheet *before* they bid.
 > Disgusting. Honest people.
 > Don't get punctured.
 
@@ -126,9 +126,8 @@ A former "pit-lane fashion critic" who quit motorsport because the cars were fas
 > ... Oh. Two-tone. Japan-only. Modellista kit.
 > *Pop!*
 > I hate that I like it.
-> Pre-orders at Mon-soor Motors. Don't get punctured.
+> Pre-orders at Mon-SOOR Motors. Don't get punctured.
 
-(Replace "Mon-soor" with whichever spelling wins the pronunciation test.)
 
 ---
 
