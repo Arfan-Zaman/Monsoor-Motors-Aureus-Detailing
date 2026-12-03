@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 4 Dec 2026: banner final headline = D speed bars, bigger words
+- **Did:** owner chose D. Made it the default (`?h=speed`). Bars stay equal width on one 12-degree line; the width is now computed from the circle's outer ring at the bottom bar (40 px clearance), and each word takes the biggest size its bar allows: BUY and SELL about 42 cm (210 px font), IMPORT about 27 cm (limited by the ring). Measured clearance 45 px or more; PDF and sun test checked.
+- **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced.
+- **Next:** 4K upscale of the cutout (2 credits) and the printer's spec.
+
 ## 4 Dec 2026: headline options round + skill update (owner: "boring, low quality loop")
 - **Did:** stopped tweaking. Built three different BUY. SELL. IMPORT. treatments behind `?h=` in the banner: B type block (fit-to-width, IMPORT on a navy bar), C bright block (warm-white words with navy extrusion), D speed bars (slanted navy), plus A current slabs. All checked: ring clearance, PDF vs PNG, sun test. Comparison sheet and sun-test sheet made. Updated the `display-board-design` skill (via skill-creator): new section on running an options round instead of tweaking, owner's board preferences, and `references/headline-treatments.md` with the tested recipes and checks.
 - **Files:** `Display Board/Banner-Cutout.html` (now with `?h=slab|stack|bright|speed`), `Display Board/Options/` (4 PNGs, 4 PDFs, `Headline-Options.png`, `Headline-Options-Sun-Test.png`), `.claude/skills/display-board-design/SKILL.md`, `.../references/headline-treatments.md`; comparison sheet in ~/Downloads.

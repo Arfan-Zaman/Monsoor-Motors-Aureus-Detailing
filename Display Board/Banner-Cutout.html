@@ -123,7 +123,7 @@ const web=document.getElementById('web'), addr=document.getElementById('addr');
 web.style.top=(BOTTOM-web.offsetHeight+7)+'px'; addr.style.top=(BOTTOM-addr.offsetHeight+13)+'px';
 
 /* headline treatment */
-const H=new URLSearchParams(location.search).get('h')||'slab';
+const H=new URLSearchParams(location.search).get('h')||'speed';   /* owner chose D, 4 Dec 2026 */
 document.body.classList.add('h-'+H);
 function layoutStack(){
   const W=600, X=0, topY=callTop, botY=lastBot, pad=36, barPad=30;
@@ -137,12 +137,27 @@ function layoutStack(){
   Object.assign(rows[2].style,{top:(botY-barH)+'px',width:W+'px',height:barH+'px',padding:(barPad-.155*s2)+'px 0 0 '+pad+'px'});
 }
 function layoutSpeed(){
-  const rows=[...document.querySelectorAll('.words div')], step=Math.tan(12*Math.PI/180);
-  rows.forEach((el,i)=>{const top=callTop+i*(170+sGap); el.style.top=top+'px';
-    el.style.left=((lastBot-(top+170))*step)+'px';      /* bottom-left corners on one slanted line */});
+  /* Bars: same width, leading edges on one 12-degree line. Width is set by the bottom bar, where the circle's
+     outer ring (centre 1505,905, radius 746) comes closest; each word then gets the biggest size its bar allows. */
+  const rows=[...document.querySelectorAll('.words div')], tan=Math.tan(12*Math.PI/180), X0=132, CLEAR=40, PADL=46, PADR=34, PADV=24;
+  const ringX=y=>1505-Math.sqrt(746*746-Math.pow(905-y,2));
+  const W=Math.floor(ringX(lastBot)-CLEAR-X0);
+  const fit=(el,w)=>{el.style.padding='0';el.style.width='max-content';el.style.fontSize='100px';const m=el.getBoundingClientRect().width;return 100*w/m;};
+  const inner=W-PADL-PADR;
+  const fBig=Math.min(fit(rows[0],inner),fit(rows[1],inner),210);   /* BUY and SELL share one size */
+  const fImp=fit(rows[2],inner);
+  const sizes=[fBig,fBig,fImp], hs=sizes.map(f=>Math.round(.7*f+2*PADV));
+  const gap=(lastBot-callTop-hs.reduce((a,b)=>a+b,0))/2;
+  let y=callTop;
+  rows.forEach((el,i)=>{
+    const bottom=y+hs[i];
+    Object.assign(el.style,{fontSize:sizes[i]+'px',width:W+'px',height:hs[i]+'px',padding:'0 0 0 '+PADL+'px',
+      top:y+'px',left:((lastBot-bottom)*tan)+'px'});
+    y=bottom+gap;
+  });
 }
 if(H==='stack'||H==='bright') document.fonts.ready.then(layoutStack);
-if(H==='speed') layoutSpeed();
+if(H==='speed') document.fonts.ready.then(layoutSpeed);
 </script>
 </body>
 </html>
