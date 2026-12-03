@@ -1,3 +1,8 @@
+## 3 Dec 2026: plan for the owner's "You caught me" C-HR pre-order video
+- **Did:** reviewed the raw clip (`Downloads/03_12_2026.mp4`, 25.7 s vertical, owner at the banner). Transcribed with word timings and wrote positioning, a Meta Messages ad plan, a shot-by-shot final edit plan, cut-downs, caption and thumbnail. Flagged: he says "new" (2019 used car), the banner shows Rent-to-Own and licence "MD322748" (records say MD32748).
+- **Files:** `Ad Planner/C-HR Owner Pre-Order Video/Owner-Pre-Order-Video-Plan.md`; copy in the main Ad Planner folder.
+- **Next:** Arfan answers the 5 open questions; then edit the reel.
+
 ## 3 Dec 2026: white C-HR carousel-style reel v4
 - **Did:** Arfan asked for a premium VFX reel from the carousel v3 concept (navy studio, anime presenter beside the real car photos). Built a 25.6 s reel that swipes through the 5 slides with light streaks, progress bars and a page counter, edge-scan car reveals, paint sheens, particles, floating floor grid, glass offer card with the price rolling to $24,970, refundable chip and contact. Reused Chloe's voice and the music, so no new credits.
 - **Files:** `Cars/Toyota C-HR Hybrid (white bronze)/CHR-White-Carousel-Reel-v4.mp4` (not in git), `reel/index.html` (v3 kept as `reel/v3-anime.html.txt`), `reel/assets/lady/`; copies in Downloads and Ready Posts.
