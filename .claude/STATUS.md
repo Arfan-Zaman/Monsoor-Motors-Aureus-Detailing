@@ -1,3 +1,8 @@
+## 4 Dec 2026: Mr Puncture sheet rebuilt at native 4K
+- **Did:** Arfan found the upscaled sheets soft with faces that didn't match (each face was ~40 px before upscaling). Regenerated 8 views as separate native-4K photos (4 full-body 3072x5504, 4 faces 3584x4800, grey flash), checked at 100% (pores, single moustache hairs, matching faces), assembled the sheet locally at 6284x4893. 24 credits. Added the views to Higgsfield element 7b3e33d8. Old sheets moved to "Old - upscaled, low detail".
+- **Files:** `Brand Kit/Characters/AI-Influencer-Rally-Dandy/native-4k/`; `Monsoor Motors/Mr Puncture/Character Sheets/` (new sheet png + jpg, Individual Views 4K).
+- **Next:** first Mr Puncture reel, always at resolution 4k.
+
 ## 4 Dec 2026: Mr Puncture delivery folder
 - **Did:** re-recorded his intro in Reid with "Mon-SOOR" (first retake repeated a phrase, rejected; second kept, 19.1 s). Built `Monsoor Motors/Mr Puncture/`: Voice (intro wav + mp3, "Mon-SOOR Motors" sample, voice settings), Character Sheets (character sheet 4K, grey flash casting sheet 4K, main look 4K), character guide.
 - **Files:** main folder `Monsoor Motors/Mr Puncture/` (outside git); log updated.
