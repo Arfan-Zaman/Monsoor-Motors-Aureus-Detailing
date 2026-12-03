@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: banner, smaller cars, bigger logo, white light in the circle
+- **Did:** cars 1200 to 1000 px wide (240 to 200 cm), white logo 700 to 880 px (140 to 176 cm), added a soft warm-white studio light (radial, up to 58%) in the middle of the navy circle behind the cars, light floor and horizon moved to the new ground line. PDF and sun test checked.
+- **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced.
+- **Next:** owner review; 4K upscale of the cutout before print (2 credits).
+
 ## 3 Dec 2026: banner gets the round part back
 - **Did:** owner asked where the circle was. Added the same circle as the sunburst board (centre 1505,905, radius 700) as a navy studio (#2A4A78 to #0A1A30) with the white ring and copper outer ring; white logo and the three-car cutout with shadows/reflection inside, a soft floor, a light horizon line and copper glow behind the cars. Orange copper-glow field outside. PDF and sun test checked.
 - **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; copies in ~/Downloads (replaced).

@@ -19,15 +19,17 @@ body{background:#777;font-family:"Montserrat",sans-serif}
 .disc{left:805px;top:205px;width:1400px;height:1400px;border-radius:50%;overflow:hidden;
   background:radial-gradient(900px 620px at 700px 420px,#2A4A78 0%,#1A365D 32%,#0F2747 62%,#0A1A30 100%);
   box-shadow:0 0 0 16px var(--white),0 0 0 46px rgba(184,67,15,.75)}
-.disc .floor{left:0;top:505px;width:1400px;height:420px;
-  background:radial-gradient(760px 190px at 700px 120px,rgba(42,74,120,.55) 0%,rgba(15,39,71,0) 70%),
-             linear-gradient(180deg,rgba(8,24,48,0) 0%,rgba(8,24,48,.55) 60%,rgba(8,24,48,.8) 100%)}
-.disc .horizon{left:120px;top:502px;width:1160px;height:4px;
-  background:linear-gradient(90deg,rgba(247,245,242,0),rgba(247,245,242,.7) 50%,rgba(247,245,242,0))}
-.disc .glow{left:180px;top:448px;width:1040px;height:110px;
-  background:radial-gradient(520px 55px at 520px 55px,rgba(255,138,80,.38) 0%,rgba(255,138,80,0) 100%)}
-.disc .logo{left:350px;top:92px;width:700px}
-.disc .cars{left:100px;top:285px;width:1200px}
+/* white studio light: a soft warm-white wash in the middle of the navy, brightest behind the cars */
+.disc .light{left:0;top:0;width:1400px;height:900px;
+  background:radial-gradient(620px 330px at 700px 500px,rgba(247,245,242,.58) 0%,rgba(247,245,242,.26) 45%,rgba(247,245,242,0) 100%),
+             radial-gradient(760px 420px at 700px 260px,rgba(247,245,242,.12) 0%,rgba(247,245,242,0) 100%)}
+.disc .floor{left:0;top:575px;width:1400px;height:360px;
+  background:radial-gradient(620px 150px at 700px 90px,rgba(247,245,242,.16) 0%,rgba(15,39,71,0) 70%),
+             linear-gradient(180deg,rgba(8,24,48,0) 0%,rgba(8,24,48,.5) 60%,rgba(8,24,48,.8) 100%)}
+.disc .horizon{left:170px;top:572px;width:1060px;height:4px;
+  background:linear-gradient(90deg,rgba(247,245,242,0),rgba(247,245,242,.8) 50%,rgba(247,245,242,0))}
+.disc .logo{left:260px;top:118px;width:880px}
+.disc .cars{left:200px;top:382px;width:1000px}
 
 .words{left:132px;top:96px}
 .words div{font-size:174px;font-weight:900;letter-spacing:-.02em;line-height:1;margin-bottom:34px;white-space:nowrap;
@@ -50,7 +52,7 @@ body{background:#777;font-family:"Montserrat",sans-serif}
 <body>
 <div class="board">
   <div class="abs disc">
-    <div class="abs glow"></div>
+    <div class="abs light"></div>
     <div class="abs floor"></div>
     <div class="abs horizon"></div>
     <img class="abs logo" src="../Brand Kit/01 Logo/Monsoor-Logo-Horizontal-White.svg" alt="Monsoor Motors">
