@@ -79,15 +79,15 @@
       <!-- 2 fuel -->
       <div id="s2" class="slide clip" data-start="4.6" data-duration="4.9" data-track-index="3" data-layout-allow-overflow>
         <div class="tx"><div class="kicker">Meet the hybrid that sips</div><div class="mask" style="margin-top:14px"><div id="h2" class="h1">5.2 <span class="o">L/100 km</span></div></div></div>
-        <div id="k2" class="stack" style="left:120px; top:640px"><span class="chip">Real-world driving</span><span class="chip">Not the brochure figure</span></div>
-        <div id="c2" class="car" style="left:-50px; top:1090px; width:880px">
-          <div class="sh" style="top:318px"></div>
-          <img src="assets/img/car-05-side.png" alt="" /><img class="refl" src="assets/img/car-05-side.png" alt="" style="top:344px" />
-          <div id="c2s" class="sheen" style="height:348px; -webkit-mask-image:url(assets/img/car-05-side.png); -webkit-mask-size:100% 100%; mask-image:url(assets/img/car-05-side.png); mask-size:100% 100%"></div>
+        <div id="k2" class="stack" style="left:450px; top:640px; align-items:flex-end; width:510px"><span class="chip">Real-world driving</span><span class="chip">Not the brochure figure</span></div>
+        <div id="c2" class="car" style="left:300px; top:1130px; width:730px">
+          <div class="sh" style="top:282px"></div>
+          <img src="assets/img/car-05-side.png" alt="" /><img class="refl" src="assets/img/car-05-side.png" alt="" style="top:305px" />
+          <div id="c2s" class="sheen" style="height:308px; -webkit-mask-image:url(assets/img/car-05-side.png); -webkit-mask-size:100% 100%; mask-image:url(assets/img/car-05-side.png); mask-size:100% 100%"></div>
         </div>
-        <div class="fsh" style="left:680px; top:1700px; width:360px"></div>
-        <div id="l2" class="lady" style="left:660px; top:660px; width:393px"><img src="assets/lady/lady-present.png" alt="" /></div>
-        <div class="tag" style="left:120px; top:1480px">REAL CAR · AUCTION PHOTO</div>
+        <div class="fsh" style="left:50px; top:1700px; width:360px"></div>
+        <div id="l2" class="lady" style="left:30px; top:660px; width:393px"><img src="assets/lady/lady-present.png" alt="" /></div>
+        <div class="tag" style="left:620px; top:1470px">REAL CAR · AUCTION PHOTO</div>
       </div>
 
       <!-- 3 the car -->
@@ -134,7 +134,8 @@
           <div style="position:absolute; left:36px; top:280px; font-size:25px; color:var(--muted)">$25,990 once it lands in Perth</div>
         </div>
         <div id="o2" class="chip" style="position:absolute; left:120px; top:790px; font-size:32px">✓ Fully refundable booking</div>
-        <div id="o3" style="position:absolute; left:120px; top:880px; width:520px">
+        <div id="o4" class="chip" style="position:absolute; left:120px; top:876px; font-size:32px; background:#ff5f15; color:#060d1b; font-weight:700; box-shadow:0 0 30px rgba(255,95,21,.55)">✓ Finance available</div>
+        <div id="o3" style="position:absolute; left:120px; top:966px; width:520px">
           <div style="font-weight:900; font-size:62px">0434 137 393</div>
           <div style="font-family:'JetBrains Mono',monospace; font-size:22px; color:var(--muted); margin-top:8px; line-height:1.5">Victoria Park · MD32748<br />Trade-ins welcome (conditions apply)</div>
         </div>
@@ -171,6 +172,7 @@
       <audio id="fx9" class="clip" src="assets/audio/sfx-scan.mp3" data-start="14.4" data-duration="1.4" data-track-index="12" data-volume="0.3"></audio>
       <audio id="fx10" class="clip" src="assets/audio/sfx-boom.mp3" data-start="17.0" data-duration="2.5" data-track-index="14" data-volume="0.45"></audio>
       <audio id="fx11" class="clip" src="assets/audio/sfx-tick.mp3" data-start="21.2" data-duration="0.7" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx12" class="clip" src="assets/audio/sfx-tick.mp3" data-start="21.65" data-duration="0.7" data-track-index="12" data-volume="0.45"></audio>
     </div>
 
     <script>
@@ -222,8 +224,8 @@
       // 2 fuel
       tl.fromTo("#h2", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: X }, 5.0);
       tl.fromTo("#k2 .chip", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: E, stagger: 0.5 }, 6.2);
-      tl.fromTo("#c2", { x: 120 }, { x: 0, duration: 4.6, ease: "power1.out" }, 4.6);
-      tl.fromTo("#l2", { x: 60 }, { x: 0, duration: 1.0, ease: X }, 4.7);
+      tl.fromTo("#c2", { x: 160 }, { x: 0, duration: 4.6, ease: "power1.out" }, 4.6);
+      tl.fromTo("#l2", { x: -60 }, { x: 0, duration: 1.0, ease: X }, 4.7);
       breathe("#l2 img", 5.6, 3.6);
       tl.fromTo("#c2s", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 1.2, ease: "power2.inOut" }, 7.6);
 
@@ -246,6 +248,8 @@
       tl.fromTo(pr, { v: 25990 }, { v: 24970, duration: 1.4, ease: E, onUpdate: () => { document.getElementById("price").textContent = "$" + Math.round(pr.v).toLocaleString("en-AU"); } }, 18.2);
       tl.fromTo("#o1s", { x: -300 }, { x: 1000, duration: 1.1, ease: "power2.inOut" }, 19.6);
       tl.fromTo("#o2", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 21.1);
+      tl.fromTo("#o4", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 21.6);
+      tl.fromTo("#o4", { boxShadow: "0 0 0px rgba(255,95,21,0)" }, { boxShadow: "0 0 46px rgba(255,95,21,.9)", duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut", ...NI }, 22.0);
       tl.fromTo("#o3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 22.5);
       tl.fromTo("#l5", { x: 80 }, { x: 0, duration: 0.9, ease: X }, 17.1);
       breathe("#l5 img", 18.0, 7.0);
