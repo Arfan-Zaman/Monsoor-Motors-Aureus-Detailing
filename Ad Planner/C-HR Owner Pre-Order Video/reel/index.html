@@ -10,13 +10,15 @@
          pre-order ticket, the two incoming C-HRs, tap buttons, compact chips, car rail, logo-sting end card.
          Real-time VFX on the footage: drifting dust motes, organic light leaks, anamorphic streaks,
          camcorder HUD, camera shake, slow push-in. */
+      @font-face { font-family:"MontserratBrand"; src:url("assets/fonts/Montserrat-Variable.ttf") format("truetype"); font-weight:100 900; }
       :root { --navy:#0f2747; --deep:#060d1b; --orange:#ff5f15; --warm:#f7f5f2; --muted:#c3cfdf; }
       * { margin:0; padding:0; box-sizing:border-box; }
       html, body { width:1080px; height:1920px; overflow:hidden; background:var(--deep); }
-      #root { position:relative; width:100%; height:100%; overflow:hidden; font-family:"Montserrat",sans-serif; color:var(--warm); }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; font-family:"MontserratBrand","Montserrat",sans-serif; color:var(--warm); -webkit-font-smoothing:antialiased; }
       .abs { position:absolute; }
       .full { position:absolute; left:0; top:0; width:1080px; height:1920px; }
-      .mono { font-family:"JetBrains Mono",monospace; }
+      .mono { font-family:"MontserratBrand","Montserrat",sans-serif; font-weight:600; letter-spacing:.22em; text-transform:uppercase; }
+      .hm { font-family:"JetBrains Mono",monospace; }
       .o { color:var(--orange); }
       #cam { position:absolute; left:0; top:0; width:1080px; height:1920px; }
       #cam video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
@@ -30,12 +32,13 @@
       .batt i { position:absolute; left:3px; top:3px; bottom:3px; width:36px; background:var(--warm); }
       .crn { position:absolute; width:70px; height:70px; border:0 solid rgba(247,245,242,.85); }
       #scanl { background:repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 2px, transparent 2px 6px); mix-blend-mode:overlay; }
-      .slam { position:absolute; left:0; width:1080px; text-align:center; font-weight:900; text-transform:uppercase; letter-spacing:-.02em; line-height:1; white-space:nowrap; color:var(--warm); text-shadow:0 10px 40px rgba(0,0,0,.55); -webkit-text-stroke:3px rgba(6,13,27,.85); paint-order:stroke fill; }
+      .slam { position:absolute; left:0; width:1080px; text-align:center; font-weight:800; letter-spacing:-.04em; line-height:1; white-space:nowrap; color:var(--warm); text-shadow:0 6px 30px rgba(0,0,0,.75), 0 2px 6px rgba(0,0,0,.5); }
       .slam.hot { color:var(--orange); }
 
       #pol { position:absolute; left:104px; top:140px; width:872px; height:1602px; background:#f4f0e6; border-radius:6px; box-shadow:0 40px 90px rgba(0,0,0,.6); transform-origin:436px 755px; }
       #pol img { position:absolute; left:26px; top:26px; width:820px; height:1458px; object-fit:cover; object-position:50% 100%; }
-      #pol .cap { position:absolute; left:0; right:0; bottom:22px; text-align:center; color:var(--deep); font-weight:900; font-size:56px; letter-spacing:.02em; }
+      #pol .cap { position:absolute; left:0; right:0; bottom:16px; text-align:center; color:var(--deep); font-weight:800; font-size:66px; letter-spacing:-.04em; line-height:1; }
+      #pol .cap small { display:block; font-weight:600; font-size:18px; letter-spacing:.36em; color:#8a8f99; margin-bottom:8px; }
       #pol .cap span { color:var(--orange); }
       .tape { position:absolute; width:200px; height:52px; background:rgba(255,236,168,.78); border:1px solid rgba(110,91,55,.18); box-shadow:0 4px 10px rgba(20,16,10,.18); }
 
@@ -43,8 +46,9 @@
       .grid { position:absolute; left:-540px; right:-540px; top:1330px; height:700px; perspective:700px; overflow:hidden; }
       .grid i { position:absolute; inset:0; transform:rotateX(72deg); transform-origin:50% 0; background-image:linear-gradient(rgba(159,176,200,.2) 2px,transparent 2px),linear-gradient(90deg,rgba(159,176,200,.2) 2px,transparent 2px); background-size:120px 120px; -webkit-mask-image:linear-gradient(to bottom,#000,transparent 72%); mask-image:linear-gradient(to bottom,#000,transparent 72%); }
       .hz { position:absolute; left:0; right:0; top:1328px; height:3px; background:linear-gradient(90deg,transparent,var(--orange) 30%,var(--orange) 70%,transparent); box-shadow:0 0 40px 6px rgba(255,95,21,.35); }
-      .kick { font-family:"JetBrains Mono",monospace; font-size:28px; letter-spacing:.2em; color:var(--orange); text-transform:uppercase; }
-      .big { font-weight:900; font-size:120px; letter-spacing:-.04em; line-height:.95; }
+      .kick { font-weight:600; font-size:24px; letter-spacing:.34em; color:var(--orange); text-transform:uppercase; }
+      .kick:before { content:""; display:inline-block; width:44px; height:3px; background:var(--orange); vertical-align:middle; margin:-4px 16px 0 0; }
+      .big { font-weight:800; font-size:120px; letter-spacing:-.045em; line-height:.95; }
       .mask { overflow:hidden; display:block; padding-bottom:6px; } .mask > * { display:block; }
       .car img { display:block; width:100%; }
 
@@ -52,8 +56,8 @@
       .card { position:absolute; left:140px; top:640px; width:800px; height:600px; border-radius:26px; overflow:hidden; background:#0b1a33; box-shadow:0 40px 90px rgba(0,0,0,.55); border:3px solid rgba(247,245,242,.18); -webkit-box-reflect:below 14px linear-gradient(transparent 62%, rgba(255,255,255,.22)); }
       .card img { width:100%; height:100%; object-fit:cover; display:block; }
       .card .sh { position:absolute; inset:0; background:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.42) 50%, transparent 62%) no-repeat; background-size:300% 100%; background-position:130% 0; mix-blend-mode:screen; }
-      .lbl { position:absolute; left:0; width:1080px; top:1300px; text-align:center; font-weight:800; font-size:50px; opacity:0; }
-      .lbl small { display:block; font-family:"JetBrains Mono",monospace; font-weight:500; font-size:24px; letter-spacing:.18em; color:var(--muted); margin-top:10px; }
+      .lbl { position:absolute; left:0; width:1080px; top:1300px; text-align:center; font-weight:700; font-size:52px; letter-spacing:-.02em; opacity:0; }
+      .lbl small { display:block; font-weight:600; font-size:22px; letter-spacing:.32em; color:var(--muted); margin-top:10px; }
       .dots { position:absolute; left:0; width:1080px; top:1410px; display:flex; justify-content:center; gap:16px; }
       .dots i { width:14px; height:14px; border-radius:50%; background:rgba(247,245,242,.3); }
 
@@ -68,16 +72,16 @@
       .pill .lb { position:relative; display:flex; align-items:center; gap:12px; }
       .contact { position:absolute; width:56px; height:56px; margin:-28px 0 0 -28px; border-radius:50%; background:rgba(247,245,242,.55); border:4px solid #fff; box-shadow:0 6px 20px rgba(0,0,0,.35); z-index:3; }
       .ring { position:absolute; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; border:6px solid var(--orange); opacity:0; }
-      .chip { display:inline-flex; align-items:center; gap:12px; font-weight:800; font-size:36px; padding:16px 28px; border-radius:999px; background:rgba(6,13,27,.85); border:3px solid var(--orange); box-shadow:0 20px 50px rgba(0,0,0,.45); white-space:nowrap; }
+      .chip { display:inline-flex; align-items:center; gap:12px; font-weight:700; font-size:36px; letter-spacing:-.01em; padding:16px 28px; border-radius:999px; background:rgba(6,13,27,.85); border:3px solid var(--orange); box-shadow:0 20px 50px rgba(0,0,0,.45); white-space:nowrap; }
       .chip.hot { background:var(--orange); color:var(--deep); border-color:var(--warm); font-size:40px; }
       .tile { position:absolute; top:1150px; width:320px; height:250px; border-radius:24px; overflow:hidden; }
       .tile img { position:absolute; left:10px; top:44px; width:300px; }
-      .tile b { position:absolute; left:0; right:0; top:14px; text-align:center; font-family:"JetBrains Mono",monospace; font-size:22px; letter-spacing:.14em; color:var(--muted); font-weight:500; }
+      .tile b { position:absolute; left:0; right:0; top:16px; text-align:center; font-size:19px; letter-spacing:.3em; color:var(--muted); font-weight:600; }
 
       #caps { position:absolute; left:0; top:0; width:1080px; height:1920px; pointer-events:none; }
       .cg { position:absolute; left:0; width:100%; bottom:410px; display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:4px; padding:0 80px; opacity:0; visibility:hidden; }
-      .cw { position:relative; display:inline-block; font-weight:800; text-transform:uppercase; color:#fff; letter-spacing:.02em; line-height:1; padding:5px 10px 8px; text-shadow:0 4px 14px rgba(0,0,0,.7); }
-      .cw .bg { position:absolute; inset:0; background:linear-gradient(135deg, #ff6a26 0%, #ff4d00 100%); border-radius:10px; opacity:0; transform:scaleX(0); transform-origin:0 50%; z-index:-1; }
+      .cw { position:relative; display:inline-block; font-weight:700; color:rgba(247,245,242,.55); letter-spacing:-.02em; line-height:1.05; padding:4px 7px; text-shadow:0 3px 14px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.7); }
+      .cw .bg { display:none; position:absolute; inset:0; background:linear-gradient(135deg, #ff6a26 0%, #ff4d00 100%); border-radius:10px; opacity:0; transform:scaleX(0); transform-origin:0 50%; z-index:-1; }
       .cw .tx { position:relative; z-index:1; }
 
       .leak { position:absolute; inset:-16%; opacity:0; overflow:hidden; pointer-events:none; mix-blend-mode:screen; }
@@ -103,23 +107,23 @@
         <div class="full" style="background:radial-gradient(120% 85% at 50% 45%, transparent 58%, rgba(0,0,0,.5) 100%)"></div>
         <div class="crn" style="left:80px; top:260px; border-width:6px 0 0 6px"></div><div class="crn" style="right:80px; top:260px; border-width:6px 6px 0 0"></div>
         <div class="crn" style="left:80px; top:1440px; border-width:0 0 6px 6px"></div><div class="crn" style="right:80px; top:1440px; border-width:0 6px 6px 0"></div>
-        <div class="hud-t mono" style="left:120px; top:298px"><span id="recdot"></span>REC</div>
+        <div class="hud-t hm" style="left:120px; top:298px"><span id="recdot"></span>REC</div>
         <div class="batt"><i></i></div>
-        <div id="tc" class="hud-t mono" style="left:120px; top:1390px">00:00:00</div>
-        <div class="hud-t mono" style="right:120px; top:1390px">CAM 01 · OFFICE</div>
-        <div id="h1" class="slam" style="top:500px; font-size:100px">When the boss</div>
-        <div id="h2" class="slam" style="top:615px; font-size:90px">thinks no one's</div>
-        <div id="h3" class="slam hot" style="top:720px; font-size:150px">watching…</div>
+        <div id="tc" class="hud-t hm" style="left:120px; top:1390px">00:00:00</div>
+        <div class="hud-t hm" style="right:120px; top:1390px">CAM 01 · OFFICE</div>
+        <div id="h1" class="slam" style="top:520px; font-size:88px; font-weight:300">When the boss</div>
+        <div id="h2" class="slam" style="top:618px; font-size:96px">thinks no one's</div>
+        <div id="h3" class="slam hot" style="top:722px; font-size:150px">watching…</div>
       </div>
 
       <!-- CAUGHT: freeze-frame snap (freeze-frame-dressing, restyled) -->
-      <div id="frz" class="full clip" data-start="3.58" data-duration="1.2" data-track-index="3" data-layout-allow-overflow>
-        <div id="frzDim" class="full" style="background:rgba(6,13,27,.62)"></div>
+      <div id="frz" class="full clip" data-start="3.78" data-duration="1.25" data-track-index="3" data-layout-allow-overflow>
+        <div id="frzDim" class="full" style="background:rgba(6,13,27,.78)"></div>
         <div id="pol">
           <img src="assets/img/freeze.jpg" alt="" />
           <div class="tape" style="left:-40px; top:30px; transform:rotate(-28deg)"></div>
           <div class="tape" style="right:-40px; top:30px; transform:rotate(26deg)"></div>
-          <div class="cap">CAUGHT <span>ON CAM</span></div>
+          <div class="cap"><small>CAM 01 · OFFICE · 3:42 PM</small>Caught<span>.</span></div>
         </div>
       </div>
 
@@ -227,34 +231,33 @@
       <div id="caps" class="clip" data-start="0" data-duration="22.55" data-track-index="5" data-layout-allow-overflow></div>
       <div id="impact" class="full" style="opacity:0"></div>
 
-      <audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="22.55" data-track-index="10" data-volume="1"></audio>
-      <audio id="mus1" class="clip" src="assets/audio/music-groove.mp3" data-start="0" data-duration="22.5" data-track-index="11" data-volume="0.13" data-fade-in="0.3"></audio>
-      <audio id="mus2" class="clip" src="assets/audio/music-groove.mp3" data-start="22.5" data-media-start="22.5" data-duration="3.0" data-track-index="11" data-volume="0.34" data-fade-out="1.0"></audio>
-      <audio id="x1" class="clip" src="assets/audio/es/rec.mp3" data-start="0.0" data-duration="1.2" data-track-index="12" data-volume="0.5"></audio>
-      <audio id="x2" class="clip" src="assets/audio/es/riser.mp3" data-start="0.9" data-duration="2.7" data-track-index="13" data-volume="0.32" data-fade-out="0.1"></audio>
-      <audio id="x3" class="clip" src="assets/audio/es/stamp.mp3" data-start="3.6" data-duration="1.5" data-track-index="14" data-volume="0.75"></audio>
-      <audio id="x4" class="clip" src="assets/audio/es/whoosh.mp3" data-start="4.45" data-duration="0.8" data-track-index="15" data-volume="0.4"></audio>
-      <audio id="x5" class="clip" src="assets/audio/es/whoosh.mp3" data-start="5.15" data-duration="1.4" data-track-index="16" data-volume="0.45"></audio>
-      <audio id="x6" class="clip" src="assets/audio/es/sparkle.mp3" data-start="5.6" data-duration="1.4" data-track-index="17" data-volume="0.3" data-fade-out="0.4"></audio>
-      <audio id="x7" class="clip" src="assets/audio/es/swish.mp3" data-start="6.8" data-duration="0.9" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="x8" class="clip" src="assets/audio/es/swish.mp3" data-start="7.96" data-duration="0.9" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="x9" class="clip" src="assets/audio/es/swish.mp3" data-start="8.96" data-duration="0.9" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="x10" class="clip" src="assets/audio/es/swish.mp3" data-start="9.94" data-duration="0.6" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="x11" class="clip" src="assets/audio/es/whoosh.mp3" data-start="10.5" data-duration="1.2" data-track-index="14" data-volume="0.4"></audio>
-      <audio id="x12" class="clip" src="assets/audio/es/stamp.mp3" data-start="11.6" data-duration="1.4" data-track-index="15" data-volume="0.55"></audio>
-      <audio id="x13" class="clip" src="assets/audio/es/whoosh.mp3" data-start="13.5" data-duration="1.4" data-track-index="16" data-volume="0.45"></audio>
-      <audio id="x14" class="clip" src="assets/audio/es/swish.mp3" data-start="13.9" data-duration="0.9" data-track-index="17" data-volume="0.35"></audio>
-      <audio id="x15" class="clip" src="assets/audio/es/swish.mp3" data-start="14.3" data-duration="0.9" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="x16" class="clip" src="assets/audio/es/pop.mp3" data-start="15.6" data-duration="0.6" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="x17" class="clip" src="assets/audio/es/pop.mp3" data-start="16.45" data-duration="0.5" data-track-index="14" data-volume="0.35"></audio>
-      <audio id="x18" class="clip" src="assets/audio/es/tap.mp3" data-start="17.45" data-duration="0.2" data-track-index="15" data-volume="0.8"></audio>
-      <audio id="x19" class="clip" src="assets/audio/es/tap.mp3" data-start="18.3" data-duration="0.2" data-track-index="16" data-volume="0.8"></audio>
-      <audio id="x20" class="clip" src="assets/audio/es/tap.mp3" data-start="18.9" data-duration="0.2" data-track-index="17" data-volume="0.8"></audio>
-      <audio id="x21" class="clip" src="assets/audio/es/pop.mp3" data-start="19.65" data-duration="0.5" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="x22" class="clip" src="assets/audio/es/pop.mp3" data-start="19.85" data-duration="0.5" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="x23" class="clip" src="assets/audio/es/pop.mp3" data-start="20.1" data-duration="0.5" data-track-index="14" data-volume="0.4"></audio>
-      <audio id="x24" class="clip" src="assets/audio/es/swish.mp3" data-start="21.05" data-duration="0.9" data-track-index="15" data-volume="0.35"></audio>
-      <audio id="x25" class="clip" src="assets/audio/es/sting.mp3" data-start="22.5" data-duration="3.0" data-track-index="16" data-volume="0.55" data-fade-out="0.6"></audio>
+      <audio id="vm" class="clip" src="assets/audio/mix-vm.wav" data-start="0" data-duration="25.5" data-track-index="10" data-volume="1"></audio>
+      <audio id="x1" class="clip" src="assets/audio/es4/rec.mp3" data-start="0.0" data-duration="1.2" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="x2" class="clip" src="assets/audio/es4/riser.mp3" data-start="0.9" data-duration="2.7" data-track-index="13" data-volume="0.22" data-fade-out="0.1"></audio>
+      <audio id="x3" class="clip" src="assets/audio/es4/stamp.mp3" data-start="3.8" data-duration="1.5" data-track-index="14" data-volume="0.28"></audio>
+      <audio id="x3s" class="clip" src="assets/audio/es4/shutter.mp3" data-start="3.76" data-duration="1.1" data-track-index="18" data-volume="0.7"></audio>
+      <audio id="x4" class="clip" src="assets/audio/es4/whoosh.mp3" data-start="4.66" data-duration="0.8" data-track-index="15" data-volume="0.21"></audio>
+      <audio id="x5" class="clip" src="assets/audio/es4/whoosh.mp3" data-start="5.15" data-duration="1.4" data-track-index="16" data-volume="0.32"></audio>
+      <audio id="x6" class="clip" src="assets/audio/es4/sparkle.mp3" data-start="5.6" data-duration="1.4" data-track-index="17" data-volume="0.21" data-fade-out="0.4"></audio>
+      <audio id="x7" class="clip" src="assets/audio/es4/swish.mp3" data-start="6.8" data-duration="0.9" data-track-index="12" data-volume="0.24"></audio>
+      <audio id="x8" class="clip" src="assets/audio/es4/swish.mp3" data-start="7.96" data-duration="0.9" data-track-index="13" data-volume="0.24"></audio>
+      <audio id="x9" class="clip" src="assets/audio/es4/swish.mp3" data-start="8.96" data-duration="0.9" data-track-index="12" data-volume="0.24"></audio>
+      <audio id="x10" class="clip" src="assets/audio/es4/swish.mp3" data-start="9.94" data-duration="0.6" data-track-index="13" data-volume="0.24"></audio>
+      <audio id="x11" class="clip" src="assets/audio/es4/whoosh.mp3" data-start="10.5" data-duration="1.2" data-track-index="14" data-volume="0.28"></audio>
+      <audio id="x12" class="clip" src="assets/audio/es4/stamp.mp3" data-start="11.6" data-duration="1.4" data-track-index="15" data-volume="0.39"></audio>
+      <audio id="x13" class="clip" src="assets/audio/es4/whoosh.mp3" data-start="13.5" data-duration="1.4" data-track-index="16" data-volume="0.32"></audio>
+      <audio id="x14" class="clip" src="assets/audio/es4/swish.mp3" data-start="13.9" data-duration="0.9" data-track-index="17" data-volume="0.24"></audio>
+      <audio id="x15" class="clip" src="assets/audio/es4/swish.mp3" data-start="14.3" data-duration="0.9" data-track-index="12" data-volume="0.24"></audio>
+      <audio id="x16" class="clip" src="assets/audio/es4/pop.mp3" data-start="15.6" data-duration="0.6" data-track-index="13" data-volume="0.24"></audio>
+      <audio id="x17" class="clip" src="assets/audio/es4/pop.mp3" data-start="16.45" data-duration="0.5" data-track-index="14" data-volume="0.24"></audio>
+      <audio id="x18" class="clip" src="assets/audio/es4/tap.mp3" data-start="17.45" data-duration="0.2" data-track-index="15" data-volume="0.56"></audio>
+      <audio id="x19" class="clip" src="assets/audio/es4/tap.mp3" data-start="18.3" data-duration="0.2" data-track-index="16" data-volume="0.56"></audio>
+      <audio id="x20" class="clip" src="assets/audio/es4/tap.mp3" data-start="18.9" data-duration="0.2" data-track-index="17" data-volume="0.56"></audio>
+      <audio id="x21" class="clip" src="assets/audio/es4/pop.mp3" data-start="19.65" data-duration="0.5" data-track-index="12" data-volume="0.24"></audio>
+      <audio id="x22" class="clip" src="assets/audio/es4/pop.mp3" data-start="19.85" data-duration="0.5" data-track-index="13" data-volume="0.24"></audio>
+      <audio id="x23" class="clip" src="assets/audio/es4/pop.mp3" data-start="20.1" data-duration="0.5" data-track-index="14" data-volume="0.28"></audio>
+      <audio id="x24" class="clip" src="assets/audio/es4/swish.mp3" data-start="21.05" data-duration="0.9" data-track-index="15" data-volume="0.24"></audio>
+      <audio id="x25" class="clip" src="assets/audio/es4/sting.mp3" data-start="22.5" data-duration="3.0" data-track-index="16" data-volume="0.39" data-fade-out="0.6"></audio>
     </div>
 
     <script>
@@ -270,7 +273,7 @@
         kf.push({ x: 0, y: 0, duration: 0.05 });
         tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: kf, ...NI }, t);
       };
-      const flash = (t, o) => tl.fromTo("#impact", { opacity: 0 }, { keyframes: [{ opacity: o, duration: 0.04 }, { opacity: 0, duration: 0.25 }], ...NI }, t);
+      const flash = (t, o) => tl.fromTo("#impact", { opacity: 0 }, { keyframes: [{ opacity: o, duration: 0.03 }, { opacity: 0, duration: 0.12 }], ...NI }, t);
       const leak = (id, t, d) => {
         tl.fromTo(id, { opacity: 0 }, { keyframes: [{ opacity: 0.85, duration: d * 0.3, ease: "sine.out" }, { opacity: 0.4, duration: d * 0.25 }, { opacity: 0, duration: d * 0.45, ease: "sine.in" }], ...NI }, t);
         tl.fromTo(id + " .a", { xPercent: -20, scale: 0.92 }, { xPercent: 18, scale: 1.1, duration: d, ease: "sine.inOut", ...NI }, t);
@@ -304,15 +307,15 @@
       tl.fromTo(["#h1", "#h2", "#h3"], { y: 0, opacity: 1 }, { y: -80, opacity: 0, duration: 0.18, ease: "power2.in", stagger: 0.04, ...NI }, 1.2);
 
       // CAUGHT freeze-frame snap
-      flash(3.6, 0.95);
-      tl.fromTo("#pol", { scale: 1.3171, y: 65, rotation: 0 }, { scale: 0.8, y: -30, rotation: -4, duration: 0.42, ease: "power3.out" }, 3.62);
-      tl.fromTo("#frzDim", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.62);
-      shake("#frz", 3.62, 22, 0.4);
-      tl.fromTo("#pol .tape", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.2, stagger: 0.1 }, 3.9);
-      tl.fromTo("#pol", { x: 0 }, { x: 1300, rotation: 16, duration: 0.32, ease: "power3.in", ...NI }, 4.45);
-      tl.fromTo("#frzDim", { opacity: 1 }, { opacity: 0, duration: 0.25, ...NI }, 4.5);
-      tl.fromTo("#caps", { opacity: 1 }, { opacity: 0, duration: 0.05 }, 3.6);
-      tl.fromTo("#caps", { opacity: 0 }, { opacity: 1, duration: 0.1, ...NI }, 4.72);
+      flash(3.8, 0.8);
+      tl.fromTo("#pol", { scale: 1.3171, y: 65, rotation: 0 }, { scale: 0.8, y: -30, rotation: -4, duration: 0.42, ease: "power3.out" }, 3.82);
+      tl.fromTo("#frzDim", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.82);
+      shake("#frz", 3.82, 22, 0.4);
+      tl.fromTo("#pol .tape", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.2, stagger: 0.1 }, 4.1);
+      tl.fromTo("#pol", { x: 0 }, { x: 1300, rotation: 16, duration: 0.32, ease: "power3.in", ...NI }, 4.68);
+      tl.fromTo("#frzDim", { opacity: 1 }, { opacity: 0, duration: 0.25, ...NI }, 4.74);
+      tl.fromTo("#caps", { opacity: 1 }, { opacity: 0, duration: 0.05 }, 3.78);
+      tl.fromTo("#caps", { opacity: 0 }, { opacity: 1, duration: 0.1, ...NI }, 4.98);
 
       // CAROUSEL
       tl.fromTo("#car", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.32, ease: "power3.inOut" }, 5.3);
@@ -387,26 +390,24 @@
       tl.fromTo("#eC", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 23.5);
 
       // CAPTIONS (caption-highlight, smaller, below the visuals)
-      const WORDS = [["Ah…",0.05,0.9],["you",2.7,3.5],["caught",3.55,4.3],["me",4.3,5.0],["Isn't",5.4,5.58],["she",5.58,5.82],["beautiful",5.82,6.7],["That's",6.84,7.62],["the",7.62,8.01],["Toyota",8.01,8.79],["C-HR",8.79,9.18],["hybrid",9.18,9.98],["two-tone",9.98,10.3],["which",10.33,10.48],["you",10.48,10.57],["can",10.57,10.75],["get",10.75,10.78],["here",10.78,10.87],["at",10.87,10.93],["Monsoor",10.93,11.04],["Motors",11.04,11.28],["and",11.28,11.4],["if",11.4,11.46],["you",11.46,11.54],["pre-order",11.54,12.05],["you",12.05,12.22],["can",12.22,12.39],["get",12.39,12.56],["a",12.56,12.61],["really",12.61,12.96],["good",12.96,13.19],["price",13.19,13.48],["We",13.72,13.82],["also",13.82,14.03],["got",14.03,14.19],["two",14.19,14.35],["others",14.35,14.67],["on",14.67,14.77],["the",14.77,14.93],["way",14.93,15.09],["we",15.19,15.29],["got",15.29,15.45],["the",15.45,15.61],["pearl",15.61,15.87],["white",15.87,16.13],["and",16.13,16.29],["the",16.29,16.45],["black",16.45,16.7],["So",16.96,17.07],["give",17.07,17.3],["us",17.3,17.41],["a",17.41,17.46],["call",17.46,17.69],["send",17.8,18.03],["us",18.03,18.14],["a",18.14,18.31],["text",18.31,18.54],["come",18.65,18.88],["down",18.88,19.11],["see",19.22,19.38],["us",19.38,19.5],["we're",19.61,19.89],["here",19.89,20.1],["to",20.1,20.23],["help",20.23,20.46],["you",20.46,20.63],["and",20.63,20.96],["get",20.96,21.08],["you",21.08,21.22],["in",21.22,21.31],["one",21.31,21.45],["of",21.45,21.54],["these",21.54,21.78],["beauties",21.78,22.16],["as",22.16,22.25],["well",22.25,22.5]];
+      const WORDS = [["",0.05,0.9],["you",2.7,3.5],["caught",3.55,4.3],["me",4.3,5.0],["Isn't",5.4,5.58],["she",5.58,5.82],["beautiful",5.82,6.7],["That's",6.84,7.62],["the",7.62,8.01],["Toyota",8.01,8.79],["C-HR",8.79,9.18],["hybrid",9.18,9.98],["two-tone",9.98,10.3],["which",10.33,10.48],["you",10.48,10.57],["can",10.57,10.75],["get",10.75,10.78],["here",10.78,10.87],["at",10.87,10.93],["Monsoor",10.93,11.04],["Motors",11.04,11.28],["and",11.28,11.4],["if",11.4,11.46],["you",11.46,11.54],["pre-order",11.54,12.05],["you",12.05,12.22],["can",12.22,12.39],["get",12.39,12.56],["a",12.56,12.61],["really",12.61,12.96],["good",12.96,13.19],["price",13.19,13.48],["We",13.72,13.82],["also",13.82,14.03],["got",14.03,14.19],["two",14.19,14.35],["others",14.35,14.67],["on",14.67,14.77],["the",14.77,14.93],["way",14.93,15.09],["we",15.19,15.29],["got",15.29,15.45],["the",15.45,15.61],["pearl",15.61,15.87],["white",15.87,16.13],["and",16.13,16.29],["the",16.29,16.45],["black",16.45,16.7],["So",16.96,17.07],["give",17.07,17.3],["us",17.3,17.41],["a",17.41,17.46],["call",17.46,17.69],["send",17.8,18.03],["us",18.03,18.14],["a",18.14,18.31],["text",18.31,18.54],["come",18.65,18.88],["down",18.88,19.11],["see",19.22,19.38],["us",19.38,19.5],["we're",19.61,19.89],["here",19.89,20.1],["to",20.1,20.23],["help",20.23,20.46],["you",20.46,20.63],["and",20.63,20.96],["get",20.96,21.08],["you",21.08,21.22],["in",21.22,21.31],["one",21.31,21.45],["of",21.45,21.54],["these",21.54,21.78],["beauties",21.78,22.16],["as",22.16,22.25],["well",22.25,22.5]];
       const GROUPS = [[0,0],[1,3],[4,6],[7,9],[10,12],[13,18],[19,20],[21,24],[25,28],[29,31],[32,35],[36,39],[40,44],[45,47],[48,52],[53,56],[57,60],[61,65],[66,69],[70,73],[74,75]];
       const caps = document.getElementById("caps");
       const fc = document.createElement("canvas").getContext("2d");
-      const fit = (txt) => { let s = 58; while (s > 36) { fc.font = `800 ${s}px Montserrat`; if (fc.measureText(txt).width <= 880) return s; s -= 2; } return 36; };
+      const fit = (txt) => { let s = 64; while (s > 38) { fc.font = `700 ${s}px MontserratBrand`; if (fc.measureText(txt).width <= 880) return s; s -= 2; } return 36; };
       GROUPS.forEach(([a, b], gi) => {
         const g = document.createElement("div"); g.className = "cg"; g.id = "cg" + gi;
-        const ws = WORDS.slice(a, b + 1); const size = fit(ws.map(w => w[0].toUpperCase()).join(" "));
+        const ws = WORDS.slice(a, b + 1); const size = fit(ws.map(w => w[0]).join(" "));
         ws.forEach((w, i) => { const el = document.createElement("span"); el.className = "cw"; el.id = `cw${a + i}`; el.style.fontSize = size + "px";
-          el.innerHTML = `<span class="bg" id="cb${a + i}"></span><span class="tx">${w[0].toUpperCase()}</span>`; g.appendChild(el); });
+          el.innerHTML = `<span class="bg" id="cb${a + i}"></span><span class="tx">${w[0]}</span>`; g.appendChild(el); });
         caps.appendChild(g);
         const st = ws[0][1], nx = gi + 1 < GROUPS.length ? WORDS[GROUPS[gi + 1][0]][1] : 99, en = Math.min(ws[ws.length - 1][2] + 0.4, nx - 0.04);
         tl.set(g, { visibility: "visible" }, st);
         tl.fromTo(g, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, st);
         ws.forEach((w, i) => {
           const bg = `#cb${a + i}`, wd = `#cw${a + i}`;
-          tl.to(bg, { opacity: 1, scaleX: 1, duration: Math.min(0.15, w[2] - w[1] + 0.05), ease: "power2.out" }, w[1]);
-          tl.fromTo(wd, { scale: 1 }, { keyframes: [{ scale: 1.07, duration: 0.07 }, { scale: 1, duration: 0.12 }], ...NI }, w[1]);
-          tl.to(bg, { opacity: 0, duration: 0.1, ease: "power2.in" }, w[2]);
-          tl.set(bg, { scaleX: 0 }, w[2] + 0.1);
+          tl.fromTo(wd, { color: "rgba(247,245,242,.55)", y: 0 }, { color: "#ff5f15", y: -3, duration: 0.08, ease: "power2.out" }, w[1]);
+          tl.fromTo(wd, { color: "#ff5f15", y: -3 }, { color: "#f7f5f2", y: 0, duration: 0.14, ease: "power2.out", ...NI }, w[2]);
         });
         tl.to(g, { opacity: 0, duration: 0.08 }, en - 0.08);
         tl.set(g, { visibility: "hidden" }, en);

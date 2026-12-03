@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* v3. Raw footage, no head cut-out. Text kept off his face; the talking beats get visuals instead:
+         freeze-frame snap (freeze-frame-dressing), real-photo car carousel (screen-flow-carousel motion law),
+         pre-order ticket, the two incoming C-HRs, tap buttons, compact chips, car rail, logo-sting end card.
+         Real-time VFX on the footage: drifting dust motes, organic light leaks, anamorphic streaks,
+         camcorder HUD, camera shake, slow push-in. */
+      :root { --navy:#0f2747; --deep:#060d1b; --orange:#ff5f15; --warm:#f7f5f2; --muted:#c3cfdf; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:var(--deep); }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; font-family:"Montserrat",sans-serif; color:var(--warm); }
+      .abs { position:absolute; }
+      .full { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+      .mono { font-family:"JetBrains Mono",monospace; }
+      .o { color:var(--orange); }
+      #cam { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+      #cam video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+      #topband { background:linear-gradient(to bottom, var(--deep) 0, rgba(6,13,27,.95) 215px, rgba(6,13,27,0) 330px); pointer-events:none; }
+      #motes { mix-blend-mode:screen; pointer-events:none; }
+
+      #hud .hud-t { position:absolute; font-size:28px; letter-spacing:.12em; text-shadow:0 2px 8px rgba(0,0,0,.6); }
+      #recdot { display:inline-block; width:20px; height:20px; border-radius:50%; background:#ff2b2b; margin-right:12px; vertical-align:-2px; box-shadow:0 0 16px #ff2b2b; }
+      .batt { position:absolute; right:130px; top:300px; width:60px; height:28px; border:3px solid var(--warm); border-radius:5px; }
+      .batt:after { content:""; position:absolute; right:-9px; top:7px; width:6px; height:9px; background:var(--warm); border-radius:2px; }
+      .batt i { position:absolute; left:3px; top:3px; bottom:3px; width:36px; background:var(--warm); }
+      .crn { position:absolute; width:70px; height:70px; border:0 solid rgba(247,245,242,.85); }
+      #scanl { background:repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 2px, transparent 2px 6px); mix-blend-mode:overlay; }
+      .slam { position:absolute; left:0; width:1080px; text-align:center; font-weight:900; text-transform:uppercase; letter-spacing:-.02em; line-height:1; white-space:nowrap; color:var(--warm); text-shadow:0 10px 40px rgba(0,0,0,.55); -webkit-text-stroke:3px rgba(6,13,27,.85); paint-order:stroke fill; }
+      .slam.hot { color:var(--orange); }
+
+      #pol { position:absolute; left:104px; top:140px; width:872px; height:1602px; background:#f4f0e6; border-radius:6px; box-shadow:0 40px 90px rgba(0,0,0,.6); transform-origin:436px 755px; }
+      #pol img { position:absolute; left:26px; top:26px; width:820px; height:1458px; object-fit:cover; object-position:50% 100%; }
+      #pol .cap { position:absolute; left:0; right:0; bottom:22px; text-align:center; color:var(--deep); font-weight:900; font-size:56px; letter-spacing:.02em; }
+      #pol .cap span { color:var(--orange); }
+      .tape { position:absolute; width:200px; height:52px; background:rgba(255,236,168,.78); border:1px solid rgba(110,91,55,.18); box-shadow:0 4px 10px rgba(20,16,10,.18); }
+
+      .studio { background:radial-gradient(110% 65% at 50% 52%, #1b4678 0%, var(--navy) 38%, var(--deep) 85%); overflow:hidden; }
+      .grid { position:absolute; left:-540px; right:-540px; top:1330px; height:700px; perspective:700px; overflow:hidden; }
+      .grid i { position:absolute; inset:0; transform:rotateX(72deg); transform-origin:50% 0; background-image:linear-gradient(rgba(159,176,200,.2) 2px,transparent 2px),linear-gradient(90deg,rgba(159,176,200,.2) 2px,transparent 2px); background-size:120px 120px; -webkit-mask-image:linear-gradient(to bottom,#000,transparent 72%); mask-image:linear-gradient(to bottom,#000,transparent 72%); }
+      .hz { position:absolute; left:0; right:0; top:1328px; height:3px; background:linear-gradient(90deg,transparent,var(--orange) 30%,var(--orange) 70%,transparent); box-shadow:0 0 40px 6px rgba(255,95,21,.35); }
+      .kick { font-family:"JetBrains Mono",monospace; font-size:28px; letter-spacing:.2em; color:var(--orange); text-transform:uppercase; }
+      .big { font-weight:900; font-size:120px; letter-spacing:-.04em; line-height:.95; }
+      .mask { overflow:hidden; display:block; padding-bottom:6px; } .mask > * { display:block; }
+      .car img { display:block; width:100%; }
+
+      #rail { position:absolute; left:0; top:0; width:1080px; height:1920px; perspective:1600px; }
+      .card { position:absolute; left:140px; top:640px; width:800px; height:600px; border-radius:26px; overflow:hidden; background:#0b1a33; box-shadow:0 40px 90px rgba(0,0,0,.55); border:3px solid rgba(247,245,242,.18); -webkit-box-reflect:below 14px linear-gradient(transparent 62%, rgba(255,255,255,.22)); }
+      .card img { width:100%; height:100%; object-fit:cover; display:block; }
+      .card .sh { position:absolute; inset:0; background:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.42) 50%, transparent 62%) no-repeat; background-size:300% 100%; background-position:130% 0; mix-blend-mode:screen; }
+      .lbl { position:absolute; left:0; width:1080px; top:1300px; text-align:center; font-weight:800; font-size:50px; opacity:0; }
+      .lbl small { display:block; font-family:"JetBrains Mono",monospace; font-weight:500; font-size:24px; letter-spacing:.18em; color:var(--muted); margin-top:10px; }
+      .dots { position:absolute; left:0; width:1080px; top:1410px; display:flex; justify-content:center; gap:16px; }
+      .dots i { width:14px; height:14px; border-radius:50%; background:rgba(247,245,242,.3); }
+
+      .glass { background:rgba(6,13,27,.84); border:2px solid rgba(247,245,242,.22); box-shadow:0 30px 70px rgba(0,0,0,.5); }
+      #tkc { position:absolute; left:60px; top:1135px; width:960px; height:260px; border-radius:30px; overflow:hidden; }
+      #tkc .stub { position:absolute; left:0; top:0; bottom:0; width:300px; background:radial-gradient(120% 90% at 50% 60%, #1b4678, var(--navy)); border-right:4px dashed rgba(247,245,242,.35); }
+      #tkc .stub img { position:absolute; left:10px; top:40px; width:280px; }
+      #stamp { position:absolute; right:26px; top:156px; padding:8px 18px; border:5px solid var(--orange); border-radius:12px; color:var(--orange); font-weight:900; font-size:32px; letter-spacing:.06em; transform:rotate(-10deg); }
+
+      .pill { position:absolute; display:flex; align-items:center; justify-content:center; width:270px; height:110px; border-radius:60px; background:var(--warm); color:var(--deep); font-weight:900; font-size:42px; letter-spacing:.02em; box-shadow:0 20px 50px rgba(0,0,0,.45); overflow:hidden; }
+      .pill .fill { position:absolute; inset:0; border-radius:60px; background:var(--orange); transform:scale(0); }
+      .pill .lb { position:relative; display:flex; align-items:center; gap:12px; }
+      .contact { position:absolute; width:56px; height:56px; margin:-28px 0 0 -28px; border-radius:50%; background:rgba(247,245,242,.55); border:4px solid #fff; box-shadow:0 6px 20px rgba(0,0,0,.35); z-index:3; }
+      .ring { position:absolute; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; border:6px solid var(--orange); opacity:0; }
+      .chip { display:inline-flex; align-items:center; gap:12px; font-weight:800; font-size:36px; padding:16px 28px; border-radius:999px; background:rgba(6,13,27,.85); border:3px solid var(--orange); box-shadow:0 20px 50px rgba(0,0,0,.45); white-space:nowrap; }
+      .chip.hot { background:var(--orange); color:var(--deep); border-color:var(--warm); font-size:40px; }
+      .tile { position:absolute; top:1150px; width:320px; height:250px; border-radius:24px; overflow:hidden; }
+      .tile img { position:absolute; left:10px; top:44px; width:300px; }
+      .tile b { position:absolute; left:0; right:0; top:14px; text-align:center; font-family:"JetBrains Mono",monospace; font-size:22px; letter-spacing:.14em; color:var(--muted); font-weight:500; }
+
+      #caps { position:absolute; left:0; top:0; width:1080px; height:1920px; pointer-events:none; }
+      .cg { position:absolute; left:0; width:100%; bottom:410px; display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:4px; padding:0 80px; opacity:0; visibility:hidden; }
+      .cw { position:relative; display:inline-block; font-weight:800; text-transform:uppercase; color:#fff; letter-spacing:.02em; line-height:1; padding:5px 10px 8px; text-shadow:0 4px 14px rgba(0,0,0,.7); }
+      .cw .bg { position:absolute; inset:0; background:linear-gradient(135deg, #ff6a26 0%, #ff4d00 100%); border-radius:10px; opacity:0; transform:scaleX(0); transform-origin:0 50%; z-index:-1; }
+      .cw .tx { position:relative; z-index:1; }
+
+      .leak { position:absolute; inset:-16%; opacity:0; overflow:hidden; pointer-events:none; mix-blend-mode:screen; }
+      .leak i { position:absolute; inset:-20%; }
+      .leak .a { background:radial-gradient(ellipse 52% 110% at 10% 58%, rgba(255,241,197,.9), transparent 45%), radial-gradient(ellipse 72% 120% at 24% 54%, rgba(255,126,57,.75), transparent 66%); filter:blur(28px); }
+      .leak .b { background:radial-gradient(ellipse 58% 105% at 78% 34%, rgba(255,95,21,.7), rgba(255,95,21,.2) 48%, transparent 76%); filter:blur(40px); }
+      .leak .c { background:linear-gradient(104deg, transparent 24%, rgba(255,144,62,.3) 40%, rgba(255,247,205,.7) 51%, rgba(255,124,48,.22) 62%, transparent 78%); filter:blur(20px); }
+      .streak { position:absolute; left:-200px; width:1480px; height:14px; border-radius:50%; background:linear-gradient(90deg, transparent, rgba(255,190,140,.0) 10%, rgba(255,220,190,.95) 50%, rgba(255,190,140,0) 90%, transparent); filter:blur(3px); mix-blend-mode:screen; opacity:0; }
+      #impact { background:#fff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.5" data-width="1080" data-height="1920">
+
+      <div id="cam" data-layout-allow-overflow>
+        <video id="vid" class="clip" src="assets/video/raw.mp4" muted playsinline data-start="0" data-duration="22.55" data-track-index="0"></video>
+      </div>
+      <div id="topband" class="full clip" data-start="0" data-duration="22.55" data-track-index="1"></div>
+
+      <!-- HOOK: camcorder HUD -->
+      <div id="hud" class="full clip" data-start="0" data-duration="5.2" data-track-index="2" data-layout-allow-overflow>
+        <div id="scanl" class="full"></div>
+        <div class="full" style="background:radial-gradient(120% 85% at 50% 45%, transparent 58%, rgba(0,0,0,.5) 100%)"></div>
+        <div class="crn" style="left:80px; top:260px; border-width:6px 0 0 6px"></div><div class="crn" style="right:80px; top:260px; border-width:6px 6px 0 0"></div>
+        <div class="crn" style="left:80px; top:1440px; border-width:0 0 6px 6px"></div><div class="crn" style="right:80px; top:1440px; border-width:0 6px 6px 0"></div>
+        <div class="hud-t mono" style="left:120px; top:298px"><span id="recdot"></span>REC</div>
+        <div class="batt"><i></i></div>
+        <div id="tc" class="hud-t mono" style="left:120px; top:1390px">00:00:00</div>
+        <div class="hud-t mono" style="right:120px; top:1390px">CAM 01 · OFFICE</div>
+        <div id="h1" class="slam" style="top:500px; font-size:100px">When the boss</div>
+        <div id="h2" class="slam" style="top:615px; font-size:90px">thinks no one's</div>
+        <div id="h3" class="slam hot" style="top:720px; font-size:150px">watching…</div>
+      </div>
+
+      <!-- CAUGHT: freeze-frame snap (freeze-frame-dressing, restyled) -->
+      <div id="frz" class="full clip" data-start="3.58" data-duration="1.2" data-track-index="3" data-layout-allow-overflow>
+        <div id="frzDim" class="full" style="background:rgba(6,13,27,.62)"></div>
+        <div id="pol">
+          <img src="assets/img/freeze.jpg" alt="" />
+          <div class="tape" style="left:-40px; top:30px; transform:rotate(-28deg)"></div>
+          <div class="tape" style="right:-40px; top:30px; transform:rotate(26deg)"></div>
+          <div class="cap">CAUGHT <span>ON CAM</span></div>
+        </div>
+      </div>
+
+      <!-- CAROUSEL: real photos of the Bruno C-HR (screen-flow-carousel motion law) -->
+      <div id="car" class="full studio clip" data-start="5.3" data-duration="5.35" data-track-index="2">
+        <div class="grid"><i></i></div><div class="hz"></div>
+        <div class="abs" style="left:0; width:1080px; top:330px; text-align:center">
+          <div class="kick">2019 · Toyota C-HR Hybrid</div>
+          <div class="mask" style="margin-top:12px"><div id="cH" class="big">Beautiful<span class="o">.</span></div></div>
+        </div>
+        <div id="rail">
+          <div id="k0" class="card"><img src="assets/img/c1.jpg" alt="" /><div class="sh"></div></div>
+          <div id="k1" class="card"><img src="assets/img/c2.jpg" alt="" /><div class="sh"></div></div>
+          <div id="k2" class="card"><img src="assets/img/c3.jpg" alt="" /><div class="sh"></div></div>
+          <div id="k3" class="card"><img src="assets/img/c4.jpg" alt="" /><div class="sh"></div></div>
+          <div id="k4" class="card"><img src="assets/img/c5.jpg" alt="" /><div class="sh"></div></div>
+        </div>
+        <div id="l0" class="lbl">Modellista aero kit<small>JAPAN SPEC</small></div>
+        <div id="l1" class="lbl">Hybrid · 2019<small>REAL-WORLD SIPPER</small></div>
+        <div id="l2" class="lbl">Mode-Bruno edition<small>JAPAN-ONLY</small></div>
+        <div id="l3" class="lbl">Bronze half-leather<small>RADAR CRUISE · PUSH START</small></div>
+        <div id="l4" class="lbl"><span class="o">Two-tone</span> roof<small>PEARL × BRONZE</small></div>
+        <div class="dots"><i id="d0"></i><i id="d1"></i><i id="d2"></i><i id="d3"></i><i id="d4"></i></div>
+      </div>
+
+      <!-- PRE-ORDER: ticket in the lower area, his face stays clear -->
+      <div id="tk" class="full clip" data-start="11.2" data-duration="2.45" data-track-index="3" data-layout-allow-overflow>
+        <div id="tkc" class="glass">
+          <div class="stub"><img src="assets/img/bruno-front-34.png" alt="" /></div>
+          <div class="abs" style="left:340px; top:38px">
+            <div class="kick">Pre-order</div>
+            <div style="font-weight:900; font-size:54px; margin-top:8px">Japan <span class="o">→</span> Perth</div>
+            <div style="font-weight:600; font-size:28px; color:var(--muted); margin-top:10px">Yours, before it lands.</div>
+          </div>
+          <div id="stamp">RESERVED</div>
+        </div>
+      </div>
+
+      <!-- TWO MORE ON THE WAY -->
+      <div id="ow" class="full studio clip" data-start="13.65" data-duration="3.3" data-track-index="2">
+        <div class="abs" style="left:120px; top:330px; width:840px">
+          <div class="kick">Two more · on the way</div>
+          <div class="mask" style="margin-top:10px"><div id="owH" class="big" style="font-size:100px">Japan <span class="o">→</span> Perth</div></div>
+        </div>
+        <svg class="abs" style="left:0; top:0; overflow:visible" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+          <path id="route" d="M 640 700 C 900 780, 300 900, 480 1050" fill="none" stroke="#ff5f15" stroke-width="6" stroke-dasharray="16 14" />
+        </svg>
+        <div id="cP" class="car abs" style="left:40px; top:540px; width:600px">
+          <img src="assets/img/pearl-front-34.png" alt="" />
+          <div class="mono" style="position:absolute; left:40px; top:-20px; font-size:30px; letter-spacing:.14em; padding:8px 16px; border-radius:10px; background:rgba(6,13,27,.8); border:2px solid var(--orange)">PEARL WHITE</div>
+        </div>
+        <div id="cK" class="car abs" style="left:470px; top:880px; width:570px">
+          <img src="assets/img/black-front-34.png" alt="" />
+          <div class="mono" style="position:absolute; right:40px; top:-10px; font-size:30px; letter-spacing:.14em; padding:8px 16px; border-radius:10px; background:rgba(6,13,27,.8); border:2px solid var(--orange)">BLACK</div>
+        </div>
+      </div>
+
+      <!-- CALL / TEXT / VISIT -->
+      <div id="cta" class="full clip" data-start="16.95" data-duration="2.7" data-track-index="3" data-layout-allow-overflow>
+        <div id="q1" class="pill" style="left:120px; top:1180px"><span class="fill"></span><span class="lb"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>CALL</span></div>
+        <div id="q2" class="pill" style="left:405px; top:1180px"><span class="fill"></span><span class="lb"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z" fill="currentColor"/></svg>TEXT</span></div>
+        <div id="q3" class="pill" style="left:690px; top:1180px"><span class="fill"></span><span class="lb"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>VISIT</span></div>
+        <div id="ring" class="ring" style="left:255px; top:1300px"></div>
+        <div id="touch" class="contact" style="left:255px; top:1300px"></div>
+      </div>
+
+      <!-- CHIPS then CAR RAIL -->
+      <div id="ck" class="full clip" data-start="19.6" data-duration="1.5" data-track-index="3" data-layout-allow-overflow>
+        <div class="abs" style="left:0; width:1080px; top:1150px; display:flex; flex-direction:column; align-items:center; gap:18px">
+          <div style="display:flex; gap:18px"><span id="k_1" class="chip"><span class="o">✓</span> Refundable booking</span><span id="k_3" class="chip"><span class="o">✓</span> Trade-ins welcome</span></div>
+          <span id="k_2" class="chip hot">✓ FINANCE AVAILABLE</span>
+        </div>
+      </div>
+      <div id="rl" class="full clip" data-start="21.05" data-duration="1.5" data-track-index="3" data-layout-allow-overflow>
+        <div id="t1" class="tile glass" style="left:40px"><b>PEARL WHITE</b><img src="assets/img/pearl-front-34.png" alt="" /></div>
+        <div id="t2" class="tile glass" style="left:380px; border-color:var(--orange)"><b style="color:var(--orange)">MODE-BRUNO</b><img src="assets/img/bruno-front-34.png" alt="" /></div>
+        <div id="t3" class="tile glass" style="left:720px"><b>BLACK</b><img src="assets/img/black-front-34.png" alt="" /></div>
+      </div>
+
+      <!-- END CARD (logo-sting) -->
+      <div id="end" class="full studio clip" data-start="22.5" data-duration="3.0" data-track-index="2">
+        <div class="grid"><i></i></div><div class="hz"></div>
+        <div id="eRing" class="abs" style="left:540px; top:500px; width:300px; height:300px; margin:-150px 0 0 -150px; border-radius:50%; border:10px solid var(--orange); opacity:0"></div>
+        <img id="eLogo" src="assets/img/Monsoor-Logo-White.png" alt="Monsoor Motors" style="position:absolute; left:330px; top:340px; width:420px" />
+        <div class="abs" style="left:120px; top:700px; width:840px; text-align:center">
+          <div class="mask"><div id="eH" class="big" style="font-size:98px">Pre-orders <span class="o">open</span></div></div>
+          <div id="eS" style="font-weight:800; font-size:46px; margin-top:14px">Message us “C-HR”</div>
+        </div>
+        <div id="e1" class="car abs" style="left:-70px; top:960px; width:540px"><img src="assets/img/pearl-front-34.png" alt="" /></div>
+        <div id="e3" class="car abs" style="left:610px; top:950px; width:540px"><img src="assets/img/black-front-34.png" alt="" /></div>
+        <div id="e2" class="car abs" style="left:190px; top:1000px; width:700px"><img src="assets/img/bruno-front-34.png" alt="" /></div>
+        <div id="eC" class="abs" style="left:120px; top:1440px; width:840px; text-align:center">
+          <div style="font-weight:900; font-size:66px">0434 137 393</div>
+          <div class="mono" style="font-size:24px; color:var(--muted); margin-top:8px">530 Albany Hwy, Victoria Park · MD32748</div>
+        </div>
+      </div>
+
+      <!-- real-time VFX layers -->
+      <canvas id="motes" class="full" width="1080" height="1920" data-layout-ignore></canvas>
+      <div id="lk1" class="leak" data-layout-ignore><i class="a"></i><i class="b"></i><i class="c"></i></div>
+      <div id="lk2" class="leak" data-layout-ignore><i class="a"></i><i class="b"></i><i class="c"></i></div>
+      <div id="st1" class="streak" style="top:960px" data-layout-ignore></div>
+      <div id="st2" class="streak" style="top:820px" data-layout-ignore></div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="22.55" data-track-index="5" data-layout-allow-overflow></div>
+      <div id="impact" class="full" style="opacity:0"></div>
+
+      <audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="22.55" data-track-index="10" data-volume="1"></audio>
+      <audio id="mus1" class="clip" src="assets/audio/music-groove.mp3" data-start="0" data-duration="22.5" data-track-index="11" data-volume="0.13" data-fade-in="0.3"></audio>
+      <audio id="mus2" class="clip" src="assets/audio/music-groove.mp3" data-start="22.5" data-media-start="22.5" data-duration="3.0" data-track-index="11" data-volume="0.34" data-fade-out="1.0"></audio>
+      <audio id="x1" class="clip" src="assets/audio/es/rec.mp3" data-start="0.0" data-duration="1.2" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="x2" class="clip" src="assets/audio/es/riser.mp3" data-start="0.9" data-duration="2.7" data-track-index="13" data-volume="0.32" data-fade-out="0.1"></audio>
+      <audio id="x3" class="clip" src="assets/audio/es/stamp.mp3" data-start="3.6" data-duration="1.5" data-track-index="14" data-volume="0.75"></audio>
+      <audio id="x4" class="clip" src="assets/audio/es/whoosh.mp3" data-start="4.45" data-duration="0.8" data-track-index="15" data-volume="0.4"></audio>
+      <audio id="x5" class="clip" src="assets/audio/es/whoosh.mp3" data-start="5.15" data-duration="1.4" data-track-index="16" data-volume="0.45"></audio>
+      <audio id="x6" class="clip" src="assets/audio/es/sparkle.mp3" data-start="5.6" data-duration="1.4" data-track-index="17" data-volume="0.3" data-fade-out="0.4"></audio>
+      <audio id="x7" class="clip" src="assets/audio/es/swish.mp3" data-start="6.8" data-duration="0.9" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="x8" class="clip" src="assets/audio/es/swish.mp3" data-start="7.96" data-duration="0.9" data-track-index="13" data-volume="0.35"></audio>
+      <audio id="x9" class="clip" src="assets/audio/es/swish.mp3" data-start="8.96" data-duration="0.9" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="x10" class="clip" src="assets/audio/es/swish.mp3" data-start="9.94" data-duration="0.6" data-track-index="13" data-volume="0.35"></audio>
+      <audio id="x11" class="clip" src="assets/audio/es/whoosh.mp3" data-start="10.5" data-duration="1.2" data-track-index="14" data-volume="0.4"></audio>
+      <audio id="x12" class="clip" src="assets/audio/es/stamp.mp3" data-start="11.6" data-duration="1.4" data-track-index="15" data-volume="0.55"></audio>
+      <audio id="x13" class="clip" src="assets/audio/es/whoosh.mp3" data-start="13.5" data-duration="1.4" data-track-index="16" data-volume="0.45"></audio>
+      <audio id="x14" class="clip" src="assets/audio/es/swish.mp3" data-start="13.9" data-duration="0.9" data-track-index="17" data-volume="0.35"></audio>
+      <audio id="x15" class="clip" src="assets/audio/es/swish.mp3" data-start="14.3" data-duration="0.9" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="x16" class="clip" src="assets/audio/es/pop.mp3" data-start="15.6" data-duration="0.6" data-track-index="13" data-volume="0.35"></audio>
+      <audio id="x17" class="clip" src="assets/audio/es/pop.mp3" data-start="16.45" data-duration="0.5" data-track-index="14" data-volume="0.35"></audio>
+      <audio id="x18" class="clip" src="assets/audio/es/tap.mp3" data-start="17.45" data-duration="0.2" data-track-index="15" data-volume="0.8"></audio>
+      <audio id="x19" class="clip" src="assets/audio/es/tap.mp3" data-start="18.3" data-duration="0.2" data-track-index="16" data-volume="0.8"></audio>
+      <audio id="x20" class="clip" src="assets/audio/es/tap.mp3" data-start="18.9" data-duration="0.2" data-track-index="17" data-volume="0.8"></audio>
+      <audio id="x21" class="clip" src="assets/audio/es/pop.mp3" data-start="19.65" data-duration="0.5" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="x22" class="clip" src="assets/audio/es/pop.mp3" data-start="19.85" data-duration="0.5" data-track-index="13" data-volume="0.35"></audio>
+      <audio id="x23" class="clip" src="assets/audio/es/pop.mp3" data-start="20.1" data-duration="0.5" data-track-index="14" data-volume="0.4"></audio>
+      <audio id="x24" class="clip" src="assets/audio/es/swish.mp3" data-start="21.05" data-duration="0.9" data-track-index="15" data-volume="0.35"></audio>
+      <audio id="x25" class="clip" src="assets/audio/es/sting.mp3" data-start="22.5" data-duration="3.0" data-track-index="16" data-volume="0.55" data-fade-out="0.6"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", X = "expo.out", NI = { immediateRender: false };
+
+      // footage: slow push-in + handheld hits
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.05, duration: 22.55, ease: "none" }, 0);
+      let sd = 3; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647) * 2 - 1;
+      const shake = (sel, t, amp, dur) => {
+        const kf = []; const n = Math.round(dur / 0.033);
+        for (let i = 0; i < n; i++) { const d = 1 - i / n; kf.push({ x: rnd() * amp * d, y: rnd() * amp * d, duration: 0.033 }); }
+        kf.push({ x: 0, y: 0, duration: 0.05 });
+        tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: kf, ...NI }, t);
+      };
+      const flash = (t, o) => tl.fromTo("#impact", { opacity: 0 }, { keyframes: [{ opacity: o, duration: 0.04 }, { opacity: 0, duration: 0.25 }], ...NI }, t);
+      const leak = (id, t, d) => {
+        tl.fromTo(id, { opacity: 0 }, { keyframes: [{ opacity: 0.85, duration: d * 0.3, ease: "sine.out" }, { opacity: 0.4, duration: d * 0.25 }, { opacity: 0, duration: d * 0.45, ease: "sine.in" }], ...NI }, t);
+        tl.fromTo(id + " .a", { xPercent: -20, scale: 0.92 }, { xPercent: 18, scale: 1.1, duration: d, ease: "sine.inOut", ...NI }, t);
+        tl.fromTo(id + " .b", { xPercent: 20, yPercent: -8 }, { xPercent: -16, yPercent: 8, duration: d, ease: "sine.inOut", ...NI }, t);
+        tl.fromTo(id + " .c", { xPercent: -28 }, { xPercent: 24, duration: d, ease: "sine.inOut", ...NI }, t);
+      };
+      const streak = (id, t) => tl.fromTo(id, { opacity: 0, x: -500, scaleX: 0.6 }, { keyframes: [{ opacity: 1, x: 0, scaleX: 1, duration: 0.25 }, { opacity: 0, x: 500, scaleX: 0.6, duration: 0.35 }], ease: "power2.out", ...NI }, t);
+      leak("#lk1", 5.0, 1.2); leak("#lk2", 10.35, 1.1); leak("#lk1", 13.45, 1.0); leak("#lk2", 16.8, 1.0); leak("#lk1", 22.3, 1.3);
+      streak("#st1", 5.45); streak("#st2", 13.8); streak("#st1", 22.65);
+
+      // dust motes drifting through the light (seeded)
+      const mc = document.getElementById("motes").getContext("2d"); let ms = 11;
+      const mr = () => ((ms = (ms * 16807) % 2147483647) / 2147483647);
+      const M = []; for (let i = 0; i < 70; i++) M.push({ x: mr() * 1080, y: mr() * 1920, r: 1 + mr() * 2.6, vy: 14 + mr() * 30, vx: (mr() - 0.5) * 16, a: 0.15 + mr() * 0.35, ph: mr() * 6.28 });
+      const mp = { t: 0 };
+      tl.fromTo(mp, { t: 0 }, { t: 25.5, duration: 25.5, ease: "none", onUpdate: () => {
+        const t = mp.t; mc.clearRect(0, 0, 1080, 1920);
+        for (const p of M) { const y = ((p.y - p.vy * t) % 1920 + 1920) % 1920, x = p.x + p.vx * t + Math.sin(t * 0.8 + p.ph) * 14;
+          mc.globalAlpha = p.a * (0.6 + 0.4 * Math.sin(t * 1.7 + p.ph)); mc.fillStyle = "#ffd9b8"; mc.beginPath(); mc.arc(((x % 1080) + 1080) % 1080, y, p.r, 0, 6.283); mc.fill(); }
+        mc.globalAlpha = 1; } }, 0);
+
+      // HOOK
+      tl.fromTo("#recdot", { opacity: 1 }, { opacity: 0.15, duration: 0.45, yoyo: true, repeat: 10, ease: "steps(1)" }, 0);
+      const tc = { f: 0 };
+      tl.fromTo(tc, { f: 0 }, { f: 156, duration: 5.2, ease: "none", onUpdate: () => {
+        const f = Math.floor(tc.f), s = Math.floor(f / 30), fr = f % 30;
+        document.getElementById("tc").textContent = `00:${String(s).padStart(2, "0")}:${String(fr).padStart(2, "0")}`; } }, 0);
+      tl.fromTo("#h1", { y: -100, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, ease: "back.out(1.7)" }, 0.08);
+      tl.fromTo("#h2", { x: -320, opacity: 0 }, { x: 0, opacity: 1, duration: 0.2, ease: X }, 0.4);
+      tl.fromTo("#h3", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.2)" }, 0.7);
+      tl.fromTo(["#h1", "#h2", "#h3"], { y: 0, opacity: 1 }, { y: -80, opacity: 0, duration: 0.18, ease: "power2.in", stagger: 0.04, ...NI }, 1.2);
+
+      // CAUGHT freeze-frame snap
+      flash(3.6, 0.95);
+      tl.fromTo("#pol", { scale: 1.3171, y: 65, rotation: 0 }, { scale: 0.8, y: -30, rotation: -4, duration: 0.42, ease: "power3.out" }, 3.62);
+      tl.fromTo("#frzDim", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.62);
+      shake("#frz", 3.62, 22, 0.4);
+      tl.fromTo("#pol .tape", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.2, stagger: 0.1 }, 3.9);
+      tl.fromTo("#pol", { x: 0 }, { x: 1300, rotation: 16, duration: 0.32, ease: "power3.in", ...NI }, 4.45);
+      tl.fromTo("#frzDim", { opacity: 1 }, { opacity: 0, duration: 0.25, ...NI }, 4.5);
+      tl.fromTo("#caps", { opacity: 1 }, { opacity: 0, duration: 0.05 }, 3.6);
+      tl.fromTo("#caps", { opacity: 0 }, { opacity: 1, duration: 0.1, ...NI }, 4.72);
+
+      // CAROUSEL
+      tl.fromTo("#car", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.32, ease: "power3.inOut" }, 5.3);
+      tl.fromTo("#cH", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: X }, 5.5);
+      const cards = [0, 1, 2, 3, 4].map(i => document.getElementById("k" + i));
+      const place = (pos) => cards.forEach((c, i) => {
+        const d = i - pos, ad = Math.min(Math.abs(d), 2);
+        gsap.set(c, { x: d * 640, scale: 1 - Math.min(ad, 1.5) * 0.2, rotationY: -Math.max(-1.2, Math.min(1.2, d)) * 30, opacity: 1 - ad * 0.32, zIndex: 10 - Math.round(ad * 3) });
+      });
+      const rp = { p: -1.4 };
+      place(-1.4);
+      tl.fromTo(rp, { p: -1.4 }, { p: 0, duration: 0.8, ease: X, onUpdate: () => place(rp.p) }, 5.4);
+      const cues = [6.84, 7.98, 8.98, 9.96];
+      cues.forEach((t, i) => tl.fromTo(rp, { p: i }, { p: i + 1, duration: 0.62, ease: X, onUpdate: () => place(rp.p), ...NI }, t));
+      const lt = [5.8, 6.98, 8.12, 9.12, 10.1];
+      lt.forEach((t, i) => {
+        tl.fromTo("#l" + i, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, t);
+        if (i < 4) tl.fromTo("#l" + i, { opacity: 1 }, { opacity: 0, duration: 0.15, ...NI }, cues[i]);
+        tl.fromTo("#d" + i, { backgroundColor: "rgba(247,245,242,.3)", scale: 1 }, { backgroundColor: "#ff5f15", scale: 1.35, duration: 0.2 }, t - 0.12);
+        if (i < 4) tl.fromTo("#d" + i, { backgroundColor: "#ff5f15", scale: 1.35 }, { backgroundColor: "rgba(247,245,242,.3)", scale: 1, duration: 0.2, ...NI }, cues[i]);
+        tl.fromTo("#k" + i + " .sh", { backgroundPosition: "130% 0" }, { backgroundPosition: "-30% 0", duration: 0.7, ease: "power2.inOut" }, t + 0.05);
+      });
+      tl.fromTo("#car", { clipPath: "inset(0 0 0% 0)" }, { clipPath: "inset(0 0 100% 0)", duration: 0.3, ease: "power3.in", ...NI }, 10.35);
+
+      // PRE-ORDER ticket
+      tl.fromTo("#tkc", { y: 320, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: X }, 11.25);
+      tl.fromTo("#stamp", { scale: 2.4, opacity: 0, rotation: -24 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.2, ease: "power4.in" }, 11.45);
+      shake("#tkc", 11.65, 10, 0.25);
+      tl.fromTo("#tkc", { opacity: 1 }, { y: 320, opacity: 0, duration: 0.3, ease: "power3.in", ...NI }, 13.33);
+
+      // TWO MORE ON THE WAY
+      tl.fromTo("#ow", { clipPath: "circle(0% at 50% 40%)" }, { clipPath: "circle(85% at 50% 40%)", duration: 0.45, ease: "power2.inOut" }, 13.65);
+      tl.fromTo("#owH", { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: X }, 13.8);
+      const rl = document.getElementById("route").getTotalLength();
+      tl.fromTo("#route", { strokeDashoffset: rl }, { strokeDashoffset: 0, duration: 2.6, ease: "none" }, 13.9);
+      tl.fromTo("#cP", { x: -700, filter: "blur(12px)" }, { x: 0, filter: "blur(0px)", duration: 0.6, ease: X }, 13.9);
+      tl.fromTo("#cK", { x: 700, filter: "blur(12px)" }, { x: 0, filter: "blur(0px)", duration: 0.6, ease: X }, 14.3);
+      tl.fromTo("#cP", { scale: 1 }, { keyframes: [{ scale: 1.08, duration: 0.18 }, { scale: 1, duration: 0.3 }], ...NI }, 15.6);
+      tl.fromTo("#cK", { scale: 1 }, { keyframes: [{ scale: 1.08, duration: 0.18 }, { scale: 1, duration: 0.3 }], ...NI }, 16.45);
+      tl.fromTo("#ow", { clipPath: "circle(85% at 50% 40%)" }, { clipPath: "circle(0% at 50% 66%)", duration: 0.3, ease: "power3.in", ...NI }, 16.65);
+
+      // CALL / TEXT / VISIT
+      [["#q1", 17.0], ["#q2", 17.12], ["#q3", 17.24]].forEach(([q, t]) => tl.fromTo(q, { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: X }, t));
+      tl.fromTo("#touch", { opacity: 0, scale: 0.6, x: 0 }, { opacity: 1, scale: 1, x: 0, duration: 0.2 }, 17.2);
+      [["#q1", 255, 17.45], ["#q2", 540, 18.3], ["#q3", 825, 18.9]].forEach(([q, x, t], i) => {
+        if (i) tl.fromTo("#touch", { x: i === 1 ? 0 : 285 }, { x: x - 255, duration: 0.28, ease: "power2.inOut", ...NI }, t - 0.3);
+        tl.fromTo("#touch", { scale: 1 }, { keyframes: [{ scale: 0.78, duration: 0.07 }, { scale: 1, duration: 0.14 }], ...NI }, t);
+        tl.fromTo(q, { scale: 1 }, { keyframes: [{ scale: 0.93, duration: 0.07 }, { scale: 1.04, duration: 0.12 }, { scale: 1, duration: 0.14 }], ...NI }, t);
+        tl.fromTo(q + " .fill", { scale: 0 }, { scale: 1, duration: 0.25, ease: "power2.out" }, t);
+        tl.fromTo(q + " .lb", { color: "#060d1b" }, { color: "#f7f5f2", duration: 0.15 }, t);
+        tl.fromTo("#ring", { x: x - 255, scale: 0.3, opacity: 1 }, { x: x - 255, scale: 2.4, opacity: 0, duration: 0.5, ease: "power2.out", ...NI }, t);
+      });
+      tl.fromTo(["#q1", "#q2", "#q3"], { opacity: 1 }, { y: 120, opacity: 0, duration: 0.25, ease: "power3.in", stagger: 0.04, ...NI }, 19.3);
+
+      // CHIPS, then the car rail
+      [["#k_1", 19.65], ["#k_3", 19.85], ["#k_2", 20.1]].forEach(([k, t]) => tl.fromTo(k, { scale: 0.6, opacity: 0, y: 40 }, { scale: 1, opacity: 1, y: 0, duration: 0.4, ease: "back.out(2.2)" }, t));
+      tl.fromTo("#k_2", { boxShadow: "0 0 0 rgba(255,95,21,0)" }, { boxShadow: "0 0 60px rgba(255,95,21,.95)", duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", ...NI }, 20.4);
+      tl.fromTo(["#k_1", "#k_3", "#k_2"], { opacity: 1 }, { opacity: 0, y: -30, duration: 0.2, ease: "power2.in", ...NI }, 20.88);
+      [["#t1", 21.08], ["#t2", 21.22], ["#t3", 21.36]].forEach(([t1, t]) => tl.fromTo(t1, { y: 260, opacity: 0, rotation: 4 }, { y: 0, opacity: 1, rotation: 0, duration: 0.55, ease: X }, t));
+      tl.fromTo("#t2", { scale: 1 }, { scale: 1.08, duration: 0.6, ease: "sine.inOut" }, 21.8);
+
+      // END CARD
+      tl.fromTo("#end", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(90% at 50% 50%)", duration: 0.35, ease: "power3.inOut" }, 22.5);
+      tl.fromTo("#eLogo", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power4.in" }, 22.62);
+      tl.fromTo("#eRing", { scale: 0.4, opacity: 1 }, { scale: 2.2, opacity: 0, duration: 0.6, ease: "power2.out" }, 22.84);
+      flash(22.84, 0.35);
+      tl.fromTo("#eH", { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: X }, 23.0);
+      tl.fromTo("#eS", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 23.3);
+      tl.fromTo("#e1", { x: -500 }, { x: 0, duration: 0.7, ease: X }, 23.05);
+      tl.fromTo("#e3", { x: 500 }, { x: 0, duration: 0.7, ease: X }, 23.15);
+      tl.fromTo("#e2", { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: X }, 23.25);
+      tl.fromTo("#eC", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 23.5);
+
+      // CAPTIONS (caption-highlight, smaller, below the visuals)
+      const WORDS = [["Ah…",0.05,0.9],["you",2.7,3.5],["caught",3.55,4.3],["me",4.3,5.0],["Isn't",5.4,5.58],["she",5.58,5.82],["beautiful",5.82,6.7],["That's",6.84,7.62],["the",7.62,8.01],["Toyota",8.01,8.79],["C-HR",8.79,9.18],["hybrid",9.18,9.98],["two-tone",9.98,10.3],["which",10.33,10.48],["you",10.48,10.57],["can",10.57,10.75],["get",10.75,10.78],["here",10.78,10.87],["at",10.87,10.93],["Monsoor",10.93,11.04],["Motors",11.04,11.28],["and",11.28,11.4],["if",11.4,11.46],["you",11.46,11.54],["pre-order",11.54,12.05],["you",12.05,12.22],["can",12.22,12.39],["get",12.39,12.56],["a",12.56,12.61],["really",12.61,12.96],["good",12.96,13.19],["price",13.19,13.48],["We",13.72,13.82],["also",13.82,14.03],["got",14.03,14.19],["two",14.19,14.35],["others",14.35,14.67],["on",14.67,14.77],["the",14.77,14.93],["way",14.93,15.09],["we",15.19,15.29],["got",15.29,15.45],["the",15.45,15.61],["pearl",15.61,15.87],["white",15.87,16.13],["and",16.13,16.29],["the",16.29,16.45],["black",16.45,16.7],["So",16.96,17.07],["give",17.07,17.3],["us",17.3,17.41],["a",17.41,17.46],["call",17.46,17.69],["send",17.8,18.03],["us",18.03,18.14],["a",18.14,18.31],["text",18.31,18.54],["come",18.65,18.88],["down",18.88,19.11],["see",19.22,19.38],["us",19.38,19.5],["we're",19.61,19.89],["here",19.89,20.1],["to",20.1,20.23],["help",20.23,20.46],["you",20.46,20.63],["and",20.63,20.96],["get",20.96,21.08],["you",21.08,21.22],["in",21.22,21.31],["one",21.31,21.45],["of",21.45,21.54],["these",21.54,21.78],["beauties",21.78,22.16],["as",22.16,22.25],["well",22.25,22.5]];
+      const GROUPS = [[0,0],[1,3],[4,6],[7,9],[10,12],[13,18],[19,20],[21,24],[25,28],[29,31],[32,35],[36,39],[40,44],[45,47],[48,52],[53,56],[57,60],[61,65],[66,69],[70,73],[74,75]];
+      const caps = document.getElementById("caps");
+      const fc = document.createElement("canvas").getContext("2d");
+      const fit = (txt) => { let s = 58; while (s > 36) { fc.font = `800 ${s}px Montserrat`; if (fc.measureText(txt).width <= 880) return s; s -= 2; } return 36; };
+      GROUPS.forEach(([a, b], gi) => {
+        const g = document.createElement("div"); g.className = "cg"; g.id = "cg" + gi;
+        const ws = WORDS.slice(a, b + 1); const size = fit(ws.map(w => w[0].toUpperCase()).join(" "));
+        ws.forEach((w, i) => { const el = document.createElement("span"); el.className = "cw"; el.id = `cw${a + i}`; el.style.fontSize = size + "px";
+          el.innerHTML = `<span class="bg" id="cb${a + i}"></span><span class="tx">${w[0].toUpperCase()}</span>`; g.appendChild(el); });
+        caps.appendChild(g);
+        const st = ws[0][1], nx = gi + 1 < GROUPS.length ? WORDS[GROUPS[gi + 1][0]][1] : 99, en = Math.min(ws[ws.length - 1][2] + 0.4, nx - 0.04);
+        tl.set(g, { visibility: "visible" }, st);
+        tl.fromTo(g, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, st);
+        ws.forEach((w, i) => {
+          const bg = `#cb${a + i}`, wd = `#cw${a + i}`;
+          tl.to(bg, { opacity: 1, scaleX: 1, duration: Math.min(0.15, w[2] - w[1] + 0.05), ease: "power2.out" }, w[1]);
+          tl.fromTo(wd, { scale: 1 }, { keyframes: [{ scale: 1.07, duration: 0.07 }, { scale: 1, duration: 0.12 }], ...NI }, w[1]);
+          tl.to(bg, { opacity: 0, duration: 0.1, ease: "power2.in" }, w[2]);
+          tl.set(bg, { scaleX: 0 }, w[2] + 0.1);
+        });
+        tl.to(g, { opacity: 0, duration: 0.08 }, en - 0.08);
+        tl.set(g, { visibility: "hidden" }, en);
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
