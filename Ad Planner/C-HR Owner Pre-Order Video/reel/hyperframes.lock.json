@@ -1,0 +1,13 @@
+{
+  "compositions/camcorder-hud.html": "00dfb36c8655e0db5e0036f45c4b3d99a74c2272c258ded3c8c32a59cd19a19a",
+  "compositions/cinematic-zoom.html": "fd166bab4f2de159513ad061bf48878f797944c80ede49a11a264394ffedb7bc",
+  "compositions/components/camera-shake.html": "3f64f5da225acb5b408847fef9c388f889b1bf1e8d85ec95f0f4316839a60db4",
+  "compositions/components/caption-highlight.html": "95e9b174d7f72af405e7d78d3ea7315e400d73dcede708b7743453d2660fc5c6",
+  "compositions/components/caption-kinetic-slam.html": "86b7a54e045f626d1375636a2f1cde19c2f3cbdad1df1d7d0204fe6b4452044a",
+  "compositions/components/gesture-tap.html": "b589375e1a8bd427bb1aff4654725611e5dc12c0e90b7d904dfe58ea741dfaf8",
+  "compositions/components/logo-sting.html": "d120e9f7f8e76fc609d3413b94459f64e2112bc2504a8cb71fcfca72e32a99da",
+  "compositions/components/particle-image-reveal.html": "39a1c471aa56e145f209704c057a755dabab73787fc48070ab6d0a8140c8b2fd",
+  "compositions/light-leak.html": "6f3961d0b875f5c5e0ff5a423dab636613fad0d486e23c5da315ef5d1183359a",
+  "compositions/lt-stack-bars.html": "ddc42c2ef46c47543e4bc775a0a75d0c85dbbcb872a2150b9c7ec6e3269fb87a",
+  "compositions/whip-pan.html": "ecc645dcab00845e2008adb9c87486c2b873341a53d4711d20da6285093f80ac"
+}
