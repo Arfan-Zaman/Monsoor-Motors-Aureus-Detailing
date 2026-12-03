@@ -1,3 +1,8 @@
+## 4 Dec 2026: AI influencer named Ziggy Throttle; funny voice options
+- **Did:** Arfan named him **Ziggy Throttle**. Plain voices (5 seed_audio presets) were rejected for a funny voice, so I made 6 styled comedy voices with Qwen TTS (style direction + pitch/speed): A posh race commentator, B squeaky cartoon showman, C old radio announcer, D Aussie larrikin, E flamboyant fashion host, F fast auctioneer. About 6 credits in total.
+- **Files:** samples in `Brand Kit/Characters/AI-Influencer-Rally-Dandy/voice-samples/` (now gitignored) and ~/Downloads/Ziggy-Throttle-Funny-Voices; log updated.
+- **Next:** Arfan picks a style; lock its exact settings (voice id, instruction, pitch, speed, seed) in the asset register; fix "Monsoor" pronunciation.
+
 ## 4 Dec 2026: Rally Dandy locked as a reusable character
 - **Did:** look 1 upscaled to 4K (2294x4096, sharp), a multi-angle character sheet made from it and upscaled to 4K, and both saved as Higgsfield reference element `7b3e33d8-e4b5-41f9-a4c3-991e0cdd39e9` ("Rally Dandy (Monsoor AI influencer)"). 5.5 credits. Registered in ASSET-REGISTER, logged.
 - **Files:** `Brand Kit/Characters/AI-Influencer-Rally-Dandy/look-1-4k.png`, `character-sheet-v1.png`, `character-sheet-v1-4k.png`; copies in ~/Downloads.

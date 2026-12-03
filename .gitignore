@@ -50,3 +50,6 @@ Ad Planner/**/reel/assets/audio/
 Ad Planner/**/reel/.hyperframes/
 Ad Planner/**/reel/renders/
 Ad Planner/**/reel/node_modules/
+
+# AI influencer voice samples (audio never in git)
+Brand Kit/Characters/**/voice-samples/
