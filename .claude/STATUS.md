@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 4 Dec 2026: banner, BUY. SELL. IMPORT. on bright slabs, address pin aligned
+- **Did:** order changed to BUY. SELL. IMPORT. Each word on a bright warm-white slab (navy 121 px text, orange full stops, long copper shadow), all three the same width (592 px), first slab top = phone pill top, last slab bottom = last service pill bottom; IMPORT's padding even both sides; slabs clear of the circle's ring. Address text now left-aligned beside the pin. PDF and sun test checked.
+- **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced.
+- **Next:** owner review; 4K upscale of the cutout before print (2 credits).
+
 ## 4 Dec 2026: banner, phone top right, long shadow on Import/Buy/Sell
 - **Did:** phone moved from the circle to the top right as the biggest pill (126 px warm-white digits, about 25 cm, orange phone icon, white edge), centred on the IMPORT row. Finance / Warranty / Rent to own stacked under it (620 px pills), last pill ending on the SELL baseline. IMPORT/BUY/SELL get a flat long shadow in deep copper #8A300A (tried an offset white outline first: read as double vision, dropped). Cars back to 1050 px in the circle. Phone pill clear of the ring. PDF and sun test checked.
 - **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced.
