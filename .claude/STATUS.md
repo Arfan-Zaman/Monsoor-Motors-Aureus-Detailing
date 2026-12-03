@@ -1,3 +1,8 @@
+## 4 Dec 2026: Mr Puncture character guide + pronunciation test
+- **Did:** wrote his character guide: dry, sarcastic car snob who "lets the air out of bad deals"; signature "Psssst" tyre-leak hiss with a pointing gloved finger and sagging shoulders, "Pop!" for a good car, sign-off "Don't get punctured" + goggles down. Six named expressions, his strut and body language, voice rules for Reid (short lines, beat before the punchline), catchphrases, 3 example scripts, Higgsfield prompt snippets, rules. Recorded 6 spellings of "Monsoor" in Reid plus the owner's own clip.
+- **Files:** `Brand Kit/Characters/AI-Influencer-Rally-Dandy/Mr-Puncture-Character-Bible.md` (copy in Downloads); pronunciation samples in `voice-samples/pronunciation/` (local) and ~/Downloads/Mr-Puncture-Pronunciation.
+- **Next:** Arfan picks the spelling by ear; then expression stills and a first reel.
+
 ## 4 Dec 2026: AI influencer is now Mr Puncture, voice Reid
 - **Did:** Arfan renamed him **Mr Puncture** and chose the preset voice **Reid** (seed_audio `66469f5a-10db-586a-bab1-72f6ee66ba69`). Recorded his intro line in Reid; renamed the Higgsfield element 7b3e33d8 and stored the voice on it; registered and logged.
 - **Files:** `Brand Kit/Characters/AI-Influencer-Rally-Dandy/voice-samples/Mr-Puncture-Reid-Intro.mp3` (local only) and ~/Downloads/Mr-Puncture-Reid-Intro.mp3; asset register, generation log, prompt file updated.
