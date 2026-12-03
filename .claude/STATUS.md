@@ -1,3 +1,8 @@
+## 4 Dec 2026: Mr Puncture delivery folder
+- **Did:** re-recorded his intro in Reid with "Mon-SOOR" (first retake repeated a phrase, rejected; second kept, 19.1 s). Built `Monsoor Motors/Mr Puncture/`: Voice (intro wav + mp3, "Mon-SOOR Motors" sample, voice settings), Character Sheets (character sheet 4K, grey flash casting sheet 4K, main look 4K), character guide.
+- **Files:** main folder `Monsoor Motors/Mr Puncture/` (outside git); log updated.
+- **Next:** first Mr Puncture reel.
+
 ## 4 Dec 2026: Mr Puncture character guide + pronunciation test
 - **Did:** wrote his character guide: dry, sarcastic car snob who "lets the air out of bad deals"; signature "Psssst" tyre-leak hiss with a pointing gloved finger and sagging shoulders, "Pop!" for a good car, sign-off "Don't get punctured" + goggles down. Six named expressions, his strut and body language, voice rules for Reid (short lines, beat before the punchline), catchphrases, 3 example scripts, Higgsfield prompt snippets, rules. Recorded 6 spellings of "Monsoor" in Reid plus the owner's own clip.
 - **Files:** `Brand Kit/Characters/AI-Influencer-Rally-Dandy/Mr-Puncture-Character-Bible.md` (copy in Downloads); pronunciation samples in `voice-samples/pronunciation/` (local) and ~/Downloads/Mr-Puncture-Pronunciation.
