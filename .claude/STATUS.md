@@ -1,3 +1,8 @@
+## 4 Dec 2026: Rally Dandy locked as a reusable character
+- **Did:** look 1 upscaled to 4K (2294x4096, sharp), a multi-angle character sheet made from it and upscaled to 4K, and both saved as Higgsfield reference element `7b3e33d8-e4b5-41f9-a4c3-991e0cdd39e9` ("Rally Dandy (Monsoor AI influencer)"). 5.5 credits. Registered in ASSET-REGISTER, logged.
+- **Files:** `Brand Kit/Characters/AI-Influencer-Rally-Dandy/look-1-4k.png`, `character-sheet-v1.png`, `character-sheet-v1-4k.png`; copies in ~/Downloads.
+- **Next:** give him a name, a voice and a first reel idea.
+
 ## 4 Dec 2026: AI influencer "Rally Dandy" concept (4 looks)
 - **Did:** fictional AI influencer for Monsoor: platinum blonde sculpted quiff with an undercut, round nose, blue eyes, twisted handlebar moustache, "retro rally dandy" outfit (navy suit with orange racing stripes, driving gloves, aviator goggles in the hair, checkered scarf, white sneakers). 4 looks, 6 credits. Look 1 preferred: looks 2-4 show Volvo/Jaguar badges in the background.
 - **Files:** `Brand Kit/Characters/AI-Influencer-Rally-Dandy/` (look-1..4.png, sheet.jpg); prompt `.claude/skills/aureus-video-studio/assets/prompts/ai-influencer-rally-dandy.md`; generation log updated; reel v4 + thumbnails and the vipmotorsca reference reel copied to Downloads.
