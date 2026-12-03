@@ -1,6 +1,6 @@
 ---
 name: display-board-design
-description: Use for any Monsoor Motors or Aureus Detailing outdoor board, banner, fascia sign or billboard (large print read from a distance). Gives the legibility numbers, contrast rules for our brand colours, the car-dealer layout pattern, sun and glare rules, and the checks to run before showing a design.
+description: Use for any Monsoor Motors or Aureus Detailing outdoor board, banner, fascia sign, billboard or other large print read from a distance, including every follow-up edit to one, and whenever the owner says a board looks boring, cheap, low quality or not eye-catching. Gives the legibility numbers, contrast rules for our brand colours, the car-dealer layout pattern, sun and glare rules, tested headline treatments, the owner's known preferences, how to run an options round instead of tweaking, and the checks to run before showing a design.
 ---
 
 # Display board and outdoor banner design
@@ -67,7 +67,23 @@ What premium dealer boards have in common:
 6. **Sun test:** simulate glare on the PNG (`rgb = min(rgb*1.25, 1)*0.72 + 0.30`, values 0–1) and look again. Pale tints, light rays and mid-blue skies turn pastel; use darker shades (deep orange #C2410C, deeper navy) for rays, edges and photo skies instead of lighter ones. Learned 3 Dec 2026 on the sunburst board.
 7. **Check the PDF, not only the screen:** Chrome's PDF export drops CSS masks and backdrop blur. Bake fades into the image (alpha) and avoid blur-based glass. Render the PDF with `pdftoppm` to check (the Mac `sips` preview is unreliable).
 
-## 8. Build
+## 8. When the owner says "boring" or "low quality": stop tweaking, show options
+The 4 Dec 2026 banner went through eight rounds of one-detail edits (bigger, smaller, move, re-colour) and the owner called it "a low quality loop". Small edits on a weak idea give a slightly different weak idea. When feedback is about **feel** (boring, cheap, not premium, not eye-catching) rather than a specific fix:
+1. Don't edit the current version again. Build **three treatments that differ in idea, not in size or colour**: e.g. a type block where size does the work, a bright reversed treatment, a shape with motion. Keep the current one as option A for comparison.
+2. Put them behind a URL switch in the same HTML (`?h=...`) so everything else stays identical and the owner compares only the thing in question.
+3. Check every option before showing it (section 7: clearances, sun test, PDF), then show one labelled comparison sheet (2 x 2) and its sun-test twin. Ask the owner to pick; don't pre-pick in the design.
+4. Concrete feedback ("move the icon", "make the number bigger") is still fixed directly, but check the whole board after each fix, not only the changed part.
+
+Tested headline recipes, with code, are in `references/headline-treatments.md`. Read it before designing any headline or service list.
+
+## 9. Monsoor owner preferences learned on boards (Dec 2026)
+- Services are the main message: Buy, Sell, Import, Finance, Warranty, Rent to own (rent to own confirmed 3 Dec 2026). Word order he wants: **BUY. SELL. IMPORT.**
+- Phone number big and highlighted, top right. No licence line on the banner.
+- Likes: the round navy "showroom" circle with the white ring, the three real cars as a cutout with tyre shadows, navy pills with orange ticks, solid copper-glow orange, a big logo.
+- Dislikes: plain flat text, small type, boxes that look like forms, cars floating, white outline/echo effects (read as double vision), anything misaligned. Check alignment by measuring pixels, not by eye.
+- Font: Montserrat only, set modern (tight tracking -0.03 to -0.045 em, ExtraBold 800 for words, Bold 700 in pills). He chose this over Plus Jakarta Sans.
+
+## 10. Build
 - Preview: HTML/SVG at 3010 × 1035 px, rendered with headless Chrome (see `Display Board/` for working files and the command in `.claude/STATUS.md` history).
 - Logo, type and shapes stay vector. An image model may make only the photo; never bake the logo or text into a generated image.
 - Print file: ask the printer for bleed, safe area, file type and resolution before exporting. Large format is normally vector PDF with photos at 25–50 dpi at full size.
