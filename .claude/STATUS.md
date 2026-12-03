@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: banner gets the round part back
+- **Did:** owner asked where the circle was. Added the same circle as the sunburst board (centre 1505,905, radius 700) as a navy studio (#2A4A78 to #0A1A30) with the white ring and copper outer ring; white logo and the three-car cutout with shadows/reflection inside, a soft floor, a light horizon line and copper glow behind the cars. Orange copper-glow field outside. PDF and sun test checked.
+- **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; copies in ~/Downloads (replaced).
+- **Next:** owner review; 4K upscale of the cutout before print (2 credits).
+
 ## 3 Dec 2026: new banner, solid orange with the three-car cutout (Banner-Cutout)
 - **Did:** 602 x 207 cm banner. Copper-glow orange gradient (#FF8A50 to #B8430F), navy logo about 180 cm wide, the restored three-car cutout on a floor with per-car tyre shadows and a faint reflection (baked into the PNG so it prints), a thin light horizon behind the cars. IMPORT/BUY/SELL with the 3D edge, ticked Finance / Warranty / Rent to own, contact details. No licence line (owner's call). PDF and sun test checked. No credits used.
 - **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`, `cars/three-cars-floor.png`, `cars/make_cars_floor.py`; copies in ~/Downloads.
