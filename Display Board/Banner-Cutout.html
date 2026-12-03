@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Monsoor Motors banner: solid orange, three-car cutout (602 x 207 cm)</title>
+<style>
+/* 1 cm = 5 px, board 3010 x 1035. Premium palette: copper glow on orange, navy text, warm white. Montserrat.
+   Cars: Display Board/cars/three-cars-floor.png (shadows + reflection baked in by cars/make_cars_floor.py). */
+@font-face{font-family:"Montserrat";src:url("../Brand Kit/00 Fonts/Montserrat-Variable.ttf");font-weight:100 900}
+:root{--navy:#0F2747;--deep:#081830;--orange:#FF5F15;--white:#F7F5F2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;font-family:"Montserrat",sans-serif}
+.board{position:relative;width:3010px;height:1035px;overflow:hidden;background:#E04E10;color:var(--navy)}
+.abs{position:absolute}
+svg.back{left:0;top:0}
+.logo{left:960px;top:104px;width:900px}
+.cars{left:680px;top:392px;width:1410px}
+
+.words{left:132px;top:96px}
+.words div{font-size:174px;font-weight:900;letter-spacing:-.02em;line-height:1;margin-bottom:34px;white-space:nowrap;
+  text-shadow:1px 1px 0 var(--white),2px 2px 0 var(--white),3px 3px 0 var(--white),4px 4px 0 var(--white),5px 5px 0 var(--white),
+    6px 6px 0 var(--white),7px 7px 0 var(--white),8px 8px 0 var(--white),9px 9px 0 var(--white),10px 10px 0 var(--white),
+    11px 11px 0 var(--deep),12px 12px 0 var(--deep),13px 13px 0 var(--deep)}
+.words i{font-style:normal;color:var(--white);text-shadow:none}
+.serv{left:140px;top:742px}
+.serv div{display:flex;align-items:center;gap:24px;height:62px;margin-bottom:16px;font-size:58px;font-weight:900;letter-spacing:-.005em;white-space:nowrap}
+.serv svg{width:62px;height:62px;flex:none}
+
+.right{right:120px;top:190px;text-align:right;white-space:nowrap}
+.right .s{font-size:52px;font-weight:800;letter-spacing:.24em;margin-right:-.24em}
+.right .n{font-size:118px;font-weight:900;letter-spacing:-.01em;line-height:1;margin:22px 0 34px}
+.right .w{font-size:60px;font-weight:800}
+.right .a{font-size:48px;font-weight:700;line-height:1.3;margin-top:26px}
+@media print{@page{size:602mm 207mm;margin:0}html,body{background:none;width:602mm;height:207mm;overflow:hidden}.board{zoom:.75591}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="board">
+  <svg class="abs back" width="3010" height="1035" viewBox="0 0 3010 1035">
+    <defs>
+      <!-- copper glow: light behind the cars, deepening to copper at the edges -->
+      <radialGradient id="field" gradientUnits="userSpaceOnUse" cx="1410" cy="600" r="1750">
+        <stop offset="0" stop-color="#FF8A50"/><stop offset=".22" stop-color="#FF6A22"/>
+        <stop offset=".5" stop-color="#F0560F"/><stop offset=".8" stop-color="#D24A0E"/><stop offset="1" stop-color="#B8430F"/>
+      </radialGradient>
+      <!-- floor the cars stand on: a deeper copper pool -->
+      <radialGradient id="floor" gradientUnits="userSpaceOnUse" cx="1410" cy="840" r="1000" gradientTransform="translate(0 840) scale(1 .22) translate(0 -840)">
+        <stop offset="0" stop-color="#7A2C0A" stop-opacity=".42"/><stop offset=".55" stop-color="#B8430F" stop-opacity=".22"/><stop offset="1" stop-color="#B8430F" stop-opacity="0"/>
+      </radialGradient>
+      <!-- studio horizon: a thin warm-white light line behind the cars -->
+      <linearGradient id="streak" x1="0" x2="1">
+        <stop offset="0" stop-color="#F7F5F2" stop-opacity="0"/><stop offset=".5" stop-color="#F7F5F2" stop-opacity=".75"/><stop offset="1" stop-color="#F7F5F2" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="haze" x1="0" x2="1">
+        <stop offset="0" stop-color="#FF8A50" stop-opacity="0"/><stop offset=".5" stop-color="#FF8A50" stop-opacity=".55"/><stop offset="1" stop-color="#FF8A50" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="hazeV" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="hm"><rect x="640" y="598" width="1540" height="110" fill="url(#hazeV)"/></mask>
+    </defs>
+    <rect width="3010" height="1035" fill="url(#field)"/>
+    <rect width="3010" height="1035" fill="url(#floor)"/>
+    <rect x="640" y="598" width="1540" height="110" fill="url(#haze)" mask="url(#hm)"/>
+    <rect x="700" y="651" width="1420" height="4" fill="url(#streak)"/>
+  </svg>
+
+  <img class="abs logo" src="../Brand Kit/01 Logo/Monsoor-Logo-Horizontal-Navy.svg" alt="Monsoor Motors">
+  <img class="abs cars" src="cars/three-cars-floor.png" alt="Toyota C-HR, Toyota Harrier Hybrid and Toyota C-HR">
+
+  <div class="abs words"><div>IMPORT<i>.</i></div><div>BUY<i>.</i></div><div>SELL<i>.</i></div></div>
+  <div class="abs serv">
+    <div><svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="31" fill="#F7F5F2"/><path d="M17 32l9 9 19-20" fill="none" stroke="#0F2747" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Finance</div>
+    <div><svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="31" fill="#F7F5F2"/><path d="M17 32l9 9 19-20" fill="none" stroke="#0F2747" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Warranty</div>
+    <div><svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="31" fill="#F7F5F2"/><path d="M17 32l9 9 19-20" fill="none" stroke="#0F2747" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Rent to own</div>
+  </div>
+
+  <div class="abs right">
+    <div class="s">CALL US</div>
+    <div class="n">0434 137 393</div>
+    <div class="w">monsoormotors.com.au</div>
+    <div class="a">530 Albany Hwy<br>Victoria Park WA 6100</div>
+  </div>
+</div>
+</body>
+</html>

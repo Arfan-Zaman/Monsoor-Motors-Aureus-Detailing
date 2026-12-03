@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 3 Dec 2026: new banner, solid orange with the three-car cutout (Banner-Cutout)
+- **Did:** 602 x 207 cm banner. Copper-glow orange gradient (#FF8A50 to #B8430F), navy logo about 180 cm wide, the restored three-car cutout on a floor with per-car tyre shadows and a faint reflection (baked into the PNG so it prints), a thin light horizon behind the cars. IMPORT/BUY/SELL with the 3D edge, ticked Finance / Warranty / Rent to own, contact details. No licence line (owner's call). PDF and sun test checked. No credits used.
+- **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`, `cars/three-cars-floor.png`, `cars/make_cars_floor.py`; copies in ~/Downloads.
+- **Next:** owner review. Cutout is 2529 px wide (about 18 dpi across the cars at full size): upscale 4K (2 credits) before print.
+
 ## 3 Dec 2026: sunburst version 3, bright sky (Sunburst-Bright)
 - **Did:** new bright golden sky behind the same three cars (Higgsfield edit, 4 credits, job 5ef91286). Removed the circle and rings: the sky melts into the orange board (fade baked into the PNG so it prints). Rays now come from the photo's sun. IMPORT/BUY/SELL in Montserrat Black with a warm-white 3D edge; ticked list Finance / Warranty / Rent to own (owner confirmed rent to own). Navy logo about 188 cm wide in the sky. Sun test and PDF check passed.
 - **Files:** `Display Board/Sunburst-Bright.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Bright.png`, `bg/sunrise-bright.png`, `bg/sunrise-bright-cut.png`, `bg/make_bright_cut.py`; copies in ~/Downloads.
