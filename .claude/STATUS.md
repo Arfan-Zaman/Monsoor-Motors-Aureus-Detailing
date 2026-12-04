@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 4 Dec 2026: A4 flyer v3 funky + print PDF
+
+**What I did**
+- Arfan chose v3 and asked for it funkier. Rebuilt with Dela Gothic One headlines and Bricolage Grotesque text, tilted BUY/SELL/IMPORT with hard offset shadows, "We buy cars!" starburst and "Straight from Japan" badge, halftone dots, squiggles, sparkles, and new detailed two-tone icons (both brands). Exported the print PDF with 3 mm bleed (fonts embedded).
+
+**Files changed**
+- `Brand Kit/04 Print/Flyer - Monsoor + Aureus A4/` (src/flyer-v3-funky.html, fonts, preview-v3-funky.png, Monsoor-Aureus-Flyer-A4-v3-funky-print-3mm-bleed.pdf)
+
+**What's next**
+- Arfan reviews; then send the PDF to the printer.
+
+---
+
 ## 4 Dec 2026: A4 Monsoor + Aureus flyer, 3 templates
 
 **What I did**

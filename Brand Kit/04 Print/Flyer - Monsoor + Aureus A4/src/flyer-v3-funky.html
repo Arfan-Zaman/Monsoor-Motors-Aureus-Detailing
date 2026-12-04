@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Monsoor Motors + Aureus Detailing A4 flyer, v3 funky</title>
+<style>
+  /* A4 (210 x 297 mm) + 3 mm bleed = 216 x 303 mm. Top 3/4 of trim = Monsoor (y 0 to 225.75 mm), bottom 1/4 = Aureus.
+     v3 funky (4 Dec 2026): Dela Gothic One headlines, Bricolage Grotesque text, stickers, halftone, squiggles.
+     Monsoor colours only: navy, orange, warm white. Aureus: navy, aqua, pink accents (<10%). */
+  @font-face { font-family: "Dela"; src: url("DelaGothicOne-Regular.ttf"); }
+  @font-face { font-family: "Brico"; src: url("BricolageGrotesque-Variable.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; }
+  @page { size: 216mm 303mm; margin: 0; }
+  :root { --navy:#0F2747; --orange:#FF5F15; --white:#F7F5F2; --deep:#C2410C; --peach:#FFB27A;
+          --anavy:#071A33; --aqua:#00A8A8; --pink:#FF4D8D; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 216mm; height: 303mm; }
+  body { font-family: "Brico", sans-serif; color: var(--navy); overflow: hidden;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: 216mm; height: 303mm; overflow: hidden; background: var(--anavy); }
+  .abs { position: absolute; }
+  .dela { font-family: "Dela", sans-serif; font-weight: 400; }
+  svg { display: block; }
+
+  /* ---------- MONSOOR ---------- */
+  .mm { left: 0; top: 0; width: 216mm; height: 225.75mm; overflow: hidden;
+        background: radial-gradient(170mm 140mm at 50% 42%, #FF8A3D 0%, #FF6A1F 45%, var(--orange) 72%, #F2520B 100%); }
+  .dots { background-image: radial-gradient(circle, rgba(15,39,71,0.26) 0.62mm, transparent 0.7mm); background-size: 3.4mm 3.4mm; }
+  .dots.tl { left: -4mm; top: 30mm; width: 70mm; height: 90mm; -webkit-mask-image: radial-gradient(closest-side at 20% 40%, #000 30%, transparent 100%); }
+  .dots.br { right: -4mm; top: 120mm; width: 80mm; height: 80mm; -webkit-mask-image: radial-gradient(closest-side at 80% 50%, #000 30%, transparent 100%); }
+  .ring { border-radius: 50%; border: 0.6mm dashed rgba(247,245,242,0.30); }
+
+  .tab { left: 50%; top: 0; transform: translateX(-50%); width: 92mm; height: 47mm; background: var(--white);
+         border-radius: 0 0 10mm 10mm; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 3mm;
+         box-shadow: 1.6mm 1.6mm 0 var(--navy); }
+  .tab img { height: 39mm; display: block; }
+  .pill { left: 50%; top: 52.5mm; transform: translateX(-50%) rotate(-2deg); white-space: nowrap; background: var(--navy); color: var(--white);
+          padding: 1.8mm 6mm 2mm; border-radius: 10mm; font-weight: 800; font-size: 10.5pt; letter-spacing: 0.1em; text-transform: uppercase; }
+  .pill b { color: var(--peach); font-weight: 800; }
+
+  .word { left: 0; right: 0; text-align: center; font-size: 70pt; line-height: 1; white-space: nowrap; letter-spacing: -0.01em; }
+  .word span { display: inline-block; }
+  .w-white { color: var(--white); text-shadow: 1.6mm 1.6mm 0 var(--navy); }
+  .w-navy  { color: var(--navy);  text-shadow: 1.6mm 1.6mm 0 var(--white); }
+
+  .sticker { display: flex; align-items: center; justify-content: center; text-align: center; }
+  .sticker svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .sticker .t { position: relative; line-height: 0.98; }
+
+  .tags { left: 14mm; right: 14mm; top: 146mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .tag { background: var(--navy); color: var(--white); border-radius: 5mm; padding: 3mm 3mm 3mm 3mm; display: flex; align-items: center; gap: 2.8mm;
+         box-shadow: 1.4mm 1.4mm 0 var(--white); }
+  .tag:nth-child(1) { transform: rotate(-1.6deg); } .tag:nth-child(2) { transform: rotate(1.2deg); } .tag:nth-child(3) { transform: rotate(-1deg); }
+  .tag .ic { flex: none; width: 17mm; height: 17mm; border-radius: 4mm; background: var(--white); padding: 1mm; }
+  .tag .ic svg { width: 100%; height: 100%; }
+  .tag h3 { font-size: 10.6pt; line-height: 1.05; white-space: nowrap; letter-spacing: 0; }
+  .tag p { font-weight: 600; font-size: 8.4pt; color: #DCE3EE; margin-top: 1.1mm; white-space: nowrap; }
+
+  .strap { left: 0; right: 0; top: 177.5mm; text-align: center; }
+  .strap span { display: inline-block; background: var(--white); border: 0.5mm solid var(--navy); border-radius: 3mm; padding: 1.4mm 5mm 1.6mm;
+                font-weight: 800; font-size: 12.5pt; transform: rotate(1deg); box-shadow: 1mm 1mm 0 var(--navy); }
+  .strap b { color: var(--orange); font-weight: 800; }
+
+  .card { left: 14mm; right: 14mm; top: 195mm; height: 24.5mm; background: var(--navy); color: var(--white); border-radius: 5mm;
+          display: flex; align-items: center; padding: 0 2.4mm 0 7mm; gap: 5mm; box-shadow: 1.6mm 1.6mm 0 var(--deep); }
+  .card .txt { flex: 1; }
+  .card .phone { font-size: 25pt; line-height: 1; white-space: nowrap; }
+  .card .phone small { font-family: "Brico"; font-size: 10.5pt; font-weight: 800; letter-spacing: 0.12em; color: var(--peach); margin-right: 2.4mm; vertical-align: 2mm; }
+  .card .more { font-weight: 600; font-size: 8.8pt; margin-top: 1.8mm; line-height: 1.35; color: #DCE3EE; white-space: nowrap; }
+  .card .more b { color: var(--white); font-weight: 800; }
+  .card .qr { flex: none; width: 20mm; height: 20mm; background: var(--white); border-radius: 2.6mm; padding: 1.2mm; }
+  .card .qr img { width: 100%; height: 100%; display: block; }
+
+  /* ---------- AUREUS ---------- */
+  .au { left: 0; top: 225.75mm; width: 216mm; height: 77.25mm; overflow: hidden;
+        background: radial-gradient(120mm 70mm at 18% 35%, #0E2C52 0%, var(--anavy) 70%); color: #F5F8FC; }
+  .au .edge { left: 0; top: 0; width: 216mm; height: 1.8mm; background: linear-gradient(90deg, var(--aqua) 0 88%, var(--pink) 88% 100%); }
+  .au .adots { right: -6mm; top: 2mm; width: 70mm; height: 70mm; background-image: radial-gradient(circle, rgba(0,168,168,0.30) 0.55mm, transparent 0.62mm); background-size: 3.2mm 3.2mm;
+               -webkit-mask-image: radial-gradient(closest-side at 80% 30%, #000 20%, transparent 100%); }
+  .au .brand { left: 14mm; top: 8.5mm; width: 70mm; }
+  .au .brand img { width: 70mm; display: block; }
+  .au .sub { left: 14mm; top: 29.5mm; font-weight: 700; font-size: 8.4pt; letter-spacing: 0.16em; text-transform: uppercase; color: #9FB3CC; white-space: nowrap; }
+  .au .line { left: 14mm; top: 36mm; font-size: 13pt; line-height: 1.2; width: 76mm; }
+  .au .line em { font-style: normal; color: var(--aqua); }
+  .au .svcs { left: 94mm; right: 14mm; top: 7.5mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .au .s { border: 0.4mm solid rgba(0,168,168,0.7); background: rgba(0,168,168,0.07); border-radius: 5mm; padding: 2.4mm 1.5mm 3mm; text-align: center;
+           box-shadow: 1.2mm 1.2mm 0 rgba(0,168,168,0.35); }
+  .au .s:nth-child(1) { transform: rotate(-1.4deg); } .au .s:nth-child(2) { transform: rotate(1deg); } .au .s:nth-child(3) { transform: rotate(-0.8deg); }
+  .au .s svg { width: 17mm; height: 17mm; margin: 0 auto 1.4mm; }
+  .au .s h3 { font-size: 8.6pt; line-height: 1.12; letter-spacing: 0.01em; }
+  .au .contact { left: 94mm; right: 14mm; top: 48.5mm; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 9.4pt; white-space: nowrap; color: #DCE6F2; }
+  .au .contact b { font-family: "Dela"; font-weight: 400; color: #F5F8FC; font-size: 15pt; }
+  .au .contact .r { text-align: right; line-height: 1.4; }
+  .au .contact .h { color: var(--aqua); font-weight: 800; }
+  .au .legal { left: 14mm; right: 14mm; top: 64mm; font-weight: 500; font-size: 6.6pt; color: #7F93AE; letter-spacing: 0.02em; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <path id="spark" d="M0,-10 C1.2,-2.4 2.4,-1.2 10,0 C2.4,1.2 1.2,2.4 0,10 C-1.2,2.4 -2.4,1.2 -10,0 C-2.4,-1.2 -1.2,-2.4 0,-10Z"/>
+  </defs>
+</svg>
+<div class="page">
+
+  <!-- ================= MONSOOR MOTORS ================= -->
+  <section class="abs mm">
+    <div class="abs dots tl"></div>
+    <div class="abs dots br"></div>
+    <div class="abs ring" style="width:196mm;height:196mm;left:10mm;top:38mm;"></div>
+
+    <!-- squiggles -->
+    <svg class="abs" style="left:160mm;top:62mm;width:44mm;height:14mm" viewBox="0 0 120 36"><path d="M4 18 C14 4 24 4 34 18 S54 32 64 18 S84 4 94 18 S110 30 116 22" fill="none" stroke="#F7F5F2" stroke-width="5" stroke-linecap="round"/></svg>
+    <svg class="abs" style="left:6mm;top:128mm;width:34mm;height:12mm" viewBox="0 0 120 36"><path d="M4 18 C14 4 24 4 34 18 S54 32 64 18 S84 4 94 18 S110 30 116 22" fill="none" stroke="#0F2747" stroke-width="5" stroke-linecap="round"/></svg>
+
+    <!-- sparkles -->
+    <svg class="abs" style="left:24mm;top:10mm;width:12mm;height:12mm" viewBox="-11 -11 22 22"><use href="#spark" fill="#F7F5F2"/></svg>
+    <svg class="abs" style="left:38mm;top:22mm;width:6mm;height:6mm" viewBox="-11 -11 22 22"><use href="#spark" fill="#0F2747"/></svg>
+    <svg class="abs" style="left:176mm;top:14mm;width:10mm;height:10mm" viewBox="-11 -11 22 22"><use href="#spark" fill="#0F2747"/></svg>
+    <svg class="abs" style="left:190mm;top:30mm;width:7mm;height:7mm" viewBox="-11 -11 22 22"><use href="#spark" fill="#F7F5F2"/></svg>
+    <svg class="abs" style="left:186mm;top:132mm;width:9mm;height:9mm" viewBox="-11 -11 22 22"><use href="#spark" fill="#F7F5F2"/></svg>
+
+    <div class="abs tab"><img src="Monsoor-Logo-Navy.svg" alt="Monsoor Motors"></div>
+    <div class="abs pill">Licensed car dealer · <b>Victoria Park, Perth</b></div>
+
+    <!-- headline -->
+    <div class="abs word dela w-white" style="top:63mm;"><span style="transform:rotate(-4deg)">BUY.</span></div>
+    <div class="abs word dela w-navy"  style="top:89mm;"><span style="transform:rotate(2deg)">SELL.</span></div>
+    <div class="abs word dela w-white" style="top:115mm;"><span style="transform:rotate(-2.5deg)">IMPORT.</span></div>
+
+    <!-- stickers -->
+    <div class="abs sticker" style="left:158mm;top:74mm;width:43mm;height:44mm;transform:rotate(12deg);">
+      <svg class="bg burst" viewBox="-50 -50 100 100" data-fill="#F7F5F2" data-stroke="#0F2747" data-n="18"></svg>
+      <div class="t dela" style="font-size:12.5pt;color:var(--navy);">WE BUY<br>CARS!</div>
+    </div>
+    <div class="abs sticker" style="left:13mm;top:66mm;width:36mm;height:36mm;transform:rotate(-12deg);">
+      <svg class="bg" viewBox="-50 -50 100 100"><circle r="46" fill="#0F2747"/><circle r="40" fill="none" stroke="#FFB27A" stroke-width="1.6" stroke-dasharray="3 3"/></svg>
+      <div class="t" style="color:var(--white);font-weight:800;font-size:7.6pt;letter-spacing:0.08em;">STRAIGHT<br><span class="dela" style="font-size:12pt;letter-spacing:0;color:var(--peach)">FROM</span><br><span class="dela" style="font-size:12pt;letter-spacing:0">JAPAN</span></div>
+    </div>
+
+    <!-- three tags with detailed two-tone icons -->
+    <div class="abs tags">
+      <div class="tag">
+        <div class="ic"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 7c2.4 2 2.4 5.6 0 7.6M45 4c4 3.6 4 10 0 13.6" stroke="#0F2747" stroke-width="2.4"/>
+          <rect x="4" y="18" width="42" height="28" rx="5" fill="#FF5F15" stroke="#0F2747" stroke-width="3"/>
+          <rect x="4" y="24" width="42" height="6" fill="#0F2747"/>
+          <rect x="10" y="34" width="10" height="7.5" rx="1.6" fill="#FFB27A" stroke="#0F2747" stroke-width="2"/>
+          <path d="M15 34v7.5M10 37.7h10" stroke="#0F2747" stroke-width="1.2"/>
+          <path d="M25 36h12M25 40.5h7" stroke="#F7F5F2" stroke-width="2.6"/>
+          <path d="M38 47v8c0 2 4.5 3.6 10 3.6s10-1.6 10-3.6v-8" fill="#FFB27A" stroke="#0F2747" stroke-width="2.6"/>
+          <path d="M38 51c0 2 4.5 3.6 10 3.6s10-1.6 10-3.6" stroke="#0F2747" stroke-width="2"/>
+          <ellipse cx="48" cy="47" rx="10" ry="3.6" fill="#F7F5F2" stroke="#0F2747" stroke-width="2.6"/>
+          <path d="M48 45.4v3.2" stroke="#FF5F15" stroke-width="2"/>
+          <use href="#spark" transform="translate(56 30) scale(0.5)" fill="#FF5F15"/>
+        </svg></div>
+        <div><h3 class="dela">FINANCE</h3><p>Car loans arranged</p></div>
+      </div>
+      <div class="tag">
+        <div class="ic"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 42l-7 16 7.5-3 4.5 6 5-14" fill="#0F2747" stroke="#0F2747" stroke-width="2.4"/>
+          <path d="M41 42l7 16-7.5-3-4.5 6-5-14" fill="#0F2747" stroke="#0F2747" stroke-width="2.4"/>
+          <path d="M32 4l20 7v15c0 14-9 21-20 26C21 47 12 40 12 26V11z" fill="#FF5F15" stroke="#0F2747" stroke-width="3"/>
+          <path d="M32 10.5l14 5v10.5c0 10-6 15.5-14 19.5-8-4-14-9.5-14-19.5V15.5z" fill="#F7F5F2" stroke="#0F2747" stroke-width="2"/>
+          <path d="M24.5 27.5l5.5 5.5 10.5-11.5" stroke="#0F2747" stroke-width="4.2"/>
+          <path d="M20 17.5c0 0 2-1 4-1.6" stroke="#FFB27A" stroke-width="2.4"/>
+          <use href="#spark" transform="translate(55 9) scale(0.55)" fill="#FF5F15"/>
+          <use href="#spark" transform="translate(8 40) scale(0.35)" fill="#0F2747"/>
+        </svg></div>
+        <div><h3 class="dela">WARRANTY</h3><p>Drive away covered</p></div>
+      </div>
+      <div class="tag">
+        <div class="ic"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="36" cy="12" r="7.5" stroke="#0F2747" stroke-width="3"/>
+          <path d="M42 17l6 11" stroke="#0F2747" stroke-width="1.8"/>
+          <g transform="rotate(-14 50 42)">
+            <path d="M43 28h14v24a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="#FF5F15" stroke="#0F2747" stroke-width="2.6"/>
+            <circle cx="50" cy="33" r="2.2" fill="#F7F5F2" stroke="#0F2747" stroke-width="1.6"/>
+            <path d="M46.5 40h7M46.5 45h7M46.5 50h4" stroke="#F7F5F2" stroke-width="2.2"/>
+          </g>
+          <rect x="10" y="14" width="22" height="30" rx="10" fill="#0F2747" stroke="#0F2747" stroke-width="2.6"/>
+          <path d="M28 16a10 10 0 0 1 4 6" stroke="#F7F5F2" stroke-width="1.6" opacity="0.6"/>
+          <circle cx="21" cy="23" r="3.6" fill="#F7F5F2"/><circle cx="21" cy="23" r="1.4" fill="#FF5F15"/>
+          <circle cx="21" cy="33" r="3.6" fill="#F7F5F2"/><path d="M19.4 33h3.2" stroke="#0F2747" stroke-width="1.4"/>
+          <path d="M17.5 44v14l3.5 3 3.5-3v-2.5l-2.5-1.8 2.5-1.8-2.5-1.8 2.5-1.8V44" fill="#FFB27A" stroke="#0F2747" stroke-width="2.4"/>
+          <use href="#spark" transform="translate(7 8) scale(0.45)" fill="#FF5F15"/>
+        </svg></div>
+        <div><h3 class="dela">RENT TO OWN</h3><p>Drive now, own it later</p></div>
+      </div>
+    </div>
+
+    <div class="abs strap"><span>Quality used cars &amp; Japanese imports · <b>We buy cars</b></span></div>
+
+    <div class="abs card">
+      <div class="txt">
+        <div class="phone dela"><small>CALL</small>0434 137 393</div>
+        <div class="more"><b>monsoormotors.com.au</b> · 530 Albany Highway, Victoria Park WA 6100<br>MV Dealer Licence MD32748 · @monsoormotors.com.au</div>
+      </div>
+      <div class="qr"><img src="qr-monsoor.png" alt="QR code to monsoormotors.com.au"></div>
+    </div>
+  </section>
+
+  <!-- ================= AUREUS DETAILING ================= -->
+  <section class="abs au">
+    <div class="abs edge"></div>
+    <div class="abs adots"></div>
+    <svg class="abs" style="left:14mm;top:55mm;width:20mm;height:7mm" viewBox="0 0 120 36"><path d="M4 18 C14 4 24 4 34 18 S54 32 64 18 S84 4 94 18 S110 30 116 22" fill="none" stroke="#00A8A8" stroke-width="5" stroke-linecap="round"/></svg>
+    <svg class="abs" style="left:84mm;top:9mm;width:6mm;height:6mm" viewBox="-11 -11 22 22"><use href="#spark" fill="#FF4D8D"/></svg>
+    <div class="abs brand"><img src="aureus-horizontal-3d-chrome.png" alt="Aureus Detailing"></div>
+    <div class="abs sub">by Monsoor Motors Pty Ltd</div>
+    <div class="abs line dela">Make it shine like <em>the day it was new.</em></div>
+
+    <div class="abs svcs">
+      <div class="s">
+        <svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 27h16l3 28a3 3 0 0 1-3 3.4H20a3 3 0 0 1-3-3.4z" fill="rgba(0,168,168,0.18)" stroke="#00A8A8" stroke-width="2.6"/>
+          <path d="M18.4 40h19.2l1.6 15a3 3 0 0 1-3 3.4H20a3 3 0 0 1-3-3.4z" fill="#00A8A8" opacity="0.55"/>
+          <rect x="22" y="44" width="12" height="8" rx="1.6" fill="#071A33" stroke="#F5F8FC" stroke-width="1.4"/>
+          <path d="M25 48h6" stroke="#F5F8FC" stroke-width="1.4"/>
+          <rect x="23" y="21" width="10" height="6" rx="1" stroke="#00A8A8" stroke-width="2.4"/>
+          <path d="M20 21v-6c0-1 1-2 2-2h13l9 4.5v3H34" fill="#071A33" stroke="#00A8A8" stroke-width="2.6"/>
+          <path d="M30 21c0 4-2.5 6.5-6 7.5" stroke="#00A8A8" stroke-width="2.2"/>
+          <circle cx="50" cy="13" r="1.8" fill="#F5F8FC"/><circle cx="55" cy="18" r="2.2" fill="#00A8A8"/><circle cx="51" cy="23" r="1.4" fill="#F5F8FC"/>
+          <circle cx="58" cy="11" r="1.4" fill="#00A8A8"/><circle cx="59" cy="24" r="1.6" fill="#F5F8FC"/><circle cx="54" cy="7" r="1.2" fill="#00A8A8"/>
+          <circle cx="12" cy="36" r="3" stroke="#F5F8FC" stroke-width="1.4"/><circle cx="9" cy="44" r="1.8" stroke="#F5F8FC" stroke-width="1.2"/>
+          <use href="#spark" transform="translate(10 12) scale(0.45)" fill="#FF4D8D"/>
+        </svg>
+        <h3 class="dela">DETAILING</h3>
+      </div>
+      <div class="s">
+        <svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 44c-4 6 1 12 10 14M58 44c4 6-1 12-10 14" stroke="#F5F8FC" stroke-width="2" opacity="0.7"/>
+          <ellipse cx="32" cy="52" rx="20" ry="5.5" fill="rgba(0,168,168,0.35)" stroke="#00A8A8" stroke-width="2.6"/>
+          <path d="M14 52c4 2.4 10.6 3.4 18 3.4s14-1 18-3.4" stroke="#F5F8FC" stroke-width="1.4" opacity="0.6"/>
+          <rect x="24" y="43" width="16" height="5" rx="1.4" fill="#071A33" stroke="#00A8A8" stroke-width="2.2"/>
+          <path d="M22 26h20v12a5 5 0 0 1-5 5H27a5 5 0 0 1-5-5z" fill="#00A8A8" stroke="#00A8A8" stroke-width="2.4"/>
+          <path d="M26 31h4M26 35h4" stroke="#071A33" stroke-width="2"/>
+          <path d="M42 31h12a4.5 4.5 0 0 1 0 9H42" fill="#071A33" stroke="#00A8A8" stroke-width="2.6"/>
+          <path d="M27 26v-6a4 4 0 0 1 4-4h14a4 4 0 0 1 4 4v1" stroke="#00A8A8" stroke-width="2.6"/>
+          <circle cx="35" cy="34" r="2.2" fill="#FF4D8D"/>
+          <use href="#spark" transform="translate(12 16) scale(0.5)" fill="#F5F8FC"/>
+        </svg>
+        <h3 class="dela">PAINT<br>CORRECTION</h3>
+      </div>
+      <div class="s">
+        <svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 56c4-16 12-26 29-26s25 10 29 26z" fill="rgba(0,168,168,0.22)" stroke="#00A8A8" stroke-width="2.6"/>
+          <path d="M12 50c3-8 9-13 18-14" stroke="#F5F8FC" stroke-width="2.2" opacity="0.7"/>
+          <circle cx="22" cy="37.5" r="3.4" fill="#00A8A8"/><circle cx="21" cy="36.5" r="1" fill="#F5F8FC"/>
+          <circle cx="33" cy="33" r="4.2" fill="#00A8A8"/><circle cx="31.8" cy="31.8" r="1.2" fill="#F5F8FC"/>
+          <circle cx="44" cy="36" r="3" fill="#00A8A8"/><circle cx="43" cy="35" r="0.9" fill="#F5F8FC"/>
+          <circle cx="51.5" cy="42" r="2.4" fill="#00A8A8"/><circle cx="27" cy="44" r="2.4" fill="#00A8A8"/><circle cx="40" cy="45" r="3" fill="#00A8A8"/>
+          <path d="M57 47c0 0 3 3.6 3 5.6a3 3 0 0 1-6 0c0-2 3-5.6 3-5.6z" fill="#00A8A8"/>
+          <path d="M32 6l13 4.5v8c0 7-5.5 11-13 13.5C24.5 29.5 19 25.5 19 18.5v-8z" fill="#071A33" stroke="#F5F8FC" stroke-width="2.2"/>
+          <path d="M26.5 18.5l4 4 7-7.5" stroke="#00A8A8" stroke-width="2.8"/>
+          <use href="#spark" transform="translate(52 12) scale(0.55)" fill="#FF4D8D"/>
+        </svg>
+        <h3 class="dela">CERAMIC<br>COATING</h3>
+      </div>
+    </div>
+
+    <div class="abs contact"><b>0434 137 393</b><div class="r">aureusdetailing.com.au<br><span class="h">@aureusdetailing.com.au</span></div></div>
+    <div class="abs legal"><span>Monsoor Motors Pty Ltd · ABN 31 695 324 193 · trading as Monsoor Motors and Aureus Detailing</span><span>530 Albany Highway, Victoria Park WA 6100</span></div>
+  </section>
+</div>
+<script>
+  // starburst sticker shapes
+  document.querySelectorAll('svg.burst').forEach(function (s) {
+    var n = +s.dataset.n, pts = [];
+    for (var i = 0; i < n * 2; i++) {
+      var r = i % 2 ? 40 : 49, a = Math.PI * i / n - Math.PI / 2;
+      pts.push((r * Math.cos(a)).toFixed(2) + ',' + (r * Math.sin(a)).toFixed(2));
+    }
+    s.innerHTML = '<polygon points="' + pts.join(' ') + '" transform="translate(2.5 2.5)" fill="#0F2747"/>' +
+                  '<polygon points="' + pts.join(' ') + '" fill="' + s.dataset.fill + '" stroke="' + s.dataset.stroke + '" stroke-width="2.4" stroke-linejoin="round"/>';
+  });
+</script>
+</body>
+</html>
