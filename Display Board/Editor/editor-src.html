@@ -58,6 +58,8 @@ textarea{width:100%;min-height:84px;padding:9px;border:1px solid var(--line);bor
 .web svg,.addr svg{width:54px;height:54px;flex:none;fill:var(--navy)}
 .sel{outline:8px dashed #F7F5F2;outline-offset:10px}
 .sel.sec-logo,.sel.sec-circle{outline-color:#FF8A50}
+body.export{background:none}body.export .top,body.export .chips,body.export .edit{display:none}body.export .stage{padding:0}body.export .wrap{border-radius:0;box-shadow:none;width:3010px}
+@media print{@page{size:602mm 207mm;margin:0}body.export .wrap{zoom:.75591}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .words.sel,.pills.sel{outline:none}.words.sel>div,.pills.sel>div{outline:8px dashed #F7F5F2;outline-offset:10px}
 </style></head>
 <body>
@@ -100,7 +102,8 @@ let S=structuredClone(SAVED), sel='headline', undo=[], redo=[], first=true;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- shell ---------- */
 document.body.appendChild(document.getElementById('shell').content.cloneNode(true));
-const $=id=>document.getElementById(id), board=$('board'), wrap=$('wrap');
+const $=id=>document.getElementById(id), board=$('board'), wrap=$('wrap'), EXPORT=new URLSearchParams(location.search).has('export');
+if(EXPORT){document.body.classList.add('export');sel=null;}
 let scale=1;
 new ResizeObserver(()=>{scale=wrap.clientWidth/3010;board.style.transform=`scale(${scale})`;wrap.style.height=(1035*scale)+'px';}).observe(wrap);
 /* ---------- render ---------- */
@@ -223,7 +226,7 @@ function check(){
   let bad=false; for(const lb of rects){for(const [x,y] of [[lb.x0,lb.y0],[lb.x1,lb.y0],[lb.x0,lb.y1],[lb.x1,lb.y1]]){const d=700-Math.hypot(x-1505,y-905);
     if(y<1035&&d<30&&!bad){bad=true;add('logo',d<0?'Logo crosses the circle’s edge.':`Logo is only ${Math.max(0,Math.round(d/5))} cm from the circle’s edge (keep 6 cm).`);}}
     if(lb.y1>995) add('logo','Logo runs off the bottom of the board.');}
-  drawPanel(false);
+  if(!EXPORT) drawPanel(false);
 }
 /* ---------- panel ---------- */
 function chips(){ $('chips').innerHTML=Object.keys(SCHEMA).map(k=>`<button class="chip${issues[k]?' bad':''}" data-k="${k}" aria-pressed="${k===sel}">${esc(SCHEMA[k].label)}</button>`).join('');}
@@ -252,7 +255,7 @@ $('fields').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return
 $('fields').addEventListener('change',e=>{if(slideBase!==null){undo.push(slideBase);redo=[];slideBase=null;syncBtns();}});
 $('fields').addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;const n=structuredClone(S);n[sel][e.target.dataset.k]=c;commit(n);});
 $('chips').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){sel=k;render();drawPanel();}});
-board.addEventListener('click',e=>{const t=e.target.closest('[data-sec]');sel=t?t.dataset.sec:'background';render();drawPanel();});
+board.addEventListener('click',e=>{if(EXPORT)return;const t=e.target.closest('[data-sec]');sel=t?t.dataset.sec:'background';render();drawPanel();});
 $('undo').onclick=()=>{if(!undo.length)return;redo.push(JSON.stringify(S));S=JSON.parse(undo.pop());render();drawPanel();syncBtns();};
 $('redo').onclick=()=>{if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.parse(redo.pop());render();drawPanel();syncBtns();};
 $('reset').onclick=()=>commit(structuredClone(SAVED));
@@ -287,6 +290,6 @@ function doc(){const json=JSON.stringify(S).replace(/</g,'\\u003c'), q=id=>docum
   try{await art.publish(doc());}catch(err){$('status').textContent=err?.code==='conflict'?'Someone saved a newer version; the page will reload to it.':'You can view but not save this banner.';$('save').disabled=false;}};})();
 (async()=>{const dl=await window.claude?.use?.('downloads'); if(!dl)return; $('dl').hidden=false;
   $('dl').onclick=async()=>{try{await dl.save({filename:'monsoor-banner-settings.json',data:JSON.stringify(S,null,2)});}catch{}};})();
-render(); drawPanel(); syncBtns();
+render(); if(!EXPORT){drawPanel(); syncBtns();}
 </script>
 </body></html>

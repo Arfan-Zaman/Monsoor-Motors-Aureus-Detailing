@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 4 Dec 2026: owner's banner saved and exported (final)
+- **Did:** owner edited in the local editor copy and said "save it". Read his settings from the page (headline 1.05 and 33 px left, services 70, stacked logo 0.96 and 61 px up with name 128 px, website 40 px left; no clearance warnings), wrote them in as the editor's saved settings and republished (version label "Owner's saved version 4 Dec"). Added `?export` view to the editor (board only, full size, print CSS) and exported the final PNG (3010 x 1035) and 1:10 PDF (602 x 207 mm) from it; PDF matches PNG; sun test checked.
+- **Files:** `Display Board/Editor/editor-src.html`, `index.html`, `Display Board/Banner-Final.png`, `Banner-Final-proof-1to10.pdf`, `Sun-Test-Banner-Final.png`; ~/Downloads/Monsoor-Banner-Final.png and .pdf.
+- **Next:** printer's spec (bleed, file type, full-size resolution) and print order.
+
 ## 4 Dec 2026: round dots on BUY. SELL. IMPORT.
 - **Did:** the typed full stops were slanted into ovals by the speed bars and sat unevenly. Replaced with true circles (0.17 em), counter-slanted so they stay round, sitting on each word's baseline; measured same gap to the bar edge on all three. Fixed in the editor (republished) and in the banner file; PNG/PDF re-exported, PDF matches.
 - **Files:** `Display Board/Editor/editor-src.html`, `index.html`, `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced.
