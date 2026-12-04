@@ -21,16 +21,15 @@ body{background:#777;font-family:"Montserrat",sans-serif}
 .disc{left:805px;top:205px;width:1400px;height:1400px;border-radius:50%;overflow:hidden;
   background:radial-gradient(900px 620px at 700px 420px,#2A4A78 0%,#1A365D 32%,#0F2747 62%,#0A1A30 100%);
   box-shadow:0 0 0 16px var(--white),0 0 0 46px rgba(184,67,15,.75)}
-.disc .light{left:0;top:0;width:1400px;height:900px;
-  background:radial-gradient(560px 300px at 700px 470px,rgba(247,245,242,.55) 0%,rgba(247,245,242,.24) 45%,rgba(247,245,242,0) 100%),
-             radial-gradient(760px 420px at 700px 250px,rgba(247,245,242,.12) 0%,rgba(247,245,242,0) 100%)}
-.disc .floor{left:0;top:569px;width:1400px;height:400px;
-  background:radial-gradient(560px 130px at 700px 70px,rgba(247,245,242,.14) 0%,rgba(15,39,71,0) 70%),
-             linear-gradient(180deg,rgba(8,24,48,0) 0%,rgba(8,24,48,.55) 45%,rgba(8,24,48,.85) 100%)}
-.disc .horizon{left:190px;top:566px;width:1020px;height:4px;
-  background:linear-gradient(90deg,rgba(247,245,242,0),rgba(247,245,242,.8) 50%,rgba(247,245,242,0))}
-.disc .logo{left:220px;top:140px;width:960px}
-.disc .cars{left:175px;top:365px;width:1050px}
+/* circle: logo only (cars removed 4 Dec 2026). The visible part of the circle is a dome (cut by the board edge);
+   its visual centre (area centroid) is y 677 on the board = 472 inside the circle. The logo is centred there and sized
+   so its corners keep 60 px to the white ring. A soft warm-white lift sits behind it, kept low so the white logo still
+   has navy contrast. */
+.disc .light{left:0;top:0;width:1400px;height:1000px;
+  background:radial-gradient(820px 460px at 700px 472px,rgba(247,245,242,.26) 0%,rgba(247,245,242,.10) 50%,rgba(247,245,242,0) 100%)}
+.disc .floor{left:0;top:640px;width:1400px;height:300px;
+  background:linear-gradient(180deg,rgba(8,24,48,0) 0%,rgba(8,24,48,.45) 60%,rgba(8,24,48,.7) 100%)}
+.disc .logo{left:112px;top:330px;width:1176px}
 /* phone: top right, the biggest pill on the board, warm-white digits */
 .call{right:132px;top:96px;width:1000px;height:170px;display:flex;align-items:center;gap:22px;padding:0 0 0 24px;border-radius:999px;
   color:var(--white);font-size:126px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap;
@@ -86,9 +85,7 @@ body.h-speed .words i{color:var(--orange)}
   <div class="abs disc">
     <div class="abs light"></div>
     <div class="abs floor"></div>
-    <div class="abs horizon"></div>
     <img class="abs logo" src="../Brand Kit/01 Logo/Monsoor-Logo-Horizontal-White.svg" alt="Monsoor Motors">
-    <img class="abs cars" src="cars/three-cars-floor.png" alt="Toyota C-HR, Toyota Harrier Hybrid and Toyota C-HR">
   </div>
 
   <div class="abs call" id="call"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="46" fill="#FF5F15"/><path transform="translate(22 22) scale(2)" fill="#F7F5F2" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg><span>0434 137 393</span></div>

@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 4 Dec 2026: banner, cars removed, big logo centred in the arc
+- **Did:** removed the cars, floor sheen and horizon line from the circle. White logo enlarged to 1176 px (logo artwork about 218 cm wide) and centred on the visible dome's area centroid (board y 677); measured centre 1504, 676.5; top corners 62/63 px from the circle edge. Softer warm-white lift behind it so the white logo keeps navy contrast. PDF and sun test checked.
+- **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced (file name still says Cars-Cutout).
+- **Next:** owner review; no car upscale needed now; printer's spec.
+
 ## 4 Dec 2026: banner final headline = D speed bars, bigger words
 - **Did:** owner chose D. Made it the default (`?h=speed`). Bars stay equal width on one 12-degree line; the width is now computed from the circle's outer ring at the bottom bar (40 px clearance), and each word takes the biggest size its bar allows: BUY and SELL about 42 cm (210 px font), IMPORT about 27 cm (limited by the ring). Measured clearance 45 px or more; PDF and sun test checked.
 - **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced.
