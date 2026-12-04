@@ -4,6 +4,10 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: navy cars banner rebuilt at full size
+- **Did:** rebuilt the owner's navy banner in HTML at 3010 x 1035 (5 px = 1 cm): official vector logo + tagline, BUY. SELL. IMPORT. (SELL orange, fitted to width), Finance/Warranty/Rent to own strip, orange phone box, our three-car cutout with floor reflection, website and address. Duplicate tagline at the bottom dropped. PDF matches PNG (diff 3.8), sun test reads.
+- **Files:** `Display Board/Navy-Cars/Banner-Navy-Cars.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Navy-Cars.png`; copies in `Monsoor Motors/Bill Board/` (READ ME updated) and Downloads.
+- **Next:** printer's spec (bleed, file type) for the final print file.
 ## 5 Dec 2026: official logo on the navy cars banner
 - **Did:** owner's navy banner (IMPORT. BUY. SELL., three cars) had a generated logo. Painted it out with the matching navy background and placed the official `Monsoor-Logo-Horizontal-White` in the same spot; tagline kept. Image is 2000 x 688 px only.
 - **Files:** `Display Board/Navy-Cars/Monsoor-Banner-Navy-Cars-Official-Logo.png` (also in `Monsoor Motors/Bill Board/` and Downloads).
