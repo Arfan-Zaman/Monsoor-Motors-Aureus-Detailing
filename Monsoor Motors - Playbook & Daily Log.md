@@ -211,6 +211,10 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - To-do next: owner confirms C-HR and Golf stock/prices, finance wording, drive-away inclusions, holiday hours, customer permissions; then schedule week 1 in Meta Business Suite.
 
 <!-- Next entry template:
+### 4 Dec 2026 (Thu)
+- A4 combined flyer: 3 templates in `Brand Kit/04 Print/Flyer - Monsoor + Aureus A4/` (render: Chrome headless, `src/flyer.html#v1|v2|v3`).
+- Decision: Monsoor offers Rent to Own again (Arfan, 4 Dec), alongside buy, sell (we buy cars), import, finance, warranty.
+
 ### YYYY-MM-DD (Day)
 - What we made / changed:
 - Files:

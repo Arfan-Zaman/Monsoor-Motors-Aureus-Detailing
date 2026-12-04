@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 4 Dec 2026: A4 Monsoor + Aureus flyer, 3 templates
+
+**What I did**
+- Built three A4 templates of concept A (bold orange poster): top 3/4 Monsoor Motors (Buy, Sell, Import, Finance, Warranty, Rent to Own), bottom 1/4 Aureus Detailing (Detailing, Paint Correction, Ceramic Coating). v1 line-art car, v2 photo car, v3 type-only. Rent to Own confirmed back on by Arfan.
+
+**Files changed**
+- `Brand Kit/04 Print/Flyer - Monsoor + Aureus A4/` (src/flyer.html, preview-v1/v2/v3.png)
+
+**What's next**
+- Arfan picks a template; then export print PDF with 3 mm bleed.
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**
