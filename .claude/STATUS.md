@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 4 Dec 2026: final bill board saved to its own folder
+- **Did:** copied the final banner (preview PNG, 1:10 PDF proof, sun test) and a READ ME with the editor link and print notes into `Monsoor Motors/Bill Board/` in the main folder.
+- **Files:** `/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/Monsoor Motors/Bill Board/` (4 files).
+- **Next:** printer's spec, then export the print file into the same folder.
+
 ## 4 Dec 2026: owner's banner saved and exported (final)
 - **Did:** owner edited in the local editor copy and said "save it". Read his settings from the page (headline 1.05 and 33 px left, services 70, stacked logo 0.96 and 61 px up with name 128 px, website 40 px left; no clearance warnings), wrote them in as the editor's saved settings and republished (version label "Owner's saved version 4 Dec"). Added `?export` view to the editor (board only, full size, print CSS) and exported the final PNG (3010 x 1035) and 1:10 PDF (602 x 207 mm) from it; PDF matches PNG; sun test checked.
 - **Files:** `Display Board/Editor/editor-src.html`, `index.html`, `Display Board/Banner-Final.png`, `Banner-Final-proof-1to10.pdf`, `Sun-Test-Banner-Final.png`; ~/Downloads/Monsoor-Banner-Final.png and .pdf.
