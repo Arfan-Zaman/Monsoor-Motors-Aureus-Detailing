@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme: the old man's real song
+- **Did:** the old man is imitating Sofia Reyes "1, 2, 3" ("Hola, comment allez-vous" = his "ola tale tale vu"); matched him to a YouTube short, took the official song audio, split the instrumental with Demucs, and put the hook right on the meme cut: low under Mr Puncture, louder under the old man. Owner rejected the Epidemic beat (moved to Old takes). -14 LUFS.
+- **Files:** GENERATION-LOG.md (audio stays local, gitignored).
+- **Next:** test only: copyrighted song, can't be posted as is.
+
 ## 5 Dec 2026: Corolla meme: royalty-free music bed
 - **Did:** the original reel has no music ("Original audio", voices only), so added an Epidemic Sound track, "Funny Orchestra, Curious, Mysterious": low under Mr Puncture (about 20 dB under his voice), louder when the meme lands (about 7 dB under the old man). Outdoor noise kept. -14 LUFS. Replaced the saved meme and Downloads copy; previous cut in Old takes. Music file is gitignored.
 - **Files:** GENERATION-LOG.md, .gitignore.
