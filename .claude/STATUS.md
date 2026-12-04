@@ -1,3 +1,8 @@
+## 4 Dec 2026: SEO caption for Michael Brodie C-HR reel
+- **Did:** wrote the Instagram/Facebook caption with SEO keywords, alt text, location tag and a TikTok version for the "You caught me" C-HR reel (v3, Michael Brodie).
+- **Files:** `Ad Planner/C-HR Owner Pre-Order Video/Caption-Michael-Brodie-SEO.md`
+- **Next:** confirm his name spelling and that the pearl white and black C-HRs are on the way, then post.
+
 ## 4 Dec 2026: Mr Puncture backgrounds with the final orange banner
 - **Did:** uploaded the final banner (Display Board/Banner-Cutout.png) and generated two native-4K 9:16 background plates for the Genjutsu swap: A on the building wall, B on a steel sign frame, both under a bright natural sky with an empty forecourt. Banner text checked at full size: all correct. 6 credits.
 - **Files:** `Brand Kit/Characters/AI-Influencer-Rally-Dandy/backgrounds/`; `Monsoor Motors/Mr Puncture/Backgrounds/`.
