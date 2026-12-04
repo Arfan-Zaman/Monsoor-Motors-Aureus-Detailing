@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme: his "rolla" back, meme after the pause
+- **Did:** restored his full take with audio (Corolla, orolla, ROLLA), then a 1.1 s pause with slow push-in, then the old man and OLLA! OLLA! OLLA!! at 5.6 s. Captions COROLLA! / OROLLA! / ROLLA!. 10.2 s, -14 LUFS. Replaced the saved meme and Downloads copy; previous cut in Old takes.
+- **Files:** `Mr Puncture Meme Subs/index.html` (previous kept as index-v3-missed.html.txt); GENERATION-LOG.md.
+- **Next:** test only (third-party footage).
+
 ## 5 Dec 2026: Corolla meme captions follow "Corolla, orolla, (missed) rolla"
 - **Did:** captions now COROLLA! → OROLLA! → a hollow outline "ROLLA...?" during his pause (the word he misses), which drops away just before the old man's OLLA! OLLA! OLLA!! Replaced the saved meme and Downloads copy; previous cut in Old takes.
 - **Files:** `Mr Puncture Meme Subs/index.html` (previous kept as index-v2-paced.html.txt); GENERATION-LOG.md.
