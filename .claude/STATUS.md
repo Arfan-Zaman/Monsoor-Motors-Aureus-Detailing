@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme: natural outdoor noise
+- **Did:** added soft roadside air under Mr Puncture's shot (no dead silence in his pause), cut off hard on the meme. -14 LUFS. Checked the original vipmotorsca reel with Demucs (installed in miniconda): it has no instrumental, only voices, so no "original music" to add. Replaced the saved meme and Downloads copy.
+- **Files:** GENERATION-LOG.md (media not in git).
+- **Next:** owner to choose a music source (song name, or a royalty-free bed). Test only.
+
 ## 5 Dec 2026: Corolla meme: his "rolla" back, meme after the pause
 - **Did:** restored his full take with audio (Corolla, orolla, ROLLA), then a 1.1 s pause with slow push-in, then the old man and OLLA! OLLA! OLLA!! at 5.6 s. Captions COROLLA! / OROLLA! / ROLLA!. 10.2 s, -14 LUFS. Replaced the saved meme and Downloads copy; previous cut in Old takes.
 - **Files:** `Mr Puncture Meme Subs/index.html` (previous kept as index-v3-missed.html.txt); GENERATION-LOG.md.
