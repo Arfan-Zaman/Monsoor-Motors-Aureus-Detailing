@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 4 Dec 2026: banner editor for the owner
+- **Did:** built the Monsoor Banner Editor as a private artifact (https://claude.ai/artifact/BiqEoUT7LYb7w84UkciftZ). Click any section (headline, phone, services, logo, circle, background, website, address) for an edit bar with brand-only controls; "Ask Claude" box edits only the selected section (sample capability, results checked against allowed values); live warnings for ring, edge and overlap clearance using true shapes (slanted bars, round pills, logo without file padding); undo/redo; Save version (artifact capability) and Download settings. Tested locally: defaults show no warnings, a too-big phone number warns, undo restores.
+- **Files:** `Display Board/Editor/editor-src.html`, `Display Board/Editor/index.html`, `Display Board/Editor/fonts/Montserrat-Variable.ttf`; skill section 10 in `display-board-design`.
+- **Next:** owner edits and saves; read his saved settings from the artifact to render the print files.
+
 ## 4 Dec 2026: banner, cars removed, big logo centred in the arc
 - **Did:** removed the cars, floor sheen and horizon line from the circle. White logo enlarged to 1176 px (logo artwork about 218 cm wide) and centred on the visible dome's area centroid (board y 677); measured centre 1504, 676.5; top corners 62/63 px from the circle edge. Softer warm-white lift behind it so the white logo keeps navy contrast. PDF and sun test checked.
 - **Files:** `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced (file name still says Cars-Cutout).

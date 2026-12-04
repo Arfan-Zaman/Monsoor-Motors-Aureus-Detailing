@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monsoor Banner Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&display=swap" rel="stylesheet">
+<style id="css">
+@font-face{font-family:"MontserratLocal";src:url("fonts/Montserrat-Variable.ttf");font-weight:100 900}
+:root{color-scheme:light dark;--bg:light-dark(#F7F5F2,#0A1A30);--panel:light-dark(#FFFFFF,#102544);--ink:light-dark(#0F2747,#F7F5F2);--mute:light-dark(#5A6B82,#A9B6C8);
+  --line:light-dark(#DCD6CC,#24406A);--acc:#FF5F15;--warn:light-dark(#B8430F,#FF8A50);--navy:#0F2747;--deep:#081830;--orange:#FF5F15;--white:#F7F5F2;
+  --font:"MontserratLocal","Montserrat",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.top h1{font-size:20px;font-weight:800;margin:0 auto 0 0;letter-spacing:-.01em}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--acc)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.status{font-size:13px;color:var(--mute);width:100%;text-align:right}
+.stage{padding:16px 20px 6px}
+.wrap{position:relative;width:100%;border-radius:8px;overflow:hidden;box-shadow:0 2px 14px rgba(8,24,48,.25)}
+.board{position:absolute;left:0;top:0;width:3010px;height:1035px;transform-origin:0 0;overflow:hidden;color:var(--navy);font-family:var(--font);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px 0}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.bad::after{content:" !";color:var(--warn);font-weight:900}
+.edit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;padding:14px 20px 24px}
+@media(max-width:820px){.edit{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:17px;margin:0 0 12px;font-weight:800}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 16px}
+.f label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.f input[type=text],.f select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.f input[type=range]{width:100%;accent-color:var(--acc)}
+.f .val{font-size:12px;color:var(--mute)}
+.sw{display:flex;gap:6px;flex-wrap:wrap}.sw button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
+.sw button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+textarea{width:100%;min-height:84px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);resize:vertical}
+.ask{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.warn{margin:10px 0 0;padding:0;list-style:none;font-size:13px}.warn li{color:var(--warn);font-weight:600}.warn li.ok{color:var(--mute);font-weight:500}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* banner parts */
+.abs{position:absolute}
+.disc{left:805px;top:205px;width:1400px;height:1400px;border-radius:50%;overflow:hidden}
+.disc .light{left:0;top:0;width:1400px;height:1000px}
+.disc .floor{left:0;top:640px;width:1400px;height:300px;background:linear-gradient(180deg,rgba(8,24,48,0),rgba(8,24,48,.45) 60%,rgba(8,24,48,.7))}
+.disc .logo svg{width:100%;height:auto;display:block}
+.words div{position:absolute;left:0;white-space:nowrap;line-height:1;font-weight:800;letter-spacing:-.04em}
+.words i{font-style:normal}
+.call{display:flex;align-items:center;gap:22px;border-radius:999px;color:var(--white);font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap;
+  background:linear-gradient(180deg,#1A365D,#0F2747 55%,#0A1A30);box-shadow:inset 0 0 0 5px rgba(247,245,242,.85),0 10px 0 rgba(8,24,48,.3)}
+.pills div{position:absolute;right:0;display:flex;align-items:center;gap:24px;border-radius:999px;font-weight:700;letter-spacing:-.02em;color:var(--white);white-space:nowrap;
+  background:linear-gradient(180deg,#1A365D,#0F2747 55%,#0A1A30);box-shadow:inset 0 0 0 3px rgba(247,245,242,.55)}
+.web,.addr{display:flex;align-items:center;gap:18px;font-weight:700;letter-spacing:-.015em;white-space:nowrap}
+.addr{font-weight:600;line-height:1.25}
+.web svg,.addr svg{width:54px;height:54px;flex:none;fill:var(--navy)}
+.sel{outline:8px dashed #F7F5F2;outline-offset:10px}
+.sel.sec-logo,.sel.sec-circle{outline-color:#FF8A50}
+.words.sel,.pills.sel{outline:none}.words.sel>div,.pills.sel>div{outline:8px dashed #F7F5F2;outline-offset:10px}
+</style></head>
+<body>
+<template id="shell">
+<header class="top"><h1>Monsoor banner editor</h1>
+  <button class="btn" id="undo" title="Undo (Ctrl+Z)">Undo</button><button class="btn" id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+  <button class="btn" id="reset">Back to saved</button><button class="btn" id="dl" hidden>Download settings</button><button class="btn pri" id="save">Save version</button>
+  <div class="status" id="status" role="status">Click any part of the banner to edit it. 602 × 207 cm.</div></header>
+<div class="stage"><div class="wrap" id="wrap"><div class="board" id="board"></div></div></div>
+<nav class="chips" id="chips" aria-label="Sections"></nav>
+<section class="edit"><div class="card"><h2 id="secTitle">Section</h2><div class="fields" id="fields"></div><ul class="warn" id="warn"></ul></div>
+  <div class="card"><h2>Ask Claude to change this section</h2>
+    <textarea id="req" placeholder="e.g. make the phone number bigger, or change IMPORT to IMPORT FROM JAPAN"></textarea>
+    <div class="ask"><button class="btn pri" id="ask">Apply to this section</button><span class="note" id="askNote"></span></div>
+    <p class="note" id="noAI" hidden>Asking Claude is not available in this view; use the controls on the left.</p></div></section>
+</template>
+<template id="logo-tpl">__LOGO__</template>
+<script type="application/json" id="state">__STATE__</script>
+<script id="main">
+/* ---------- model ---------- */
+const ORANGES=['#FF8A50','#FF6A22','#FF5F15','#F45A12'], COPPERS=['#E04E10','#C2440E','#B8430F','#8A300A'];
+const SCHEMA={
+ headline:{label:'Buy / Sell / Import',fields:{style:{type:'select',options:['speed','slab','stack','bright']},w1:{type:'text'},w2:{type:'text'},w3:{type:'text'},dots:{type:'bool'},scale:{type:'range',min:.7,max:1.2,step:.01},dx:{type:'range',min:-100,max:200,step:1},dy:{type:'range',min:-60,max:80,step:1}}},
+ phone:{label:'Phone number',fields:{text:{type:'text'},size:{type:'range',min:90,max:150,step:1},dx:{type:'range',min:-300,max:60,step:1},dy:{type:'range',min:-40,max:60,step:1}}},
+ services:{label:'Finance / Warranty / Rent to own',fields:{t1:{type:'text'},t2:{type:'text'},t3:{type:'text'},size:{type:'range',min:50,max:84,step:1},dx:{type:'range',min:-200,max:60,step:1},dy:{type:'range',min:-60,max:60,step:1}}},
+ logo:{label:'Logo in the circle',fields:{scale:{type:'range',min:.5,max:1.05,step:.01},dx:{type:'range',min:-250,max:250,step:1},dy:{type:'range',min:-250,max:200,step:1}}},
+ circle:{label:'Navy circle',fields:{fill:{type:'select',options:['navy','midnight','ink']},light:{type:'range',min:0,max:.6,step:.02},ring:{type:'bool'}}},
+ background:{label:'Orange background',fields:{inner:{type:'color',options:ORANGES},outer:{type:'color',options:COPPERS}}},
+ website:{label:'Website',fields:{text:{type:'text'},size:{type:'range',min:30,max:60,step:1},dx:{type:'range',min:-40,max:200,step:1},dy:{type:'range',min:-120,max:40,step:1}}},
+ address:{label:'Address',fields:{l1:{type:'text'},l2:{type:'text'},size:{type:'range',min:30,max:60,step:1},dx:{type:'range',min:-200,max:40,step:1},dy:{type:'range',min:-120,max:40,step:1}}}};
+const FILLS={navy:['#2A4A78','#1A365D','#0F2747','#0A1A30'],midnight:['#1A365D','#0F2747','#0A1A30','#060F1E'],ink:['#3A5275','#1A365D','#0F2747','#0A1A30']};
+const SAVED=JSON.parse(document.getElementById('state').textContent);
+let S=structuredClone(SAVED), sel='headline', undo=[], redo=[], first=true;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- shell ---------- */
+document.body.appendChild(document.getElementById('shell').content.cloneNode(true));
+const $=id=>document.getElementById(id), board=$('board'), wrap=$('wrap');
+let scale=1;
+new ResizeObserver(()=>{scale=wrap.clientWidth/3010;board.style.transform=`scale(${scale})`;wrap.style.height=(1035*scale)+'px';}).observe(wrap);
+/* ---------- render ---------- */
+const TICK='<svg viewBox="0 0 106 106" width="SZ" height="SZ" style="flex:none"><circle cx="53" cy="53" r="53" fill="#FF5F15"/><path d="M30 55l15 15 32-34" fill="none" stroke="#F7F5F2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PHONE='<svg viewBox="0 0 92 92" width="118" height="118" style="flex:none"><circle cx="46" cy="46" r="46" fill="#FF5F15"/><path transform="translate(22 22) scale(2)" fill="#F7F5F2" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>';
+const GLOBE='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm7.9 9h-3.95a15.5 15.5 0 00-1.2-5.4A8 8 0 0119.9 11zM12 4c1 1.5 1.8 4 1.95 7h-3.9C10.2 8 11 5.5 12 4zm-2.75 1.6A15.5 15.5 0 008.05 11H4.1a8 8 0 015.15-5.4zM4.1 13h3.95a15.5 15.5 0 001.2 5.4A8 8 0 014.1 13zM12 20c-1-1.5-1.8-4-1.95-7h3.9C13.8 16 13 18.5 12 20zm2.75-1.6a15.5 15.5 0 001.2-5.4h3.95a8 8 0 01-5.15 5.4z"/></svg>';
+const PIN='<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>';
+function render(){
+  const b=S.background, c=S.circle, f=FILLS[c.fill]||FILLS.navy, h=S.headline, dot=h.dots?'<i>.</i>':'';
+  board.style.background=`radial-gradient(1750px 1750px at 1505px 905px,${b.inner} 0%,${b.inner} 25%,${b.outer} 100%)`;
+  board.innerHTML=`
+  <div class="abs disc" data-sec="circle" style="background:radial-gradient(900px 620px at 700px 420px,${f[0]} 0%,${f[1]} 32%,${f[2]} 62%,${f[3]} 100%);box-shadow:${c.ring?'0 0 0 16px #F7F5F2,':''}0 0 0 ${c.ring?46:30}px rgba(184,67,15,.75)">
+    <div class="abs light" style="background:radial-gradient(820px 460px at 700px 472px,rgba(247,245,242,${c.light}) 0%,rgba(247,245,242,${c.light*.4}) 50%,rgba(247,245,242,0) 100%)"></div>
+    <div class="abs floor"></div>
+    <div class="abs logo" data-sec="logo"></div></div>
+  <div class="abs words" data-sec="headline"><div>${esc(h.w1)}${dot}</div><div>${esc(h.w2)}${dot}</div><div>${esc(h.w3)}${dot}</div></div>
+  <div class="abs call" data-sec="phone">${PHONE}<span>${esc(S.phone.text)}</span></div>
+  <div class="abs pills" data-sec="services">${[S.services.t1,S.services.t2,S.services.t3].map(t=>`<div>${TICK.replaceAll('SZ',Math.round(S.services.size*1.3))}${esc(t)}</div>`).join('')}</div>
+  <div class="abs web" data-sec="website">${GLOBE}<span>${esc(S.website.text)}</span></div>
+  <div class="abs addr" data-sec="address">${PIN}<span>${esc(S.address.l1)}<br>${esc(S.address.l2)}</span></div>`;
+  const logo=board.querySelector('.logo'); logo.appendChild(document.getElementById('logo-tpl').content.cloneNode(true));
+  const L=S.logo, lw=1176*L.scale; Object.assign(logo.style,{width:lw+'px',left:(700-lw/2+L.dx)+'px',top:(472-lw*140/579/2+L.dy)+'px'});
+  board.querySelectorAll('[data-sec]').forEach(e=>e.classList.toggle('sel',e.dataset.sec===sel));
+  board.querySelectorAll('[data-sec]').forEach(e=>e.classList.add('sec-'+e.dataset.sec));
+  const go=()=>{layout();check();};
+  if(first){first=false;document.fonts.ready.then(go);} else go();
+}
+const TOP=95, BOT=690, ringR=746, ringX=y=>1505-Math.sqrt(Math.max(0,ringR*ringR-Math.pow(905-y,2)));
+function fit(el,w){el.style.padding='0';el.style.width='max-content';el.style.fontSize='100px';return 100*w/el.offsetWidth;}
+function layout(){
+  const h=S.headline, rows=[...board.querySelectorAll('.words div')], wd=board.querySelector('.words');
+  wd.style.left=(132+h.dx)+'px'; wd.style.top=h.dy+'px';
+  const shadow=(n,c)=>Array.from({length:n},(_,i)=>`${i+1}px ${i+1}px 0 ${c}`).join(',');
+  if(h.style==='speed'||h.style==='slab'){
+    const tan=h.style==='speed'?Math.tan(12*Math.PI/180):0, W=Math.floor((ringX(BOT)-40-132)*h.scale), PL=46,PR=34,PV=24;
+    const fb=Math.min(fit(rows[0],W-PL-PR),fit(rows[1],W-PL-PR),210*h.scale), fi=fit(rows[2],W-PL-PR), sz=[fb,fb,fi], hs=sz.map(f=>Math.round(.7*f+2*PV));
+    const gap=(BOT-TOP-hs[0]-hs[1]-hs[2])/2; let y=TOP;
+    rows.forEach((el,i)=>{const bottom=y+hs[i];
+      Object.assign(el.style,{fontSize:sz[i]+'px',width:W+'px',height:hs[i]+'px',padding:`0 0 0 ${PL}px`,display:'flex',alignItems:'center',top:y+'px',left:((BOT-bottom)*tan)+'px',borderRadius:(tan?14:24)+'px',
+        transform:tan?'skewX(-12deg)':'none',transformOrigin:'0 100%',color:tan?'#F7F5F2':'#0F2747',
+        background:tan?'linear-gradient(180deg,#1A365D,#0F2747 55%,#0A1A30)':'linear-gradient(180deg,#FFFFFF,#F7F5F2 60%,#EFEBE4)',
+        boxShadow:(tan?'inset 14px 0 0 #F7F5F2,':'')+shadow(tan?12:16,'#8A300A'),textShadow:'none'});
+      el.querySelector('i')&&(el.querySelector('i').style.color='#FF5F15'); y=bottom+gap;});
+  } else {
+    const W=Math.round(600*h.scale), pad=36, bp=30;
+    rows.forEach(el=>Object.assign(el.style,{transform:'none',background:'none',boxShadow:'none',borderRadius:'0',display:'block',height:'auto',left:'0'}));
+    const s0=fit(rows[0],W), s1=fit(rows[1],W); const s2=fit(rows[2],W-2*pad);
+    const c0=.7*s0,c1=.7*s1,bh=.7*s2+2*bp,gap=(BOT-TOP-c0-c1-bh)/2, bright=h.style==='bright';
+    [rows[0],rows[1]].forEach((el,i)=>{Object.assign(el.style,{color:bright?'#F7F5F2':'#0F2747',textShadow:bright?shadow(14,'#081830'):'none',top:(i?TOP+c0+gap-.155*s1:TOP-.155*s0)+'px'});
+      const d=el.querySelector('i'); d&&(d.style.color=bright?'#0F2747':'#F7F5F2',d.style.textShadow='none');});
+    Object.assign(rows[2].style,{top:(BOT-bh)+'px',width:W+'px',height:bh+'px',padding:`${bp-.155*s2}px 0 0 ${pad}px`,color:'#F7F5F2',textShadow:'none',borderRadius:'18px',
+      background:'linear-gradient(180deg,#1A365D,#0F2747 55%,#0A1A30)',boxShadow:'inset 0 0 0 4px rgba(247,245,242,.75)'});
+    const d=rows[2].querySelector('i'); d&&(d.style.color='#FF5F15');
+  }
+  const P=S.phone, call=board.querySelector('.call'), ph=Math.round(P.size*1.35);
+  Object.assign(call.style,{fontSize:P.size+'px',height:ph+'px',padding:`0 30px 0 ${Math.round(ph*.15)}px`,right:(132-P.dx)+'px',top:(TOP+P.dy)+'px'});
+  const sv=S.services, pills=[...board.querySelectorAll('.pills div')], phH=Math.round(sv.size*1.82), cb=TOP+ph, g=(BOT-cb-3*phH)/3;
+  pills.forEach(p=>Object.assign(p.style,{fontSize:sv.size+'px',height:phH+'px',padding:`0 40px 0 ${Math.round(phH*.15)}px`,width:'max-content'}));
+  const pw=Math.max(...pills.map(p=>p.offsetWidth));
+  const pc=board.querySelector('.pills'); Object.assign(pc.style,{right:(132-sv.dx)+'px',top:sv.dy+'px',width:pw+'px'});
+  pills.forEach((p,i)=>Object.assign(p.style,{width:pw+'px',top:(cb+g+i*(phH+g))+'px'}));
+  const web=board.querySelector('.web'), ad=board.querySelector('.addr');
+  web.style.fontSize=S.website.size+'px'; ad.style.fontSize=S.address.size+'px';
+  Object.assign(web.style,{left:(132+S.website.dx)+'px',top:(935-web.offsetHeight+7+S.website.dy)+'px'});
+  Object.assign(ad.style,{right:(132-S.address.dx)+'px',top:(935-ad.offsetHeight+13+S.address.dy)+'px'});
+}
+/* ---------- checks: ring, edges, overlaps (board px; 5 px = 1 cm) ---------- */
+let issues={};
+/* true shapes, in board px: slanted bars as polygons, pills as stadiums (round ends), the rest as rectangles */
+const C=[1505,905];
+function segDist(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy,u=L?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L)):0;return Math.hypot(a[0]+u*dx-p[0],a[1]+u*dy-p[1]);}
+function ringGap(s){if(s.stadium){const r=(s.y1-s.y0)/2,y=(s.y0+s.y1)/2;return segDist(C,[s.x0+r,y],[s.x1-r,y])-r-ringR;}
+  const P=s.poly||[[s.x0,s.y0],[s.x1,s.y0],[s.x1,s.y1],[s.x0,s.y1]];return Math.min(...P.map((a,i)=>segDist(C,a,P[(i+1)%P.length])))-ringR;}
+function shapes(k){
+  if(k==='headline'){const wd=board.querySelector('.words'),st=S.headline.style,tan=st==='speed'?Math.tan(12*Math.PI/180):0;
+    return [...wd.children].map(el=>{const x=wd.offsetLeft+el.offsetLeft,y=wd.offsetTop+el.offsetTop,w=el.offsetWidth,h=el.offsetHeight;
+      if(st==='stack'||st==='bright') return box(el);
+      const sh=tan?12:16;  /* long shadow */
+      return {poly:[[x+tan*h,y],[x+w+tan*h+sh,y+sh],[x+w+sh,y+h+sh],[x,y+h]]};});}
+  if(k==='phone') return [{...box(board.querySelector('.call')),stadium:true}];
+  if(k==='services') return [...board.querySelector('.pills').children].map(el=>({...box(el),stadium:true}));
+  return [box(board.querySelector(k==='website'?'.web':'.addr'))];
+}
+function box(el){const r=el.getBoundingClientRect(), o=board.getBoundingClientRect();return{x0:(r.left-o.left)/scale,y0:(r.top-o.top)/scale,x1:(r.right-o.left)/scale,y1:(r.bottom-o.top)/scale};}
+function check(){
+  issues={}; const add=(k,m)=>(issues[k]=issues[k]||[]).push(m);
+  const parts={headline:board.querySelector('.words'),phone:board.querySelector('.call'),services:board.querySelector('.pills'),website:board.querySelector('.web'),address:board.querySelector('.addr')};
+  const B={}; for(const k in parts){const el=k==='headline'||k==='services'?[...parts[k].children]:[parts[k]];
+    const bs=el.map(box);B[k]={x0:Math.min(...bs.map(b=>b.x0)),y0:Math.min(...bs.map(b=>b.y0)),x1:Math.max(...bs.map(b=>b.x1)),y1:Math.max(...bs.map(b=>b.y1)),list:bs};}
+  for(const k in B){const b=B[k];
+    if(b.x0<50||b.y0<40||b.x1>2960||b.y1>995) add(k,'Too close to the board edge (keep 10 cm).');
+    const d=Math.min(...shapes(k).map(ringGap));
+    if(d<20) add(k,d<0?'Runs into the circle\u2019s ring.':`Only ${Math.max(0,Math.round(d/5))} cm from the circle\u2019s ring (keep 4 cm).`);
+    for(const j in B){if(j<=k)continue;const o=B[j];if(b.x0<o.x1&&o.x0<b.x1&&b.y0<o.y1&&o.y0<b.y1){add(k,`Overlaps ${SCHEMA[j].label.toLowerCase()}.`);add(j,`Overlaps ${SCHEMA[k].label.toLowerCase()}.`);}}}
+  const lr=box(board.querySelector('.logo svg')), iw=(lr.x1-lr.x0)*20/579, ih=(lr.y1-lr.y0)*20/140;
+  const lb={x0:lr.x0+iw,x1:lr.x1-iw,y0:lr.y0+ih,y1:lr.y1-ih};   /* the artwork, without the file's padding */
+  for(const [x,y] of [[lb.x0,lb.y0],[lb.x1,lb.y0],[lb.x0,lb.y1],[lb.x1,lb.y1]]){const d=700-Math.hypot(x-1505,y-905);
+    if(y<1035&&d<30){add('logo',d<0?'Logo crosses the circle’s edge.':'Logo corner is very close to the circle’s edge.');break;}}
+  if(lb.y1>995) add('logo','Logo runs off the bottom of the board.');
+  drawPanel(false);
+}
+/* ---------- panel ---------- */
+function chips(){ $('chips').innerHTML=Object.keys(SCHEMA).map(k=>`<button class="chip${issues[k]?' bad':''}" data-k="${k}" aria-pressed="${k===sel}">${esc(SCHEMA[k].label)}</button>`).join('');}
+function drawPanel(rebuild=true){
+  chips(); const sc=SCHEMA[sel], v=S[sel];
+  $('secTitle').textContent=sc.label;
+  $('warn').innerHTML=(issues[sel]||[]).map(m=>`<li>${esc(m)}</li>`).join('')||'<li class="ok">Clear of the circle, the edges and the other sections.</li>';
+  if(!rebuild) return;
+  $('fields').innerHTML=Object.entries(sc.fields).map(([k,f])=>{
+    const id='f-'+k, lab=({w1:'Word 1',w2:'Word 2',w3:'Word 3',t1:'Pill 1',t2:'Pill 2',t3:'Pill 3',l1:'Line 1',l2:'Line 2',dx:'Move left / right',dy:'Move up / down',dots:'Full stops',ring:'White ring',light:'White glow',fill:'Navy shade',inner:'Centre colour',outer:'Edge colour',scale:'Size',size:'Text size',text:'Text',style:'Style'})[k]||k;
+    if(f.type==='text') return `<div class="f"><label for="${id}">${lab}</label><input type="text" id="${id}" data-k="${k}" value="${esc(v[k])}" maxlength="40"></div>`;
+    if(f.type==='range') return `<div class="f"><label for="${id}">${lab} <span class="val">${(+v[k]).toFixed(f.step<1?2:0)}</span></label><input type="range" id="${id}" data-k="${k}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v[k]}"></div>`;
+    if(f.type==='select') return `<div class="f"><label for="${id}">${lab}</label><select id="${id}" data-k="${k}">${f.options.map(o=>`<option${o===v[k]?' selected':''}>${o}</option>`).join('')}</select></div>`;
+    if(f.type==='bool') return `<div class="f"><label><input type="checkbox" data-k="${k}"${v[k]?' checked':''}> ${lab}</label></div>`;
+    if(f.type==='color') return `<div class="f"><label>${lab}</label><div class="sw">${f.options.map(o=>`<button style="background:${o}" data-k="${k}" data-c="${o}" aria-label="${o}" aria-pressed="${o===v[k]}"></button>`).join('')}</div></div>`;
+  }).join('');
+}
+function commit(next){undo.push(JSON.stringify(S));if(undo.length>80)undo.shift();redo=[];S=next;render();drawPanel();syncBtns();}
+function syncBtns(){$('undo').disabled=!undo.length;$('redo').disabled=!redo.length;}
+let slideBase=null;
+$('fields').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const f=SCHEMA[sel].fields[k];
+  if(slideBase===null){slideBase=JSON.stringify(S);}
+  S[sel][k]=f.type==='range'?+e.target.value:f.type==='bool'?e.target.checked:e.target.value;
+  const lab=e.target.closest('.f')?.querySelector('.val'); lab&&(lab.textContent=(+e.target.value).toFixed(f.step<1?2:0));
+  render();});
+$('fields').addEventListener('change',e=>{if(slideBase!==null){undo.push(slideBase);redo=[];slideBase=null;syncBtns();}});
+$('fields').addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;const n=structuredClone(S);n[sel][e.target.dataset.k]=c;commit(n);});
+$('chips').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){sel=k;render();drawPanel();}});
+board.addEventListener('click',e=>{const t=e.target.closest('[data-sec]');sel=t?t.dataset.sec:'background';render();drawPanel();});
+$('undo').onclick=()=>{if(!undo.length)return;redo.push(JSON.stringify(S));S=JSON.parse(undo.pop());render();drawPanel();syncBtns();};
+$('redo').onclick=()=>{if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.parse(redo.pop());render();drawPanel();syncBtns();};
+$('reset').onclick=()=>commit(structuredClone(SAVED));
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();(e.shiftKey?$('redo'):$('undo')).click();}});
+/* ---------- ask Claude ---------- */
+function clean(sec,out){const sc=SCHEMA[sec].fields, n={};
+  for(const [k,v] of Object.entries(out||{})){const f=sc[k];if(!f)continue;
+    if(f.type==='text'&&typeof v==='string') n[k]=v.slice(0,40);
+    else if(f.type==='range'&&typeof v==='number') n[k]=Math.min(f.max,Math.max(f.min,v));
+    else if((f.type==='select'||f.type==='color')&&f.options.includes(v)) n[k]=v;
+    else if(f.type==='bool'&&typeof v==='boolean') n[k]=v;}
+  return n;}
+(async()=>{const sample=await window.claude?.use?.('sample'); if(!sample){$('ask').disabled=true;$('noAI').hidden=false;return;}
+  $('ask').onclick=async()=>{const req=$('req').value.trim();if(!req)return;const sec=sel;
+    $('ask').disabled=true;$('askNote').textContent='Asking Claude…';
+    const p=`You edit one section of a 602 x 207 cm outdoor banner for Monsoor Motors, a used-car dealer and Japanese importer in Perth. Brand colours only (navy #0F2747, orange #FF5F15, warm white #F7F5F2), Montserrat, Australian English. It is read from 30-60 m, so bigger and simpler is better.
+Section: ${SCHEMA[sec].label}. Settings you may change, with allowed types, options and ranges: ${JSON.stringify(SCHEMA[sec].fields)}. Sizes are in board pixels (5 px = 1 cm); dx/dy move the section.
+Current values: ${JSON.stringify(S[sec])}.
+The owner asks: "${req}"
+Reply with only a JSON object holding the settings to change (keys from the list, values inside the allowed options and ranges), plus "_note": one short sentence on what you changed, or why it could not be done within the limits.`;
+    try{const out=await sample.json(p,{modelTier:'default'}); const n=clean(sec,out);
+      if(Object.keys(n).length){const next=structuredClone(S);Object.assign(next[sec],n);commit(next);}
+      $('askNote').textContent=(typeof out?._note==='string'?out._note:'')+(Object.keys(n).length?'':' Nothing changed.');
+    }catch(err){$('askNote').textContent=err?.code==='rate_limited'?'Too many requests; try again in a minute.':err?.code==='not_granted'?'Asking Claude was not allowed.':'Claude could not do that one.';}
+    finally{$('ask').disabled=false;}};})();
+/* ---------- save / download ---------- */
+function doc(){const json=JSON.stringify(S).replace(/</g,'\\u003c'), q=id=>document.getElementById(id).outerHTML;
+  return `<!doctype html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monsoor Banner Editor</title>\n<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&display=swap" rel="stylesheet">\n${q('css')}</head>\n<body>\n${q('shell')}\n${q('logo-tpl')}\n<script type="application/json" id="state">${json}<\/script>\n${q('main')}\n</body></html>`;}
+(async()=>{const art=await window.claude?.use?.('artifact'); $('save').onclick=async()=>{
+  if(!art){$('status').textContent='Saving needs the published page; use Download settings instead.';return;}
+  $('save').disabled=true;$('status').textContent='Saving…';
+  try{await art.publish(doc());}catch(err){$('status').textContent=err?.code==='conflict'?'Someone saved a newer version; the page will reload to it.':'You can view but not save this banner.';$('save').disabled=false;}};})();
+(async()=>{const dl=await window.claude?.use?.('downloads'); if(!dl)return; $('dl').hidden=false;
+  $('dl').onclick=async()=>{try{await dl.save({filename:'monsoor-banner-settings.json',data:JSON.stringify(S,null,2)});}catch{}};})();
+render(); drawPanel(); syncBtns();
+</script>
+</body></html>

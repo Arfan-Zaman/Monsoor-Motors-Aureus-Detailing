@@ -83,7 +83,10 @@ Tested headline recipes, with code, are in `references/headline-treatments.md`. 
 - Dislikes: plain flat text, small type, boxes that look like forms, cars floating, white outline/echo effects (read as double vision), anything misaligned. Check alignment by measuring pixels, not by eye.
 - Font: Montserrat only, set modern (tight tracking -0.03 to -0.045 em, ExtraBold 800 for words, Bold 700 in pills). He chose this over Plus Jakarta Sans.
 
-## 10. Build
+## 10. Owner's banner editor
+The owner edits the banner himself in the **Monsoor Banner Editor** artifact (https://claude.ai/artifact/BiqEoUT7LYb7w84UkciftZ, source `Display Board/Editor/editor-src.html`, built into `index.html` with the logo and settings). Click a section, adjust it with brand-only controls or ask Claude to change just that section; it warns when a section is within 4 cm of the circle's ring, the edge or another section, and "Save version" keeps his settings in the page. To make print files from his version: `read_artifact` the editor, take the JSON in `<script id="state">`, and render it.
+
+## 11. Build
 - Preview: HTML/SVG at 3010 × 1035 px, rendered with headless Chrome (see `Display Board/` for working files and the command in `.claude/STATUS.md` history).
 - Logo, type and shapes stay vector. An image model may make only the photo; never bake the logo or text into a generated image.
 - Print file: ask the printer for bleed, safe area, file type and resolution before exporting. Large format is normally vector PDF with photos at 25–50 dpi at full size.
