@@ -1,3 +1,8 @@
+## 4 Dec 2026: Mr Puncture Corolla meme, final version
+- **Did:** joined the MAGI-2 v2 badge gag (Reid voice, 0-4.75 s) with the reaction meme (4.75-9.4 s), all 1080x1920 at 25 fps, -14 LUFS. Copied to Downloads.
+- **Files:** `Monsoor Motors/Mr Puncture/Videos/Mr Puncture - Corolla Meme FINAL (MAGI-2 v2, 1080p).mp4` (not in git); GENERATION-LOG.md.
+- **Next:** test only (third-party footage). Known flaws: "rolla" badge reads CO..LA; billboard address typos.
+
 ## 4 Dec 2026: SEO caption for Michael Brodie C-HR reel
 - **Did:** wrote the Instagram/Facebook caption with SEO keywords, alt text, location tag and a TikTok version for the "You caught me" C-HR reel (v3, Michael Brodie).
 - **Files:** `Ad Planner/C-HR Owner Pre-Order Video/Caption-Michael-Brodie-SEO.md`
