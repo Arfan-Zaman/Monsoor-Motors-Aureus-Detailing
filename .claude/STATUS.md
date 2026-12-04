@@ -4,6 +4,10 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: official logo on the navy cars banner
+- **Did:** owner's navy banner (IMPORT. BUY. SELL., three cars) had a generated logo. Painted it out with the matching navy background and placed the official `Monsoor-Logo-Horizontal-White` in the same spot; tagline kept. Image is 2000 x 688 px only.
+- **Files:** `Display Board/Navy-Cars/Monsoor-Banner-Navy-Cars-Official-Logo.png` (also in `Monsoor Motors/Bill Board/` and Downloads).
+- **Next:** for print, rebuild at full size in HTML (sharp vector logo and type); word order could change to BUY. SELL. IMPORT.
 ## 4 Dec 2026: final bill board saved to its own folder
 - **Did:** copied the final banner (preview PNG, 1:10 PDF proof, sun test) and a READ ME with the editor link and print notes into `Monsoor Motors/Bill Board/` in the main folder.
 - **Files:** `/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/Monsoor Motors/Bill Board/` (4 files).
