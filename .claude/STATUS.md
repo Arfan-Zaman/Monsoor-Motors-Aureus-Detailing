@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme: royalty-free music bed
+- **Did:** the original reel has no music ("Original audio", voices only), so added an Epidemic Sound track, "Funny Orchestra, Curious, Mysterious": low under Mr Puncture (about 20 dB under his voice), louder when the meme lands (about 7 dB under the old man). Outdoor noise kept. -14 LUFS. Replaced the saved meme and Downloads copy; previous cut in Old takes. Music file is gitignored.
+- **Files:** GENERATION-LOG.md, .gitignore.
+- **Next:** test only (third-party footage). A new video needs its own Epidemic download.
+
 ## 5 Dec 2026: Corolla meme: natural outdoor noise
 - **Did:** added soft roadside air under Mr Puncture's shot (no dead silence in his pause), cut off hard on the meme. -14 LUFS. Checked the original vipmotorsca reel with Demucs (installed in miniconda): it has no instrumental, only voices, so no "original music" to add. Replaced the saved meme and Downloads copy.
 - **Files:** GENERATION-LOG.md (media not in git).
