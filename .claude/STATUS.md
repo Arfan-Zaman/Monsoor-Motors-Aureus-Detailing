@@ -1,3 +1,8 @@
+## 5 Dec 2026: funky orange subtitles on the Corolla meme
+- **Did:** added pop-in subtitles (COROLLA! / COROLLA? / COROLLA!! with the covered letters as white ghost outlines) in Dela Gothic One, orange with navy outline, tilt, shake and sparkles. Rendered 1080x1920, -14 LUFS. Replaced the meme in Mr Puncture/Videos (old no-subs cut in Old takes) and in Downloads.
+- **Files:** `Mr Puncture Meme Subs/index.html` (+ font); GENERATION-LOG.md.
+- **Next:** test only. Old man's part has no subtitles (his language can't be transcribed here).
+
 ## 4 Dec 2026: Mr Puncture Corolla meme, final version
 - **Did:** joined the MAGI-2 v2 badge gag (Reid voice, 0-4.75 s) with the reaction meme (4.75-9.4 s), all 1080x1920 at 25 fps, -14 LUFS. Copied to Downloads.
 - **Files:** `Monsoor Motors/Mr Puncture/Videos/Mr Puncture - Corolla Meme (full, 9.4s).mp4` (replaced the old Genjutsu cut, moved to Old takes; not in git); GENERATION-LOG.md.

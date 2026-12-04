@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Dela"; src: url("assets/fonts/DelaGothicOne.ttf"); }
+html, body { margin: 0; background: #000; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#vid { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.cap { position: absolute; left: 0; top: 1270px; width: 1080px; height: 260px; display: flex; align-items: center; justify-content: center; }
+.w {
+  font-family: "Dela", "Montserrat", sans-serif; font-size: 116px; line-height: 1; letter-spacing: .01em;
+  color: #FF5F15; -webkit-text-stroke: 12px #0F2747; paint-order: stroke fill;
+  text-shadow: 8px 10px 0 #0F2747, 0 0 40px rgba(255,95,21,.35);
+  display: inline-block; white-space: nowrap; transform-origin: 50% 60%;
+}
+.ghost { color: rgba(255,255,255,.0); -webkit-text-stroke: 6px rgba(247,245,242,.85); text-shadow: none; }
+.spark { position: absolute; width: 46px; height: 46px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="9.4">
+  <video id="vid" class="clip" src="assets/meme.mp4" data-start="0" data-duration="9.4" data-track-index="0" data-has-audio="true"></video>
+
+  <div id="c1" class="cap clip" data-start="0.45" data-duration="1.55" data-track-index="1">
+    <span id="w1" class="w">COROLLA!</span>
+  </div>
+  <div id="c2" class="cap clip" data-start="2.0" data-duration="2.08" data-track-index="1">
+    <span id="w2" class="w"><span class="ghost">C</span>OROLLA?</span>
+  </div>
+  <div id="c3" class="cap clip" data-start="4.08" data-duration="0.67" data-track-index="1">
+    <span id="w3" class="w"><span class="ghost">CO</span>ROLLA!!</span>
+  </div>
+
+  <svg id="s1" class="spark clip" data-start="0.45" data-duration="4.3" data-track-index="2" style="left:120px;top:1250px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#F7F5F2" stroke="#0F2747" stroke-width="3"/></svg>
+  <svg id="s2" class="spark clip" data-start="0.45" data-duration="4.3" data-track-index="3" style="left:900px;top:1480px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#FF5F15" stroke="#0F2747" stroke-width="3"/></svg>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({ paused: true });
+// word pops: punch in big, overshoot, settle with a tilt
+const pop = (id, t, rot) => {
+  tl.fromTo(id, { scale: 0.2, rotation: rot * -3, y: 60 }, { scale: 1.18, rotation: rot, y: 0, duration: 0.14, ease: "back.out(3)" }, t)
+    .to(id, { scale: 1, duration: 0.16, ease: "power2.out" }, t + 0.14)
+    .to(id, { rotation: rot * -0.6, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 1 }, t + 0.3);
+};
+pop("#w1", 0.47, -4);
+pop("#w2", 2.02, 3);
+pop("#w3", 4.1, -5);
+// ghost letters wobble off as if pushed by his finger
+tl.fromTo("#w2 .ghost", { opacity: 1 }, { opacity: 0.55, y: -14, duration: 0.4, ease: "power1.out" }, 2.3);
+tl.fromTo("#w3 .ghost", { opacity: 1 }, { opacity: 0.55, y: -14, duration: 0.3, ease: "power1.out" }, 4.3);
+// shake on the final word
+tl.to("#w3", { x: 8, duration: 0.04, yoyo: true, repeat: 5, ease: "none" }, 4.25);
+// sparkles twinkle
+tl.fromTo("#s1", { scale: 0, rotation: 0 }, { scale: 1, rotation: 90, duration: 0.3, ease: "back.out(2)" }, 0.5)
+  .to("#s1", { scale: 0.6, rotation: 180, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0.8);
+tl.fromTo("#s2", { scale: 0, rotation: 0 }, { scale: 1, rotation: -90, duration: 0.3, ease: "back.out(2)" }, 2.05)
+  .to("#s2", { scale: 0.6, rotation: -180, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.35);
+window.__timelines = window.__timelines || {};
+window.__timelines["root"] = tl;
+</script>
+</body>
+</html>
