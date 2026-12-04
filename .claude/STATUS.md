@@ -1,6 +1,6 @@
 ## 4 Dec 2026: Mr Puncture Corolla meme, final version
 - **Did:** joined the MAGI-2 v2 badge gag (Reid voice, 0-4.75 s) with the reaction meme (4.75-9.4 s), all 1080x1920 at 25 fps, -14 LUFS. Copied to Downloads.
-- **Files:** `Monsoor Motors/Mr Puncture/Videos/Mr Puncture - Corolla Meme FINAL (MAGI-2 v2, 1080p).mp4` (not in git); GENERATION-LOG.md.
+- **Files:** `Monsoor Motors/Mr Puncture/Videos/Mr Puncture - Corolla Meme (full, 9.4s).mp4` (replaced the old Genjutsu cut, moved to Old takes; not in git); GENERATION-LOG.md.
 - **Next:** test only (third-party footage). Known flaws: "rolla" badge reads CO..LA; billboard address typos.
 
 ## 4 Dec 2026: SEO caption for Michael Brodie C-HR reel
