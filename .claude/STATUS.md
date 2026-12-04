@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme re-paced to Mr Puncture's pause
+- **Did:** cut his "rolla"; after "orolla" he holds a 1.45 s pause with a slow push-in, then the old man's clip hits exactly when "rolla" was due, with a shake and OLLA! OLLA! OLLA!! pops on his bursts. 8.7 s, -14 LUFS. Replaced the meme in Mr Puncture/Videos and Downloads (now "Corolla Meme (full).mp4"); earlier cuts in Old takes.
+- **Files:** `Mr Puncture Meme Subs/index.html` (v1 kept as index-v1-subs.html.txt); GENERATION-LOG.md.
+- **Next:** test only (third-party footage).
+
 ## 5 Dec 2026: funky orange subtitles on the Corolla meme
 - **Did:** added pop-in subtitles (COROLLA! / COROLLA? / COROLLA!! with the covered letters as white ghost outlines) in Dela Gothic One, orange with navy outline, tilt, shake and sparkles. Rendered 1080x1920, -14 LUFS. Replaced the meme in Mr Puncture/Videos (old no-subs cut in Old takes) and in Downloads.
 - **Files:** `Mr Puncture Meme Subs/index.html` (+ font); GENERATION-LOG.md.
