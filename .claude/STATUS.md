@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 4 Dec 2026: editor update, box designs + name under the logo
+- **Did:** owner's "Ask Claude" showed "not available" because he was in the local preview copy; that copy now links to the published editor. Added "Box design" for the phone and service boxes (pill, slant, white, soft, ribbon). Logo now defaults to "stacked": the brand mark (Monsoor-Icon-White) with MONSOOR / MOTORS set below it in Montserrat ExtraBold on two lines (160 px, about 22 cm cap height), centred on the arc (measured 1505, 677), no warnings; "side" brings back the original logo. Clearance checker handles the new shapes. Republished (version 1796371004-5a20).
+- **Files:** `Display Board/Editor/editor-src.html`, `index.html`, `icon-inline.svg`.
+- **Next:** owner tries Ask Claude and Save in the published editor.
+
 ## 4 Dec 2026: banner editor for the owner
 - **Did:** built the Monsoor Banner Editor as a private artifact (https://claude.ai/artifact/BiqEoUT7LYb7w84UkciftZ). Click any section (headline, phone, services, logo, circle, background, website, address) for an edit bar with brand-only controls; "Ask Claude" box edits only the selected section (sample capability, results checked against allowed values); live warnings for ring, edge and overlap clearance using true shapes (slanted bars, round pills, logo without file padding); undo/redo; Save version (artifact capability) and Download settings. Tested locally: defaults show no warnings, a too-big phone number warns, undo restores.
 - **Files:** `Display Board/Editor/editor-src.html`, `Display Board/Editor/index.html`, `Display Board/Editor/fonts/Montserrat-Variable.ttf`; skill section 10 in `display-board-design`.
