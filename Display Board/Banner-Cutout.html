@@ -78,6 +78,9 @@ body.h-speed .words div{width:580px;height:170px;padding:0 0 0 52px;border-radiu
   background:linear-gradient(180deg,#1A365D 0%,#0F2747 55%,#0A1A30 100%);box-shadow:inset 14px 0 0 var(--white),1px 1px 0 #8A300A,2px 2px 0 #8A300A,3px 3px 0 #8A300A,4px 4px 0 #8A300A,5px 5px 0 #8A300A,6px 6px 0 #8A300A,7px 7px 0 #8A300A,8px 8px 0 #8A300A,9px 9px 0 #8A300A,10px 10px 0 #8A300A,11px 11px 0 #8A300A,12px 12px 0 #8A300A;
   transform:skewX(-12deg);transform-origin:0 100%}
 body.h-speed .words i{color:var(--orange)}
+/* full stops as true circles on the baseline; counter-slanted in the speed bars so they stay round */
+.words i{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:currentColor;margin-left:.07em;vertical-align:baseline;text-shadow:none}
+body.h-speed .words i{transform:skewX(12deg)}
 </style>
 </head>
 <body>
@@ -90,7 +93,7 @@ body.h-speed .words i{color:var(--orange)}
 
   <div class="abs call" id="call"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="46" fill="#FF5F15"/><path transform="translate(22 22) scale(2)" fill="#F7F5F2" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg><span>0434 137 393</span></div>
 
-  <div class="abs words"><div class="r1">BUY<i>.</i></div><div class="r2">SELL<i>.</i></div><div class="r3">IMPORT<i>.</i></div></div>
+  <div class="abs words"><div class="r1"><span>BUY<i></i></span></div><div class="r2"><span>SELL<i></i></span></div><div class="r3"><span>IMPORT<i></i></span></div></div>
 
   <div class="abs pills">
     <div class="r1"><svg viewBox="0 0 106 106"><circle cx="53" cy="53" r="53" fill="#FF5F15"/><path d="M30 55l15 15 32-34" fill="none" stroke="#F7F5F2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>Finance</div>

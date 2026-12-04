@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 4 Dec 2026: round dots on BUY. SELL. IMPORT.
+- **Did:** the typed full stops were slanted into ovals by the speed bars and sat unevenly. Replaced with true circles (0.17 em), counter-slanted so they stay round, sitting on each word's baseline; measured same gap to the bar edge on all three. Fixed in the editor (republished) and in the banner file; PNG/PDF re-exported, PDF matches.
+- **Files:** `Display Board/Editor/editor-src.html`, `index.html`, `Display Board/Banner-Cutout.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Cutout.png`; Downloads copies replaced.
+- **Next:** owner edits in the published editor.
+
 ## 4 Dec 2026: editor update, box designs + name under the logo
 - **Did:** owner's "Ask Claude" showed "not available" because he was in the local preview copy; that copy now links to the published editor. Added "Box design" for the phone and service boxes (pill, slant, white, soft, ribbon). Logo now defaults to "stacked": the brand mark (Monsoor-Icon-White) with MONSOOR / MOTORS set below it in Montserrat ExtraBold on two lines (160 px, about 22 cm cap height), centred on the arc (measured 1505, 677), no warnings; "side" brings back the original logo. Clearance checker handles the new shapes. Republished (version 1796371004-5a20).
 - **Files:** `Display Board/Editor/editor-src.html`, `index.html`, `icon-inline.svg`.
