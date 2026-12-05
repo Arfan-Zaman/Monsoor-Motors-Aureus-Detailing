@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme starts on the thumbnail for 0.1 s
+- **Did:** the reel now opens with the "YOU WON'T BELIEVE IT!" thumbnail still for 0.1 s, then the meme; all timing shifted 0.1 s so the beat cut still lands. 11.0 s, -14 LUFS. Replaced the saved meme and Downloads copy (previous in the Trash).
+- **Files:** GENERATION-LOG.md.
+- **Next:** test only.
+
 ## 5 Dec 2026: Mr Puncture thumbnail v2, trendier font and animation
 - **Did:** rebuilt the thumbnail in HyperFrames with Anton: "YOU WON'T" slams in, an orange sticker wipes in under "BELIEVE IT!", impact shake, dashed circle on the COROLLA badge, sparkles. 2.6 s animated version plus its last frame as the still (old still moved to the Trash).
 - **Files:** `Mr Puncture Thumbnail/` (index.html, Anton and Bowlby One SC fonts, base frame); outputs in `Monsoor Motors/Mr Puncture/Videos/` and Downloads.
