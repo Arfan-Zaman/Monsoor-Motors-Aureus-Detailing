@@ -1,3 +1,8 @@
+## 6 Dec 2026: PPSR skit v3: explanation voice restored and clear
+- **Did:** went back to the untouched original audio, cleaned it with ElevenLabs Voice Isolator (Creative Claw), then rode the level so the PPSR explanation matches the clear parts (-14.3 vs -14.0 LUFS). Re-mixed music and effects, re-burned the Highlight subtitles (now correct: "Just buying a car", "pre-owned"). 20 credits.
+- **Files:** `Ready Posts/2026-12-05 PPSR Skit/PPSR Skit - Final with Subtitles.mp4` (+ Downloads), `... v3 restored voice (no subtitles).mp4`; older versions in the Trash; GENERATION-LOG.md.
+- **Next:** owner review, then post (label nothing as AI: real footage).
+
 ## 6 Dec 2026: PPSR skit with subtitles
 - **Did:** owner picked the Highlight caption look (white text, orange active word) in the Creative Claw card; 7 credits. Saved the captioned video. A free fix ("fair owned" -> "pre-owned") was sent and was still rendering.
 - **Files:** `Ready Posts/2026-12-05 PPSR Skit/PPSR Skit - Final with Subtitles.mp4` (+ Downloads); GENERATION-LOG.md.
