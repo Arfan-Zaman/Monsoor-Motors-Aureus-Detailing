@@ -1,3 +1,8 @@
+## 5 Dec 2026: Mr Puncture thumbnail v2, trendier font and animation
+- **Did:** rebuilt the thumbnail in HyperFrames with Anton: "YOU WON'T" slams in, an orange sticker wipes in under "BELIEVE IT!", impact shake, dashed circle on the COROLLA badge, sparkles. 2.6 s animated version plus its last frame as the still (old still moved to the Trash).
+- **Files:** `Mr Puncture Thumbnail/` (index.html, Anton and Bowlby One SC fonts, base frame); outputs in `Monsoor Motors/Mr Puncture/Videos/` and Downloads.
+- **Next:** test only.
+
 ## 5 Dec 2026: Corolla meme thumbnail
 - **Did:** made the reel cover: Mr Puncture at 2.3 s (mouth open, finger on the badge) with bold "YOU WON'T BELIEVE IT!" in the reel's orange caption style. 1080x1920, fits the 3:4 grid crop.
 - **Files:** `Monsoor Motors/Mr Puncture/Videos/Mr Puncture - Corolla Meme Thumbnail - You Won't Believe It.jpg` (+ Downloads); GENERATION-LOG.md.
