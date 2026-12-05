@@ -4,6 +4,10 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: licence line on the final bill board
+- **Did:** added "MV Dealership Licence MD32748" (Montserrat 600, 40 px = 8 cm, warm white 80%) at the bottom centre of the navy circle, centred under the logo; new "Licence" section in the editor (show, text, size, move up). Re-exported; PDF matches (diff 3.0). Published editor updated. Skill preference updated.
+- **Files:** `Display Board/Editor/editor-src.html`, `index.html`, `Banner-Final.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Final.png`, `.claude/skills/display-board-design/SKILL.md`; Bill Board folder and Downloads copies replaced.
+- **Next:** printer's spec for the print file.
 ## 5 Dec 2026: deep dark navy circle on the final bill board
 - **Did:** added a "deep" navy shade to the editor (#16284A > #0C1A33 > #071226 > #040A16, still brand navy, not black), set the circle to it and cut the white glow from 0.26 to 0.08. Re-exported; PDF matches (diff 2.8). Published editor updated.
 - **Files:** `Display Board/Editor/editor-src.html`, `index.html`, `Banner-Final.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Final.png`; Bill Board folder and Downloads copies replaced.
