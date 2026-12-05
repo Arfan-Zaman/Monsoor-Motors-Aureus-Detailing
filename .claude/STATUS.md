@@ -4,6 +4,10 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: deep dark navy circle on the final bill board
+- **Did:** added a "deep" navy shade to the editor (#16284A > #0C1A33 > #071226 > #040A16, still brand navy, not black), set the circle to it and cut the white glow from 0.26 to 0.08. Re-exported; PDF matches (diff 2.8). Published editor updated.
+- **Files:** `Display Board/Editor/editor-src.html`, `index.html`, `Banner-Final.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Final.png`; Bill Board folder and Downloads copies replaced.
+- **Next:** printer's spec for the print file.
 ## 5 Dec 2026: navy cars banner rebuilt at full size
 - **Did:** rebuilt the owner's navy banner in HTML at 3010 x 1035 (5 px = 1 cm): official vector logo + tagline, BUY. SELL. IMPORT. (SELL orange, fitted to width), Finance/Warranty/Rent to own strip, orange phone box, our three-car cutout with floor reflection, website and address. Duplicate tagline at the bottom dropped. PDF matches PNG (diff 3.8), sun test reads.
 - **Files:** `Display Board/Navy-Cars/Banner-Navy-Cars.html`, `.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Navy-Cars.png`; copies in `Monsoor Motors/Bill Board/` (READ ME updated) and Downloads.

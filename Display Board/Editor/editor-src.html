@@ -90,11 +90,11 @@ const SCHEMA={
  phone:{label:'Phone number',fields:{box:{type:'select',options:BOXES},text:{type:'text'},size:{type:'range',min:90,max:150,step:1},dx:{type:'range',min:-300,max:60,step:1},dy:{type:'range',min:-40,max:60,step:1}}},
  services:{label:'Finance / Warranty / Rent to own',fields:{box:{type:'select',options:BOXES},t1:{type:'text'},t2:{type:'text'},t3:{type:'text'},size:{type:'range',min:50,max:84,step:1},dx:{type:'range',min:-200,max:60,step:1},dy:{type:'range',min:-60,max:60,step:1}}},
  logo:{label:'Logo in the circle',fields:{layout:{type:'select',options:['stacked','side']},name:{type:'text'},nameLines:{type:'select',options:['two','one']},nameSize:{type:'range',min:70,max:200,step:1},scale:{type:'range',min:.5,max:1.2,step:.01},dx:{type:'range',min:-250,max:250,step:1},dy:{type:'range',min:-250,max:200,step:1}}},
- circle:{label:'Navy circle',fields:{fill:{type:'select',options:['navy','midnight','ink']},light:{type:'range',min:0,max:.6,step:.02},ring:{type:'bool'}}},
+ circle:{label:'Navy circle',fields:{fill:{type:'select',options:['deep','navy','midnight','ink']},light:{type:'range',min:0,max:.6,step:.02},ring:{type:'bool'}}},
  background:{label:'Orange background',fields:{inner:{type:'color',options:ORANGES},outer:{type:'color',options:COPPERS}}},
  website:{label:'Website',fields:{text:{type:'text'},size:{type:'range',min:30,max:60,step:1},dx:{type:'range',min:-40,max:200,step:1},dy:{type:'range',min:-120,max:40,step:1}}},
  address:{label:'Address',fields:{l1:{type:'text'},l2:{type:'text'},size:{type:'range',min:30,max:60,step:1},dx:{type:'range',min:-200,max:40,step:1},dy:{type:'range',min:-120,max:40,step:1}}}};
-const FILLS={navy:['#2A4A78','#1A365D','#0F2747','#0A1A30'],midnight:['#1A365D','#0F2747','#0A1A30','#060F1E'],ink:['#3A5275','#1A365D','#0F2747','#0A1A30']};
+const FILLS={deep:['#16284A','#0C1A33','#071226','#040A16'],navy:['#2A4A78','#1A365D','#0F2747','#0A1A30'],midnight:['#1A365D','#0F2747','#0A1A30','#060F1E'],ink:['#3A5275','#1A365D','#0F2747','#0A1A30']};
 const SAVED=JSON.parse(document.getElementById('state').textContent);
 SAVED.logo.layout??='stacked'; SAVED.logo.name??='MONSOOR MOTORS'; SAVED.logo.nameSize??=160; SAVED.logo.nameLines??='two'; if(SAVED.logo.layout==='stacked'&&SAVED.logo.scale===1) SAVED.logo.scale=.875;
 SAVED.phone.box??='pill'; SAVED.services.box??='pill';
