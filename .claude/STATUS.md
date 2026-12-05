@@ -1,3 +1,8 @@
+## 5 Dec 2026: PPSR skit edited (IMG_7985)
+- **Did:** cleaned and levelled the voice (noise removed, quiet parts lifted, -14 LUFS), cut the silent start and CapCut card, warm cinematic grade with vignette, soft light-leak transitions, animated Monsoor graphics (hook, PPSR checklist, lower third, pops, end card), ducked music and whoosh/pop/ding effects. 41.8 s, 1080x1920.
+- **Files:** `PPSR Skit Edit/` (index.html, light-leak block, fonts, logos; media gitignored); output `Monsoor Motors/Ready Posts/2026-12-05 PPSR Skit/PPSR Skit - Edited 2026-12-05.mp4` (+ Downloads); GENERATION-LOG.md.
+- **Next:** owner confirms the end-card line "We check the PPSR" and the people in it are happy to be posted.
+
 ## 5 Dec 2026: Corolla meme: old man 0.17 s earlier
 - **Did:** pulled the old man's cut 0.17 s earlier (6.11 s in the meme, 6.21 s in the final with the 0.1 s thumbnail cover); OLLA pops, shake, music and ambience moved with it. 10.9 s, -14 LUFS. Replaced the saved meme and Downloads copy (previous in the Trash).
 - **Files:** `Mr Puncture Meme Subs/index.html` (base clip now `assets/meme-rolla4.mp4`); GENERATION-LOG.md.
