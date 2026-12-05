@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme: owner's YouTube song, vocals removed, synced
+- **Did:** downloaded the owner's link (cCj5vaWZBLY, "Ola tale tale vu"), removed the voice with Demucs, found the hook (27.58 s, 95 bpm) and set the music so the hook lands on the 5.6 s meme cut and the beats sit on the old man's shouts. Low under Mr Puncture, louder under the meme. -14 LUFS.
+- **Files:** GENERATION-LOG.md (audio local, gitignored).
+- **Next:** test only: copyrighted song.
+
 ## 5 Dec 2026: Corolla meme: the old man's real song
 - **Did:** the old man is imitating Sofia Reyes "1, 2, 3" ("Hola, comment allez-vous" = his "ola tale tale vu"); matched him to a YouTube short, took the official song audio, split the instrumental with Demucs, and put the hook right on the meme cut: low under Mr Puncture, louder under the old man. Owner rejected the Epidemic beat (moved to Old takes). -14 LUFS.
 - **Files:** GENERATION-LOG.md (audio stays local, gitignored).
