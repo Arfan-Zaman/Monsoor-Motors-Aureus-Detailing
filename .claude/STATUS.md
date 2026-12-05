@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: import pricing and finance wording
+
+**What I did**
+- Rewrote the import and finance parts of the blog and Facebook caption: landed cost + fixed commission shown before bidding, compared with Australian market examples; finance for yard cars and pre-orders, subject to eligibility. Added the pricing rule to playbook section 1.
+
+**Files changed**
+- `Blog/used-cars-perth-blog-facebook-caption.txt`, `Blog/used-cars-perth-victoria-park-japanese-imports.md`, `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
+
+**What's next**
+- Confirm rent-to-own terms, warranty and trade-in conditions before posting.
+
+---
+
 ## 5 Dec 2026: blog as one Facebook caption
 
 **What I did**

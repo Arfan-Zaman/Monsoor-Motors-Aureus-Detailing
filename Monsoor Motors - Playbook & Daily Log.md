@@ -21,6 +21,7 @@
 | Address | **530 Albany Hwy, Victoria Park WA 6100** (Perth) |
 | Tagline | *Built on trust. Driven by community!* |
 | Services | **Import** (hand-picked at Japanese auctions) · **Buy** (quality used cars + **finance**) · **Sell** (fair offers on your car) |
+| Import pre-order pricing (5 Dec 2026) | Before bidding: show the auction sheet, the **landed cost** (based on condition) + a **fixed commission**, and compare with current Australian market examples on price and condition. Finance offered on pre-orders and yard cars, subject to the applicant's eligibility |
 | ❌ Not offered | **Car rental**. Don't mention it anywhere, ever |
 | Positioning | **Your local Perth car dealer**: family-run, honest, fair drive-away prices |
 

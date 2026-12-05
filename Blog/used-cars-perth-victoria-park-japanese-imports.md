@@ -6,7 +6,6 @@ Made 5 Dec 2026. Built from `Blog/Car-Dealership-Keywords.md`.
 - Rent to own: confirm our real terms (deposit, credit check, Centrelink, who it suits) and adjust that section.
 - Warranty: confirm which optional extended warranty we offer, if any, and name it.
 - Trade-ins: confirm any conditions.
-- Import costs: the FAQ says we work out the full figure with the customer before we bid. Confirm that's how pre-orders run.
 - Photos: real cars, daylight, plates blurred. No AI images (they get an AI label on Facebook).
 
 ---
@@ -59,15 +58,22 @@ Want something specific that isn't in Perth? We can find it at the Japanese car 
 
 What makes our pre-order different: **you see the Japanese auction sheet before we bid.** The auction sheet is the inspector's report on the car: its overall grade, interior grade, kilometres and a diagram marking scratches, dents and repairs. You decide with the facts in front of you, not after the car lands.
 
+**Clear pricing before we bid.** Based on the car's condition, we show you the landed cost (auction price, shipping, compliance and registration) plus our fixed commission, so you know your full price up front. We also compare it with similar cars for sale in Australia right now, on price and condition, so you can see whether importing is the better buy.
+
 How a pre-order works:
 1. Tell us the make, model, year range and budget.
 2. We search the auctions and send you cars that fit, with their auction sheets.
-3. You choose. We bid only on the car you approve.
-4. The car is shipped, complied and registered in WA, then you pick it up from Victoria Park.
+3. For each car, we show you the landed cost, our fixed commission and Australian market examples to compare.
+4. You choose. We bid only on the car you approve.
+5. The car is shipped, complied and registered in WA, then you pick it up from Victoria Park.
+
+Need finance for your import? We can help with that too.
 
 ### Car finance in Perth
 
-We can help you arrange car finance through our lending partners, so you can buy and finance in one visit. Approval is always up to the lender and depends on your situation. If your credit history isn't perfect, talk to us anyway: we'll be straight with you about your options.
+Finance is something we do every day, and we're good at it. We help you find a loan that fits your budget and handle the paperwork with you, for cars on our yard and for Japanese import pre-orders, so you can buy and finance in one place.
+
+Like any loan, it comes down to eligibility: the lender looks at your income, expenses and credit history. Tell us your situation and we'll check what you're eligible for before you commit. Credit not perfect? Talk to us anyway; we'll be straight with you about your options.
 
 ### Rent to own cars in Perth
 
@@ -101,7 +107,10 @@ Check the service history, kilometres and that the car isn't under finance or wr
 It can be, especially for well-kept hybrids and models that are rare or dearer here. Japanese cars are often low-kilometre and come with an independent auction sheet. The total price includes shipping, compliance and registration, so always compare the full on-road figure with local cars.
 
 **How much does it cost to import a car from Japan?**
-It depends on the car's auction price plus shipping, import costs, compliance and registration. We work out the figure with you before we bid, so you know what you're committing to.
+It depends on the car and its condition. Before we bid, we show you the landed cost (auction price, shipping, compliance and registration) plus our fixed commission, and compare it with similar cars for sale in Australia on price and condition.
+
+**Can I get finance on a Japanese import?**
+Yes, if you're eligible. We arrange finance for import pre-orders as well as cars on our yard.
 
 **What Japanese cars can be imported to Australia?**
 Only cars that meet Australian import rules can be brought in and registered. We only bid on cars that can be legally imported and complied for WA roads, and we'll tell you if a model you want isn't eligible.
@@ -113,7 +122,7 @@ Look at the overall grade (higher is better), the interior grade, the kilometres
 Many buyers aim for grade 4 or above. Grade R or RA means the car has had accident repairs; it isn't automatically a bad car, but you should know before you buy. That's why we show you the sheet before we bid.
 
 **Can I get car finance with bad credit?**
-Possibly. It depends on the lender and your income, history and the car. No one can promise approval, but we'll help you apply and be honest about your options.
+Possibly. It depends on your eligibility: the lender looks at your income, expenses and credit history. No one can promise approval, but we'll check your options and help you apply.
 
 **Does rent to own build credit?**
 It depends on the provider and whether payments are reported to credit agencies. Ask before you sign, and ask for the total cost over the full term.
