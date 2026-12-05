@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme: no music on the old man's part
+- **Did:** music now plays only softly under Mr Puncture and stops on the cut; the old man's part is his original audio only. -14 LUFS. Replaced the saved meme and Downloads copy.
+- **Files:** GENERATION-LOG.md.
+- **Next:** test only.
+
 ## 5 Dec 2026: Corolla meme: her vocals out, beat louder on the meme
 - **Did:** owner found the song's vocals unnatural; removed them. Instrumental only, and when the old man appears the music now jumps about 13 dB louder with more bass punch (about 8 dB under his shouts), lighter ducking. Mr Puncture part unchanged. -14 LUFS. Replaced the saved meme and Downloads copy.
 - **Files:** GENERATION-LOG.md.
