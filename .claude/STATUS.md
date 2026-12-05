@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme: old man 0.17 s earlier
+- **Did:** pulled the old man's cut 0.17 s earlier (6.11 s in the meme, 6.21 s in the final with the 0.1 s thumbnail cover); OLLA pops, shake, music and ambience moved with it. 10.9 s, -14 LUFS. Replaced the saved meme and Downloads copy (previous in the Trash).
+- **Files:** `Mr Puncture Meme Subs/index.html` (base clip now `assets/meme-rolla4.mp4`); GENERATION-LOG.md.
+- **Next:** test only.
+
 ## 5 Dec 2026: Corolla meme starts on the thumbnail for 0.1 s
 - **Did:** the reel now opens with the "YOU WON'T BELIEVE IT!" thumbnail still for 0.1 s, then the meme; all timing shifted 0.1 s so the beat cut still lands. 11.0 s, -14 LUFS. Replaced the saved meme and Downloads copy (previous in the Trash).
 - **Files:** GENERATION-LOG.md.
