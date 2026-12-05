@@ -1,3 +1,8 @@
+## 6 Dec 2026: PPSR skit with subtitles
+- **Did:** owner picked the Highlight caption look (white text, orange active word) in the Creative Claw card; 7 credits. Saved the captioned video. A free fix ("fair owned" -> "pre-owned") was sent and was still rendering.
+- **Files:** `Ready Posts/2026-12-05 PPSR Skit/PPSR Skit - Final with Subtitles.mp4` (+ Downloads); GENERATION-LOG.md.
+- **Next:** swap in the corrected render when it finishes; confirm the opening line ("Just weighing the car").
+
 ## 6 Dec 2026: PPSR skit v2: explanation audible, graphics off faces, subtitle picker open
 - **Did:** rebuilt the quiet PPSR explanation from the voice stem and lifted it to match the rest of the talk; moved every graphic below the faces and kept the bottom clear for captions; uploaded to Creative Claw and opened the interactive subtitle card.
 - **Files:** `PPSR Skit Edit/index.html`; output `Ready Posts/2026-12-05 PPSR Skit/PPSR Skit - Edited v2 (no subtitles).mp4`; GENERATION-LOG.md.
