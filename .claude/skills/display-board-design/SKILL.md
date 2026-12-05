@@ -90,6 +90,7 @@ The owner edits the banner himself in the **Monsoor Banner Editor** artifact (ht
 - Preview: HTML/SVG at 3010 × 1035 px, rendered with headless Chrome (see `Display Board/` for working files and the command in `.claude/STATUS.md` history).
 - Logo, type and shapes stay vector. An image model may make only the photo; never bake the logo or text into a generated image.
 - Print file: ask the printer for bleed, safe area, file type and resolution before exporting. Large format is normally vector PDF with photos at 25–50 dpi at full size.
+- Printer pack (done 5 Dec 2026, `Display Board/Print/`): rasterise the 1:10 PDF at 1000 dpi (= 100 dpi at full size), `make_cmyk.py` converts to FOGRA39 CMYK without dull colour (no cyan or black in oranges, ink capped at 300% by taking yellow out of navies), `printer-spec.html` is the A4 instruction page, `make_printer_pack.py` joins it with the artwork page scaled to exact size and `/UserUnit 10` (PDF pages otherwise stop at 5080 mm). Soft-proof the CMYK before sending.
 
 ## Sources
 - Lamar Advertising, "Creating effective out of home ads" and "Letter height guide" (hosted by Oregon DOT): https://oregon.gov/odot/Get-Involved/Documents/Billboard-Design-Tips.pdf

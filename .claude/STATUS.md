@@ -4,6 +4,10 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: one printer PDF (size, instructions, CMYK artwork)
+- **Did:** CMYK conversion for print (FOGRA39, perceptual + BPC, oranges kept free of cyan/black = C0 M74 Y100 K0, ink max 300% with navies kept blue); soft proof checked against screen. A4 instruction page: 6020 x 2070 mm with dimension drawing, file specs, brand CMYK + nearest Pantone (1585 C, 2767 C), colour-proof request, anti-fade spec (UV-cured/latex/eco-solvent UV-stable inks, anti-UV matte/satin laminate, ~510 gsm PVC, 3+ year fade warranty), contact. Joined with the full-size artwork page (exactly 6020 x 2070 mm, UserUnit 10) into one PDF. Old RGB TIFF/JPG removed from the Bill Board folder and Downloads; vector PDF renamed.
+- **Files:** `Display Board/Print/make_cmyk.py`, `make_printer_pack.py`, `printer-spec.html`; `Monsoor Motors/Bill Board/Monsoor-Bill-Board-6020x2070mm-PRINTER-PACK.pdf` (+ Downloads), `-ARTWORK-CMYK-100dpi.tif`, `-vector-RGB.pdf`, READ ME; skill section 11.
+- **Next:** send the pack to the printer; confirm finishing (hems/eyelets/frame) and their fade warranty.
 ## 5 Dec 2026: full-size print files for the final bill board
 - **Did:** rasterised the vector 1:10 PDF at 1000 dpi = 23,694 x 8,154 px (100 dpi at 602 x 207 cm), saved as TIFF (LZW, 78 MB) and JPG (10 MB); made a full-size vector PDF by setting /UserUnit 10 on the 1:10 page (602 x 207 cm). RGB, no bleed. Installed pypdf (non-editable) for this.
 - **Files:** `Monsoor Motors/Bill Board/Monsoor-Bill-Board-602x207cm-FULL-SIZE-{vector.pdf,100dpi.tif,100dpi.jpg}` + Downloads; READ ME updated. Not in git (outside the worktree, TIFF over size budget).
