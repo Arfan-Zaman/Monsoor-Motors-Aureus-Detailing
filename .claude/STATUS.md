@@ -4,6 +4,10 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: Bill Board folder cleaned to the final only
+- **Did:** moved earlier versions to the Mac Trash (recoverable): 1:10 proofs, sun tests, navy cars banner files, logo-fixed image in `Monsoor Motors/Bill Board/`, and all older banner/billboard files in Downloads. Kept the printer pack, CMYK TIFF, vector RGB PDF and preview (renamed to 6020x2070mm); READ ME rewritten. Design sources stay in the repo.
+- **Files:** `Monsoor Motors/Bill Board/` (4 files + READ ME); Downloads keeps only the printer pack.
+- **Next:** send the pack to the printer; agree finishing and fade warranty.
 ## 5 Dec 2026: one printer PDF (size, instructions, CMYK artwork)
 - **Did:** CMYK conversion for print (FOGRA39, perceptual + BPC, oranges kept free of cyan/black = C0 M74 Y100 K0, ink max 300% with navies kept blue); soft proof checked against screen. A4 instruction page: 6020 x 2070 mm with dimension drawing, file specs, brand CMYK + nearest Pantone (1585 C, 2767 C), colour-proof request, anti-fade spec (UV-cured/latex/eco-solvent UV-stable inks, anti-UV matte/satin laminate, ~510 gsm PVC, 3+ year fade warranty), contact. Joined with the full-size artwork page (exactly 6020 x 2070 mm, UserUnit 10) into one PDF. Old RGB TIFF/JPG removed from the Bill Board folder and Downloads; vector PDF renamed.
 - **Files:** `Display Board/Print/make_cmyk.py`, `make_printer_pack.py`, `printer-spec.html`; `Monsoor Motors/Bill Board/Monsoor-Bill-Board-6020x2070mm-PRINTER-PACK.pdf` (+ Downloads), `-ARTWORK-CMYK-100dpi.tif`, `-vector-RGB.pdf`, READ ME; skill section 11.
