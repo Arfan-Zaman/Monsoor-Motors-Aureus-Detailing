@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: short caption (under 2,000 characters)
+
+**What I did**
+- Cut the all-in-one caption down to under 2,000 characters so it also fits Instagram.
+
+**Files changed**
+- `Blog/used-cars-perth-caption-2000.txt`, `.claude/STATUS.md`
+
+**What's next**
+- Confirm rent-to-own terms before posting.
+
+---
+
 ## 5 Dec 2026: all-in-one Facebook caption updated
 
 **What I did**
