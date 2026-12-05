@@ -2,6 +2,11 @@
 
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
 
+## 6 Dec 2026: Aureus Neon Bay studio plan (draft)
+- **Did:** studied the car wash photos and videos, priced DIY materials, and wrote a studio design and build plan under $2,500 (total $2,277 with contingency). Waiting for the owner's yes.
+- **Files:** `Aureus Detailing/09 Studio Design/Studio-Plan-and-Budget.md`
+- **Next:** after the yes, model the space in Blender, render the grey clay reference, then quote Higgsfield credits for concept images.
+
 ---
 
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
