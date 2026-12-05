@@ -4,6 +4,10 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: full-size print files for the final bill board
+- **Did:** rasterised the vector 1:10 PDF at 1000 dpi = 23,694 x 8,154 px (100 dpi at 602 x 207 cm), saved as TIFF (LZW, 78 MB) and JPG (10 MB); made a full-size vector PDF by setting /UserUnit 10 on the 1:10 page (602 x 207 cm). RGB, no bleed. Installed pypdf (non-editable) for this.
+- **Files:** `Monsoor Motors/Bill Board/Monsoor-Bill-Board-602x207cm-FULL-SIZE-{vector.pdf,100dpi.tif,100dpi.jpg}` + Downloads; READ ME updated. Not in git (outside the worktree, TIFF over size budget).
+- **Next:** printer's bleed / CMYK needs, if any.
 ## 5 Dec 2026: smaller licence line
 - **Did:** licence line on the final bill board cut from 40 px (8 cm) to 30 px (6 cm); editor default and slider (now 24–60) updated, published editor updated. Re-exported; PDF matches (diff 2.9).
 - **Files:** `Display Board/Editor/editor-src.html`, `index.html`, `Banner-Final.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Final.png`; Bill Board folder and Downloads copies replaced.
