@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: keyword list and SEO blog post
+
+**What I did**
+- Built a grouped keyword list for a Perth used car dealer from live Google Australia autocomplete (real searches) plus the few public volume figures found; high-intent terms marked.
+- Wrote a blog post covering those searches: title and H1 options, meta description, Open Graph preview, FAQ, Facebook/Instagram caption with 5 hashtags, alt text.
+
+**Files changed**
+- `Blog/Car-Dealership-Keywords.md`, `Blog/used-cars-perth-victoria-park-japanese-imports.md`
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner to confirm rent-to-own terms, extended warranty, trade-in conditions and the pre-order pricing step (listed at the top of the blog file).
+- Add exact monthly volumes (Ahrefs connector needs sign-in via /mcp, or Google Keyword Planner, location WA).
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**
