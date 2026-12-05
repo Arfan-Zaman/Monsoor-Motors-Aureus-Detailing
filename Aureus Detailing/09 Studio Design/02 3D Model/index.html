@@ -116,7 +116,7 @@ function prep(root) {
 }
 const status = document.getElementById("status");
 Promise.all(["existing", "proposed"].map(k =>
-  loader.loadAsync(`aureus_bay_${k}.glb`).then(g => { models[k] = prep(g.scene); scene.add(g.scene); })
+  loader.loadAsync(`aureus_bay_${k}.gltf.json`).then(g => { models[k] = prep(g.scene); scene.add(g.scene); })
 )).then(() => { show("proposed"); status.textContent = "Grey = model. White glow = new lights."; })
   .catch(e => { status.textContent = "Could not load the model files."; console.error(e); });
 
