@@ -2,9 +2,9 @@
 
 Budget cap: **under $2,500 AUD, all in.** Prices checked online on 6 Dec 2026. "Checked" means a live listing price; "estimate" means no exact listing was found, so check before buying.
 
-## The space (from the 18 Nov 2026 photos and videos)
+## The space (from the 18 Nov 2026 photos and videos; measured sizes in `MEASUREMENTS.md`)
 - **Bay A, the garage:** cream brick room behind a blue roller door (about 3 m wide, 2.4 m high), about 3 m × 7 m inside. One fluoro tube, a side door, shelves at the back, black cabinet, spray-bottle rail. Used for storage and prep.
-- **Bay B, the wash bay:** to the right of the garage. Long brick wall on the left (stained near the ground), flat steel awning on white posts about 3.3 m high, roughly 5.5 m × 9 m. Open at the front (yard), the back (trees, neighbour's house) and the right side (pipe rail, neighbour's parking).
+- **Bay B, the wash bay:** to the right of the garage. Long brick wall on the left (stained near the ground), flat steel awning on white posts, about 3.55–3.7 m high, 5.4 m wide and about 14 m long (camera solve, see `MEASUREMENTS.md`). Open at the front (yard), the back (trees, neighbour's house) and the right side (pipe rail, neighbour's parking).
 - **Sun:** the roof shades the car from above, but low morning or afternoon sun comes in under the awning from the open back and right side, and puts hot streaks on the paint. **To confirm:** which side the afternoon sun comes from, and the real awning size (measure before buying).
 
 ## The look
@@ -14,21 +14,21 @@ Dark navy box, wet concrete floor, cool-white hexagon light over the car, thin a
 
 | # | Item | Where | Qty | Price | Total | Source |
 |---|---|---|---|---|---|---|
-| 1 | Coolaroo 1.83 m charcoal weatherproof shade cloth, 90% UV, cut to length | Bunnings | 24 m (5 drops on the right side, 3 on the back, 3 m each) | $22.48/m | $540 | checked |
+| 1 | Coolaroo 1.83 m charcoal weatherproof shade cloth, 90% UV, cut to length | Bunnings | 21 m (6 drops of 3.4 m: 3 on the sun side beside and behind the car, 3 across the back) | $22.48/m | $472 | checked |
 | 2 | 70×35 mm H3 treated pine 4.8 m (top and bottom rails for the drops) | Bunnings | 7 | $23.14 | $162 | checked |
 | 3 | Shade-cloth clips, eyelets, cord, wall cleats, hooks, cable ties | Bunnings | 1 lot | | $90 | estimate |
-| 4 | Taubmans All Weather Dark Low Sheen 10 L, tinted navy (about 27 m² brick, 2 coats) | Bunnings | 1 | $259.90 | $260 | checked (before tint) |
+| 4 | Taubmans All Weather Dark Low Sheen 10 L, tinted navy (the 9 m of wall beside and behind the car, about 31 m², 2 coats) | Bunnings | 1 | $259.90 | $260 | checked (before tint) |
 | 5 | Roller (thick nap for brick), tray, pole, brush, masonry cleaner | Bunnings | 1 lot | | $60 | estimate |
 | 6 | Hexagon LED grid light, 6500 K, 15 grids (VEVOR) | VEVOR AU / Bunnings online | 1 | about US$235 overseas | $380 | estimate, check AU price |
 | 7 | Portable RCD safety plug for the hex light (wet area) | Bunnings | 1 | | $35 | estimate |
 | 8 | 12 V silicone neon flex, IP67, aqua/ice blue ×3 and pink ×1 (5 m rolls) + 2 × 12 V IP67 power supplies | AliExpress or Temu (Jaycar if needed fast) | 4 rolls + 2 | | $200 | estimate |
 | 9 | Aureus logo sign, printed aluminium composite 1200×600, with an LED strip behind it for a glow | Officeworks print or a local sign shop | 1 | | $150 | estimate |
 | 10 | Floor: degreaser and concrete sealer (keep the bare concrete; wet, it reflects the lights) | Bunnings | 1 lot | | $100 | estimate |
-| | **Subtotal** | | | | **$1,977** | |
+| | **Subtotal** | | | | **$1,909** | |
 | 11 | Contingency (about 15%) | | | | $300 | |
-| | **Total** | | | | **$2,277** | under $2,500 |
+| | **Total** | | | | **$2,209** | under $2,500 |
 
-**Optional if contingency is left over:** a front drop curtain (3 more drops, 9 m of cloth, about $202, plus 2 rails at $46) for shoots that need a fully closed box.
+**Optional if contingency is left over:** close the rest of the right side (5 more drops, 17 m, about $382) or a front drop curtain (3 drops, about $230 with rails) for a fully closed box.
 
 ## Cheap swaps (premium idea → what we use)
 - Crank-down outdoor blinds ($179–189 each, about $950 for the bay) → shade cloth on pine rails that roll up and tie off: about $790 with all hardware.
@@ -44,7 +44,7 @@ Drill/driver with masonry and wood bits, step ladder, tape measure, utility knif
 1. **Measure:** awning length and width, post spacing, beam height. Note where the afternoon sun comes in.
 2. **Clean:** pressure-wash the brick wall and floor; degrease the oil stains. Let it dry for a day.
 3. **Paint:** two coats of navy on the brick wall inside the bay (and the garage back wall if paint is left). Cut in around the downpipes; paint the downpipes navy too so they disappear.
-4. **Sun-block partition:** screw a pine rail to the awning edge beam (or hang it from it with hooks). Cut the shade cloth into 3 m drops, fix the top to the rail with clips every 300 mm, fix the bottom to a loose pine rail as a weight. Add a cleat on each post so each drop rolls up and ties off when not filming.
+4. **Sun-block partition:** screw a pine rail to the awning edge beam (or hang it from it with hooks). Cut the shade cloth into 3.4 m drops, fix the top to the rail with clips every 300 mm, fix the bottom to a loose pine rail as a weight. Add a cleat on each post so each drop rolls up and ties off when not filming.
 5. **Hex light:** hang it from the awning beams, centred over where the car parks, as high as possible and away from direct spray. Plug in through the RCD plug.
 6. **Light lines:** fix the aqua neon flex vertically on the wall every 1.2–1.5 m with its mounting clips; one pink diagonal line near the logo end. Power supplies go high and dry, inside a box.
 7. **Logo:** mount the printed Aureus panel on the back end (or the garage side), with standoffs and an LED strip behind it for a glow.

@@ -2,6 +2,11 @@
 
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
 
+## 6 Dec 2026: Aureus Neon Bay measured 3D model
+- **Did:** camera-solved the wash bay from the site photos (Lexus RX and brick courses as rulers): 5.4 m wide, awning about 3.55 m high, about 14 m long. Rebuilt the Blender model to those sizes, matched it to the real photo, rendered grey clay sets (current and redesign, 5 angles each), exported GLB files and built a movable 3D viewer. Budget updated to $2,209.
+- **Files:** `Aureus Detailing/09 Studio Design/` (`MEASUREMENTS.md`, `blender/build_bay.py`, `01 Clay Renders/`, `02 3D Model/`, `Studio-Plan-and-Budget.md`), Higgsfield prompt in `.claude/skills/aureus-video-studio/assets/prompts/aureus-neon-bay-studio.md`, `.claude/launch.json` (local viewer server).
+- **Next:** owner OK for Higgsfield concept images (16 credits quoted), then generate from the clay renders.
+
 ## 6 Dec 2026: Aureus Neon Bay studio plan (draft)
 - **Did:** studied the car wash photos and videos, priced DIY materials, and wrote a studio design and build plan under $2,500 (total $2,277 with contingency). Waiting for the owner's yes.
 - **Files:** `Aureus Detailing/09 Studio Design/Studio-Plan-and-Budget.md`
