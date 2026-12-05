@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: all-in-one Facebook caption updated
+
+**What I did**
+- Merged the five Facebook posts back into one all-in-one caption (import, finance, sell/trade-in, rent to own, WA warranty, FAQ, message keywords).
+
+**Files changed**
+- `Blog/used-cars-perth-blog-facebook-caption.txt`, `.claude/STATUS.md`
+
+**What's next**
+- Confirm rent-to-own terms before posting.
+
+---
+
 ## 5 Dec 2026: Facebook blog series captions
 
 **What I did**
