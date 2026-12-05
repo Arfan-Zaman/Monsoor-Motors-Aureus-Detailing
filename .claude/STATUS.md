@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme: old man 0.3 s later
+- **Did:** held Mr Puncture's pause 0.3 s longer; the old man now cuts in at 5.9 s (voice 6.03 s) with OLLA pops and shake moved to match. Soft music and ambience under Mr Puncture only. 10.5 s, -14 LUFS. Replaced the saved meme and Downloads copy.
+- **Files:** `Mr Puncture Meme Subs/index.html` (previous kept as index-v4-rolla.html.txt); GENERATION-LOG.md.
+- **Next:** test only.
+
 ## 5 Dec 2026: Corolla meme: no music on the old man's part
 - **Did:** music now plays only softly under Mr Puncture and stops on the cut; the old man's part is his original audio only. -14 LUFS. Replaced the saved meme and Downloads copy.
 - **Files:** GENERATION-LOG.md.
