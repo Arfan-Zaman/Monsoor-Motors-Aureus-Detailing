@@ -4,6 +4,10 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: smaller licence line
+- **Did:** licence line on the final bill board cut from 40 px (8 cm) to 30 px (6 cm); editor default and slider (now 24–60) updated, published editor updated. Re-exported; PDF matches (diff 2.9).
+- **Files:** `Display Board/Editor/editor-src.html`, `index.html`, `Banner-Final.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Final.png`; Bill Board folder and Downloads copies replaced.
+- **Next:** printer's spec for the print file.
 ## 5 Dec 2026: licence line on the final bill board
 - **Did:** added "MV Dealership Licence MD32748" (Montserrat 600, 40 px = 8 cm, warm white 80%) at the bottom centre of the navy circle, centred under the logo; new "Licence" section in the editor (show, text, size, move up). Re-exported; PDF matches (diff 3.0). Published editor updated. Skill preference updated.
 - **Files:** `Display Board/Editor/editor-src.html`, `index.html`, `Banner-Final.png`, `-proof-1to10.pdf`, `Sun-Test-Banner-Final.png`, `.claude/skills/display-board-design/SKILL.md`; Bill Board folder and Downloads copies replaced.

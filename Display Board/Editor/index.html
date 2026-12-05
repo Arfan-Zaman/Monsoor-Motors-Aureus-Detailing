@@ -95,11 +95,11 @@ const SCHEMA={
  background:{label:'Orange background',fields:{inner:{type:'color',options:ORANGES},outer:{type:'color',options:COPPERS}}},
  website:{label:'Website',fields:{text:{type:'text'},size:{type:'range',min:30,max:60,step:1},dx:{type:'range',min:-40,max:200,step:1},dy:{type:'range',min:-120,max:40,step:1}}},
  address:{label:'Address',fields:{l1:{type:'text'},l2:{type:'text'},size:{type:'range',min:30,max:60,step:1},dx:{type:'range',min:-200,max:40,step:1},dy:{type:'range',min:-120,max:40,step:1}}},
- licence:{label:'Licence',fields:{show:{type:'bool'},text:{type:'text'},size:{type:'range',min:36,max:60,step:1},dy:{type:'range',min:-80,max:0,step:1}}}};
+ licence:{label:'Licence',fields:{show:{type:'bool'},text:{type:'text'},size:{type:'range',min:24,max:60,step:1},dy:{type:'range',min:-80,max:0,step:1}}}};
 const FILLS={deep:['#16284A','#0C1A33','#071226','#040A16'],navy:['#2A4A78','#1A365D','#0F2747','#0A1A30'],midnight:['#1A365D','#0F2747','#0A1A30','#060F1E'],ink:['#3A5275','#1A365D','#0F2747','#0A1A30']};
 const SAVED=JSON.parse(document.getElementById('state').textContent);
 SAVED.logo.layout??='stacked'; SAVED.logo.name??='MONSOOR MOTORS'; SAVED.logo.nameSize??=160; SAVED.logo.nameLines??='two'; if(SAVED.logo.layout==='stacked'&&SAVED.logo.scale===1) SAVED.logo.scale=.875;
-SAVED.phone.box??='pill'; SAVED.services.box??='pill'; SAVED.licence??={show:true,text:'MV Dealership Licence MD32748',size:40,dy:0};
+SAVED.phone.box??='pill'; SAVED.services.box??='pill'; SAVED.licence??={show:true,text:'MV Dealership Licence MD32748',size:30,dy:0};
 let S=structuredClone(SAVED), sel='headline', undo=[], redo=[], first=true;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- shell ---------- */

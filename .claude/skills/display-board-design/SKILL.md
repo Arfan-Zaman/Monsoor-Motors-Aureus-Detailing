@@ -78,7 +78,7 @@ Tested headline recipes, with code, are in `references/headline-treatments.md`. 
 
 ## 9. Monsoor owner preferences learned on boards (Dec 2026)
 - Services are the main message: Buy, Sell, Import, Finance, Warranty, Rent to own (rent to own confirmed 3 Dec 2026). Word order he wants: **BUY. SELL. IMPORT.**
-- Phone number big and highlighted, top right. Licence line "MV Dealership Licence MD32748" small (8 cm) at the bottom centre of the navy circle, under the logo (asked for 5 Dec 2026, after first leaving it off).
+- Phone number big and highlighted, top right. Licence line "MV Dealership Licence MD32748" small (6 cm; owner asked smaller than 8 cm) at the bottom centre of the navy circle, under the logo (asked for 5 Dec 2026, after first leaving it off).
 - Likes: the round navy "showroom" circle with the white ring, the three real cars as a cutout with tyre shadows, navy pills with orange ticks, solid copper-glow orange, a big logo.
 - Dislikes: plain flat text, small type, boxes that look like forms, cars floating, white outline/echo effects (read as double vision), anything misaligned. Check alignment by measuring pixels, not by eye.
 - Font: Montserrat only, set modern (tight tracking -0.03 to -0.045 em, ExtraBold 800 for words, Bold 700 in pills). He chose this over Plus Jakarta Sans.
