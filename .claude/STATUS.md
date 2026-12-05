@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: blog as one Facebook caption
+
+**What I did**
+- Joined the whole blog post into one plain-text caption, ready to paste into Facebook (4,303 characters, too long for Instagram's 2,200 limit).
+
+**Files changed**
+- `Blog/used-cars-perth-blog-facebook-caption.txt`, `.claude/STATUS.md`
+
+**What's next**
+- Owner confirms rent-to-own terms, warranty, trade-in conditions and the pre-order pricing step before posting.
+
+---
+
 ## 5 Dec 2026: keyword list and SEO blog post
 
 **What I did**
