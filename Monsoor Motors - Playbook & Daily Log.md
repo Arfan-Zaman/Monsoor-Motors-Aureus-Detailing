@@ -212,7 +212,7 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 
 ### 2026-12-06 (Sun)
 - What we made / changed: Aureus Neon Bay, a cyberpunk DIY makeover of the wash bay at 530 Albany Hwy. Measured the bay from the site photos by camera solve (Lexus RX and brick courses as rulers): 5.4 m wide, awning about 3.55 m high, about 14 m long. Built a matched Blender model, grey clay renders, a movable 3D viewer (private link: https://claude.ai/artifact/EnCQA9dX4A8M97TWTHPz9V), a DIY build plan with real Perth prices ($2,209 total, under the $2,500 cap), and 8 Higgsfield concept images (16 credits; keepers 03a, 03b, 01a).
-- Files: `Aureus Detailing/09 Studio Design/` (`Studio-Plan-and-Budget.md`, `MEASUREMENTS.md`, `blender/build_bay.py`, `01 Clay Renders/`, `02 3D Model/`, `03 Concepts/`).
+- Files: `Aureus Detailing/Studio Design/` (`Studio-Plan-and-Budget.md`, `MEASUREMENTS.md`, `blender/build_bay.py`, `01 Clay Renders/`, `02 3D Model/`, `03 Concepts/`).
 - Decisions / feedback: studio budget must stay under $2,500 AUD with real DIY materials (shade cloth on pine rails for the sun-block, navy masonry paint, plug-in hex light on an RCD plug, IP67 neon strips, wet sealed concrete instead of tiles). Owner wanted a measured, VFX-style 3D model of the real space, not a rough blockout. Owner said the 8 concepts are enough; no re-runs.
 - To-do next: tape-measure the bay and note where the afternoon sun comes in, then update the numbers at the top of `build_bay.py` and the budget; check the estimate prices (hex light, neon, sign) before buying; get an electrician only if there is no outlet under the awning.
 

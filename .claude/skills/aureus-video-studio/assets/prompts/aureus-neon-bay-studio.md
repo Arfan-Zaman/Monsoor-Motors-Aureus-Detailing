@@ -1,6 +1,6 @@
 # Aureus Neon Bay: studio concept from a clay render
 
-Model: `nano_banana_pro`, 2k. References: (1) the Blender clay render for the angle (`Aureus Detailing/09 Studio Design/01 Clay Renders/proposed_*.png`), (2) `Aureus Detailing/02 Logo/PNG/aureus-horizontal-3d-chrome.png` for the sign.
+Model: `nano_banana_pro`, 2k. References: (1) the Blender clay render for the angle (`Aureus Detailing/Studio Design/01 Clay Renders/proposed_*.png`), (2) `Aureus Detailing/02 Logo/PNG/aureus-horizontal-3d-chrome.png` for the sign.
 
 ## Prompt (same for every angle; only the reference render changes)
 
