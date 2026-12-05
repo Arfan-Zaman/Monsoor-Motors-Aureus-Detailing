@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme: music blended into the old man's audio
+- **Did:** pitched the music up 2 semitones to his key, kept its tempo (beat sync holds), and under the meme made it sound like it's in his phone recording: band-limited, narrower stereo, light compression, ducking under each shout. -14 LUFS. Replaced the saved meme and Downloads copy.
+- **Files:** GENERATION-LOG.md.
+- **Next:** test only: copyrighted song.
+
 ## 5 Dec 2026: Corolla meme: owner's YouTube song, vocals removed, synced
 - **Did:** downloaded the owner's link (cCj5vaWZBLY, "Ola tale tale vu"), removed the voice with Demucs, found the hook (27.58 s, 95 bpm) and set the music so the hook lands on the 5.6 s meme cut and the beats sit on the old man's shouts. Low under Mr Puncture, louder under the meme. -14 LUFS.
 - **Files:** GENERATION-LOG.md (audio local, gitignored).
