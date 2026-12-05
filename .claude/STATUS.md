@@ -2,6 +2,11 @@
 
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
 
+## 6 Dec 2026: Aureus Neon Bay concept images
+- **Did:** generated 8 concept images in Higgsfield (16 credits) from the measured clay renders plus the chrome logo. 3 keepers (03a hero, 03b, 01a), 1 maybe (04a), the rest rejected (brand badge, garbled sign text, toy-like car). All logged.
+- **Files:** `Aureus Detailing/09 Studio Design/03 Concepts/` (+ README with verdicts), `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`.
+- **Next:** owner picks the direction; optional re-run of the low 3/4 and vertical shots with a real-car reference to fix the toy car and the sign text (about 4 credits); then the playbook Daily Log.
+
 ## 6 Dec 2026: Aureus Neon Bay measured 3D model
 - **Did:** camera-solved the wash bay from the site photos (Lexus RX and brick courses as rulers): 5.4 m wide, awning about 3.55 m high, about 14 m long. Rebuilt the Blender model to those sizes, matched it to the real photo, rendered grey clay sets (current and redesign, 5 angles each), exported GLB files and built a movable 3D viewer (published privately: https://claude.ai/artifact/EnCQA9dX4A8M97TWTHPz9V). Budget updated to $2,209.
 - **Files:** `Aureus Detailing/09 Studio Design/` (`MEASUREMENTS.md`, `blender/build_bay.py`, `01 Clay Renders/`, `02 3D Model/`, `Studio-Plan-and-Budget.md`), Higgsfield prompt in `.claude/skills/aureus-video-studio/assets/prompts/aureus-neon-bay-studio.md`, `.claude/launch.json` (local viewer server).
