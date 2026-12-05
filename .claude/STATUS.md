@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: Meta reel series plan
+
+**What I did**
+- Planned six crafted reels from the blog keywords ("Cards on the table"): import pre-order, landed cost vs Australian prices, finance, we buy cars, WA warranty (Car Smarts E02), Albany Highway local. Each has one keyword (spoken, on screen, caption, cover), a story table, truth checks and a funnel role (discover, trust, message), plus message keywords, a shoot list and weekly measures. Rent-to-own reel on hold. Nothing rendered, no money spent.
+
+**Files changed**
+- `Blog/Meta-Reel-Series-Plan.md`, `.claude/STATUS.md`
+
+**What's next**
+- Arfan to approve the series, choose real footage or Higgsfield, and pick the first reel (recommended R1 "Before the bid").
+
+---
+
 ## 5 Dec 2026: import pricing and finance wording
 
 **What I did**
