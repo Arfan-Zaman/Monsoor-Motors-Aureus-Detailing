@@ -1,0 +1,509 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 5 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/.claude/worktrees/car-dealership-education-animation-cedcf8/Mr Puncture Meme Subs/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 5,
+    "findings": [
+      {
+        "selector": "#w1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -11.67,
+          "y": 1260.16,
+          "width": 1101.79,
+          "height": 286.4
+        },
+        "time": 0.522,
+        "rect": {
+          "left": -11.67,
+          "top": 1260.16,
+          "right": 1090.12,
+          "bottom": 1546.56,
+          "width": 1101.79,
+          "height": 286.4
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "COROLLA!",
+        "message": "<span> \"COROLLA!\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.522,
+        "lastSeen": 1.567,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          0.522,
+          1.567
+        ]
+      },
+      {
+        "selector": "#w2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 3.76,
+          "y": 1278.54,
+          "width": 1071.74,
+          "height": 241.92
+        },
+        "time": 2.611,
+        "rect": {
+          "left": 3.76,
+          "top": 1278.54,
+          "right": 1075.5,
+          "bottom": 1520.46,
+          "width": 1071.74,
+          "height": 241.92
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "OROLLA? C",
+        "message": "<span> \"OROLLA? C\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.611,
+        "lastSeen": 3.656,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.611,
+          3.656
+        ]
+      },
+      {
+        "selector": "#w3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 13.03,
+          "y": 1267.35,
+          "width": 1055.34,
+          "height": 264.33
+        },
+        "time": 4.7,
+        "rect": {
+          "left": 13.03,
+          "top": 1267.35,
+          "right": 1068.37,
+          "bottom": 1531.68,
+          "width": 1055.34,
+          "height": 264.33
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ROLLA!! CO",
+        "message": "<span> \"ROLLA!! CO\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.7,
+        "lastSeen": 4.7,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.7
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 0.522,
+        "selector": "#w1",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": -11.67,
+          "top": 1335.39,
+          "right": 1090.12,
+          "bottom": 1493.77,
+          "width": 1101.79,
+          "height": 158.38
+        },
+        "containerSelector": "#root",
+        "text": "COROLLA!",
+        "fixHint": "Text is 1102px x 158px inside 1080px x 1920px and overflows by up to 12px; widen the container to at least ~1102px or shrink font-size from 150px to ~147px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 11.67,
+          "right": 10.12
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -11.67,
+          "y": 1335.39,
+          "width": 1101.79,
+          "height": 158.38
+        },
+        "firstSeen": 0.522,
+        "lastSeen": 0.522,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.522
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 0.522,
+        "selector": "#w1",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -11.67,
+          "top": 1260.16,
+          "right": 1090.12,
+          "bottom": 1546.56,
+          "width": 1101.79,
+          "height": 286.4
+        },
+        "containerSelector": "#root",
+        "text": "COROLLA!",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 11.67,
+          "right": 10.12
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -11.67,
+          "y": 1260.16,
+          "width": 1101.79,
+          "height": 286.4
+        },
+        "firstSeen": 0.522,
+        "lastSeen": 0.522,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.522
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 0.522,
+        "selector": "#w1",
+        "message": "Nowrap text is wider than its container.",
+        "rect": {
+          "left": -9.99,
+          "top": 1297.3,
+          "right": 1088.49,
+          "bottom": 1510.51,
+          "width": 1098.48,
+          "height": 213.21
+        },
+        "containerSelector": "#c1",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 1270,
+          "right": 1080,
+          "bottom": 1530,
+          "width": 1080,
+          "height": 260
+        },
+        "overflow": {
+          "left": 9.99,
+          "right": 8.49
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -9.99,
+          "y": 1297.3,
+          "width": 1098.48,
+          "height": 213.21
+        },
+        "firstSeen": 0.522,
+        "lastSeen": 0.522,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.522
+        ]
+      },
+      {
+        "code": "text_over_face",
+        "severity": "info",
+        "time": 1.567,
+        "selector": "#w1",
+        "containerSelector": "#vid",
+        "text": "COROLLA!",
+        "message": "\"COROLLA!\" covers 100% of a face in the video beneath it.",
+        "rect": {
+          "left": 33.21,
+          "top": 1256.47,
+          "right": 1044.61,
+          "bottom": 1542.61,
+          "width": 1011.41,
+          "height": 286.14
+        },
+        "coveredFraction": 1,
+        "faceRect": {
+          "x": 713.25,
+          "y": 1292,
+          "width": 90,
+          "height": 90.04
+        },
+        "fixHint": "Move the text off the face, or mark an intended overlap with data-layout-allow-on-face.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 33.21,
+          "y": 1256.47,
+          "width": 1011.41,
+          "height": 286.14
+        },
+        "firstSeen": 1.567,
+        "lastSeen": 1.567,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.567
+        ]
+      },
+      {
+        "code": "text_over_face",
+        "severity": "info",
+        "time": 2.611,
+        "selector": "#w2",
+        "containerSelector": "#vid",
+        "text": "OROLLA?",
+        "message": "\"OROLLA?\" covers 100% of a face in the video beneath it.",
+        "rect": {
+          "left": 142.17,
+          "top": 1278.54,
+          "right": 1075.5,
+          "bottom": 1517.22,
+          "width": 933.33,
+          "height": 238.68
+        },
+        "coveredFraction": 1,
+        "faceRect": {
+          "x": 711,
+          "y": 1293.13,
+          "width": 85.5,
+          "height": 85.53
+        },
+        "fixHint": "Move the text off the face, or mark an intended overlap with data-layout-allow-on-face.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 142.17,
+          "y": 1278.54,
+          "width": 933.33,
+          "height": 238.68
+        },
+        "firstSeen": 2.611,
+        "lastSeen": 2.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.611
+        ]
+      }
+    ],
+    "duration": 9.4,
+    "samples": [
+      0.522,
+      1.567,
+      2.611,
+      3.656,
+      4.7,
+      5.744,
+      6.789,
+      7.833,
+      8.878
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 8,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 5,
+      "faces": 3
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.522,
+      2.611,
+      4.7,
+      6.789,
+      8.878
+    ],
+    "checked": 3,
+    "passed": 3
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"COROLLA!!\" (1 word) is on screen 0.66 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "COROLLA!!",
+        "selector": "#w3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 1145.63,
+          "width": 1080,
+          "height": 479.76
+        },
+        "time": 4.105,
+        "words": 1,
+        "seconds": 0.665,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 3.834,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.958,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.082,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.205,
+            "opacity": 1,
+            "heightPx": 480
+          },
+          {
+            "time": 4.329,
+            "opacity": 1,
+            "heightPx": 321
+          },
+          {
+            "time": 4.453,
+            "opacity": 1,
+            "heightPx": 304
+          },
+          {
+            "time": 4.576,
+            "opacity": 1,
+            "heightPx": 241
+          },
+          {
+            "time": 4.7,
+            "opacity": 1,
+            "heightPx": 264
+          },
+          {
+            "time": 4.824,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.947,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.071,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.12399999999999967,
+    "samples": 76
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

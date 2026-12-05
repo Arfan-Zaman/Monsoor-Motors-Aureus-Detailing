@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme final saved, old versions removed
+- **Did:** owner approved the version where the old man lands on the music beat (10.9 s). Moved all 15 earlier meme versions in `Mr Puncture/Videos/Old takes/` and the project's work renders and index backups to the Trash (recoverable). Kept the final, its base clip, the music cut, `index.html`, the badge gags and voice files.
+- **Files:** `Monsoor Motors/Mr Puncture/Videos/Mr Puncture - Corolla Meme (full).mp4` (+ Downloads); `Mr Puncture Meme Subs/index.html`; removed `index-v*.html.txt`.
+- **Next:** test only (third-party footage and a copyrighted song).
+
 ## 5 Dec 2026: Corolla meme: old man lands on the next music beat
 - **Did:** the soft music under Mr Puncture now carries on to its next beat (6.28 s) and the old man cuts in exactly on that beat, music stopping there. OLLA pops and shake moved to match. 10.9 s, -14 LUFS. Replaced the saved meme and Downloads copy.
 - **Files:** `Mr Puncture Meme Subs/index.html` (previous kept as index-v5-5.9.html.txt); GENERATION-LOG.md.
