@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme: a bit of the real song on the meme
+- **Did:** from the meme cut, the real song's vocals now play quietly under the old man (same pitch, phone tone and ducking as the music, about 16 dB under him), so it sounds like the actual song with him singing along. Mr Puncture's part stays music only. -14 LUFS. Replaced the saved meme and Downloads copy.
+- **Files:** GENERATION-LOG.md.
+- **Next:** test only: copyrighted song.
+
 ## 5 Dec 2026: Corolla meme: music blended into the old man's audio
 - **Did:** pitched the music up 2 semitones to his key, kept its tempo (beat sync holds), and under the meme made it sound like it's in his phone recording: band-limited, narrower stereo, light compression, ducking under each shout. -14 LUFS. Replaced the saved meme and Downloads copy.
 - **Files:** GENERATION-LOG.md.
