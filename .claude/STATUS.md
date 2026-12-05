@@ -1,3 +1,8 @@
+## 5 Dec 2026: Corolla meme thumbnail
+- **Did:** made the reel cover: Mr Puncture at 2.3 s (mouth open, finger on the badge) with bold "YOU WON'T BELIEVE IT!" in the reel's orange caption style. 1080x1920, fits the 3:4 grid crop.
+- **Files:** `Monsoor Motors/Mr Puncture/Videos/Mr Puncture - Corolla Meme Thumbnail - You Won't Believe It.jpg` (+ Downloads); GENERATION-LOG.md.
+- **Next:** test only.
+
 ## 5 Dec 2026: Corolla meme final saved, old versions removed
 - **Did:** owner approved the version where the old man lands on the music beat (10.9 s). Moved all 15 earlier meme versions in `Mr Puncture/Videos/Old takes/` and the project's work renders and index backups to the Trash (recoverable). Kept the final, its base clip, the music cut, `index.html`, the badge gags and voice files.
 - **Files:** `Monsoor Motors/Mr Puncture/Videos/Mr Puncture - Corolla Meme (full).mp4` (+ Downloads); `Mr Puncture Meme Subs/index.html`; removed `index-v*.html.txt`.
