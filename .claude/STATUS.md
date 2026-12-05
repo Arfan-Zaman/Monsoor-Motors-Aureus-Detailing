@@ -2,6 +2,11 @@
 
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
 
+## 6 Dec 2026: Aureus Neon Bay wrapped up
+- **Did:** owner said the 8 concepts are enough (no re-runs). Added the playbook Daily Log entry.
+- **Files:** `Monsoor Motors - Playbook & Daily Log.md`
+- **Next:** owner tape-measures the bay and checks where the afternoon sun comes in; update `build_bay.py` numbers and the budget; confirm the estimated prices before buying.
+
 ## 6 Dec 2026: Aureus Neon Bay concept images
 - **Did:** generated 8 concept images in Higgsfield (16 credits) from the measured clay renders plus the chrome logo. 3 keepers (03a hero, 03b, 01a), 1 maybe (04a), the rest rejected (brand badge, garbled sign text, toy-like car). All logged.
 - **Files:** `Aureus Detailing/09 Studio Design/03 Concepts/` (+ README with verdicts), `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`.
