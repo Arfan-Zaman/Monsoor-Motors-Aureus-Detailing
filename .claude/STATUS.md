@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 5 Dec 2026: Facebook blog series captions
+
+**What I did**
+- Split the blog into five Facebook captions (import pre-order, finance, sell/trade-in, rent to own, WA warranty), each with the keyword in line one, a mini FAQ, message keyword and 5 hashtags.
+
+**Files changed**
+- `Blog/Facebook-Blog-Series-Captions.md`, `.claude/STATUS.md`
+
+**What's next**
+- Post one per posting day; hold the rent-to-own post until terms are confirmed.
+
+---
+
 ## 5 Dec 2026: Meta reel series plan
 
 **What I did**
