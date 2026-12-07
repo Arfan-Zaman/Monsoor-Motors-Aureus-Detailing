@@ -1,5 +1,11 @@
 # Status
 
+## 2026-12-07: We buy cars yard reel (draft)
+- Did: copied FB reel 1013936221552541 format (6 s, walk-in then talk to camera, same script). New AI presenter in navy Monsoor shirt, Toyota C-HR/Prius/Harrier yard, final billboard behind. 480p draft made (~19 credits).
+- Files: Ready Posts/2026-12-07-we-buy-cars-yard-reel/, aureus-video-studio/assets/GENERATION-LOG.md, prompts/monsoor-we-buy-cars-yard-reel.md
+- Next: owner approves draft, then finalise at 1080p (96 credits) and add captions + AI label.
+
+
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
 
 ---
