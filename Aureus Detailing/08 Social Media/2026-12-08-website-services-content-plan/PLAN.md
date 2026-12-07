@@ -226,14 +226,19 @@ All captions use 5 to 8 hashtags. Every post: Montserrat, navy #071A33 backgroun
 
 ---
 
-## 4. Rules applied to every post
+## 4. Build notes
+- `Tools/reel_captions.py` (Montserrat caption PNGs, exact trim, -14 LUFS, `--no-ai-label`) and `Tools/reel_grade_real.py` (approved natural `cine` grade; never the "punchy" look) live on branch `claude/toyota-promo-video-content-682698`. Fetch them from there at build time.
+- `Tools/monsoor_end_card.py` and `Tools/monsoor_reel_cover.py` (same branch) are adapted for the Aureus end card and covers.
+- No burned-in "AI-generated" text on any post; AI content is labelled only with the platform's AI-info toggle.
+
+## 5. Rules applied to every post
 - Prices only as on the booking page; vehicle-size surcharge stated wherever a price appears.
 - No testimonials, no star ratings, no customer numbers, no "best in Perth".
 - Real cars only for results; any AI shot labelled with the Instagram/TikTok/Facebook AI toggle and never used as a before/after.
 - Customer cars: owner's OK, plates blurred. Staff on camera: their OK first.
 - Natural editing (CLAUDE.md video rules): varied shot lengths, cut on movement, light natural grade, real room tone, music about 13 dB under.
 
-## 5. Questions for you (answer these with your yes)
+## 6. Questions for you (answer these with your yes)
 1. **Approve the plan as is, or tell me what to change?**
 2. The white CR-V in the 12 Nov footage: our car or a customer's? If a customer's, do we have their OK?
 3. Can someone film one interior job (R2) and one mobile job (R3) with a phone this week, using the shot lists above? Or do you want R3 made in Higgsfield (~220 credits at 720p)?
