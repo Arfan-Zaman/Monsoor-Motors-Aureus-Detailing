@@ -1,5 +1,10 @@
 # Status
 
+## 2026-12-07: Yard reel caption + thumbnail
+- Did: wrote the post caption (long + short, hashtags, ACL notes; post Wed/Sat 5-8:30 pm); built the approved cover from her real smiling frame with "SELLING YOUR CAR?".
+- Files: Caption.md and Thumbnail-Selling-Your-Car.png in Ready Posts/2026-12-07-we-buy-cars-yard-reel/ and the Ad Planner folder; Tools/monsoor_reel_cover.py; playbook s5
+- Next: owner posts (next slot Wed 9 Dec, 5-8:30 pm Perth) with the cover set and AI-info on.
+
 ## 2026-12-07: Ad Planner folder cleaned
 - Did: removed the earlier versions (v4, v2) from the Ad Planner yard-reel folder (moved to Trash; originals still in Ready Posts), so only the updated final v5 remains; README updated.
 - Files: Monsoor Motors/Ad Planner/We Buy Cars Yard Reel - Toyota Presenter 2026-12-07/
