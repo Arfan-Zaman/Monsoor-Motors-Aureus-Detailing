@@ -1,5 +1,10 @@
 # Status
 
+## 2026-12-07: Ad Planner folder cleaned
+- Did: removed the earlier versions (v4, v2) from the Ad Planner yard-reel folder (moved to Trash; originals still in Ready Posts), so only the updated final v5 remains; README updated.
+- Files: Monsoor Motors/Ad Planner/We Buy Cars Yard Reel - Toyota Presenter 2026-12-07/
+- Next: owner posts v5 with the AI-info toggle on.
+
 ## 2026-12-07: Yard reel v5, full last smile
 - Did: her clip now plays to its final frame before the fade to the end card, so the whole smile shows; still 8.0 s, -14 LUFS. Replaced in Ready Posts and Ad Planner.
 - Files: We-Buy-Cars-Yard-Reel-FINAL-v5-branded-1080p.mp4, captions-v5.json, EDIT-PLAN.md
