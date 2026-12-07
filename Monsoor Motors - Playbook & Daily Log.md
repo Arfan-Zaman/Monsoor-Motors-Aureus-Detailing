@@ -98,6 +98,7 @@ Run with: `/opt/miniconda3/bin/python -I "Tools/<script>.py"`
 | `make_facebook_cover.py` | Builds the Facebook cover at 3280×1440 from `Source Images/Showroom-C-HR-source.webp`: softened cars, bottom fade, services, contacts, watermark, Perth badge, licence line. Outputs to `Ready Posts/Facebook Cover/`; copy the PNG to `Facebook/Cover Photos/` when final. |
 | `showroom_cover_v2.py` | Helper used by the cover script (car softening + shared settings). Keep it next to the others. |
 | `docx_to_pdf.sh` | Exports a Word document to PDF through Microsoft Word (keeps Montserrat and the exact layout). Usage: `Tools/docx_to_pdf.sh "path/file.docx"`; the PDF is saved next to it. |
+| `reel_captions.py` | Burns reel captions (white Montserrat, one phrase at a time) and a small "AI-generated" label onto a 9:16 video, trims to an exact length and frame rate, levels audio to -14 LUFS. Usage: `reel_captions.py IN.mp4 captions.json OUT.mp4 --duration 6.0 --fps 30`. Our ffmpeg has no drawtext, so captions are Pillow PNGs. |
 
 Cutting a car out of its background: macOS built-in subject detection (Vision) via a small Swift tool. Ask Claude to set it up again if needed.
 
@@ -139,6 +140,11 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 ---
 
 ## 8. Daily Log
+
+### 2026-12-07: "We buy cars" yard reel
+- Copied the format of FB reel 1013936221552541 (one continuous 6.000 s take, walk-in then talk to camera, same script). New AI presenter (navy Monsoor shirt), Toyota C-HR/Prius/Harrier yard, final billboard behind.
+- Character sheet made in Soul (text-only works; with an image attached Soul copies the scene), side panel fixed with a GPT Image edit, upscaled to 4K.
+- Final: `Ready Posts/2026-12-07-we-buy-cars-yard-reel/We-Buy-Cars-Yard-Reel-FINAL-1080p.mp4`. About 140 credits all in.
 
 ### 2026-11-11 (Wed)
 - Reviewed the Brand Kit, brand guide and customer photos.

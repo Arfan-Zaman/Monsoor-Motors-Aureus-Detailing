@@ -1,5 +1,10 @@
 # Status
 
+## 2026-12-07: We buy cars yard reel (final)
+- Did: 4K Soul character sheet (3 face angles + full body front/side/back); shot plan from the reference (one continuous take); 480p draft, 1080p final; fixed a garbled badge; captions, AI label, exact 6.000 s, -14 LUFS.
+- Files: Ready Posts/2026-12-07-we-buy-cars-yard-reel/ (FINAL, sheet, keyframes, SHOT-PLAN.md, captions.json), Tools/reel_captions.py, playbook s5 + daily log, GENERATION-LOG.md
+- Next: owner reviews and posts (label as AI on Facebook/Instagram).
+
 ## 2026-12-07: We buy cars yard reel (draft)
 - Did: copied FB reel 1013936221552541 format (6 s, walk-in then talk to camera, same script). New AI presenter in navy Monsoor shirt, Toyota C-HR/Prius/Harrier yard, final billboard behind. 480p draft made (~19 credits).
 - Files: Ready Posts/2026-12-07-we-buy-cars-yard-reel/, aureus-video-studio/assets/GENERATION-LOG.md, prompts/monsoor-we-buy-cars-yard-reel.md
