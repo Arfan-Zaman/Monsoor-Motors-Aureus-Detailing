@@ -1,5 +1,10 @@
 # Status
 
+## 2026-12-07: Yard reel v5, full last smile
+- Did: her clip now plays to its final frame before the fade to the end card, so the whole smile shows; still 8.0 s, -14 LUFS. Replaced in Ready Posts and Ad Planner.
+- Files: We-Buy-Cars-Yard-Reel-FINAL-v5-branded-1080p.mp4, captions-v5.json, EDIT-PLAN.md
+- Next: owner posts with the AI-info toggle on.
+
 ## 2026-12-07: Yard reel v5, AI text removed
 - Did: re-exported v5 without the burned-in "AI-generated" label (owner request); replaced in Ready Posts and Ad Planner; README updated.
 - Files: We-Buy-Cars-Yard-Reel-FINAL-v5-branded-1080p.mp4 (both folders), GENERATION-LOG.md

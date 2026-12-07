@@ -39,3 +39,6 @@ Length stays exactly 6.000 s, 180 frames, 30 fps. No retiming, no change to the 
 - 2 s navy end card after her take (reel now 8.0 s): "We buy all makes and models." + orange bar, stacked logo with tagline, billboard phone icon + 0434 137 393, monsoormotors.com.au, 530 Albany Hwy, Victoria Park WA, MV Dealership Licence MD32748. Brand colours only.
 - 0.25 s dissolve from her smile at 5.80 s; music re-cut so its final hit lands as the logo settles; AI label stops at the end card.
 - Output: We-Buy-Cars-Yard-Reel-FINAL-v5-branded-1080p.mp4 (post this one).
+
+## v5 update (7 Dec 2026): full last smile
+- Her take now plays to its final frame (6.04 s) so the smile is never faded; the dissolve to the end card starts after it. End card 1.96 s, total still 8.0 s. No AI text burned in.
