@@ -4,7 +4,7 @@ drawn as transparent PNGs with Pillow and overlaid with ffmpeg.
 
 Usage:
   /opt/miniconda3/bin/python -I Tools/reel_captions.py IN.mp4 CAPTIONS.json OUT.mp4 \
-      --duration 6.0 --fps 30 [--size 1080x1920] [--caption-y 1360] [--no-ai-label]
+      --duration 6.0 --fps 30 [--size 1080x1920] [--caption-y 1360] [--no-ai-label] [--ai-label-end 5.8]
 
 CAPTIONS.json: [{"start": 0.08, "end": 1.40, "text": "We are looking to buy cars"}, ...]
 Style: white Montserrat SemiBold, soft shadow, centred, inside the reel safe area.
@@ -50,6 +50,7 @@ def main():
     ap.add_argument("--caption-y", type=int, default=1360)
     ap.add_argument("--caption-size", type=int, default=50)
     ap.add_argument("--no-ai-label", action="store_true")
+    ap.add_argument("--ai-label-end", type=float, help="hide the AI label after this time (e.g. before an end card)")
     a = ap.parse_args()
     w, h = map(int, a.size.split("x"))
     caps = json.load(open(a.captions))
@@ -60,7 +61,7 @@ def main():
     if not a.no_ai_label:
         p = os.path.join(tmp, "ai.png")
         text_png(p, "AI-generated", w, h, 26, 270, align="left", x=60, alpha=200)
-        pngs.append((p, 0, a.duration))
+        pngs.append((p, 0, a.ai_label_end or a.duration))
     for i, c in enumerate(caps):
         p = os.path.join(tmp, f"c{i}.png")
         text_png(p, c["text"], w, h, a.caption_size, a.caption_y)

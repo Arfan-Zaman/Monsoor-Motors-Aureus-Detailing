@@ -34,3 +34,8 @@ Length stays exactly 6.000 s, 180 frames, 30 fps. No retiming, no change to the 
 ## v4 (7 Dec 2026): owner said the v3 grade looked unnatural
 - Replaced with a natural cinematic grade: filmic tone curve on brightness only (colours keep their hue), soft highlight roll-off, slightly lifted blacks, faint teal shadows / warm highlights, -6% saturation, calmer sky, brand orange locked. Vignette lighter.
 - Music, handheld drift and skin texture unchanged. Output: We-Buy-Cars-Yard-Reel-FINAL-v4-cinematic-1080p.mp4
+
+## v5 (7 Dec 2026): Monsoor branding at the end (owner approved)
+- 2 s navy end card after her take (reel now 8.0 s): "We buy all makes and models." + orange bar, stacked logo with tagline, billboard phone icon + 0434 137 393, monsoormotors.com.au, 530 Albany Hwy, Victoria Park WA, MV Dealership Licence MD32748. Brand colours only.
+- 0.25 s dissolve from her smile at 5.80 s; music re-cut so its final hit lands as the logo settles; AI label stops at the end card.
+- Output: We-Buy-Cars-Yard-Reel-FINAL-v5-branded-1080p.mp4 (post this one).
