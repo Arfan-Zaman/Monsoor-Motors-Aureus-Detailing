@@ -30,3 +30,7 @@ Length stays exactly 6.000 s, 180 frames, 30 fps. No retiming, no change to the 
 - Grade A (halfway). Original music. Handheld drift, lens vignette and fine skin texture: yes. Lav-mic EQ + added room tone: no (Seedance's own ambience kept).
 - Music used: Higgsfield job 4b17ab00 (acoustic pop), section 4.73-10.73 s, button hit at 5.57 s on "buyers".
 - Output: We-Buy-Cars-Yard-Reel-FINAL-v3-graded-music-1080p.mp4
+
+## v4 (7 Dec 2026): owner said the v3 grade looked unnatural
+- Replaced with a natural cinematic grade: filmic tone curve on brightness only (colours keep their hue), soft highlight roll-off, slightly lifted blacks, faint teal shadows / warm highlights, -6% saturation, calmer sky, brand orange locked. Vignette lighter.
+- Music, handheld drift and skin texture unchanged. Output: We-Buy-Cars-Yard-Reel-FINAL-v4-cinematic-1080p.mp4

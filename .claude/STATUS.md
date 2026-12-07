@@ -1,5 +1,10 @@
 # Status
 
+## 2026-12-07: We buy cars yard reel v4 (natural cinematic grade)
+- Did: replaced the v3 grade (owner: unnatural) with a natural filmic grade; kept music, drift, texture; 6.000 s, -14 LUFS.
+- Files: Ready Posts/2026-12-07-we-buy-cars-yard-reel/We-Buy-Cars-Yard-Reel-FINAL-v4-cinematic-1080p.mp4, Grade-Cinematic-vs-v3-*.jpg, Tools/reel_grade_real.py (cine look default), playbook, GENERATION-LOG.md
+- Next: owner reviews v4 and posts (AI label on).
+
 ## 2026-12-07: We buy cars yard reel v3 (music + grade)
 - Did: measured reference music (drum-led, ~140 BPM, 15 dB under voice) and look; agreed plan with owner; original music (4.4 credits); grade A + handheld drift + vignette + fine texture; exact 6.000 s, -14 LUFS.
 - Files: Ready Posts/2026-12-07-we-buy-cars-yard-reel/ (FINAL-v3, EDIT-PLAN.md, Grade-Options-*.jpg), Tools/reel_grade_real.py, playbook, GENERATION-LOG.md
