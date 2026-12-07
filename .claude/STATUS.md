@@ -1,5 +1,10 @@
 # Status
 
+## 2026-12-07: We buy cars yard reel v3 (music + grade)
+- Did: measured reference music (drum-led, ~140 BPM, 15 dB under voice) and look; agreed plan with owner; original music (4.4 credits); grade A + handheld drift + vignette + fine texture; exact 6.000 s, -14 LUFS.
+- Files: Ready Posts/2026-12-07-we-buy-cars-yard-reel/ (FINAL-v3, EDIT-PLAN.md, Grade-Options-*.jpg), Tools/reel_grade_real.py, playbook, GENERATION-LOG.md
+- Next: owner reviews v3 and posts (AI label on).
+
 ## 2026-12-07: We buy cars yard reel (final)
 - Did: 4K Soul character sheet (3 face angles + full body front/side/back); shot plan from the reference (one continuous take); 480p draft, 1080p final; fixed a garbled badge; captions, AI label, exact 6.000 s, -14 LUFS.
 - Files: Ready Posts/2026-12-07-we-buy-cars-yard-reel/ (FINAL, sheet, keyframes, SHOT-PLAN.md, captions.json), Tools/reel_captions.py, playbook s5 + daily log, GENERATION-LOG.md
