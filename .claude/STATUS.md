@@ -1,5 +1,10 @@
 # Status
 
+## 2026-12-07: Yard reel v5, AI text removed
+- Did: re-exported v5 without the burned-in "AI-generated" label (owner request); replaced in Ready Posts and Ad Planner; README updated.
+- Files: We-Buy-Cars-Yard-Reel-FINAL-v5-branded-1080p.mp4 (both folders), GENERATION-LOG.md
+- Next: owner posts with the Facebook/Instagram AI-info toggle on.
+
 ## 2026-12-07: We buy cars yard reel filed in Ad Planner
 - Did: copied the final v5 reel, assets (end card, 4K character sheet, keyframe, plans, captions, music) and earlier versions into a new Ad Planner folder with a README.
 - Files: Monsoor Motors/Ad Planner/We Buy Cars Yard Reel - Toyota Presenter 2026-12-07/ (local, Monsoor Motors folder is not in git)
