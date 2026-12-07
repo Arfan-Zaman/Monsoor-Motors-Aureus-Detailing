@@ -1,5 +1,10 @@
 # Status
 
+## 2026-12-07: We buy cars yard reel filed in Ad Planner
+- Did: copied the final v5 reel, assets (end card, 4K character sheet, keyframe, plans, captions, music) and earlier versions into a new Ad Planner folder with a README.
+- Files: Monsoor Motors/Ad Planner/We Buy Cars Yard Reel - Toyota Presenter 2026-12-07/ (local, Monsoor Motors folder is not in git)
+- Next: owner posts v5 with the AI label on.
+
 ## 2026-12-07: We buy cars yard reel v5 (Monsoor end card)
 - Did: owner-approved 2 s navy end card (headline, logo, phone, web, address, licence), dissolve from her take, music hit on the logo; reel now 8.0 s, -14 LUFS.
 - Files: Ready Posts/2026-12-07-we-buy-cars-yard-reel/We-Buy-Cars-Yard-Reel-FINAL-v5-branded-1080p.mp4, Monsoor-End-Card.png, captions-v5.json; Tools/monsoor_end_card.py; Tools/reel_captions.py (--ai-label-end); Brand Kit/01 Logo/Monsoor-Phone-Icon.png
