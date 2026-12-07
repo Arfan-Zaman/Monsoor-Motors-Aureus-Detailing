@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Aureus 8-post plan from the website services (waiting for approval)
+
+**What I did**
+- Read aureusdetailing.com.au (packages, extras, booking data, FAQ, blog) and listed every service and price exactly as shown.
+- Picked Perth search topics and keywords from those services only.
+- Planned 3 reels + 5 statics for 14–21 Dec on the Aureus calendar slots: hooks, shot lists/layouts, on-screen text, captions, hashtags, CTAs, and how each is made. 6 of 8 use real footage we already have (0 credits); R2 and R3 need a real phone shoot or Higgsfield (~190 / ~220 credits). Nothing generated.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/2026-12-08-website-services-content-plan/PLAN.md` (new)
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner's yes or changes, plus answers to the 5 questions in the plan (CR-V permission, real shoot vs Higgsfield, site claims, launch re-cut).
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**
