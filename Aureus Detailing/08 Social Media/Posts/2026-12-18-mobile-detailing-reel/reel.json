@@ -1,0 +1,10 @@
+{"out": "Aureus-Reel-We-Come-To-You", "fps": 24,
+ "clips_dir": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/Aureus Detailing/09 Creative/Reels/Posts 2026-12/post5-clips", "audio_dir": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/Aureus Detailing/08 Social Media/Launch Reels/ad/audio",
+ "shots": [
+  {"clip": "s1-arrive.mp4", "start": 0.2, "len": 2.5, "label": "We come to you"},
+  {"clip": "s2-wheel.mp4", "start": 0.3, "len": 2.4, "label": "Wheel and rim deep clean", "sound": "asmr/w1.mp3"},
+  {"clip": "s3-window.mp4", "start": 0.0, "len": 1.9, "label": "Exterior windows and mirrors", "sound": "asmr/macro.mp3"},
+  {"clip": "s4-finished.mp4", "start": 0.1, "len": 2.8, "label": "Within 20 km of Victoria Park", "sound": "asmr/p2.mp3"}
+ ],
+ "end_card": 1.8, "ambience": "asmr/amb.mp3", "music": "music.mp3",
+ "cover": {"shot": 0, "t": 1.2, "text": "We come to you"}}

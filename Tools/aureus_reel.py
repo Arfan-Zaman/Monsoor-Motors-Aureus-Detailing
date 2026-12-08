@@ -167,7 +167,7 @@ def main():
         # one-pass loudnorm drifts on short clips: measure, then trim the gain to land on -14 LUFS
         r = subprocess.run(["ffmpeg", "-i", str(wav), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True)
         loud = float(r.stderr.rsplit("I:", 1)[1].split("LUFS")[0])
-        run(["-i", str(video), "-i", str(wav), "-af", f"volume={-14 - loud:.2f}dB,alimiter=limit=0.84", "-map", "0:v", "-map", "1:a",
+        run(["-i", str(video), "-i", str(wav), "-af", f"volume={-14 - loud:.2f}dB,alimiter=limit=0.84:level=0", "-map", "0:v", "-map", "1:a",
              "-t", str(total), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(out)])
 
     mix(True, out_dir / f"{s['out']}.mp4")

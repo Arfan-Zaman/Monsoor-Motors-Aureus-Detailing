@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 5 reel built (48.25 credits used in total)
+
+**What I did**
+- Built Post 5, the mobile detailing reel "We come to you": 11.4 s, four shots of the trainer with a white Ford Ranger Raptor in an office car park (arrives with his kit, wheel and rim deep clean, exterior windows and mirrors, finished ute), then the end card. Our own sound, music 13 dB under, about -14 LUFS.
+- Spend on Post 5: 40.25 credits (7 keyframes at 2, 5 shots at 5.25; cap was 47). Two keyframes and one shot were redone: a number plate, a wide framing with dusty wheels, and a stray face reflected in the window. Running total 48.25 of 200.
+- Fixed the reel tool: the limiter was raising the level after the loudness trim.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/2026-12-18-mobile-detailing-reel/` (reel.json, cover.png, caption.txt, stills/; the mp4s stay local, copies in main `Aureus Detailing/09 Creative/Reels/Posts 2026-12/`)
+- `Tools/aureus_reel.py`, `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`
+
+**What's next**
+- Owner to approve Post 5, then plan Post 6 (about us, dark green Range Rover Sport, workshop portrait, one 4K still, 4 credits).
+
+---
+
 ## 8 Dec 2026: variety plan + Post 4 built (8 credits used in total)
 
 **What I did**
