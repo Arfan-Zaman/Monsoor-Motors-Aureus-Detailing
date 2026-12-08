@@ -1,5 +1,10 @@
 # Status
 
+
+## 9 Dec 2026: LinkedIn business-fleet imports post
+- **Did:** graphic-only LinkedIn post (1080x1350, brand colours, no credits): HiAce Van / HiAce Commuter / Alphard for business use, 4-step import process, phone and licence. Caption written. Copied to Ad Planner "LinkedIn Business Fleet Imports 2026-12-09".
+- **Files:** Ready Posts/2026-12-09-linkedin-business-fleet-imports/ (make_linkedin.py, PNG, Caption.md)
+- **Next:** owner confirms SEVS import eligibility for the three models, then posts on LinkedIn (Tue–Thu morning).
 ## 2026-12-08: C-HR static v3 (listing-card layout)
 - Did: owner rejected every composited arrangement (one fake floor for photos shot at different angles). Rebuilt as listing cards: two big AVAILABLE cards (Mode-Bruno, 2018 white/black roof) + slim PRE-BOOKED card for the black C-HR; every car fully visible inside its card; per-car auto white balance kept.
 - Files: Ready Posts/2026-12-08-chr-1-booked-2-left/make_post_cards.py + post; Ad Planner copy replaced (old layout-options sheet moved to Trash)
