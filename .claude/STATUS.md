@@ -4,6 +4,25 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 8 first shot fixed (roof) and Post 9 before/after reel cut (about 112.5 credits used in total)
+
+**What I did**
+- Post 8 interior reel: the first shot looked like the car had no roof. Made a new keyframe with the roof, roof rails and headlining in frame and a new 3 s video from it (7.25 credits), then re-cut the reel (10.9 s, -14.3 LUFS).
+- Post 9: cut a before/after reel from the existing illustration stills with a slow push-in, 0 credits (11.7 s, -14.1 LUFS). Order: dirty interior, clean interior, headlight half and half ($60 extra), paint half and half (from $120), end card. "Illustration" tag on every shot.
+- `Tools/aureus_reel.py`: new `tag` key for a small label over the footage.
+- Running total about 112.5 of 200.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/2026-12-21-interior-reel/` (reel.json, cover.png, stills/k1-vacuum.png)
+- `Aureus Detailing/08 Social Media/Posts/2026-12-22-before-after/` (reel.json, cover.png)
+- `Tools/aureus_reel.py`, `GENERATION-LOG.md`
+- Videos (not in git): main checkout `Aureus Detailing/09 Creative/Reels/Posts 2026-12/` (Aureus-Reel-Inside-Job, Aureus-Reel-Before-After, each with a NO-MUSIC copy)
+
+**What's next**
+- Owner to approve Posts 8 and 9. Then Post 10 (how booking works, about 4 credits), then the Post 1 and Post 2 remakes.
+
+---
+
 ## 8 Dec 2026: Post 9 before/after carousel built (about 105.25 credits used in total)
 
 **What I did**

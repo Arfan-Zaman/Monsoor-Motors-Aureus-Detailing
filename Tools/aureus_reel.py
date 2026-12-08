@@ -136,11 +136,24 @@ def main():
     ins, fc, last = ["-i", str(base), "-loop", "1", "-t", str(total), "-i", str(wm)], [], "[0:v]"
     fc.append(f"{last}[1:v]overlay=enable='lt(t,{body})'[v1]")
     last = "[v1]"
+    if s.get("tag"):  # small label over all the footage, e.g. "Illustration"
+        tg = tmp / "tag.png"
+        tim = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        td = ImageDraw.Draw(tim)
+        tf = font(30, 600)
+        tw = td.textlength(s["tag"], font=tf)
+        td.rounded_rectangle([W - 60 - tw - 44, 268, W - 60, 268 + 56], radius=28, fill=NAVY + (190,), outline=(255, 255, 255, 70), width=2)
+        td.text((W - 60 - tw - 22, 268 + 9), s["tag"], font=tf, fill=WHITE + (255,))
+        tim.save(tg)
+        ins += ["-loop", "1", "-t", str(total), "-i", str(tg)]
+        fc.append(f"{last}[2:v]overlay=enable='lt(t,{body})'[vt]")
+        last = "[vt]"
+    off = 3 if s.get("tag") else 2
     for k, (png, a, b) in enumerate(labels):
         ins += ["-loop", "1", "-t", str(total), "-i", str(png)]
-        fc.append(f"[{k + 2}:v]format=rgba,fade=in:st={a}:d=0.18:alpha=1,fade=out:st={b - 0.18}:d=0.18:alpha=1[l{k}]")
-        fc.append(f"{last}[l{k}]overlay=enable='between(t,{a},{b})'[v{k + 2}]")
-        last = f"[v{k + 2}]"
+        fc.append(f"[{k + off}:v]format=rgba,fade=in:st={a}:d=0.18:alpha=1,fade=out:st={b - 0.18}:d=0.18:alpha=1[l{k}]")
+        fc.append(f"{last}[l{k}]overlay=enable='between(t,{a},{b})'[v{k + off}]")
+        last = f"[v{k + off}]"
     video = tmp / "video.mp4"
     run(ins + ["-filter_complex", ";".join(fc), "-map", last, "-t", str(total), "-c:v", "libx264", "-crf", "17",
                "-pix_fmt", "yuv420p", "-r", str(fps), str(video)])

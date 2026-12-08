@@ -1,0 +1,10 @@
+{"out": "Aureus-Reel-Before-After", "fps": 24, "tag": "Illustration",
+ "clips_dir": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/Aureus Detailing/09 Creative/Reels/Posts 2026-12/post9-clips",
+ "audio_dir": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/Aureus Detailing/08 Social Media/Launch Reels/ad/audio",
+ "shots": [
+  {"clip": "b1-interior-before.mp4", "start": 0.1, "len": 1.9, "label": "Before"},
+  {"clip": "b2-interior-after.mp4", "start": 0.1, "len": 2.7, "label": "After: interior detail", "sound": "asmr/vacuum.mp3"},
+  {"clip": "b3-headlight.mp4", "start": 0.1, "len": 2.4, "label": "Headlight restoration · $60 extra", "sound": "asmr/macro.mp3"},
+  {"clip": "b4-paint.mp4", "start": 0.1, "len": 2.9, "label": "Paint correction · from $120", "sound": "asmr/p1.mp3"}],
+ "end_card": 1.8, "ambience": "asmr/amb.mp3", "music": "music.mp3",
+ "cover": {"shot": 0, "t": 1.0, "text": "Before and after"}}
