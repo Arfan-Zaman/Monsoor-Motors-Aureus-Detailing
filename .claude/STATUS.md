@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 9 changed to a before/after; plan written, waiting on the owner
+
+**What I did**
+- Owner asked for Post 9 as a before/after (blue Hyundai, headlight, swirl marks, dirty interior, in the Aureus studio design). Wrote the plan and a list of ten before/after formats. Nothing generated, 0 credits. Running total still about 95.25 of 200.
+- Raised the legal point: an AI before/after posted as "after our service" is a fake result. Two routes offered: real phone footage (recommended) or an AI carousel posted as an illustration (about 24 credits).
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/2026-12-22-before-after/PLAN.md`
+
+**What's next**
+- Owner picks route A or B. Post 8 is still waiting for approval.
+
+---
+
 ## 8 Dec 2026: Post 8 reel built (about 95.25 credits used in total)
 
 **What I did**
