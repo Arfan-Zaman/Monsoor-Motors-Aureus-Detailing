@@ -40,6 +40,9 @@ def label_png(path, text, y=1330, size=50):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     f = font(size, 600)
+    while d.textlength(text, font=f) > W - 180 and size > 30:  # long labels shrink to fit the frame
+        size -= 2
+        f = font(size, 600)
     tw = d.textlength(text, font=f)
     pw, ph = tw + 76, size + 46
     x0 = (W - pw) / 2

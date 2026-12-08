@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 8 reel built (about 95.25 credits used in total)
+
+**What I did**
+- Built Post 8, the interior reel "The inside job": 11.1 s, four shots of the trainer with a graphite grey Toyota LandCruiser Prado under a carport (cabin vacuum, dashboard and console wipe, door jambs, leather protection), then the end card. Labels use the booking page's wording.
+- Spend on Post 8: about 39 credits (6 keyframes at 2, 5 shots at 5.25, one vacuum sound at about 0.75; cap was 47). One keyframe and one shot were redone: a dashboard frame with his body outside the windscreen, and a door-jamb shot where the polo logo turned into garbled red lettering. Running total about 95.25 of 200.
+- Reel tool: long labels now shrink to fit the frame.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/2026-12-21-interior-reel/` (reel.json, cover.png, caption.txt, stills/; the mp4s stay local, copies in main `Aureus Detailing/09 Creative/Reels/Posts 2026-12/`)
+- `Tools/aureus_reel.py`, `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`
+
+**What's next**
+- Owner to approve Post 8, then Post 9 (headlight restoration $60 and engine bay clean $60, older Lexus RX, gravel driveway, one 4K still, 4 credits).
+
+---
+
 ## 8 Dec 2026: Post 7 built (56.25 credits used in total)
 
 **What I did**
