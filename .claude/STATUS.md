@@ -4,6 +4,23 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 1 remade, packages carousel with three cars (about 132.5 credits used in total)
+
+**What I did**
+- Owner approved Post 10. Remade Post 1 as planned: four new 4K stills (16 credits) and five slides with a short text strip. Cover and Aureus: silver Porsche 911 on a riverside driveway at sunset. Silver: white Toyota C-HR under snow foam on a suburban driveway. Gold: black Toyota Crown being machine polished in the workshop bay. Slide 5 (booking) reuses the cover photo, cropped to the car.
+- The stills came with maker badges; removed them on this Mac at no cost.
+- Full inclusions moved from the slides into the caption.
+- Running total about 132.5 of 200.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/2026-12-14-packages-carousel/` (01 to 05 PNGs, spec.json, caption.txt, stills/)
+- `GENERATION-LOG.md`
+
+**What's next**
+- Owner to approve Post 1. Then remake Post 2 (polish reel, red Porsche 718 Boxster in the workshop bay), about 30 credits.
+
+---
+
 ## 8 Dec 2026: Post 10 built, how booking works (about 116.5 credits used in total)
 
 **What I did**
