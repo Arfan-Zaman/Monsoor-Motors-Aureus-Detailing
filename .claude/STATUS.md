@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 7 built (56.25 credits used in total)
+
+**What I did**
+- Built Post 7, the ceramic static: the trainer applying a coating to the bonnet of a blue Hyundai i30 N in the workshop at dusk. One 4K still, 4 credits, first try. Text strip: "Ceramic shield or coating?", "6-month shield in Aureus $299 · coating from $699". No "9H" or "multi-year" claim. Running total 56.25 of 200.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/2026-12-19-ceramic-static/` (01-ceramic.png, spec.json, caption.txt, stills/)
+- `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`
+
+**What's next**
+- Owner to approve Post 7, then Post 8 (interior reel, Toyota LandCruiser Prado, carport, four shots; cap 47 credits).
+
+---
+
 ## 8 Dec 2026: Post 6 built (52.25 credits used in total)
 
 **What I did**
