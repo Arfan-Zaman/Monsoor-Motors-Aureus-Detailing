@@ -1,0 +1,10 @@
+{"slides": [
+ {"out": "01-paint-correction.png", "panel": 555,
+  "photos": [{"photo": "Aureus Detailing/08 Social Media/Posts/2026-12-16-paint-correction-static/stills/swirl-marks.png", "y": 0.5, "label": "Swirl marks"},
+             {"photo": "Aureus Detailing/08 Social Media/Posts/2026-12-16-paint-correction-static/stills/master-polishing.png", "y": 0.3, "label": "Machine polish"}],
+  "kicker": "Paint correction · Extras", "title": "Swirl marks?\nTwo ways to fix them.", "title_size": 62,
+  "cards": [{"name": "One-step", "price": "$120", "text": "A single-stage machine polish for light swirl marks, haze and oxidation."},
+            {"name": "Two-step", "price": "$200", "text": "A heavy compound cut, then an ultrafine finishing polish, for deeper scratches and swirls."}],
+  "card_h": 212,
+  "footer": "Added to any package. We look at your paint first and tell you which one it needs."}
+]}

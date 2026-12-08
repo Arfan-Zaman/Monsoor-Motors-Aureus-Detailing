@@ -25,13 +25,35 @@ def font(size, weight=700):
     return f
 
 
-def cover(photo, y=0.0, zoom=1.0, x=0.5):
+def cover(photo, y=0.0, zoom=1.0, x=0.5, size=(W, H)):
+    w, h = size
     im = Image.open(photo).convert("RGB")
-    s = max(W / im.width, H / im.height) * zoom
+    s = max(w / im.width, h / im.height) * zoom
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-    left = round((im.width - W) * x)
-    top = round((im.height - H) * y)
-    return im.crop((left, top, left + W, top + H))
+    left = round((im.width - w) * x)
+    top = round((im.height - h) * y)
+    return im.crop((left, top, left + w, top + h))
+
+
+def pill(im, text, cx, y, size=26):
+    """Small glass label centred on cx."""
+    d = ImageDraw.Draw(im, "RGBA")
+    f = font(size, 600)
+    tw = d.textlength(text, font=f)
+    d.rounded_rectangle([cx - tw / 2 - 24, y, cx + tw / 2 + 24, y + size + 26], radius=(size + 26) / 2,
+                        fill=NAVY + (200,), outline=(255, 255, 255, 80), width=2)
+    d.text((cx - tw / 2, y + 11), text, font=f, fill=WHITE)
+
+
+def wrap(d, text, f, maxw):
+    lines, cur = [], ""
+    for word in text.split():
+        if d.textlength((cur + " " + word).strip(), font=f) <= maxw:
+            cur = (cur + " " + word).strip()
+        else:
+            lines.append(cur)
+            cur = word
+    return lines + [cur]
 
 
 def glass(im, top):
@@ -76,11 +98,22 @@ def fit(d, text, size, weight, maxw):
 
 
 def render(s, base):
-    im = cover(base / s["photo"] if not Path(s["photo"]).is_absolute() else Path(s["photo"]),
-               s.get("y", 0.0), s.get("zoom", 1.0), s.get("x", 0.5))
+    top = H - s.get("panel", 520)
+    if s.get("photos"):  # two photos side by side above the panel
+        im = Image.new("RGB", (W, H), NAVY)
+        ph = top + 40
+        for k, p in enumerate(s["photos"]):
+            part = cover(base / p["photo"], p.get("y", 0.5), p.get("zoom", 1.0), p.get("x", 0.5), (W // 2, ph))
+            im.paste(part, (k * W // 2, 0))
+        ImageDraw.Draw(im).rectangle([W // 2 - 2, 0, W // 2 + 1, ph], fill=AQUA)
+    else:
+        im = cover(base / s["photo"], s.get("y", 0.0), s.get("zoom", 1.0), s.get("x", 0.5))
     top = H - s.get("panel", 520)
     glass(im, top)
     watermark(im)
+    for k, p in enumerate(s.get("photos", [])):
+        if p.get("label"):
+            pill(im, p["label"], W // 4 + k * W // 2, top - 150)
     d = ImageDraw.Draw(im)
     y = top + 36
     if s.get("kicker"):
@@ -147,6 +180,23 @@ def render(s, base):
         d.rounded_rectangle([M, y, M + bw + 72, y + 76], radius=38, fill=AQUA)
         d.text((M + 36, y + 17), s["button"], font=fb, fill=NAVY)
         y += 96
+    if s.get("cards"):
+        n = len(s["cards"])
+        gap = 24
+        cw = (W - 2 * M - gap * (n - 1)) // n
+        chh = s.get("card_h", 250)
+        y += 8
+        dd = ImageDraw.Draw(im, "RGBA")
+        for k, c in enumerate(s["cards"]):
+            x = M + k * (cw + gap)
+            dd.rounded_rectangle([x, y, x + cw, y + chh], radius=22, fill=(255, 255, 255, 22), outline=AQUA + (150,), width=2)
+            dd.text((x + 26, y + 22), c["name"], font=font(34, 700), fill=WHITE)
+            fp = font(46, 800)
+            dd.text((x + cw - 26 - dd.textlength(c["price"], font=fp), y + 14), c["price"], font=fp, fill=AQUA)
+            fd = font(25, 500)
+            for j, line in enumerate(wrap(dd, c["text"], fd, cw - 52)):
+                dd.text((x + 26, y + 88 + j * 35), line, font=fd, fill=WHITE)
+        y += chh + 20
     if s.get("footer"):
         f = fit(d, s["footer"], 22, 500, W - 2 * M)
         d.text((M, H - 58), s["footer"], font=f, fill=MUTED)

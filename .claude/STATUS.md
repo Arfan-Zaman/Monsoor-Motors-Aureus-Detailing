@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 3 built with new stills (4 credits)
+
+**What I did**
+- Owner asked for new visuals that fit the content. Generated two stills in Higgsfield from the master's character sheet element: him polishing the bonnet (no van, no badges) and a swirl-marks close-up. 2 credits each as quoted.
+- Built the Post 3 image: two photos over a panel with the One-step $120 and Two-step $200 cards. `Tools/aureus_carousel.py` now has a two-photo layout and price cards.
+- Running total: 4 of 200 credits.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/2026-12-16-paint-correction-static/` (`01-paint-correction.png`, `stills/`, `spec.json`, `caption.txt`)
+- `Tools/aureus_carousel.py`, `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`, `.claude/STATUS.md`
+
+**What's next**
+- Owner's yes on Post 3, then plan Post 4. Decide whether Posts 1 and 2 should also get new van-free visuals.
+
+---
+
 ## 8 Dec 2026: Post 2 approved, Post 3 planned
 
 **What I did**
