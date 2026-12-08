@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: variety plan + Post 4 built (8 credits used in total)
+
+**What I did**
+- Owner rejected the repeated driveway and maroon car. New plan: every post has its own premium car, place and service; trainer only; 4K stills; 3 reels (posts 2, 5, 8); owner's six service topics placed in reels 5 and 8.
+- Built Post 4: the trainer steam cleaning cognac leather in a BMW X7, with the Gold package inclusions. One 4K still, 4 credits. Running total 8 of 200.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/VARIETY-PLAN.md`
+- `Aureus Detailing/08 Social Media/Posts/2026-12-16-interior-leather-static/` (image, still, spec, caption)
+- `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`, `.claude/STATUS.md`
+
+**What's next**
+- Owner's yes on Post 4, then Post 5 (mobile reel, Ranger Raptor) or the Post 1 remake.
+
+---
+
 ## 8 Dec 2026: Post 3 built with new stills (4 credits)
 
 **What I did**
