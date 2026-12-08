@@ -1,0 +1,90 @@
+{
+ "slides": [
+  {
+   "out": "01-cover.png",
+   "photo": "Aureus Detailing/08 Social Media/Launch Reels/ad/stills/hero.png",
+   "y": 0.3,
+   "panel": 420,
+   "kicker": "Car detailing · Victoria Park, Perth",
+   "title": "Which detail does\nyour car need?",
+   "title_size": 78,
+   "sub": "Silver · Gold · Aureus, from $149",
+   "swipe": "Swipe"
+  },
+  {
+   "out": "02-silver.png",
+   "photo": "Aureus Detailing/08 Social Media/Launch Reels/ad/stills/foam.png",
+   "y": 0.25,
+   "panel": 500,
+   "kicker": "Package 1 of 3",
+   "title": "Silver",
+   "price": "$149",
+   "meta": "1 h 30 min · Fast and clean",
+   "bullets": [
+    "Snow foam hand wash",
+    "Wheels, rims and tyres",
+    "Windows and mirrors",
+    "Cabin vacuum",
+    "Dash and trim wipe",
+    "Door jambs wiped"
+   ],
+   "footer": "Sedan/hatch price. +$20 SUV, 4WD or ute · +$40 vans. GST included.",
+   "cols": 2
+  },
+  {
+   "out": "03-gold.png",
+   "photo": "Aureus Detailing/08 Social Media/Launch Reels/ad/stills/p1.png",
+   "y": 0.48,
+   "panel": 500,
+   "kicker": "Package 2 of 3",
+   "title": "Gold",
+   "price": "$199",
+   "meta": "2 h 30 min",
+   "pill": "Most popular",
+   "lead": true,
+   "bullets": [
+    "Everything in Silver, plus:",
+    "Polish and wax sealant",
+    "Antibacterial steam clean",
+    "Leather clean and condition",
+    "Air vent detailing"
+   ],
+   "footer": "Sedan/hatch price. +$20 SUV, 4WD or ute · +$40 vans. GST included.",
+   "cols": 2
+  },
+  {
+   "out": "04-aureus.png",
+   "photo": "Aureus Detailing/08 Social Media/Launch Reels/ad/stills/p2.png",
+   "y": 0.45,
+   "panel": 500,
+   "kicker": "Package 3 of 3",
+   "title": "Aureus",
+   "price": "$299",
+   "meta": "4 hours · Showroom finish",
+   "lead": true,
+   "bullets": [
+    "Everything in Gold, plus:",
+    "Clay bar and machine polish",
+    "6-month ceramic shield",
+    "Seat and mat shampoo",
+    "Headlight restoration"
+   ],
+   "footer": "Sedan/hatch price. +$20 SUV, 4WD or ute · +$40 vans. GST included.",
+   "cols": 2
+  },
+  {
+   "out": "05-book.png",
+   "photo": "Aureus Detailing/08 Social Media/Launch Reels/ad/stills/reveal-still.png",
+   "y": 0.2,
+   "panel": 530,
+   "kicker": "Book your detail",
+   "title": "No deposit.\nPay when it's done.",
+   "title_size": 70,
+   "lines": [
+    "Victoria Park workshop or your driveway"
+   ],
+   "button": "Book online · link in bio",
+   "footer": "0434 137 393 · @aureusdetailing.com.au · Open 8:30 am to 6 pm, seven days"
+  }
+ ]
+}

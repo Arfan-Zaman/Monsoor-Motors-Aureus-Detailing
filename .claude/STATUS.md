@@ -4,6 +4,23 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 1 (packages carousel) free draft
+
+**What I did**
+- Owner changed the brief: 10 posts, all AI with the master detailer, 200 credits total, planned one by one, free drafts first.
+- Built draft 1 of the 5-slide packages carousel from the master stills we already own (0 credits), with all prices drawn locally.
+- Known draft faults: polisher hidden on the Gold slide, chest logo cut by a fold, AI van (Hyundai badge, garbled plate) in three slides. Fix needs up to 5 new 4:5 stills (about 14 credits).
+
+**Files changed**
+- `Tools/aureus_carousel.py` (new, reusable for every static)
+- `Aureus Detailing/08 Social Media/Posts/2026-12-14-packages-carousel/` (5 PNG drafts, `spec.json`, `caption.txt`)
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner's feedback on the draft design, then generate the corrected stills (within the 15-credit cap) and plan Post 2.
+
+---
+
 ## 8 Dec 2026: Aureus 8-post plan from the website services (waiting for approval)
 
 **What I did**
