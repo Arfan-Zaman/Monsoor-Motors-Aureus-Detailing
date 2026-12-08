@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 9 before/after carousel built (about 105.25 credits used in total)
+
+**What I did**
+- Owner chose the AI illustration route with limited credits. Built a 3-slide carousel with the blue Hyundai i30 N: dirty and clean interior side by side (Gold from $199), headlight half yellowed and half restored ($60 extra), bonnet half swirled and half polished (one-step $120, two-step $200). Every slide carries an "Illustration" tag and the line "Illustration of the service, not a customer's car".
+- 5 stills at 2K, 10 credits. Running total about 105.25 of 200.
+- Carousel tool: new `tag` (small label top right) and `labels` (labels placed on a single photo).
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/2026-12-22-before-after/` (01-interior.png, 02-headlight.png, 03-paint.png, spec.json, caption.txt, stills/)
+- `Tools/aureus_carousel.py`, `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`
+
+**What's next**
+- Owner to approve Posts 8 and 9, then Post 10 (how booking works, white Tesla Model Y, 4 credits), then the remakes of Posts 1 and 2.
+
+---
+
 ## 8 Dec 2026: Post 9 changed to a before/after; plan written, waiting on the owner
 
 **What I did**

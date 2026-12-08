@@ -1,0 +1,78 @@
+{
+ "slides": [
+  {
+   "out": "01-interior.png",
+   "photos": [
+    {
+     "photo": "Aureus Detailing/08 Social Media/Posts/2026-12-22-before-after/stills/interior-before.png",
+     "x": 0.72,
+     "y": 0.6,
+     "label": "Before"
+    },
+    {
+     "photo": "Aureus Detailing/08 Social Media/Posts/2026-12-22-before-after/stills/interior-after.png",
+     "x": 0.72,
+     "y": 0.6,
+     "label": "After"
+    }
+   ],
+   "panel": 295,
+   "tag": "Illustration",
+   "title": "Before and after",
+   "title_size": 54,
+   "sub": "Interior detail · Gold from $199",
+   "footer": "Illustration of the service, not a customer's car. Sedan/hatch price.",
+   "lift": 48,
+   "swipe": "Swipe"
+  },
+  {
+   "out": "02-headlight.png",
+   "photo": "Aureus Detailing/08 Social Media/Posts/2026-12-22-before-after/stills/headlight-5050.png",
+   "y": 0.0,
+   "labels": [
+    {
+     "text": "Before",
+     "x": 0.25,
+     "y": 905
+    },
+    {
+     "text": "After",
+     "x": 0.72,
+     "y": 905
+    }
+   ],
+   "panel": 295,
+   "tag": "Illustration",
+   "title": "Headlight restoration",
+   "title_size": 54,
+   "sub": "$60 extra · included in the Aureus package",
+   "footer": "Illustration of the service, not a customer's car.",
+   "lift": 48
+  },
+  {
+   "out": "03-paint.png",
+   "photo": "Aureus Detailing/08 Social Media/Posts/2026-12-22-before-after/stills/paint-5050.png",
+   "y": 0.35,
+   "zoom": 1.14,
+   "labels": [
+    {
+     "text": "Before",
+     "x": 0.25,
+     "y": 640
+    },
+    {
+     "text": "After",
+     "x": 0.75,
+     "y": 640
+    }
+   ],
+   "panel": 295,
+   "tag": "Illustration",
+   "title": "Paint correction",
+   "title_size": 54,
+   "sub": "One-step $120 · two-step $200, as extras",
+   "footer": "Illustration of the service, not a customer's car. Book online · 0434 137 393",
+   "lift": 48
+  }
+ ]
+}

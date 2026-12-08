@@ -5,7 +5,7 @@ chrome logo watermark top left. All text is drawn here (never by AI) so prices a
 
 Run: /opt/miniconda3/bin/python -I Tools/aureus_carousel.py "<post folder>/spec.json"
 Spec: {"slides": [{"out", "photo", "y" (crop offset 0-1), "zoom", "x" (0-1), "panel" (height px),
-       "kicker", "title", "price", "meta", "pill", "bullets", "sub", "button", "lines", "footer", "swipe"}]}
+       "kicker", "title", "price", "meta", "pill", "bullets", "sub", "button", "lines", "footer", "swipe", "tag", "labels"}]}
 """
 import json
 import sys
@@ -114,6 +114,12 @@ def render(s, base):
     for k, p in enumerate(s.get("photos", [])):
         if p.get("label"):
             pill(im, p["label"], W // 4 + k * W // 2, top - 150)
+    if s.get("tag"):  # small glass tag top right, e.g. "Illustration"
+        ft = font(22, 600)
+        tw = ImageDraw.Draw(im).textlength(s["tag"], font=ft)
+        pill(im, s["tag"], W - M - tw / 2 - 24, 62, 22)
+    for lab in s.get("labels", []):  # glass labels on a single photo: {"text", "x" (0-1), "y" (px)}
+        pill(im, lab["text"], round(W * lab["x"]), lab["y"], 30)
     d = ImageDraw.Draw(im)
     y = top + 36
     if s.get("kicker"):
