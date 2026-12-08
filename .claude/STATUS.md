@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 9 Dec 2026: Post 2 remade (machine polish reel), all ten posts now on the new look
+
+**What I did**
+- Remade Post 2 as a 10.7 s reel with new shots: the trainer machine polishing a red Porsche 718 Boxster (roof down) in the navy workshop bay. Four shots of different lengths: bonnet, rear guard, hand wipe, check under the inspection light. Labels: "Panel by panel.", "Machine polish · Aureus package, from $299", "Wiped down by hand", "Checked under the light". End card, music 13 dB under, -14.2 LUFS.
+- Caption corrected: machine polish is in the Aureus package ($299); Gold ($199) is polish and wax. Size surcharge line added.
+- Cost 29 credits (4 keyframes at 2 + 4 videos at 5.25). About 161.5 of 200 credits used in total.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/2026-12-14-machine-polish-reel/` (reel.json, cover.png, caption.txt, stills/; the mp4s are local only, also in the main folder `Aureus Detailing/09 Creative/Reels/Posts 2026-12/`)
+- `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`
+
+**What's next**
+- Owner approval of Post 2. Then the set of ten is complete; about 38.5 credits remain under the cap for any fixes.
+
 ## 8 Dec 2026: Post 1 remade, packages carousel with three cars (about 132.5 credits used in total)
 
 **What I did**

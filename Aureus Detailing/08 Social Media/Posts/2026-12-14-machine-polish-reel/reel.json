@@ -1,12 +1,11 @@
 {"out": "Aureus-Reel-Panel-By-Panel", "fps": 24,
- "clips_dir": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/Aureus Detailing/08 Social Media/Launch Reels/ad/clips", "audio_dir": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/Aureus Detailing/08 Social Media/Launch Reels/ad/audio",
+ "clips_dir": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/Aureus Detailing/09 Creative/Reels/Posts 2026-12/post2-clips",
+ "audio_dir": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/Aureus Detailing/08 Social Media/Launch Reels/ad/audio",
  "shots": [
-  {"clip": "polish.mp4", "start": 0.3, "len": 2.2, "label": "Panel by panel.", "sound": "asmr/p1.mp3"},
-  {"clip": "p1.mp4", "start": 0.2, "len": 2.6, "label": "Machine polish", "sound": "asmr/p1.mp3"},
-  {"clip": "polish.mp4", "start": 3.1, "len": 1.6, "sound": "asmr/p1.mp3"},
-  {"clip": "p2.mp4", "start": 0.3, "len": 2.4, "label": "Sealed by hand", "sound": "asmr/p2.mp3"},
-  {"clip": "hero.mp4", "start": 0.6, "len": 2.4, "label": "Wipe. Check. Again.", "crop": [0.03, 0, 0.94, 0.94], "sound": "asmr/p2.mp3"},
-  {"clip": "reveal.mp4", "start": 0.0, "len": 3.0, "label": "Gold $199 · Aureus $299", "crop": [0, 0.035, 0.93, 0.93]}
+  {"clip": "s1-bonnet.mp4", "start": 0.1, "len": 2.7, "label": "Panel by panel.", "sound": "asmr/p1.mp3"},
+  {"clip": "s2-guard.mp4", "start": 0.1, "len": 2.0, "label": "Machine polish · Aureus package, from $299", "sound": "asmr/p1.mp3"},
+  {"clip": "s3-wipe.mp4", "start": 1.45, "len": 1.4, "label": "Wiped down by hand", "sound": "asmr/p2.mp3"},
+  {"clip": "s4-check.mp4", "start": 0.1, "len": 2.8, "label": "Checked under the light"}
  ],
  "end_card": 1.8, "ambience": "asmr/amb.mp3", "music": "music.mp3",
  "cover": {"shot": 0, "t": 1.0, "text": "Panel by panel."}}
