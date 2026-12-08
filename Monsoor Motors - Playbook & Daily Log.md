@@ -96,7 +96,7 @@ Run with: `/opt/miniconda3/bin/python -I "Tools/<script>.py"`
 |---|---|
 | `make_customer_posts.py` | Takes photos from `Customer Images/`, applies gentle colour grade, blurs listed number plates, lays them into the **Happy Customer** template so people/car stay above the text, saves to `Ready Posts/Upload Ready/` and `Colour Graded Photos/`. Edit the `POSTS` list (file, car name, subject top/bottom) and `PLATES` boxes for new photos. |
 | `make_facebook_cover.py` | Builds the Facebook cover at 3280×1440 from `Source Images/Showroom-C-HR-source.webp`: softened cars, bottom fade, services, contacts, watermark, Perth badge, licence line. Outputs to `Ready Posts/Facebook Cover/`; copy the PNG to `Facebook/Cover Photos/` when final. |
-| `aureus_cover.py` | Aureus Detailing Facebook cover at 3280×1440 from any background image: navy fade on the left, chrome stacked logo, "by Monsoor Motors Pty Ltd", headline and one contact line, all inside the phone safe area. `aureus_cover.py <background.png> <out.png>`. Final: `Aureus Detailing/08 Social Media/Cover Photo/`. |
+| `aureus_cover.py` | Aureus Detailing Facebook cover at 3280×1440 from any background image: navy fade on the left, chrome stacked logo, "by Monsoor Motors Pty Ltd", headline and one contact line, all inside the phone safe area. `aureus_cover.py <background.png> <out.png>`. Final: `Aureus Detailing/12 Cover Photo/`. |
 | `showroom_cover_v2.py` | Helper used by the cover script (car softening + shared settings). Keep it next to the others. |
 | `docx_to_pdf.sh` | Exports a Word document to PDF through Microsoft Word (keeps Montserrat and the exact layout). Usage: `Tools/docx_to_pdf.sh "path/file.docx"`; the PDF is saved next to it. |
 

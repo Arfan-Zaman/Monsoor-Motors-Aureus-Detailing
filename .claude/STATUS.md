@@ -6,7 +6,7 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ## 9 Dec 2026: Aureus Detailing Facebook cover
 - **What I did:** made a new high-end cover image in Higgsfield (master detailer machine-polishing a gloss-black LandCruiser in a navy studio with aqua light bars; Nano Banana Pro 4K, 4 credits) and built the cover on it: chrome stacked logo, "by Monsoor Motors Pty Ltd", "Car Detailing in Perth", "Mobile or workshop · Victoria Park · 0434 137 393".
-- **Files:** `Aureus Detailing/08 Social Media/Cover Photo/Aureus-Facebook-Cover.png` (+ `source/`), `Tools/aureus_cover.py`, generation log, playbook section 5.
+- **Files:** `Aureus Detailing/12 Cover Photo/Aureus Detailing Cover Photo.png` (+ `source/`), `Tools/aureus_cover.py`, generation log, playbook section 5.
 - **Next:** owner approves; upload to the Aureus Facebook Page (AI image: add Facebook's AI label if asked).
 
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
