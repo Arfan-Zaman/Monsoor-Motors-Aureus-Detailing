@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 10 built, how booking works (about 116.5 credits used in total)
+
+**What I did**
+- Owner approved Posts 8 and 9. Built Post 10: the trainer on the kerb at golden hour holding out the key card beside a white electric SUV. Text strip: "No deposit. Pay when it's done." / "Book online · open 8:30 am to 6 pm, 7 days" / payment and 12-hour notice line. One 4K still, 4 credits.
+- The still came with a bonnet badge; removed it on this Mac at no cost.
+- Running total about 116.5 of 200. All 10 posts now exist; Posts 1 and 2 are still the old versions to remake.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/2026-12-23-booking-static/` (01-booking.png, spec.json, caption.txt, stills/)
+- `GENERATION-LOG.md`
+
+**What's next**
+- Owner to approve Post 10. Then remake Post 1 (packages carousel with three different cars) and Post 2 (polish reel, red sports car in the workshop bay) within the remaining credits.
+
+---
+
 ## 8 Dec 2026: Post 8 first shot fixed (roof) and Post 9 before/after reel cut (about 112.5 credits used in total)
 
 **What I did**
