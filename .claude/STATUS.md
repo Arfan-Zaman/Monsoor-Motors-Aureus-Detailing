@@ -1,6 +1,11 @@
 # Status
 
 
+## 9 Dec 2026: LinkedIn fleet post team brief
+- **Did:** informative caption saved; one team file (letterhead, image page 1, caption + checks page 2) as PDF and Word. Copied to Ad Planner.
+- **Files:** Ready Posts/2026-12-09-linkedin-business-fleet-imports/ (make_team_brief.py, caption_linkedin.txt, Team-Brief .docx/.pdf, Caption.md)
+- **Next:** confirm SEVS eligibility and finance/warranty on imports, then send the PDF to the team.
+
 ## 9 Dec 2026: LinkedIn business-fleet imports post
 - **Did:** graphic-only LinkedIn post (1080x1350, brand colours, no credits): HiAce Van / HiAce Commuter / Alphard for business use, 4-step import process, phone and licence. Caption written. Copied to Ad Planner "LinkedIn Business Fleet Imports 2026-12-09".
 - **Files:** Ready Posts/2026-12-09-linkedin-business-fleet-imports/ (make_linkedin.py, PNG, Caption.md)
