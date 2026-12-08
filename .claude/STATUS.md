@@ -4,6 +4,17 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 9 Dec 2026: ZIP of the final posts
+
+**What I did**
+- Zipped the final posts folder (36 files, 93 MB, tested). Kept the folder and the ZIP out of git with a local exclude, because the ZIP holds the reels.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Final Posts - Dec 2026.zip` in the main local folder (not in git)
+
+**What's next**
+- Owner schedules the posts with the AI-info label on.
+
 ## 9 Dec 2026: Final posts filed in one local folder
 
 **What I did**
