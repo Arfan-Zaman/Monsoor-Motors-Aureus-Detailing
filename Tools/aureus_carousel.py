@@ -199,7 +199,7 @@ def render(s, base):
         y += chh + 20
     if s.get("footer"):
         f = fit(d, s["footer"], 22, 500, W - 2 * M)
-        d.text((M, H - 58), s["footer"], font=f, fill=MUTED)
+        d.text((M, H - 58 - s.get("lift", 0)), s["footer"], font=f, fill=MUTED)  # lift raises the text block off the bottom edge
     if s.get("swipe"):
         fs = font(26, 700)
         t = s["swipe"]
