@@ -4,6 +4,23 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 2 reel draft built (0 credits)
+
+**What I did**
+- Built the 16 s "Panel by panel" machine-polish reel from clips we already own: six shots, glass labels, chrome watermark, Aureus end card, polisher and cloth sound, music and no-music versions, cover image.
+- New reusable editor `Tools/aureus_reel.py` (spec-driven; used for the later reels too).
+- Known: the AI van is still behind him in three shots; loudness measures about -13 LUFS (target -14).
+
+**Files changed**
+- `Tools/aureus_reel.py` (new)
+- `Aureus Detailing/08 Social Media/Posts/2026-12-14-machine-polish-reel/` (`reel.json`, `cover.png`, `caption.txt`; the two mp4s stay on this Mac, copies in `Aureus Detailing/09 Creative/Reels/Posts 2026-12/` in the main folder)
+- `.claude/STATUS.md`
+
+**What's next**
+- Owner's yes on the reel, then plan Post 3. Credits used so far: 0 of 200.
+
+---
+
 ## 8 Dec 2026: Post 1 approved, Post 2 planned
 
 **What I did**
