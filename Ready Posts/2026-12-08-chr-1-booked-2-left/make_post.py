@@ -1,6 +1,6 @@
 """C-HR "1 booked. 2 left." static post, 1080x1350 (owner-approved layout, 8 Dec 2026).
 
-Usage: /opt/miniconda3/bin/python -I make_post.py cutouts OUT.png   (cut-outs saved in ./cutouts)
+Usage: /opt/miniconda3/bin/python -I make_post.py cutouts OUT.png [row|v|aside]   (cut-outs saved in ./cutouts)
 CUTS_DIR holds black_cut.png, wbroof_cut.png, bruno_cut.png (real auction photos, background
 removed, plates already blurred). Brand colours only: navy #0F2747, orange #FF5F15, warm white.
 """
@@ -160,7 +160,7 @@ def stamp(base, cx, cy, text="PRE-BOOKED"):
     base.alpha_composite(s, (int(cx - s.width / 2), int(cy - s.height / 2)))
 
 
-def main(cuts, out):
+def main(cuts, out, layout="row"):
     im = background()
     d = ImageDraw.Draw(im)
     logo = Image.open(LOGO).convert("RGBA"); lw = 270
@@ -171,17 +171,40 @@ def main(cuts, out):
     text_c(d, 196, "1 BOOKED.", fh, WARM)
     text_c(d, 334, "2 LEFT.", fh, ORANGE)
 
-    # Two available cars up front, angled in towards each other (photos never mirrored);
-    # the booked black car centred behind them with the stamp above it.
-    black = car(os.path.join(cuts, "black_cut.png"), 500, erode=3)
-    bruno = car(os.path.join(cuts, "bruno_cut.png"), 505)
-    wb = car(os.path.join(cuts, "wbroof_cut.png"), 505, erode=4)
-    bx, by = place(im, black, 540, 868, dim=0.08)        # booked, centre back
-    rx, ry = place(im, bruno, 276, FLOOR)                # available, front left (faces in)
-    fx, fy = place(im, wb, 806, FLOOR)                   # available, front right (faces in)
-    stamp(im, 540, by - 4)
-    glass_tag(im, 276, FLOOR + 18, "Mode-Bruno", "Japan-only · 106,000 km")
-    glass_tag(im, 806, FLOOR + 18, "2018 C-HR Hybrid", "White · black roof · body kit")
+    # Photos are never mirrored. The Mode-Bruno and the black car face right, the
+    # white/black-roof faces left, so left-hand slots get a right-facing car.
+    # Depth: a car further back sits higher AND is scaled down by the same perspective.
+    HZ = 640  # perspective reference line used for scaling
+    def persp(base_w, bottom):
+        return int(base_w * (bottom - HZ) / (FLOOR - HZ))
+    SC = 1.16  # overall car scale: fills the space under the headline
+    P = lambda n, w, e=0: car(os.path.join(cuts, n), int(w * SC), erode=e)
+    tagB = ("Mode-Bruno", "Japan-only · 106,000 km")
+    tagW = ("2018 C-HR Hybrid", "White · black roof · body kit")
+    if layout == "row":            # showroom line-up, booked car in the middle, one floor
+        bb = FLOOR - 28
+        black = P("black_cut.png", persp(430, bb), 3)
+        bx, by = place(im, black, 540, bb, dim=0.08)
+        bruno = P("bruno_cut.png", 430); place(im, bruno, 236, FLOOR)
+        wb = P("wbroof_cut.png", 430, 4); place(im, wb, 844, FLOOR)
+        stamp(im, 540, by - 18)
+        glass_tag(im, 236, FLOOR + 18, *tagB); glass_tag(im, 844, FLOOR + 18, *tagW)
+    elif layout == "v":            # two available up front facing in, booked behind in true depth
+        bb = 905
+        black = P("black_cut.png", persp(560, bb), 3)
+        bx, by = place(im, black, 540, bb, dim=0.08)
+        bruno = P("bruno_cut.png", 470); place(im, bruno, 262, FLOOR)
+        wb = P("wbroof_cut.png", 470, 4); place(im, wb, 818, FLOOR)
+        stamp(im, 540, by - 10)
+        glass_tag(im, 262, FLOOR + 18, *tagB); glass_tag(im, 818, FLOOR + 18, *tagW)
+    else:                          # "aside": two available as the heroes, booked one back left
+        bb = 890
+        black = P("black_cut.png", persp(560, bb), 3)
+        bx, by = place(im, black, 250, bb, dim=0.08)
+        bruno = P("bruno_cut.png", 470); place(im, bruno, 440, FLOOR - 8)
+        wb = P("wbroof_cut.png", 460, 4); place(im, wb, 815, FLOOR + 6)
+        stamp(im, 230, by - 12)
+        glass_tag(im, 420, FLOOR + 14, *tagB); glass_tag(im, 840, FLOOR + 22, *tagW)
 
     d = ImageDraw.Draw(im)
     d.line((90, 1150, W - 90, 1150), fill=(247, 245, 242, 40), width=2)
@@ -197,4 +220,4 @@ def main(cuts, out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "row")

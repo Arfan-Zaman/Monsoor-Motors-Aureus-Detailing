@@ -1,5 +1,10 @@
 # Status
 
+## 2026-12-08: C-HR static v3 (listing-card layout)
+- Did: owner rejected every composited arrangement (one fake floor for photos shot at different angles). Rebuilt as listing cards: two big AVAILABLE cards (Mode-Bruno, 2018 white/black roof) + slim PRE-BOOKED card for the black C-HR; every car fully visible inside its card; per-car auto white balance kept.
+- Files: Ready Posts/2026-12-08-chr-1-booked-2-left/make_post_cards.py + post; Ad Planner copy replaced (old layout-options sheet moved to Trash)
+- Next: owner reviews and posts.
+
 ## 2026-12-08: C-HR static v2 (arrangement + AWB)
 - Did: owner said cars were badly arranged and two looked faded. Re-laid: the two available cars up front angled in (never mirrored), booked black centred behind under the stamp; per-car auto white balance (neutral paint), black/white points, gentle S-curve, +10% sat, light clarity; dimming on the black car mostly removed.
 - Files: Ready Posts/2026-12-08-chr-1-booked-2-left/ (make_post.py, post), Ad Planner copy replaced
