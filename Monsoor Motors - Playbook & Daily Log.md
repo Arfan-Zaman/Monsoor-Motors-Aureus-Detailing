@@ -103,6 +103,7 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 
 ---
 
+- `Tools/aureus_cover.py`: Aureus Facebook cover (3280×1440): navy fade on the left, chrome stacked logo, "by Monsoor Motors Pty Ltd", headline and one contact line, all inside the phone safe area. `python -I Tools/aureus_cover.py <background.png> <out.png>`.
 - `Tools/publish_aureus_public.sh`: publishes a clean public copy of the Aureus Detailing folder to github.com/Arfan-Zaman/Aureus-Detailing (fresh single commit, private items left out).
 
 ## 6. Platform guidelines we follow
