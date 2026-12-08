@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 1 approved, Post 2 planned
+
+**What I did**
+- Owner approved Post 1 draft 2 (packages carousel, 0 credits).
+- Planned Post 2: an 18 s machine-polish reel cut from clips we already own, 0 credits, with shot list, labels, sound and caption.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/2026-12-14-machine-polish-reel/PLAN.md` (new), `.claude/STATUS.md`
+
+**What's next**
+- Owner's yes on the Post 2 plan, then build the free draft.
+
+---
+
 ## 8 Dec 2026: Post 1 draft 2 (detailing visible, still 0 credits)
 
 **What I did**
