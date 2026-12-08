@@ -4,6 +4,17 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 9 Dec 2026: Final posts filed in one local folder
+
+**What I did**
+- Copied the finished files of all ten Aureus posts (images, reels with and without music, covers, captions) into one local folder, one sub-folder per topic in posting order, with a READ ME.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Final Posts - Dec 2026/` in the main local folder (not in this branch; 93 MB, reels stay out of git)
+
+**What's next**
+- Owner schedules the posts from that folder with the AI-info label on.
+
 ## 9 Dec 2026: Post 2 approved, set of ten closed out
 
 **What I did**
