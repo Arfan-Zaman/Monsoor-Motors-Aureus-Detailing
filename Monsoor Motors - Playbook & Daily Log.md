@@ -144,6 +144,10 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 
 ## 8. Daily Log
 
+### 2026-12-08: C-HR "1 booked. 2 left." static
+- Black C-HR Hybrid is pre-booked (owner, 8 Dec). Post shows it stamped PRE-BOOKED plus the two still available (2018 white/black-roof Hybrid, Mode-Bruno), no prices. Built free on this Mac from the real auction photos.
+- Files: `Ready Posts/2026-12-08-chr-1-booked-2-left/` (rebuild with `make_post.py cutouts OUT.png`), copy in Ad Planner.
+
 ### 2026-12-07: "We buy cars" yard reel
 - Copied the format of FB reel 1013936221552541 (one continuous 6.000 s take, walk-in then talk to camera, same script). New AI presenter (navy Monsoor shirt), Toyota C-HR/Prius/Harrier yard, final billboard behind.
 - Character sheet made in Soul (text-only works; with an image attached Soul copies the scene), side panel fixed with a GPT Image edit, upscaled to 4K.

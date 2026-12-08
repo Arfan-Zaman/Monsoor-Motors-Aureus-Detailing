@@ -1,5 +1,10 @@
 # Status
 
+## 2026-12-08: C-HR "1 booked. 2 left." static
+- Did: owner-approved 1080x1350 post from the real auction photos (backgrounds removed locally with rembg, edges cleaned, glass filled): black C-HR marked PRE-BOOKED, white/black-roof 2018 Hybrid and Mode-Bruno available, no prices; caption written.
+- Files: Ready Posts/2026-12-08-chr-1-booked-2-left/ (post, Caption.md, make_post.py, cutouts/); copy in Monsoor Motors/Ad Planner/C-HR 1 Booked 2 Left Static 2026-12-08/
+- Next: owner posts on a Monsoor day, 5-8:30 pm Perth.
+
 ## 2026-12-07: Yard reel caption + thumbnail
 - Did: wrote the post caption (long + short, hashtags, ACL notes; post Wed/Sat 5-8:30 pm); built the approved cover from her real smiling frame with "SELLING YOUR CAR?".
 - Files: Caption.md and Thumbnail-Selling-Your-Car.png in Ready Posts/2026-12-07-we-buy-cars-yard-reel/ and the Ad Planner folder; Tools/monsoor_reel_cover.py; playbook s5
