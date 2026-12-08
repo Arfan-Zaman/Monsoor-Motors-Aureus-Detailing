@@ -51,8 +51,33 @@ def background():
     return im
 
 
+def grade_car(c):
+    """Auto white balance + tone for a real car photo: neutralise the paint's grey/white,
+    set black and white points, gentle S-curve, +saturation, light clarity. Never changes
+    the car's actual colour, only the camera cast."""
+    a = np.array(c).astype(np.float32); rgb = a[..., :3]; m = a[..., 3] > 200
+    px = rgb[m]; L = px.mean(1); chroma = px.max(1) - px.min(1)
+    neutral = px[(chroma < 22) & (L > 60) & (L < 246)]
+    ref = neutral.mean(0) if len(neutral) > 500 else px.mean(0)
+    gains = ref.mean() / np.maximum(ref, 1)
+    gains *= np.array([1.012, 1.0, 0.985])            # a hint of daylight warmth
+    rgb = rgb * gains
+    Lm = rgb[m].mean(1)
+    lo, hi = np.percentile(Lm, 0.8), np.percentile(Lm, 99.6)
+    rgb = (rgb - lo) / max(hi - lo, 1) * 250 + 3        # black point ~3, white ~253
+    x = np.clip(rgb / 255, 0, 1)
+    x = x + 0.10 * np.sin((x - 0.5) * np.pi) * (1 - np.abs(x - 0.5) * 0.6) * (x * (1 - x) * 4)  # gentle S
+    rgb = np.clip(x * 255, 0, 255)
+    Y = rgb.mean(2, keepdims=True); rgb = np.clip(Y + (rgb - Y) * 1.10, 0, 255)
+    out = Image.fromarray(np.concatenate([rgb, a[..., 3:4]], 2).astype(np.uint8), "RGBA")
+    sharp = out.convert("RGB").filter(ImageFilter.UnsharpMask(radius=2.2, percent=45, threshold=2)).convert("RGBA")
+    sharp.putalpha(out.getchannel("A"))
+    return sharp
+
+
 def car(path, width, erode=0):
     c = Image.open(path).convert("RGBA"); c = c.crop(c.getbbox())
+    c = grade_car(c)
     if erode:  # pull the matte in to drop the pale garage-wall halo, then soften the edge
         a = c.getchannel("A").filter(ImageFilter.MinFilter(erode * 2 + 1)).filter(ImageFilter.GaussianBlur(1.2))
         c.putalpha(a)
@@ -146,15 +171,17 @@ def main(cuts, out):
     text_c(d, 196, "1 BOOKED.", fh, WARM)
     text_c(d, 334, "2 LEFT.", fh, ORANGE)
 
+    # Two available cars up front, angled in towards each other (photos never mirrored);
+    # the booked black car centred behind them with the stamp above it.
     black = car(os.path.join(cuts, "black_cut.png"), 500, erode=3)
-    bruno = car(os.path.join(cuts, "bruno_cut.png"), 520)
-    wb = car(os.path.join(cuts, "wbroof_cut.png"), 540, erode=4)
-    bx, by = place(im, black, 238, 880, dim=0.28)        # booked, back left
-    rx, ry = place(im, bruno, 846, 890)                  # available, back right
-    fx, fy = place(im, wb, 545, FLOOR - 10)              # available, front centre
-    stamp(im, 200, by - 6)
-    glass_tag(im, 868, ry - 100, "Mode-Bruno", "Japan-only · 106,000 km")
-    glass_tag(im, 545, FLOOR + 14, "2018 C-HR Hybrid", "White · black roof · body kit")
+    bruno = car(os.path.join(cuts, "bruno_cut.png"), 505)
+    wb = car(os.path.join(cuts, "wbroof_cut.png"), 505, erode=4)
+    bx, by = place(im, black, 540, 868, dim=0.08)        # booked, centre back
+    rx, ry = place(im, bruno, 276, FLOOR)                # available, front left (faces in)
+    fx, fy = place(im, wb, 806, FLOOR)                   # available, front right (faces in)
+    stamp(im, 540, by - 4)
+    glass_tag(im, 276, FLOOR + 18, "Mode-Bruno", "Japan-only · 106,000 km")
+    glass_tag(im, 806, FLOOR + 18, "2018 C-HR Hybrid", "White · black roof · body kit")
 
     d = ImageDraw.Draw(im)
     d.line((90, 1150, W - 90, 1150), fill=(247, 245, 242, 40), width=2)

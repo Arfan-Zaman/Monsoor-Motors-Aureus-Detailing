@@ -1,5 +1,10 @@
 # Status
 
+## 2026-12-08: C-HR static v2 (arrangement + AWB)
+- Did: owner said cars were badly arranged and two looked faded. Re-laid: the two available cars up front angled in (never mirrored), booked black centred behind under the stamp; per-car auto white balance (neutral paint), black/white points, gentle S-curve, +10% sat, light clarity; dimming on the black car mostly removed.
+- Files: Ready Posts/2026-12-08-chr-1-booked-2-left/ (make_post.py, post), Ad Planner copy replaced
+- Next: owner reviews and posts.
+
 ## 2026-12-08: C-HR "1 booked. 2 left." static
 - Did: owner-approved 1080x1350 post from the real auction photos (backgrounds removed locally with rembg, edges cleaned, glass filled): black C-HR marked PRE-BOOKED, white/black-roof 2018 Hybrid and Mode-Bruno available, no prices; caption written.
 - Files: Ready Posts/2026-12-08-chr-1-booked-2-left/ (post, Caption.md, make_post.py, cutouts/); copy in Monsoor Motors/Ad Planner/C-HR 1 Booked 2 Left Static 2026-12-08/
