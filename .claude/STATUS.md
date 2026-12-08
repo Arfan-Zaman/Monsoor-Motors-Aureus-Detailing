@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 2 approved, Post 3 planned
+
+**What I did**
+- Owner approved the Post 2 reel. Planned Post 3: a single image explaining one-step ($120) and two-step ($200) paint correction, two photos (swirl marks close-up, master polishing) over a text panel, 0 credits.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/2026-12-16-paint-correction-static/PLAN.md` (new), `.claude/STATUS.md`
+
+**What's next**
+- Owner's yes on the Post 3 plan, then build the free draft.
+
+---
+
 ## 8 Dec 2026: Post 2 reel draft built (0 credits)
 
 **What I did**
