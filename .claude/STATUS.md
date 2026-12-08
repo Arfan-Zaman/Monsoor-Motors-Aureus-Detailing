@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 6 built (52.25 credits used in total)
+
+**What I did**
+- Built Post 6, the about-us static: the trainer at his detailing trolley in a white workshop bay with a dark green Range Rover Sport behind him. One 4K still, 4 credits, first try. Small text strip: "The hands behind the shine", "Victoria Park workshop · open 7 days", and the company line with the address. Running total 52.25 of 200.
+
+**Files changed**
+- `Aureus Detailing/08 Social Media/Posts/2026-12-19-about-us-static/` (01-about-us.png, spec.json, caption.txt, stills/)
+- `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`
+
+**What's next**
+- Owner to approve Post 6, then Post 7 (ceramic shield or coating, blue Hyundai i30 N, workshop at dusk, one 4K still, 4 credits).
+
+---
+
 ## 8 Dec 2026: Post 5 reel built (48.25 credits used in total)
 
 **What I did**
