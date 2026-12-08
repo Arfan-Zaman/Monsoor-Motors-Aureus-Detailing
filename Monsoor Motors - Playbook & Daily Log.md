@@ -98,6 +98,8 @@ Run with: `/opt/miniconda3/bin/python -I "Tools/<script>.py"`
 | `make_facebook_cover.py` | Builds the Facebook cover at 3280×1440 from `Source Images/Showroom-C-HR-source.webp`: softened cars, bottom fade, services, contacts, watermark, Perth badge, licence line. Outputs to `Ready Posts/Facebook Cover/`; copy the PNG to `Facebook/Cover Photos/` when final. |
 | `showroom_cover_v2.py` | Helper used by the cover script (car softening + shared settings). Keep it next to the others. |
 | `docx_to_pdf.sh` | Exports a Word document to PDF through Microsoft Word (keeps Montserrat and the exact layout). Usage: `Tools/docx_to_pdf.sh "path/file.docx"`; the PDF is saved next to it. |
+| `aureus_carousel.py` | Builds Aureus feed posts and carousels (1080×1350) from a `spec.json`: photo fills the slide, short text on a frosted navy strip, chrome logo top left. All text is drawn here, never by AI, so prices are exact. Usage: `Tools/aureus_carousel.py "<post folder>/spec.json"`. |
+| `aureus_reel.py` | Cuts an Aureus reel (1080×1920) from clips using a `reel.json`: plain cuts at real speed, glass labels, watermark, end card, sounds per shot, music 13 dB under, -14 LUFS. Optional `tag` (for example "Illustration"). Usage: `Tools/aureus_reel.py "<post folder>/reel.json"`. |
 
 Cutting a car out of its background: macOS built-in subject detection (Vision) via a small Swift tool. Ask Claude to set it up again if needed.
 
@@ -209,6 +211,12 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Files: `Social Media Calendar/Weekly-Social-Calendar.html`
 - Decisions / feedback: owner wants the calendar as statics + videos per day: 2 videos and 4–6 static posts per week for each business; big posts Tue/Wed evenings; Monsoor feed stays real photos only (no AI label).
 - To-do next: owner confirms C-HR and Golf stock/prices, finance wording, drive-away inclusions, holiday hours, customer permissions; then schedule week 1 in Meta Business Suite.
+
+### 8–9 Dec 2026 (Aureus: ten AI posts with the trainer)
+- What we made / changed: ten Aureus Detailing posts, all AI-made in Higgsfield with the trainer character, each with a different car, place and service. Three reels (machine polish, we come to you, interior) plus a before/after reel cut free from illustration stills; statics and carousels for packages, paint correction, interior leather, ceramic, about us, before/after and booking. About 161.5 of the 200-credit cap used.
+- Files: `Aureus Detailing/08 Social Media/Posts/` (one dated folder per post, with `spec.json` or `reel.json`, caption and stills; plan in `VARIETY-PLAN.md`). Reel videos are local only, in `Aureus Detailing/09 Creative/Reels/Posts 2026-12/`. New tools: `Tools/aureus_carousel.py`, `Tools/aureus_reel.py`.
+- Decisions / feedback: one post at a time with approval; different car, background and service each time; trainer only; 4K stills; small text strip (about one sixth), details in the caption. Before/after is posted as an illustration with an "Illustration" tag, never as a customer's result. Cars are real premium models with no plates or badges (naming a model brings its badge back; remove it locally with OpenCV for free). A cabin shot must show the roof line. Machine polish belongs to the Aureus package ($299); Gold ($199) is polish and wax.
+- To-do next: owner watches each reel once before posting and switches on the AI-info label; open questions: shorten Post 3's text panel, site claims (9H, percentages), the "20 years" line, Post 5 grille lettering.
 
 <!-- Next entry template:
 ### YYYY-MM-DD (Day)

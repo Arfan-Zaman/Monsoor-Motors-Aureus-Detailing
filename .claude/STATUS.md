@@ -4,6 +4,17 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 9 Dec 2026: Post 2 approved, set of ten closed out
+
+**What I did**
+- Owner approved Post 2. Added the 8–9 Dec Daily Log entry to the playbook and listed `aureus_carousel.py` and `aureus_reel.py` in playbook section 5.
+
+**Files changed**
+- `Monsoor Motors - Playbook & Daily Log.md`
+
+**What's next**
+- Owner schedules the ten posts (AI-info label on). Open questions: Post 3 text panel, site claims (9H, percentages), "20 years", Post 5 grille lettering. About 38.5 credits remain under the 200 cap.
+
 ## 9 Dec 2026: Post 2 remade (machine polish reel), all ten posts now on the new look
 
 **What I did**
