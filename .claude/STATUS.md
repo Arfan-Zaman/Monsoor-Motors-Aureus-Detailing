@@ -1,6 +1,11 @@
 # Status
 
 
+## 9 Dec 2026: LinkedIn "Who we are" carousel
+- **Did:** 5-slide company-voice carousel (who we are, what we do, how we import, how we work, contact) as PNGs + PDF document post; caption; 2-page team brief. Copied to Ad Planner and Downloads.
+- **Files:** Ready Posts/2026-12-09-linkedin-who-we-are-carousel/
+- **Next:** owner reviews, team posts as a LinkedIn document post Tue–Thu morning.
+
 ## 9 Dec 2026: LinkedIn fleet post team brief
 - **Did:** informative caption saved; one team file (letterhead, image page 1, caption + checks page 2) as PDF and Word. Copied to Ad Planner.
 - **Files:** Ready Posts/2026-12-09-linkedin-business-fleet-imports/ (make_team_brief.py, caption_linkedin.txt, Team-Brief .docx/.pdf, Caption.md)
