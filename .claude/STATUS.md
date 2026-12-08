@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 8 Dec 2026: Post 1 draft 2 (detailing visible, still 0 credits)
+
+**What I did**
+- Owner said draft 1 showed only the man, not the detailing. Re-cropped every slide onto the work (foam on the car, polisher on the bonnet, hand wax on the door, finished car) and shortened the text panel so about 70% of each slide is photo. No credits used.
+- Still open: the AI van behind him (Hyundai badge, garbled plate) on slides 2 and 5.
+
+**Files changed**
+- `Tools/aureus_carousel.py`, `Aureus Detailing/08 Social Media/Posts/2026-12-14-packages-carousel/` (5 PNGs, `spec.json`), `.claude/STATUS.md`
+
+**What's next**
+- Owner's yes on draft 2, then plan Post 2.
+
+---
+
 ## 8 Dec 2026: Post 1 (packages carousel) free draft
 
 **What I did**

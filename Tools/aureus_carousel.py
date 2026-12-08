@@ -40,7 +40,7 @@ def glass(im, top):
     tint = Image.blend(blur, Image.new("RGB", im.size, NAVY), 0.80)
     mask = Image.new("L", im.size, 0)
     d = ImageDraw.Draw(mask)
-    fade = 90
+    fade = 70
     for i in range(fade):
         d.line([(0, top - fade + i), (W, top - fade + i)], fill=round(255 * (i / fade) ** 1.6))
     d.rectangle([0, top, W, H], fill=255)
@@ -99,17 +99,22 @@ def render(s, base):
         pw = d.textlength(s["price"], font=fp)
         d.text((W - M - pw, ty - 12), s["price"], font=fp, fill=WHITE)
     if s.get("meta") or s.get("pill"):
-        x = M
+        inline = s.get("meta_inline") and s.get("title")
+        if inline:  # time and pill sit on the title row, keeping the panel short
+            x = M + d.textlength(s["title"], font=font(s.get("title_size", 74), 800)) + 26
+            my = y - 12 - round(s.get("title_size", 74) * 0.62)
+        else:
+            x, my = M, y
         if s.get("meta"):
             fm = font(28, 600)
-            d.text((x, y + 6), s["meta"], font=fm, fill=MUTED)
+            d.text((x, my + 6), s["meta"], font=fm, fill=MUTED)
             x += d.textlength(s["meta"], font=fm) + 22
         if s.get("pill"):
             fpill = font(22, 700)
             pw = d.textlength(s["pill"].upper(), font=fpill)
-            d.rounded_rectangle([x, y, x + pw + 36, y + 44], radius=22, fill=PINK)
-            d.text((x + 18, y + 9), s["pill"].upper(), font=fpill, fill=NAVY)
-        y += 68
+            d.rounded_rectangle([x, my, x + pw + 36, my + 44], radius=22, fill=PINK)
+            d.text((x + 18, my + 9), s["pill"].upper(), font=fpill, fill=NAVY)
+        y += 14 if inline else 68
     if s.get("sub"):
         f = fit(d, s["sub"], 34, 600, W - 2 * M)
         y += 12

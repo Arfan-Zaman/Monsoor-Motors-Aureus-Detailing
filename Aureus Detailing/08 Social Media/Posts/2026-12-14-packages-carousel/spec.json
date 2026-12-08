@@ -3,8 +3,8 @@
   {
    "out": "01-cover.png",
    "photo": "Aureus Detailing/08 Social Media/Launch Reels/ad/stills/hero.png",
-   "y": 0.3,
-   "panel": 420,
+   "y": 0.562,
+   "panel": 410,
    "kicker": "Car detailing · Victoria Park, Perth",
    "title": "Which detail does\nyour car need?",
    "title_size": 78,
@@ -14,12 +14,11 @@
   {
    "out": "02-silver.png",
    "photo": "Aureus Detailing/08 Social Media/Launch Reels/ad/stills/foam.png",
-   "y": 0.25,
-   "panel": 500,
-   "kicker": "Package 1 of 3",
+   "y": 0.62,
+   "panel": 385,
    "title": "Silver",
    "price": "$149",
-   "meta": "1 h 30 min · Fast and clean",
+   "meta": "1 h 30 min",
    "bullets": [
     "Snow foam hand wash",
     "Wheels, rims and tyres",
@@ -29,14 +28,15 @@
     "Door jambs wiped"
    ],
    "footer": "Sedan/hatch price. +$20 SUV, 4WD or ute · +$40 vans. GST included.",
-   "cols": 2
+   "cols": 2,
+   "meta_inline": true,
+   "title_size": 66
   },
   {
    "out": "03-gold.png",
-   "photo": "Aureus Detailing/08 Social Media/Launch Reels/ad/stills/p1.png",
-   "y": 0.48,
-   "panel": 500,
-   "kicker": "Package 2 of 3",
+   "photo": "Aureus Detailing/08 Social Media/Launch Reels/reel-1/stills/s3-polish.png",
+   "y": 0.628,
+   "panel": 380,
    "title": "Gold",
    "price": "$199",
    "meta": "2 h 30 min",
@@ -50,17 +50,18 @@
     "Air vent detailing"
    ],
    "footer": "Sedan/hatch price. +$20 SUV, 4WD or ute · +$40 vans. GST included.",
-   "cols": 2
+   "cols": 2,
+   "meta_inline": true,
+   "title_size": 66
   },
   {
    "out": "04-aureus.png",
    "photo": "Aureus Detailing/08 Social Media/Launch Reels/ad/stills/p2.png",
-   "y": 0.45,
-   "panel": 500,
-   "kicker": "Package 3 of 3",
+   "y": 0.331,
+   "panel": 380,
    "title": "Aureus",
    "price": "$299",
-   "meta": "4 hours · Showroom finish",
+   "meta": "4 hours",
    "lead": true,
    "bullets": [
     "Everything in Gold, plus:",
@@ -70,13 +71,15 @@
     "Headlight restoration"
    ],
    "footer": "Sedan/hatch price. +$20 SUV, 4WD or ute · +$40 vans. GST included.",
-   "cols": 2
+   "cols": 2,
+   "meta_inline": true,
+   "title_size": 66
   },
   {
    "out": "05-book.png",
    "photo": "Aureus Detailing/08 Social Media/Launch Reels/ad/stills/reveal-still.png",
-   "y": 0.2,
-   "panel": 530,
+   "y": 0.86,
+   "panel": 500,
    "kicker": "Book your detail",
    "title": "No deposit.\nPay when it's done.",
    "title_size": 70,
