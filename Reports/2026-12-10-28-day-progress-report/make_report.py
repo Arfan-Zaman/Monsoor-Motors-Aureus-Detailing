@@ -171,8 +171,7 @@ bullets([
     "Aureus Detailing.||Schedule the ten finished posts and start collecting Google reviews.",
 ])
 
-add("")
-add("Kind regards,", after=14)
+add("Kind regards,", after=8).paragraph_format.space_before = Pt(8)
 add("Md Arfan Uz Zaman", after=0, bold=True)
 add("CEO – AI, Digital Marketing & Business Development, Monsoor Motors", after=6)
 p = add("Sources: Meta Business Suite insights for the Monsoor Motors page (read 10 December 2026, dates in Pacific Time), "
