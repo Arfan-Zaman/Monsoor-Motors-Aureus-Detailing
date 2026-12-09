@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026: Volvo S60 reel now tells a story on every photo and ends on a "Call us" card
+- **What I did:** Owner asked for an end card (Call us, number, email, address, all bold, popping up) and story text with animation on every photo. Each photo is now its own animated clip: a story bar fills along the top, two short story lines pull in, the headline words punch up, the price slides in. New last card "Call us" with phone, email and address; in the reel it builds up piece by piece and the phone block rings. Reel is now 29 s. Static cards also carry the story lines, plus `09_call_us.jpg` for the photo post.
+- **Files changed:** `Tools/car_sale_cards_v5.py`, `Tools/car_sale_reel_v5.py`, `Cars/Volvo S60 1IZS323/cards.json` (story lines), `Final - Ready to Post/`, playbook, generation log.
+- **What's next:** Owner reviews and says when to schedule the Volvo.
+
 ## 11 Dec 2026: Volvo S60 1IZS323 rebuilt in the new "Speed" card design (v5)
 - **What I did:** Owner asked for a more modern, bolder card design. Showed six mock-ups (A Glass, B Editorial, C Bento, then D Sticker Pop, E Stacked Type, F Speed); owner chose **F Speed**. Built it as a reusable design: leaning outlined model name with a motion-echo trail behind the car, diagonal racing stripes, slanted navy base, italic slanted price and spec chips. Re-rendered all eight Volvo cards and the reel (car drop and dust kept, stripes shoot across, outlined name falls in and fans out, price and chips race in), same CC0 music.
 - **Files changed:** `Tools/car_sale_cards_v5.py` (new), `Tools/car_sale_reel_v5.py` (new), `Cars/Volvo S60 1IZS323/` (cards.json hero shift, Final - Ready to Post, Design options), playbook, generation log.

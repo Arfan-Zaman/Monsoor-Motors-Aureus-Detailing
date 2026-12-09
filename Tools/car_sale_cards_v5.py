@@ -9,8 +9,9 @@ the model name as a leaning white outline with a motion-echo trail behind the ca
 a slanted italic price block and slanted spec chips. Slides get the same slanted base.
 Monsoor colours only: navy #0F2747, orange #FF5F15 accent, warm white #F7F5F2, Montserrat.
 """
-import sys
+import json, subprocess, sys, tempfile
 from pathlib import Path
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import car_sale_cards_v3 as k
@@ -55,7 +56,30 @@ html,body{{width:1080px;height:1350px;overflow:hidden;background:{N};font-family
 .sp{{right:48px;background:{O};padding:8px 30px 10px 26px;box-shadow:10px 10px 0 {DK};text-align:right;white-space:nowrap}}
 .sp i{{font-style:normal;display:block;font-size:17px;letter-spacing:3px;color:{N}}}
 .sp b{{display:block;font-size:66px;line-height:1;letter-spacing:-2px;font-style:italic}}
+.head .w{{display:inline-block;margin-right:.26em}}
+.st{{left:40px;background:{N};border-left:10px solid {O};padding:9px 24px 11px 18px;font-size:33px;font-style:italic;letter-spacing:-.3px;white-space:nowrap;box-shadow:8px 8px 0 rgba(10,28,53,.45)}}
+.pg{{position:absolute;left:40px;top:14px;width:1000px;height:6px;display:flex;gap:8px}}
+.pg div{{flex:1;background:rgba(247,245,242,.35);border-radius:3px;overflow:hidden}}
+.pg div b{{display:block;height:100%;background:{W}}}
+.end{{background:linear-gradient(160deg,{N} 0%,{DK} 100%)}}
+.dots{{position:absolute;left:0;top:0;width:1080px;height:1350px;background-image:radial-gradient(rgba(255,95,21,.22) 3px,transparent 3.4px);background-size:28px 28px}}
+.lab{{font-style:normal;display:block;font-size:21px;letter-spacing:6px}}
+.eph{{left:52px;top:520px;background:{O};padding:12px 44px 18px 36px;box-shadow:16px 16px 0 {DK};white-space:nowrap;overflow:hidden}}
+.eph .lab{{color:{N}}}
+.eph b{{display:block;line-height:1;letter-spacing:-3px;font-style:italic;font-variant-numeric:tabular-nums}}
+.eph .dg{{display:inline-block;white-space:pre}}
+.ring{{position:absolute;left:52px;top:520px;border:6px solid {O};transform:skewX(-12deg);opacity:0}}
+.ech{{white-space:nowrap;padding:12px 34px 14px 28px;box-shadow:10px 10px 0 {DK}}}
+.ech .lab{{color:{O};font-size:18px}}
+.ech b{{display:block;line-height:1.05;letter-spacing:-.5px}}
+.eline{{left:52px;font-size:30px;font-style:italic;letter-spacing:.5px;color:{O};white-space:nowrap}}
+.ebot{{left:0;bottom:0;width:1080px;height:96px;background:{DK};border-top:8px solid {O};display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:16.5px;letter-spacing:.5px;white-space:nowrap}}
+.ebot b{{color:{O};letter-spacing:2.5px}}
 """
+
+EMAIL = "info@monsoormotors.com.au"
+PHONE = "0434 137 393"
+ADDRESS = "530 Albany Highway, Victoria Park WA"
 
 FOOT = ('<div class="x ph" id="ph">0434 137 393</div>'
         '<div class="x ad" id="ad">530 Albany Highway, Victoria Park WA<br>monsoormotors.com.au · MV Dealer Licence MD32748</div>')
@@ -100,14 +124,40 @@ def slide_body(car, c, src, n, total):
     a, _, b = c.get("info", "").rpartition("|")
     head = (b or c["label"]).upper()
     kick = " · ".join(x for x in (c["label"].upper(), a.upper()) if x and x != head)
-    return f"""<div class="card"><img class="photo" src="{src.as_uri()}" style="{k.photo_style(c)}">
-<div class="pan" style="top:1010px;height:340px"></div><div class="edge" style="top:996px"></div>
+    words = "".join(f'<span class="w">{w}</span>' for w in head.split())
+    story = "".join(f'<div class="sk st" style="top:{168 + i * 74}px"><span>{ln.strip()}</span></div>'
+                    for i, ln in enumerate(c.get("story", "").split("|")) if ln.strip())
+    return f"""<div class="card"><div class="layer" id="pw"><img class="photo" src="{src.as_uri()}" style="{k.photo_style(c)}"></div>
+{story}<div class="pan" style="top:1010px;height:340px"></div><div class="edge" style="top:996px"></div>
 <img class="logo" src="{k.LOGO.as_uri()}">
-<div class="sk count"><span><b>{n:02d}</b> / {total:02d}</span></div>
-<div class="x kick" style="top:1118px">{kick}</div>
-<div class="x head" style="top:1148px;font-size:{k.fit(head, 600, 0.7, 64)}px">{head}</div>
-<div class="sk sp" style="top:1100px"><span><i>{car['year']} {car['model'].upper()}</i><b>{car['price']}</b></span></div>
+<div class="sk count" id="count"><span><b>{n:02d}</b> / {total:02d}</span></div>
+<div class="x kick" id="kick" style="top:1118px">{kick}</div>
+<div class="x head" style="top:1148px;font-size:{k.fit(head, 600, 0.7, 64)}px">{words}</div>
+<div class="sk sp" id="sp" style="top:1100px"><span><i>{car['year']} {car['model'].upper()}</i><b>{car['price']}</b></span></div>
 {FOOT}</div>"""
+
+
+def end_body(car):
+    """Last card: Call us, phone, email, address, all big and bold."""
+    word = car.get("end_word", "CALL US")
+    size = k.fit(word, 1000, 0.68, 230)
+    echo = "".join(f'<div class="ec" style="top:176px;left:{-x * 0.6:.0f}px;font-size:{size}px;letter-spacing:-6px;'
+                   f'-webkit-text-stroke:5px rgba(247,245,242,{a});{"color:#F7F5F2;text-shadow:7px 7px 0 #0A1C35;" if x == 0 else ""}" data-x="{x * 0.6:.0f}">{word}</div>' for x, a in ECHO)
+    digits = "".join(f'<span class="dg">{ch}</span>' for ch in PHONE)
+    return f"""<div class="card end"><div class="dots"></div>
+<div class="bar" id="b1" style="top:250px;height:96px;background:{O}"></div>
+<div class="bar" id="b2" style="top:372px;height:26px;background:{W}"></div>
+<div class="bar" id="b3" style="top:420px;height:12px;background:{MID}"></div>
+<div class="layer" id="echo">{echo}</div>
+<img class="logo" id="logo" src="{k.LOGO.as_uri()}">
+<div class="sk yr" id="yr"><span>{car['year']} <b>{car['make'].upper()} {car['model'].upper()}</b></span></div>
+<div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+<div class="sk eph" id="eph"><span><i class="lab">PHONE · CALL OR TEXT</i><b style="font-size:{k.fit(PHONE, 900, 0.62, 124)}px">{digits}</b></span><div class="shine" id="shine"></div></div>
+<div class="sk ech" id="em" style="left:52px;top:760px;background:{W};color:{N}"><span><i class="lab">EMAIL</i><b style="font-size:{k.fit(EMAIL, 880, 0.6, 50)}px">{EMAIL}</b></span></div>
+<div class="sk ech" id="adr" style="left:52px;top:912px;background:{MID};color:{W}"><span><i class="lab">VISIT US</i><b style="font-size:{k.fit(ADDRESS, 900, 0.58, 42)}px">{ADDRESS}</b></span></div>
+<div class="x eline" id="eline" style="top:1092px">{car['year']} {car['make'].upper()} {car.get('model_full', car['model']).upper()} · {car['price']}</div>
+<div class="x eline" id="eline2" style="top:1140px;color:{W};font-size:23px;font-style:normal;letter-spacing:3px">{car.get('end_line', 'BOOK YOUR TEST DRIVE TODAY')}</div>
+<div class="x ebot" id="ebot"><span>monsoormotors.com.au · MV Dealer Licence MD32748</span><b>{car.get('services', '')}</b></div></div>"""
 
 
 def page(body):
@@ -117,6 +167,19 @@ def page(body):
 def main(folder):
     k.hero_body, k.slide_body, k.page = hero_body, slide_body, page
     k.main(folder)
+    folder = Path(folder).resolve()
+    cfg = json.loads((folder / "cards.json").read_text())
+    out = folder / cfg.get("out", "Final - Ready to Post")
+    name = f"{len(cfg['cards']) + 1:02d}_call_us.jpg"
+    with tempfile.TemporaryDirectory() as td:
+        h = Path(td) / "card.html"
+        h.write_text(page(end_body(cfg["car"])))
+        png = Path(td) / "card.png"
+        subprocess.run([k.CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
+                        f"--user-data-dir={td}/p", "--force-device-scale-factor=2", "--window-size=1080,1350",
+                        "--virtual-time-budget=4000", f"--screenshot={png}", h.as_uri()], check=True, capture_output=True, timeout=120)
+        Image.open(png).convert("RGB").save(out / name, quality=93, subsampling=0)
+        print(name)
 
 
 if __name__ == "__main__":

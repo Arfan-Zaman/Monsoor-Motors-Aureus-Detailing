@@ -48,14 +48,16 @@
    "zoom": 1.2,
    "origin": "50% 50%",
    "shift": -40,
-   "info": "R-Design styling"
+   "info": "R-Design styling",
+   "story": "Meet the S60 R-Design.|Sharp from every angle."
   },
   {
    "file": "03_right_side.jpg",
    "out": "03_right_side.jpg",
    "label": "Side view",
    "shift": -40,
-   "info": "19 inch alloy wheels"
+   "info": "19 inch alloy wheels",
+   "story": "Low and sleek,|on 19 inch alloys."
   },
   {
    "file": "04_rear.jpg",
@@ -64,35 +66,40 @@
    "zoom": 1.2,
    "origin": "50% 50%",
    "shift": -40,
-   "info": "T5 2.0L Turbo"
+   "info": "T5 2.0L Turbo",
+   "story": "T5 turbo power.|Smooth automatic."
   },
   {
    "file": "05_dashboard.jpg",
    "out": "05_dashboard.jpg",
    "label": "Dashboard",
    "shift": -60,
-   "info": "Touchscreen|Reverse Camera"
+   "info": "Touchscreen|Reverse Camera",
+   "story": "Big touchscreen.|Reverse camera built in."
   },
   {
    "file": "06_driver_area.jpg",
    "out": "06_driver_area.jpg",
    "label": "Driver's seat",
    "shift": -60,
-   "info": "Paddle shifters|Leather Sports Seats"
+   "info": "Paddle shifters|Leather Sports Seats",
+   "story": "Leather sports seat.|Paddles at your fingertips."
   },
   {
    "file": "07_rear_seats.jpg",
    "out": "07_rear_seats.jpg",
    "label": "Rear seats",
    "shift": -60,
-   "info": "Included in the price|6 Month Warranty"
+   "info": "Included in the price|6 Month Warranty",
+   "story": "Room for everyone,|and a 6 month warranty."
   },
   {
    "file": "08_glass_roof.jpg",
    "out": "08_glass_roof.jpg",
    "label": "Glass roof",
    "shift": -60,
-   "info": "Panoramic Sunroof"
+   "info": "Panoramic Sunroof",
+   "story": "Look up.|A full glass roof."
   }
  ]
 }

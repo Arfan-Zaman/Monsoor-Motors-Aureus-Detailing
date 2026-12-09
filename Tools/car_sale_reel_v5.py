@@ -7,9 +7,16 @@ Needs on the hero card in cards.json: "cutout" and "plate" (empty-room photo mat
 Run car_sale_cards_v5.py first.
 
   car_sale_reel_v5.py "Cars/<folder>" [music file]
-  car_sale_reel_v5.py "Cars/<folder>" preview 0.9 1.6 2.4      (check frames only)
+  car_sale_reel_v5.py "Cars/<folder>" preview 0.9 1.6 2.4      (hero check frames only)
+  car_sale_reel_v5.py "Cars/<folder>" storypreview 0 0.6 1.2   (check frames of photo clip 0; the last index is the end card)
+  add --reuse-hero to keep an existing 01_hero_animated.mp4
+
+After the hero, every photo is its own animated clip: a story bar fills along the top, one or two
+story lines (card "story": "line one|line two") pull in, the headline words punch up and the price
+slides in. The reel ends on an animated "Call us" card: phone, email and address.
 """
-import json, re, sys
+import json, re, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -17,6 +24,10 @@ import car_sale_cards_v3 as k
 import car_sale_cards_v5 as k5
 import car_sale_reel_v3 as v3
 import car_sale_reel_v4 as v4
+import car_sale_card_video as v1
+
+SLIDE_DUR = [2.7, 2.5, 2.8, 2.6, 2.9, 2.7, 3.0, 2.6]   # seconds per photo, not metronomic
+END_DUR = 5.0
 
 EXTRA_CSS = v4.EXTRA_CSS
 
@@ -109,6 +120,113 @@ def hero_page(car, c, srcdir):
             f"{body}<script>{consts}{JS}</script>")
 
 
+HELPERS = JS[:JS.index("const HIT")]
+
+SLIDE_JS = HELPERS + """
+// photo drifts so no slide sits still
+const z=IDX%2?1.07-0.07*io(p(0,D)):1+0.07*io(p(0,D));
+$('#pw').style.transformOrigin='50% 45%';$('#pw').style.transform=`scale(${z}) translateX(${(IDX%2?-1:1)*(1-io(p(0,D)))*14}px)`;
+// story bar at the top: earlier photos full, this one filling
+document.querySelectorAll('.pg b').forEach((e,i)=>{e.style.width=(i<IDX?100:i==IDX?100*p(0,D):0)+'%';});
+// story lines pull in one after another, each wiping open
+document.querySelectorAll('.st').forEach((e,i)=>{const b=p(0.45+i*0.42,0.85+i*0.42), o=out5(b);
+  e.style.opacity=cl(b*6);e.style.transform=`translateX(${-(1-back(b))*420}px) skewX(-12deg)`;e.style.clipPath=`inset(-20px ${100-o*100}% -20px -20px)`;});
+let a=out3(p(0.35,0.7)); $('#count').style.transform=`translateY(${-(1-a)*120}px) skewX(-12deg)`;
+a=out3(p(0.4,0.75)); $('#kick').style.clipPath=`inset(0 ${100-a*100}% 0 0)`;
+// headline: words punch up one by one
+document.querySelectorAll('.w').forEach((e,i)=>{const b=p(0.55+i*0.11,0.95+i*0.11);
+  e.style.opacity=cl(b*5);e.style.transform=`translateY(${(1-back(b))*70}px) skewX(${-18*(1-out3(b))}deg)`;});
+a=p(0.8,1.25); $('#sp').style.opacity=cl(a*5);$('#sp').style.transform=`translateX(${(1-back(a))*520}px) skewX(-12deg)`;
+const pu=p(1.7,2.3); $('#ph').style.transform=`scale(${1+0.07*Math.sin(pu*Math.PI)})`;
+"""
+
+END_JS = HELPERS + """
+['#b1','#b2','#b3'].forEach((s,i)=>{const b=out5(p(0.15+i*0.09,0.7+i*0.09));$(s).style.clipPath=`inset(0 ${100-b*100}% 0 0)`;});
+document.querySelectorAll('.pg b').forEach((e,i)=>{e.style.width=(i<IDX?100:i==IDX?100*p(0,D):0)+'%';});
+let a=p(0.25,0.7); $('#logo').style.transform=`translateY(${-(1-back(a))*170}px)`;
+a=p(0.45,0.95); $('#yr').style.transform=`translateX(${(1-back(a))*640}px) skewX(-12deg)`;
+// CALL US falls in and fans out into its trail
+const ecs=[...document.querySelectorAll('.ec')], n=ecs.length;
+const fan=out3(p(1.0,1.6))*(1+0.16*Math.sin(Math.max(0,t-1.6)*2.2));
+ecs.forEach((e,i)=>{const j=n-1-i, b=p(0.4+j*0.06,0.95+j*0.06);
+  e.style.opacity=cl(b*7);e.style.left=(-e.dataset.x*fan)+'px';e.style.transform=`translateY(${-(1-bounce(b))*520}px) skewX(-11deg)`;});
+// phone block races in, digits tick on one by one, then it rings
+a=p(0.95,1.45); $('#eph').style.opacity=cl(a*5);
+const ringT=t-2.05, shake=ringT>0&&ringT<0.9?Math.sin(ringT*52)*2.2*(1-ringT/0.9):0;
+$('#eph').style.transform=`translateX(${-(1-back(a))*900}px) rotate(${shake}deg) skewX(${-12-20*(1-out3(a))}deg) scale(${1+0.035*Math.sin(Math.max(0,t-3.2)*3.4)})`;
+document.querySelectorAll('.dg').forEach((e,i)=>{const b=p(1.3+i*0.055,1.5+i*0.055);e.style.opacity=cl(b*3);e.style.transform=`translateY(${(1-back(b))*46}px)`;});
+const box=$('#eph').getBoundingClientRect?[$('#eph').offsetWidth,$('#eph').offsetHeight]:[900,170];
+['#r1','#r2'].forEach((s,i)=>{const b=p(2.05+i*0.32,2.95+i*0.32);const e=$(s);e.style.width=box[0]+'px';e.style.height=box[1]+'px';
+  e.style.opacity=b>0&&b<1?(1-b)*0.9:0;e.style.transform=`skewX(-12deg) scale(${1+0.16*out3(b)},${1+0.5*out3(b)})`;});
+a=p(3.6,4.4); $('#shine').style.transform=`translateX(${-150+a*1200}px) skewX(-24deg)`;$('#shine').style.opacity=a>0&&a<1?1:0;
+// email from the right, address from the left
+a=p(1.75,2.25); $('#em').style.opacity=cl(a*5);$('#em').style.transform=`translateX(${(1-back(a))*900}px) skewX(-12deg)`;
+a=p(2.15,2.65); $('#adr').style.opacity=cl(a*5);$('#adr').style.transform=`translateX(${-(1-back(a))*900}px) skewX(-12deg)`;
+a=out3(p(2.6,3.1)); $('#eline').style.clipPath=`inset(0 ${100-a*100}% 0 0)`;
+a=out3(p(2.85,3.35)); $('#eline2').style.clipPath=`inset(0 ${100-a*100}% 0 0)`;
+a=out3(p(0.6,1.1)); $('#ebot').style.transform=`translateY(${(1-a)*110}px)`;
+"""
+
+
+def bars(n):
+    return '<div class="pg">' + "<div><b></b></div>" * n + "</div>"
+
+
+def anim_page(body, js, idx, dur, n):
+    body = body[:body.rindex("</div>")] + bars(n) + "</div>"
+    return (f"<!doctype html><meta charset=utf-8><style>{k5.CSS.replace('FONTURL', k.FONT.as_uri())}</style>"
+            f"{body}<script>const IDX={idx},D={dur};{js}</script>")
+
+
+def render_clip(html_text, dur, dst):
+    """Render one animated page to an mp4, frame by frame (same method as the hero)."""
+    with tempfile.TemporaryDirectory() as td:
+        html = Path(td) / "anim.html"
+        html.write_text(html_text)
+        n = int(v3.FPS * dur)
+        def run(ch):
+            for i in ch:
+                v1.shot((html, i, td))
+        with ThreadPoolExecutor(v3.WORKERS) as ex:
+            list(ex.map(run, [list(range(w, n, v3.WORKERS)) for w in range(v3.WORKERS)]))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(v3.FPS), "-i", f"{td}/f%04d.png",
+                        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "slow", str(dst)], check=True)
+    print(dst.name, n, "frames")
+
+
+def story_clips(cfg, srcdir, work, only=None):
+    """Animated clip per photo card plus the Call us end card. Returns [(path, seconds)]."""
+    car, slides = cfg["car"], [(n, c) for n, c in enumerate(cfg["cards"], 1) if not c.get("hero")]
+    total, nseg, clips = len(cfg["cards"]), len(slides) + 1, []
+    for i, (n, c) in enumerate(slides):
+        d = SLIDE_DUR[i % len(SLIDE_DUR)]
+        clips.append((anim_page(k5.slide_body(car, c, srcdir / c["file"], n, total), SLIDE_JS, i, d, nseg), d, work / f"s{i:02d}.mp4"))
+    clips.append((anim_page(k5.end_body(car), END_JS, nseg - 1, END_DUR, nseg), END_DUR, work / "end.mp4"))
+    if only is not None:
+        return clips
+    for html, d, dst in clips:
+        render_clip(html, d, dst)
+    return [(dst, d) for _, d, dst in clips]
+
+
+def join(hero, clips, dst):
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(hero)]
+    f = "[0:v]fps=30,format=yuv420p,setsar=1[v0];"
+    for i, (path, _) in enumerate(clips):
+        cmd += ["-i", str(path)]
+        f += f"[{i+1}:v]fps=30,format=yuv420p,setsar=1[v{i+1}];"
+    cur, tot = "v0", v3.DUR
+    for i, (_, d) in enumerate(clips):
+        off = tot - v4.T
+        f += f"[{cur}][v{i+1}]xfade=transition={v4.TRANS[i % len(v4.TRANS)]}:duration={v4.T}:offset={off:.3f}[x{i+1}];"
+        cur, tot = f"x{i+1}", off + d
+    cmd += ["-filter_complex", f.rstrip(";"), "-map", f"[{cur}]", "-t", f"{tot:.3f}", "-c:v", "libx264", "-crf", "17",
+            "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(dst)]
+    subprocess.run(cmd, check=True)
+    print(dst.name, f"{tot:.1f}s")
+    return dst, tot
+
+
 def main(folder, args):
     folder = Path(folder).resolve()
     cfg = json.loads((folder / "cards.json").read_text())
@@ -119,8 +237,21 @@ def main(folder, args):
     v3.hero_page = hero_page
     if args and args[0] == "preview":
         return v3.hero_video(car, c, srcdir, out, args[1:])
-    v3.hero_video(car, c, srcdir, out)
-    vid, length = v4.carousel(cfg, out)
+    if args and args[0] == "storypreview":          # storypreview <clip index> <times...>
+        html_text = story_clips(cfg, srcdir, out, only=True)[int(args[1])][0]
+        with tempfile.TemporaryDirectory() as td:
+            html = Path(td) / "anim.html"
+            html.write_text(html_text)
+            for s in args[2:]:
+                v1.shot((html, round(float(s) * v3.FPS), td)).rename(out.parent / f"_preview_{args[1]}_{float(s):04.1f}.png")
+        return
+    reuse = "--reuse-hero" in args and (out / "01_hero_animated.mp4").exists()
+    args = [a for a in args if a != "--reuse-hero"]
+    if not reuse:
+        v3.hero_video(car, c, srcdir, out)
+    with tempfile.TemporaryDirectory() as work:
+        clips = story_clips(cfg, srcdir, Path(work))
+        vid, length = join(out / "01_hero_animated.mp4", clips, out / "10_carousel_animated.mp4")
     if args:
         rego = re.search(r"[0-9][A-Z0-9]{5,6}$", folder.name)
         name = f"{car['year']} {car['make']} {car['model_full']} {rego.group(0) if rego else ''}".strip()
