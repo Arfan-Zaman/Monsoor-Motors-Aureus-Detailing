@@ -70,7 +70,7 @@ h("Summary")
 bullets([
     "Facebook views on the Monsoor Motors page rose from about 9,150 to about 47,150 against the 28 days before (up 415%).",
     "People who interacted with our posts rose from 58 to 709. New followers rose from 17 to 40. The page now has 988 followers, 86% in Australia.",
-    "Link clicks to the website fell slightly, from 51 to 44. This is the next thing to fix.",
+    "Link clicks to the website fell slightly, from 51 to 44.",
     "The team grew: an SEO and ads specialist started on 27 November, and a developer built the Aureus Detailing website. The new Monsoor Motors website is due on Wednesday 16 December.",
     "Aureus Detailing now has its own brand, signage, flyers, Facebook page and ten finished posts ready to schedule.",
 ])
@@ -93,19 +93,22 @@ bullets([
     "For context:||August 2026 is still the highest month this year (about 59,000 views). I could not confirm from the page whether any views in either period came from paid ads.",
 ])
 
-h("Instagram and Google Business Profile")
+h("Other channels")
 table([
     ["Channel", "11 Nov", "10 Dec", "Note"],
     ["Monsoor on Google: rating", "5.0", "5.0", "Held"],
     ["Monsoor on Google: reviews", "34", "36", "+2"],
     ["Aureus on Google", "Not verified", "Listed on Maps", "No reviews yet"],
-    ["Monsoor Instagram", "Created 18 Nov", "Page not available", "Needs fixing"],
+    ["Monsoor YouTube", "No activity", "Channel set up", "No videos yet"],
+    ["Monsoor LinkedIn", "No page", "Page live, 1 follower", "2 posts prepared"],
+    ["Monsoor Instagram", "Not created", "Created 18 Nov", "Profile not loading"],
     ["Aureus Instagram", "Not created", "1 post, 0 followers", "New"],
-], [Cm(5.2), Cm(3.4), Cm(4.0), Cm(3.4)])
+], [Cm(5.2), Cm(3.2), Cm(4.2), Cm(3.4)])
 bullets([
-    "Instagram is not linked to the Facebook page in Meta Business Suite, so it has no insight numbers for either period. The Monsoor profile link (@monsoor.motors) currently opens as \"page isn't available\".",
-    "Google views and calls for the period could not be read, because the profile is managed from another Google login. In October the Monsoor profile had 347 views and 46 calls.",
-    "The Aureus listing on Google shows 0433 205 162, not the shop number.",
+    "YouTube:||the Monsoor Motors channel is set up and linked to the Facebook page. Nothing has been published on it yet.",
+    "LinkedIn:||the Monsoor Motors company page is live under \"Used Cars and Japanese Hybrid Imports Perth\". Two posts (business fleet imports, and who we are) are written and designed but not yet published.",
+    "Instagram:||it is not linked to the Facebook page in Meta Business Suite, so there are no insight numbers. The @monsoor.motors profile was not loading when checked on 10 December.",
+    "Google:||views and calls for the period could not be read from this login. In October the Monsoor profile had 347 views and 46 calls.",
 ])
 
 h("Work delivered in the period")
@@ -121,40 +124,16 @@ bullets([
 h("Team and partners")
 add("SEO and ads specialist (started 27 November). ", after=3).runs[0].bold = True
 bullets([
-    "YouTube channel created for Monsoor Motors. No videos are on it yet.",
+    "YouTube channel set up for Monsoor Motors. No videos are on it yet.",
     "Aureus Detailing: three Facebook posts, one Instagram reel and one LinkedIn post published. LinkedIn company pages opened for both brands.",
     "Monsoor Motors: three Facebook reels published. Google Business Profile updated.",
     "Keyword research for both brands is in progress.",
-    "Plan for next week: four reels and posts, one website service page and one offer or success-story article.",
-    "Still open: the Aureus Instagram account shows as suspended and needs verifying, and the Monsoor Instagram is not yet verified.",
+        "Still open: the Aureus Instagram account shows as suspended and needs verifying, and the Monsoor Instagram is not yet verified.",
 ])
 add("Website developer. ", after=3).runs[0].bold = True
 bullets([
     "The Aureus Detailing website is built and set up for search engines.",
     "The new Monsoor Motors website is in progress and due on Wednesday 16 December 2026.",
-])
-
-h("Costs to note")
-bullets([
-    "Software subscriptions: A$344.07 a month (list dated 1 December).",
-    "AI video and image generation: roughly 1,000 Higgsfield credits logged in the period. The log is incomplete for some days, so the true figure is higher.",
-])
-
-h("Decisions needed from you")
-bullets([
-    "Approve the offer terms before they are advertised: Aureus Club, the $25 launch offer, 10% off, and the free ceramic coating.",
-    "Confirm the dealer licence number on the banner. It reads MD322748; our records say MD32748.",
-    "Confirm the HiAce price. The website shows $36,990 and the post cards show $34,990.",
-    "Restore the Monsoor Instagram account and link it to the Facebook page. Give me manager access to both Google Business Profiles so I can report views and calls.",
-    "Update the Facebook page contact details to the shop number 0434 137 393 and the business email.",
-])
-
-h("Focus for the next 28 days")
-bullets([
-    "Launch the Monsoor Motors website and point every post and profile to it, to lift link clicks.",
-    "Film three staff-led yard videos a week. These are the format our Perth audience responds to.",
-    "Schedule the ten Aureus posts and start asking each customer for a Google or Facebook review.",
-    "Turn viewers into followers: one question post a week, and a reply to every comment on the same day.",
 ])
 
 add("")

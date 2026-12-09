@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: report reworked to work and performance only
+- **Did:** removed the costs, decisions and next-focus sections from the 28-day report; added Monsoor YouTube (channel set up, no videos) and LinkedIn (page live, 1 follower, no posts published) to an Other channels table. Two pages.
+- **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf)
+- **Next:** owner reviews and sends. Two prepared LinkedIn posts are still unpublished.
+
 ## 10 Dec 2026: report, Instagram and Google added
 - **Did:** added an Instagram and Google Business Profile section to the 28-day report (Monsoor Google 5.0, reviews 34 to 36; Aureus listed on Maps, no reviews; Monsoor Instagram link opens as not available; Aureus Instagram 1 post, 0 followers). Report is now 3 pages.
 - **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf)
