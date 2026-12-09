@@ -28,6 +28,8 @@ ICONS = {
     "cruise": f'<svg viewBox="0 0 48 48" {S}><path d="M8 36a18 18 0 1 1 32 0"/><path d="M24 30l8-11"/><circle cx="24" cy="30" r="2.6"/><path d="M24 10v4M11 24h4M33 24h4"/></svg>',
     "auto": f'<svg viewBox="0 0 48 48" {S}><circle cx="24" cy="24" r="17"/><path d="M17 33l7-18 7 18M19.5 27h9"/></svg>',
     "odo": f'<svg viewBox="0 0 48 48" {S}><circle cx="24" cy="24" r="17"/><path d="M24 24l7-9"/><path d="M14 33h20"/></svg>',
+    "diesel": f'<svg viewBox="0 0 48 48" {S}><path d="M10 20h5l3-4h12l3 4h5v6h4v-4M42 30v-4M10 20v14h6l3 3h14l5-5v-6M6 23v8M6 27h4M20 12h8M24 12v4"/></svg>',
+    "shield": f'<svg viewBox="0 0 48 48" {S}><path d="M24 5l15 6v11c0 10-6.500 17-15 21-8.500-4-15-11-15-21V11z"/><path d="M17 24l5 5 9-10"/></svg>',
     "tick": f'<svg viewBox="0 0 48 48" {S}><circle cx="24" cy="24" r="17"/><path d="M16 24l6 6 11-12"/></svg>',
 }
 PIN = '<svg viewBox="0 0 24 24" fill="#FF5F15"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'

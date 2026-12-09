@@ -106,6 +106,7 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - `Tools/publish_aureus_public.sh`: publishes a clean public copy of the Aureus Detailing folder to github.com/Arfan-Zaman/Aureus-Detailing (fresh single commit, private items left out).
 
 - `Tools/car_sale_cards.py`: Branded sale cards (1080×1350 at 2x) in the owner's demo layout: logo panel, model title, price flag, feature strip, model strip, footer. Reads `cards.json` in the car folder, renders with headless Chrome. Run: `/opt/miniconda3/bin/python -I Tools/car_sale_cards.py "Cars/<car folder>"`
+| `Tools/car_sale_card_video.py` | Animated hero sale card (8 s, 1080×1350, silent MP4): title, stripes and price come out from behind the car. Needs a background-removed cut-out of the hero photo named in `cards.json` (`cutout`). Renders frame by frame with headless Chrome, about 10 minutes |
 
 ## 6. Platform guidelines we follow
 
@@ -227,3 +228,4 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Later the same day: owner approved the hero framing; the other four exteriors were re-made to match (28 credits in total). Final 9 frames in `Cars/Toyota HiAce Commuter 1JEL733/Generated/`. Still to do: branded sale post once price, year, rego and seats are known.
 - Sale cards: owner sent a demo card (red and black) and asked for the same concept in our colours on all nine photos. Built with the new `Tools/car_sale_cards.py` (navy, orange accent, Montserrat); details from his demo: 2014, $34,980, 12 seater, air con front and rear, Bluetooth, reverse camera, cruise control; wheelchair lift added from the photos. Output in `Cars/Toyota HiAce Commuter 1JEL733/Final - Ready to Post/`. To confirm with owner: seat count, cruise control, and whether the price is drive-away.
 - Price corrected by owner to $36,990 (demo card said $34,980); all nine cards re-rendered.
+- Owner pasted the real listing text: KDH223R, 3.0L turbo diesel, auto, wheelchair access for up to 2 wheelchairs, movable seats, air con, 6-month warranty. Cards re-made with these features (the demo's 12 seater, Bluetooth, reverse camera and cruise control removed as not in the listing). Caption saved as `Post Caption.md`. Animated hero card made (`01_hero_animated.mp4`) after owner asked for text and animation coming from behind the car; cut-out by Higgsfield background remover (job 1e325982). Open: price ($34,990 in the listing, $36,990 in his message; cards show $36,990) and ramp or lift wording.

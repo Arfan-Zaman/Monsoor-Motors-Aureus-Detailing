@@ -4,31 +4,97 @@
     "make": "Toyota",
     "model": "HiAce",
     "model_full": "HiAce Commuter",
-    "tagline": "12 Seater · Wheelchair Lift",
+    "tagline": "Wheelchair Accessible",
     "price": "$36,990",
     "price_note": "",
-    "spec": "208,725 km · Automatic",
+    "spec": "208,725 km",
     "services": "BUY · SELL · IMPORT · FINANCE",
     "features": [
-      ["seats", "12 Seater"],
-      ["wheelchair", "Wheelchair<br>Lift"],
-      ["aircon", "Air Con<br>Front &amp; Rear"],
-      ["bluetooth", "Bluetooth<br>&amp; Audio"],
-      ["camera", "Reverse<br>Camera"],
-      ["cruise", "Cruise<br>Control"]
+      [
+        "wheelchair",
+        "Wheelchair<br>Access"
+      ],
+      [
+        "seats",
+        "Flexible<br>Seating"
+      ],
+      [
+        "diesel",
+        "3.0L Turbo<br>Diesel"
+      ],
+      [
+        "auto",
+        "Automatic"
+      ],
+      [
+        "aircon",
+        "Air<br>Conditioning"
+      ],
+      [
+        "shield",
+        "6-Month<br>Warranty"
+      ]
     ]
   },
   "source": "Generated",
   "out": "Final - Ready to Post",
   "cards": [
-    {"file": "01_front34.jpg", "out": "01_hero.jpg", "hero": true, "shift": -150},
-    {"file": "02_front.jpg", "out": "02_front.jpg", "label": "Front view", "zoom": 1.3, "origin": "50% 50%", "shift": -30},
-    {"file": "05_left_rear34.jpg", "out": "03_side_and_rear.jpg", "label": "Side &amp; rear", "zoom": 1.08, "origin": "50% 50%"},
-    {"file": "04_rear.jpg", "out": "04_rear.jpg", "label": "Rear view", "zoom": 1.3, "origin": "50% 50%", "shift": -30},
-    {"file": "03_rear34.jpg", "out": "05_rear_three_quarter.jpg", "label": "Driver's side", "zoom": 1.08, "origin": "50% 50%"},
-    {"file": "06_wheelchair_lift.jpg", "out": "06_wheelchair_lift.jpg", "label": "Wheelchair lift"},
-    {"file": "07_side_door.jpg", "out": "07_side_entry.jpg", "label": "Side entry &amp; step"},
-    {"file": "08_cabin.jpg", "out": "08_passenger_cabin.jpg", "label": "Passenger cabin"},
-    {"file": "09_front_cabin.jpg", "out": "09_front_cabin.jpg", "label": "Front cabin"}
+    {
+      "file": "01_front34.jpg",
+      "out": "01_hero.jpg",
+      "hero": true,
+      "shift": -150,
+      "cutout": "01_front34_cutout.png"
+    },
+    {
+      "file": "02_front.jpg",
+      "out": "02_front.jpg",
+      "label": "Front view",
+      "zoom": 1.3,
+      "origin": "50% 50%",
+      "shift": -30
+    },
+    {
+      "file": "05_left_rear34.jpg",
+      "out": "03_side_and_rear.jpg",
+      "label": "Side &amp; rear",
+      "zoom": 1.08,
+      "origin": "50% 50%"
+    },
+    {
+      "file": "04_rear.jpg",
+      "out": "04_rear.jpg",
+      "label": "Rear view",
+      "zoom": 1.3,
+      "origin": "50% 50%",
+      "shift": -30
+    },
+    {
+      "file": "03_rear34.jpg",
+      "out": "05_rear_three_quarter.jpg",
+      "label": "Driver's side",
+      "zoom": 1.08,
+      "origin": "50% 50%"
+    },
+    {
+      "file": "06_wheelchair_lift.jpg",
+      "out": "06_wheelchair_lift.jpg",
+      "label": "Wheelchair lift"
+    },
+    {
+      "file": "07_side_door.jpg",
+      "out": "07_side_entry.jpg",
+      "label": "Side entry &amp; step"
+    },
+    {
+      "file": "08_cabin.jpg",
+      "out": "08_passenger_cabin.jpg",
+      "label": "Passenger cabin"
+    },
+    {
+      "file": "09_front_cabin.jpg",
+      "out": "09_front_cabin.jpg",
+      "label": "Front cabin"
+    }
   ]
 }
