@@ -127,7 +127,7 @@ table([
 ], [Cm(5.0), Cm(5.4), Cm(5.8)])
 bullets([
     "What is better now:||two new five-star reviews, three more reviews answered, more than double the photos (the newest added in the last week), and a full description live on Google Search that names Victoria Park, used cars and Japanese hybrid imports. An appointments link to our website also shows on the profile.",
-    "Still to do:||the profile has no Updates (posts), products or services listed yet, and the category is still \"Car dealer\" only.",
+    "Next week:||we add weekly Updates (posts), products and services, and a second category, \"Used car dealer\".",
     "Before we started:||the profile had 347 views, 46 calls and 88 website clicks in October. Views and calls for the last 28 days could not be read from this login.",
 ])
 
@@ -165,6 +165,7 @@ bullets([
     "Followers and comments.||One question post a week and a same-day reply to every comment, to turn viewers into followers.",
     "The new website.||Launch on 16 December, then point every post and profile to it to lift link clicks. Publish the two service pages.",
     "YouTube and LinkedIn.||Upload the finished reels as YouTube Shorts and publish the two prepared LinkedIn posts, then one post a week on each.",
+    "Google profile.||Next week: weekly Updates, products and services, and a second category.",
     "Instagram.||Get the Monsoor profile working and linked to the Facebook page so every reel goes to both.",
     "Aureus Detailing.||Schedule the ten finished posts and start collecting Google reviews.",
 ])

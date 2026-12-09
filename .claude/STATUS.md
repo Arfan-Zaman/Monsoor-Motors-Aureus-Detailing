@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: report, Google profile next-week work
+- **Did:** report now says the Google profile Updates, products, services and second category are planned for next week (owner decision), in the Google section and under focus next.
+- **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf)
+- **Next:** week of 14 Dec: Google profile Updates, products, services, second category.
+
 ## 10 Dec 2026: Google profile rechecked on Google Search
 - **Did:** rechecked the Monsoor Google profile on Google Search. The new description is live under "From Monsoor Motors" (Maps About tab does not show it), and an appointments link to the website shows. Corrected the report. Still no Updates, products or services; category still Car dealer only.
 - **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf)
