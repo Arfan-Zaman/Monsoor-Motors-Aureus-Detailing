@@ -90,19 +90,57 @@ bullets([
     "Who is watching:||about 90% men, and the largest age group is 25 to 34.",
 ])
 
+h("Published on the Monsoor Facebook page, 15 November to 10 December")
+table([
+    ["Date", "Post", "Type", "Views", "Interactions"],
+    ["15 Nov", "Two photo posts with contact details", "Photo", "1,635", "25"],
+    ["18 Nov", "\"Something new from Monsoor Motors\" announcement", "Text", "633", "13"],
+    ["20 Nov", "Looking for a Mercedes-Benz in Perth?", "Reel", "5,795", "142"],
+    ["21 Nov", "Guest visit to the yard", "Reel", "1,344", "39"],
+    ["23 Nov", "Monsoor Motors in GTA World, teaser", "Reel", "1,669", "43"],
+    ["23 Nov", "Untitled reel", "Reel", "583", "7"],
+    ["25 Nov", "Servo skit: \"Tag the mate\"", "Reel", "899", "16"],
+    ["26 Nov", "Two C-HR hybrids inbound", "Reel", "1,818", "29"],
+    ["29 Nov", "Can you get finance on a used car?", "Reel", "1,888", "29"],
+    ["1 Dec", "How to read a Japanese auction sheet", "Reel", "754", "9"],
+    ["4 Dec", "Caught admiring the C-HR Hybrid", "Reel", "2,761", "22"],
+    ["4 Dec", "\"Something new\" reel", "Reel", "240", "4"],
+    ["5 Dec", "Used cars in Perth: \"Send it to your friends\"", "Reel", "329", "3"],
+    ["5 Dec", "Thank you for your interest (C-HR)", "Reel", "415", "9"],
+    ["7 Dec", "Thinking of selling your car?", "Reel", "1,322", "10"],
+    ["8 Dec", "Perth trade course community post", "Photo", "1,236", "13"],
+    ["9 Dec", "Wheelchair accessible Toyota HiAce", "Reel", "218", "3"],
+    ["9 Dec", "2025 MG ZS Vibe", "Reel", "59", "4"],
+], [Cm(1.8), Cm(8.2), Cm(1.6), Cm(2.0), Cm(2.6)])
+add("19 posts in 25 days (15 reels, 3 photo posts, 1 text post) with 23,598 views and 421 interactions so far, plus 12 stories. "
+    "Figures read on 10 December; the newest posts are still gaining views.", size=9)
+
+h("Monsoor Motors on Google: what changed", new_page=True)
+table([
+    ["Item", "11 November", "10 December"],
+    ["Star rating", "5.0", "5.0"],
+    ["Reviews", "34", "36"],
+    ["Reviews with an owner reply", "9", "12"],
+    ["Photos on the listing", "3", "7"],
+    ["Business description", "6 words: \"Buy, Sale & Trade of Used cars\"", "New 100-word description written and submitted"],
+    ["Phone number", "0434 137 393", "0434 137 393, same as our posts and print"],
+], [Cm(5.0), Cm(5.4), Cm(5.8)])
+bullets([
+    "What is better now:||two new five-star reviews, three more reviews answered, more than double the photos (the newest added in the last week), and a full description that names Victoria Park, used cars, Japanese imports and finance.",
+    "Still to show:||the new description is not yet visible on the public listing, and the profile has no Updates (posts) yet. The category is still \"Car dealer\" only.",
+    "Before we started:||the profile had 347 views, 46 calls and 88 website clicks in October. Views and calls for the last 28 days could not be read from this login.",
+])
+
 h("Other channels")
 table([
     ["Channel", "11 Nov", "10 Dec", "Status"],
-    ["Monsoor on Google: rating", "5.0", "5.0", "Held"],
-    ["Monsoor on Google: reviews", "34", "36", "+2"],
     ["Aureus on Google", "Not verified", "Listed on Maps", "No reviews yet"],
     ["Monsoor YouTube", "No activity", "Channel set up", "No videos yet"],
     ["Monsoor LinkedIn", "No page", "Page live, 1 follower", "2 posts prepared"],
     ["Monsoor Instagram", "Not created", "Created 18 Nov", "Profile not loading"],
     ["Aureus Instagram", "Not created", "1 post, 0 followers", "New"],
 ], [Cm(5.2), Cm(3.2), Cm(4.2), Cm(3.4)])
-add("Instagram is not yet linked to the Facebook page, so it has no insight numbers. Google views and calls for the period "
-    "could not be read from this login; in October the Monsoor profile had 347 views and 46 calls.", size=9)
+add("Instagram is not yet linked to the Facebook page, so it has no insight numbers.", size=9)
 
 h("What is done already", new_page=True)
 bullets([

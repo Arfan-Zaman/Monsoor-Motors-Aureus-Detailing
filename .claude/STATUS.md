@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: report, Google profile changes and Facebook post list
+- **Did:** added to the 28-day report a table of the 19 posts published on the Monsoor Facebook page from 15 Nov to 10 Dec (23,598 views, 421 interactions, plus 12 stories) and a before and now table for the Monsoor Google profile (reviews 34 to 36, owner replies 9 to 12, photos 3 to 7, new description submitted but not yet public).
+- **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf)
+- **Next:** owner reviews and sends. Google description, Updates and second category still to go live.
+
 ## 10 Dec 2026: full content list for both businesses
 - **Did:** swept the main folder, all 40 working branches, logs and git history; wrote one content list for Monsoor Motors and Aureus Detailing. Added four owner-supplied items (AEO business account application, Aureus SEO set-up, booking admin dashboard, official Monsoor email) to the list and to the 28-day report.
 - **Files:** Reports/2026-12-10-28-day-progress-report/Content-List-Both-Businesses.md, make_report.py, .docx, .pdf
