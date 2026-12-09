@@ -232,3 +232,4 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - HiAce price settled by owner at $34,990 (matches the listing); cards, caption and animated hero card re-made. Ramp or lift wording in the caption still open.
 - Owner asked to save everything in the Monsoor Motors cars folder: full HiAce set (photos, studio frames, cards, animated card, caption, prompts) copied to `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/` in the main folder, with `car_sale_cards.py` and `car_sale_card_video.py` in `Monsoor Motors/Tools/`. Cut-out filed in the Higgsfield Cars folder.
 - Animated HiAce card ($34,990) confirmed in `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Final - Ready to Post/01_hero_animated.mp4`; copy uploaded to Higgsfield Cars folder (media 500fe1d1).
+- SEO caption written for the HiAce (Facebook/Instagram, listing title, Google Business Profile post, alt text): `Post Caption - SEO.md` in the car folder (both copies).
