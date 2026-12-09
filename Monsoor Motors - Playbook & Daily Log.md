@@ -217,3 +217,8 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Decisions / feedback:
 - To-do next:
 -->
+
+### 9 Dec 2026
+- Toyota HiAce Commuter (white, wheelchair lift, WA 1JEL·733): 21 yard photos filed in `Cars/Toyota HiAce Commuter 1JEL733/Original/`. Grey-studio versions made in Higgsfield (20 credits): 4 interior frames kept, exterior first drafts set aside, new hero made with studio framing.
+- Decisions / feedback: owner wants sale shots to look like a real car shoot in the grey concrete studio, and the framing settled before generating (level camera about 1.2 m, 50mm, wall-floor line visible, van about 70% of the width). Hero first for approval.
+- To-do next: owner's OK on the hero, then the other four exteriors; price, year, rego and seats for the branded post.
