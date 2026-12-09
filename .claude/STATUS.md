@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: report, Instagram and Google added
+- **Did:** added an Instagram and Google Business Profile section to the 28-day report (Monsoor Google 5.0, reviews 34 to 36; Aureus listed on Maps, no reviews; Monsoor Instagram link opens as not available; Aureus Instagram 1 post, 0 followers). Report is now 3 pages.
+- **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf)
+- **Next:** owner restores the Monsoor Instagram and links it to the Page; manager access to both Google profiles so views and calls can be reported.
+
 ## 10 Dec 2026: 28-day progress report
 - **Did:** report to the Director on the letterhead (Word + PDF): Monsoor Facebook last 28 days against the previous 28 (views 9,153 to 47,147, interactions 58 to 709, follows 17 to 40, link clicks 51 to 44), work delivered, the SEO and ads specialist and developer updates, costs, decisions needed, next focus.
 - **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, Monsoor-28-Day-Progress-Report.docx/.pdf)

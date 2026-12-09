@@ -93,6 +93,21 @@ bullets([
     "For context:||August 2026 is still the highest month this year (about 59,000 views). I could not confirm from the page whether any views in either period came from paid ads.",
 ])
 
+h("Instagram and Google Business Profile")
+table([
+    ["Channel", "11 Nov", "10 Dec", "Note"],
+    ["Monsoor on Google: rating", "5.0", "5.0", "Held"],
+    ["Monsoor on Google: reviews", "34", "36", "+2"],
+    ["Aureus on Google", "Not verified", "Listed on Maps", "No reviews yet"],
+    ["Monsoor Instagram", "Created 18 Nov", "Page not available", "Needs fixing"],
+    ["Aureus Instagram", "Not created", "1 post, 0 followers", "New"],
+], [Cm(5.2), Cm(3.4), Cm(4.0), Cm(3.4)])
+bullets([
+    "Instagram is not linked to the Facebook page in Meta Business Suite, so it has no insight numbers for either period. The Monsoor profile link (@monsoor.motors) currently opens as \"page isn't available\".",
+    "Google views and calls for the period could not be read, because the profile is managed from another Google login. In October the Monsoor profile had 347 views and 46 calls.",
+    "The Aureus listing on Google shows 0433 205 162, not the shop number.",
+])
+
 h("Work delivered in the period")
 bullets([
     "Monsoor social content:||8 happy-customer posts; sale sets for the Mercedes ML300, Kluger, Lexus, Elantra, Mazda 3, HiAce, MG ZS and Outlander; the C-HR \"1 booked, 2 left\" post; 2 LinkedIn posts.",
@@ -130,7 +145,7 @@ bullets([
     "Approve the offer terms before they are advertised: Aureus Club, the $25 launch offer, 10% off, and the free ceramic coating.",
     "Confirm the dealer licence number on the banner. It reads MD322748; our records say MD32748.",
     "Confirm the HiAce price. The website shows $36,990 and the post cards show $34,990.",
-    "Verify the Aureus Detailing Google Business Profile, and link Instagram to the Monsoor Facebook page.",
+    "Restore the Monsoor Instagram account and link it to the Facebook page. Give me manager access to both Google Business Profiles so I can report views and calls.",
     "Update the Facebook page contact details to the shop number 0434 137 393 and the business email.",
 ])
 
