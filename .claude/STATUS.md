@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 10 Dec 2026: Outlander 1JCL153 reel with music
+- **Did:** added an original, royalty-free slap-house track (synthesised here, no samples, so no copyright claims) timed to the reel: hit on frame one, pops on the punch-in facts, drop when the title lands, whoosh on every slide. -14 LUFS.
+- **Files:** new `Tools/car_sale_soundtrack.py`; `Cars/Mitsubishi Outlander 1JCL153/Final - Ready to Post/2018 Mitsubishi Outlander ES 1JCL153 - Reel with music.mp4` (also in `Monsoor Motors/Cars/`; Higgsfield upload 3701092e).
+- **Next:** owner listens and posts. Do not add an in-app song on top.
+
 ## 10 Dec 2026: Outlander 1JCL153 rego line removed
 - **Did:** owner chose to drop "Rego to 17/12/2026" (a week from expiry). Removed from the hero card, animated card, carousel and both captions; videos re-rendered.
 - **Files:** `Cars/Mitsubishi Outlander 1JCL153/` (cards.json, captions, Final - Ready to Post); copied to `Monsoor Motors/Cars/`. New Higgsfield uploads: 3aa998c5 da5d6f2b (d310d706 and c8d0a58b are the older versions with rego).
