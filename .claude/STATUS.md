@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 10 Dec 2026: Toyota Yaris Ascent 1JBL761 sale set (all flaws kept)
+- **Did:** made the full set for the white 2019 Yaris Ascent (stock 94, $13,950, 111,596 km, rego to 27/06/2027, 6 month warranty). Six studio frames keep every real flaw: bonnet dent, scuffs behind the front left wheel, faded door pillars, scuffed wheel covers, red mark on the rear bumper, used floor mat. Seventh card is the real odometer photo. Cards with fact chips, ribbon animated hero card, carousel, reel with music, both captions (the captions name the flaws).
+- **Files:** `Cars/Toyota Yaris 1JBL761/` (Original, Generated, cards.json, prompts log, Post Caption.md, Post Caption - SEO.md, Final - Ready to Post); copy in `Monsoor Motors/Cars/`.
+- **Next:** owner checks and posts. No rear-seat or boot photos were supplied, so those cards do not exist; send photos to add them.
+
 ## 10 Dec 2026: Outlander 1JCL153 reel with music
 - **Did:** added an original, royalty-free slap-house track (synthesised here, no samples, so no copyright claims) timed to the reel: hit on frame one, pops on the punch-in facts, drop when the title lands, whoosh on every slide. -14 LUFS.
 - **Files:** new `Tools/car_sale_soundtrack.py`; `Cars/Mitsubishi Outlander 1JCL153/Final - Ready to Post/2018 Mitsubishi Outlander ES 1JCL153 - Reel with music.mp4` (also in `Monsoor Motors/Cars/`; Higgsfield upload 3701092e).
