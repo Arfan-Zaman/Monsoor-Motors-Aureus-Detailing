@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: work overview and lead generation plan
+- **Did:** new three-page document on the letterhead: content count (88 projects: 53 Monsoor, 35 Aureus), ten work areas, 13 research items with findings, and a four-phase roadmap to 30 April 2027 with expected lead dates (tracked ad leads from about 12 Jan; steady search leads March to April). Dates are estimates and depend on the website launch, an approved ad budget and weekly yard filming.
+- **Files:** Reports/2026-12-10-28-day-progress-report/ (make_plan.py, make_plan_charts.py, charts/, Monsoor-Work-Overview-and-Lead-Plan.docx/.pdf)
+- **Next:** owner confirms the ad start date and budget; then set tracking and CRM in phase 2.
+
 ## 10 Dec 2026: report, CRM planning added
 - **Did:** added "CRM for Monsoor Motors" (in planning) to the focus-next section of the 28-day report.
 - **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf)
