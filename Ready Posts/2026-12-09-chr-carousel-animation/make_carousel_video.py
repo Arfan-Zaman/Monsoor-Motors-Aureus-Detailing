@@ -114,9 +114,9 @@ def main(out):
     tmp = tempfile.mkdtemp()
     slides = [
         (hook_slide(tmp), 3.5),
-        (car_slide("black_cut.png", 3, "1 OF 3 · ALREADY SPOKEN FOR", "PRE-BOOKED",
+        (car_slide("black_cut.png", 1, "1 OF 3 · ALREADY SPOKEN FOR", "PRE-BOOKED",
                    "2019 Black C-HR Hybrid", "101k km · body kit", "Pre-booked. Two more to go.", dim=0.10), 3.0),
-        (car_slide("wbroof_cut.png", 4, "2 OF 3 · AVAILABLE NOW", "AVAILABLE",
+        (car_slide("wbroof_cut.png", 1, "2 OF 3 · AVAILABLE NOW", "AVAILABLE",
                    "2019 C-HR Hybrid", "Pearl white · 44k km", "Lowest kilometres of the three"), 3.0),
         (car_slide("bruno_cut.png", 0, "3 OF 3 · AVAILABLE NOW", "AVAILABLE",
                    "2019 C-HR Mode-Bruno", "Japan-only grade · 106k km", "A Japan-market edition, never sold new here"), 3.0),

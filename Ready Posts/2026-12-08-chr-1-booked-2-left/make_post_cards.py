@@ -70,7 +70,7 @@ def main(cuts, out):
 
     # two available cars, one card each
     specs = [("bruno_cut.png", 0, "2019 C-HR Mode-Bruno", "Japan-only · 106k km"),
-             ("wbroof_cut.png", 4, "2019 C-HR Hybrid", "Pearl white · 44k km")]
+             ("wbroof_cut.png", 1, "2019 C-HR Hybrid", "Pearl white · 44k km")]
     for k, (fn, er, name, fact) in enumerate(specs):
         x0 = 40 + k * 510; x1 = x0 + 490; y0, y1 = 448, 900
         card(im, x0, y0, x1, y1)
@@ -89,7 +89,7 @@ def main(cuts, out):
     # booked car, slim card
     x0, y0, x1, y1 = 40, 918, 1040, 1104
     card(im, x0, y0, x1, y1, glow=False)
-    c = car(os.path.join(cuts, "black_cut.png"), 250, erode=3)
+    c = car(os.path.join(cuts, "black_cut.png"), 250, erode=1)
     if c.height > (y1 - y0) - 40:
         c = c.resize((int(c.width * ((y1 - y0) - 40) / c.height), (y1 - y0) - 40), Image.LANCZOS)
     put_car(im, c, x0 + 28 + c.width / 2, y1 - 20, dim=0.10)

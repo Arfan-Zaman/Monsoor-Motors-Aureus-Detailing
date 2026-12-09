@@ -1,5 +1,10 @@
 # Status
 
+## 9 Dec 2026 — C-HR carousel: smoother cut-outs, sound from frame one
+- Did: re-cut the black and pearl white C-HRs from the original auction photos with BiRefNet (old isnet cuts kept in cutouts/v1-isnet/); soundtrack now hits at 0.0 s (kick + impact, first kick was being dropped). Re-rendered the video and the static post; Ad Planner and ~/Downloads updated.
+- Files: Ready Posts/2026-12-08-chr-1-booked-2-left/ (cutouts, make_post_cards.py, post PNG), Ready Posts/2026-12-09-chr-carousel-animation/ (make_carousel_video.py, make_soundtrack.py).
+- Next: owner confirms pearl white photo (black roof) and the WA dealer-warranty line.
+
 ## 9 Dec 2026 — C-HR carousel: music and sound
 - Did: composed an original 137 BPM slap-house track with whooshes on every swipe, drop impact, checklist pops and outro hit; muxed at -14 LUFS. Pixabay tracks skipped (the trendy ones are Content ID registered).
 - Files: Ready Posts/2026-12-09-chr-carousel-animation/make_soundtrack.py, Caption.md; mp4 updated in Ad Planner and ~/Downloads.

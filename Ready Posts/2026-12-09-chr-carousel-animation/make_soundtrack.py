@@ -133,7 +133,8 @@ def main(out):
         bar = int(b // 4); beat = b % 4
         root, chord = prog[bar % 4]
         intro, outro = t < DROP - 1e-6, t >= OUTRO - 1e-6
-        if t >= 0:
+        if t >= -0.02:
+            t = max(t, 0.0)
             if not intro and t < DUR - 1.2:
                 add(drums, K, t, 0.95); kicks.append(t)
                 if beat in (1, 3): add(drums, C, t, 0.45, 0.05)
@@ -162,6 +163,8 @@ def main(out):
     fr = [F * 8 * 2 ** (s / 12) for s in (0, 3, 7, 12)]
     tail = saw_stack(fr, 3.5); tail *= np.exp(-tt(3.5) / 1.2) / np.exp(-tt(3.5) / 0.35)
     add(music, lp(tail, 1800), OUTRO, 0.3)
+    # hook: hit on frame one so the reel never opens silent
+    add(fx, impact(), 0.0, 0.55); add(drums, K, 0.0, 0.9)
     # FX: riser into the drop, impact on drop, whoosh on every swipe, pop per checklist card
     add(fx, riser(DROP - 0.4), 0.4, 0.35)
     add(fx, impact(), DROP, 0.75)
