@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 9 Dec 2026: MG ZS Vibe 1IQA753 cards, animated card and captions
+- **Did:** read the website listing (2025 MG ZS Vibe MY25, $18,450 exc. gov. charges, 54,421 km, one owner); built nine branded cards, the animated hero card and both captions.
+- **Files:** `Cars/MG ZS 1IQA753/cards.json`, `Final - Ready to Post/`, `Post Caption.md`, `Post Caption - SEO.md`; copied to `Monsoor Motors/Cars/MG ZS 1IQA753/`.
+- **Next:** owner confirms the warranty wording (website says "Comes with manufacturer with the advertised price", a word is missing). HiAce: website shows $36,990 but cards say $34,990; owner to align.
+
 ## 9 Dec 2026: MG ZS 1IQA753 studio set (9 frames)
 - **Did:** extracted 28 yard photos, generated nine studio frames matching the real car, cut out the hero.
 - **Files:** `Cars/MG ZS 1IQA753/` (Original, Generated, prompts file), generation log, playbook.
