@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: full content list for both businesses
+- **Did:** swept the main folder, all 40 working branches, logs and git history; wrote one content list for Monsoor Motors and Aureus Detailing. Added four owner-supplied items (AEO business account application, Aureus SEO set-up, booking admin dashboard, official Monsoor email) to the list and to the 28-day report.
+- **Files:** Reports/2026-12-10-28-day-progress-report/Content-List-Both-Businesses.md, make_report.py, .docx, .pdf
+- **Next:** owner reviews; posting status is unknown for most pieces.
+
 ## 10 Dec 2026: report with charts
 - **Did:** rebuilt the 28-day report with four charts in Monsoor colours (headline tiles, views per day, before and after, top posts), removed the line about ad views and the August context, and ended on what is done already and where we focus next. Three pages.
 - **Files:** Reports/2026-12-10-28-day-progress-report/ (make_charts.py, charts/, make_report.py, .docx, .pdf)

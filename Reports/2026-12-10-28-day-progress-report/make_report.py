@@ -111,6 +111,8 @@ bullets([
     "Monsoor brand and print:||Facebook cover, the 602 × 207 cm display board with a print-ready file, and A5 and A4 flyers.",
     "Aureus Detailing:||new Facebook page, covers, launch ad and brand reels, A-frame sign, two flyers, tax invoice template, a wash-bay studio plan with a budget, and ten finished posts (four reels, the rest statics and carousels).",
     "Website and SEO:||SEO audit, two service-page drafts (Japanese import cars Perth, sell my car Perth), a Perth used-car keyword list and blog post, and the developer brief for the Aureus website.",
+    "Aureus website:||live with detailed SEO set-up, plus an admin dashboard for booking management and enquiries.",
+    "Search and email:||applied for a business account to start AEO (being found in AI search), and created the official Monsoor Motors email.",
     "Planning and systems:||a four-week social calendar for both brands, a Meta ad plan with seven scripts for hybrid imports, a playbook and daily log, and about 50 reusable scripts so repeat work is faster.",
 ])
 add("Team", after=3, bold=True)
