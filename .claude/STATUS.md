@@ -1,5 +1,10 @@
 # Status
 
+## 9 Dec 2026 — C-HR 27 s animated carousel
+- Did: 27 s swipe-carousel video (hook, 3 cars, 4-point buyer's checklist, end card), caption, copies in Ad Planner and ~/Downloads.
+- Files: Ready Posts/2026-12-09-chr-carousel-animation/ (make_carousel_video.py, Caption.md; mp4 local only).
+- Next: owner confirms pearl white photo (shows black roof) and the WA dealer-warranty line; add licensed audio in-app.
+
 
 ## 9 Dec 2026: C-HR static facts corrected
 - **Did:** owner corrections: all three 2019; Mode-Bruno 106k km; pearl white single tone 44k km; black 101k km. Image and caption updated, Ad Planner copy replaced.
