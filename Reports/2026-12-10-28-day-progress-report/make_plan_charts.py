@@ -38,8 +38,8 @@ fig.tight_layout(); fig.savefig(os.path.join(OUT, "content_count.png")); plt.clo
 
 # 2. roadmap
 phases = [("1. Foundation", "11 Nov – 10 Dec", "Done", 0, 30, GREY, NAVY),
-          ("2. Get ready to capture leads", "11 Dec – 4 Jan", "Website, tracking, CRM, Google profile", 30, 25, MID, "white"),
-          ("3. Start lead generation", "5 Jan – 1 Feb", "Paid ads on, leads tracked", 55, 28, NAVY, "white"),
+          ("2. Launch: ads and website", "11 Dec – 4 Jan", "Ads on 15 Dec, website, tracking, CRM", 30, 25, MID, "white"),
+          ("3. Build lead flow", "5 Jan – 1 Feb", "Improve ads, follow up every lead", 55, 28, NAVY, "white"),
           ("4. Grow", "2 Feb – 30 Apr", "SEO leads build, scale what works", 83, 88, NAVY, "white")]
 fig, ax = plt.subplots(figsize=(10, 2.7), dpi=220); ax.set_xlim(-1, 172); ax.set_ylim(0, 4.3); ax.axis("off")
 for i, (name, dates, note, x0, wd, col, tc) in enumerate(phases):
@@ -51,9 +51,9 @@ for i, (name, dates, note, x0, wd, col, tc) in enumerate(phases):
     bb = None if inside else dict(fc="white", ec="none", pad=1.5)
     ax.text(tx, y + 0.40, name + "  ·  " + dates, fontproperties=fp("b", 9), color=c, va="center", bbox=bb, zorder=5)
     ax.text(tx, y + 0.15, note, fontproperties=fp("r", 8.3), color=c, va="center", bbox=bb, zorder=5)
-for xm, lab in ((36, "16 Dec\nwebsite live"), (62, "about 12 Jan\nfirst tracked ad leads"), (125, "March – April\nsteady search leads")):
+for xm, lab, ha, dx in ((34.5, "15–16 Dec\nads on, website live", "right", 1.5), (48, "22–29 Dec\nfirst tracked ad leads", "left", -1.5), (125, "March – April\nsteady search leads", "center", 0)):
     ax.plot([xm, xm], [0.72, 3.95], color=ORANGE, lw=1.3, ls=(0, (3, 2)), zorder=1)
-    ax.text(xm, 0.36, lab, ha="center", va="center", fontproperties=fp("s", 8.5), color=ORANGE)
+    ax.text(xm + dx, 0.36, lab, ha=ha, va="center", fontproperties=fp("s", 8.5), color=ORANGE)
 ax.text(0, 4.12, "Roadmap to lead generation", fontproperties=fp("b", 11.5), color=NAVY, va="center")
 fig.subplots_adjust(0.01, 0.0, 0.99, 1); fig.savefig(os.path.join(OUT, "roadmap.png")); plt.close(fig)
 print("ok")

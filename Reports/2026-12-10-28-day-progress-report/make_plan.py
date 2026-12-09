@@ -71,7 +71,7 @@ table([
     ["Websites", "Aureus site and booking dashboard; new Monsoor site", "Aureus live; Monsoor due 16 Dec"],
     ["Search: SEO and AEO", "Audit, keywords, blogs, service pages, AI search", "Content written; publishes with the site"],
     ["Google Business Profile", "Description, photos, reviews, replies", "Improved; posts and services next week"],
-    ["Paid advertising", "Meta ad plan and 7 scripts for hybrid imports", "Planned; not started"],
+    ["Paid advertising", "Meta ad plan and 7 scripts for hybrid imports", "Planned; starts 15 December"],
     ["Systems", "CRM, official email, playbook, reusable tools", "Email done; CRM in planning"],
     ["Team", "SEO and ads specialist, website developer", "Both active"],
     ["Reporting", "Page analysis, 28-day report, content list", "Done for the first period"],
@@ -98,15 +98,15 @@ table([
 h("4. The plan, and when leads are expected", new_page=True)
 pic("roadmap.png", after=2)
 bullets([
-    "Phase 2, to 4 January: get ready to capture leads.||Launch the Monsoor website with enquiry forms. Set up tracking so every call, form and message shows its source. Choose and set up the CRM. Finish the Google profile, fix Instagram, publish the blogs, and film three yard videos a week.",
-    "Phase 3, from 5 January: start lead generation.||Switch on Meta lead ads for hybrid imports, \"we buy cars\" and finance, shown to Perth people who watched our videos. Reply to every lead the same day from the CRM.",
+    "Phase 2, to 4 January: launch.||Paid ads start on 15 December as Meta lead ads for hybrid imports, \"we buy cars\" and finance, shown to Perth people. The form opens inside Facebook and Instagram, so the ads can run one day before the new website goes live on 16 December. In the same weeks: tracking for calls, forms and messages, the CRM, the Google profile, Instagram and the blogs.",
+    "Phase 3, 5 January to 1 February: build lead flow.||Keep the ads that bring enquiries and stop the ones that do not. Send ad traffic to the new website. Reply to every lead the same day from the CRM. Three yard videos a week feed the ads.",
     "Phase 4, February to April: grow.||Put more budget behind the ads that bring enquiries, publish a blog or service page each week, and collect reviews after every sale and detail.",
 ])
 h("When to expect real leads")
 bullets([
-    "From about 12 January 2027:||the first leads we can trace to our own ads, within one to two weeks of the ads going live.",
+    "From 22 to 29 December 2026:||the first leads we can trace to our own ads, one to two weeks after the ads go live on 15 December. Christmas and New Year are usually quieter, so the first full picture comes in the first half of January.",
     "From March to April 2027:||steady leads from Google search. Google's own guidance is that SEO takes four months to a year to show results.",
-    "This depends on three things:||the website going live on 16 December, an advertising budget approved by early January, and the yard team filming each week.",
+    "This depends on three things:||the advertising budget and ad account being ready by 15 December, the website going live on 16 December, and the yard team filming each week.",
     "How we will measure it:||leads per week by source, cost per lead, test drives booked and cars sold from those leads. Today enquiries are not tracked to a source, so these dates are estimates, not promises.",
 ])
 

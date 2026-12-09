@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: lead plan, paid ads start 15 December
+- **Did:** owner set the paid ads start to 15 Dec 2026. Roadmap and plan updated: Meta lead ads (instant forms) from 15 Dec, website 16 Dec, first tracked ad leads expected 22 to 29 Dec, fuller picture in early January.
+- **Files:** Reports/2026-12-10-28-day-progress-report/ (make_plan.py, make_plan_charts.py, charts/roadmap.png, Monsoor-Work-Overview-and-Lead-Plan.docx/.pdf)
+- **Next:** before 15 Dec: ad account, budget, payment method, lead form, and who answers leads. Ad creative and budget need the owner approval before anything goes live.
+
 ## 10 Dec 2026: work overview and lead generation plan
 - **Did:** new three-page document on the letterhead: content count (88 projects: 53 Monsoor, 35 Aureus), ten work areas, 13 research items with findings, and a four-phase roadmap to 30 April 2027 with expected lead dates (tracked ad leads from about 12 Jan; steady search leads March to April). Dates are estimates and depend on the website launch, an approved ad budget and weekly yard filming.
 - **Files:** Reports/2026-12-10-28-day-progress-report/ (make_plan.py, make_plan_charts.py, charts/, Monsoor-Work-Overview-and-Lead-Plan.docx/.pdf)
