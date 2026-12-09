@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: report, specialist SEO work added
+- **Did:** added the SEO and ads specialist work to the report and content list (owner-supplied): competitor keyword and Perth market research, Monsoor blog written for the new site, Aureus blog and content finished and ready to publish.
+- **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf, Content-List-Both-Businesses.md)
+- **Next:** owner reviews and sends.
+
 ## 10 Dec 2026: report, Google profile next-week work
 - **Did:** report now says the Google profile Updates, products, services and second category are planned for next week (owner decision), in the Google section and under focus next.
 - **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf)

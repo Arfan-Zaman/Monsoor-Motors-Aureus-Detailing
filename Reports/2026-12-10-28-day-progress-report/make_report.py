@@ -155,7 +155,7 @@ bullets([
 ])
 add("Team", after=3, bold=True)
 bullets([
-    "SEO and ads specialist (from 27 November):||set up the Monsoor YouTube channel and LinkedIn pages for both brands; published three Monsoor reels, three Aureus Facebook posts, one Instagram reel and one LinkedIn post; updated the Google Business Profile. Keyword research for both brands is in progress.",
+    "SEO and ads specialist (from 27 November):||set up the Monsoor YouTube channel and LinkedIn pages for both brands; published three Monsoor reels, three Aureus Facebook posts, one Instagram reel and one LinkedIn post; updated the Google Business Profile. Researched the top competitors' keywords and the Perth market, and wrote the Monsoor Motors blog from that research; it goes live when the new website is ready. The Aureus Detailing blog and content are finished and will be published now that the site became ready for SEO on 9 December.",
     "Website developer:||the Aureus Detailing website is built and set up for search engines. The new Monsoor Motors website is due on Wednesday 16 December 2026.",
 ])
 

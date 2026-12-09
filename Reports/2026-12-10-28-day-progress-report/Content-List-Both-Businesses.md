@@ -145,6 +145,8 @@ Made 10 December 2026 from the project folders, all working branches, the daily 
 - Applied for a business account to start AEO (answer engine optimisation) for AI search
 - Official business email created for Monsoor Motors
 
+- SEO and ads specialist: research on top competitors' keywords and the Perth market; Monsoor Motors blog written (publishes when the new website is ready); Aureus Detailing blog and content finished (to publish now the site is ready for SEO, 9 December)
+
 \* Added on the owner's word on 10 December; not checked against files in this project.
 
 ## Totals
