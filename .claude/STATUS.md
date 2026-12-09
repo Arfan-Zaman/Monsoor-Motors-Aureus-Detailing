@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: reports sent on WhatsApp
+- **Did:** on the owner request, sent the two final PDFs (28-day progress report, work overview and lead plan) to the "Monsoor Mama" chat on WhatsApp Web, 12:35 am. No caption added. Final files also copied to Monsoor Motors/Reports/2026-12-10 Progress Report in the main folder.
+- **Files:** none changed.
+- **Next:** before 15 Dec: ad account, budget, lead form for the paid ads start.
+
 ## 10 Dec 2026: lead plan, paid ads start 15 December
 - **Did:** owner set the paid ads start to 15 Dec 2026. Roadmap and plan updated: Meta lead ads (instant forms) from 15 Dec, website 16 Dec, first tracked ad leads expected 22 to 29 Dec, fuller picture in early January.
 - **Files:** Reports/2026-12-10-28-day-progress-report/ (make_plan.py, make_plan_charts.py, charts/roadmap.png, Monsoor-Work-Overview-and-Lead-Plan.docx/.pdf)
