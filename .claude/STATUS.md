@@ -1,5 +1,10 @@
 # Status
 
+
+## 9 Dec 2026: Monsoor Facebook page analysis
+- **Did:** read the Page and Meta Business Suite insights (last 30 days: 47.6K views, 10.6K viewers, 712 interactions, 41 follows; 988 followers, 86% Australia, 73.5% Perth). Gave the owner content focus areas. Nothing posted or changed on the Page.
+- **Files:** none (analysis given in chat).
+- **Next:** owner picks the focus; then write the yard shoot guideline. Page fixes to do by hand: phone number, email, pinned post, reviews.
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
 
 ---
