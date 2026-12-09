@@ -18,7 +18,6 @@ Vehicle details:
 - Engine: 2.4L petrol
 - Colour: grey
 - Seats: 7
-- Registered until 17/12/2026 (rego 1JCL153)
 
 Features & Highlights:
 - 7 seats, third row folds flat

@@ -18,7 +18,6 @@ A clean, late-model 7-seat family SUV. Automatic, 2.4L petrol, 102,037 km, grey.
 ✅ Cruise control
 ✅ Climate control air conditioning
 ✅ Alloy wheels and roof rails
-✅ Registered until 17/12/2026
 
 Drives very well, with a clean interior and a tidy exterior. An economical, smooth family SUV or daily commuter for WA.
 

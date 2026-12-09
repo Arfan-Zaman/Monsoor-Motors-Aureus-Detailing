@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 10 Dec 2026: Outlander 1JCL153 rego line removed
+- **Did:** owner chose to drop "Rego to 17/12/2026" (a week from expiry). Removed from the hero card, animated card, carousel and both captions; videos re-rendered.
+- **Files:** `Cars/Mitsubishi Outlander 1JCL153/` (cards.json, captions, Final - Ready to Post); copied to `Monsoor Motors/Cars/`. New Higgsfield uploads: 3aa998c5 da5d6f2b (d310d706 and c8d0a58b are the older versions with rego).
+- **Next:** owner posts.
+
 ## 10 Dec 2026: Mitsubishi Outlander ES 7 Seat 1JCL153 full set, new animation design
 - **Did:** confirmed it is a different car from 1IKS086; found its listing (stock 111, $18,950, 102,037 km, rego to 17/12/2026). Seven studio frames (14 credits), seven cards with a bold fact chip, new hero animation with running orange and navy ribbons, punch-in facts and a counting price, 21 s carousel, two captions.
 - **Files:** `Cars/Mitsubishi Outlander 1JCL153/` (also in `Monsoor Motors/Cars/`); new `Tools/car_sale_card_video_v2.py`; `Tools/car_sale_cards.py` takes `"info"` per card. Higgsfield video uploads: d310d706 c8d0a58b.
