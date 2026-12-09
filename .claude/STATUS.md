@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 9 Dec 2026: Rego expiry on Outlander and MG ZS posts
+- **Did:** added "Rego to ..." to both hero cards and all four captions; re-rendered both animated cards and carousels.
+- **Files:** `Cars/Mitsubishi Outlander 1IKS086/` and `Cars/MG ZS 1IQA753/` (cards.json, captions, Final - Ready to Post); copied to `Monsoor Motors/Cars/`. Higgsfield uploads: e3c9affb bfe6881e a0d112dd 806456fa.
+- **Next:** owner posts. Earlier video uploads in the Higgsfield Cars folder are the versions without rego.
+
 ## 9 Dec 2026: Mitsubishi Outlander LS 1IKS086 full set
 - **Did:** nine studio frames from the 15 yard photos, nine cards at $8,730, animated hero card, 25 s carousel, both captions (from the website listing, stock 113). Card title auto-shrinks for long model names; new carousel tool.
 - **Files:** `Cars/Mitsubishi Outlander 1IKS086/` (all), `Tools/car_sale_cards.py`, `Tools/car_sale_card_video.py`, `Tools/car_sale_carousel_video.py`, playbook, generation log. Copied to `Monsoor Motors/Cars/` and `Monsoor Motors/Tools/`.

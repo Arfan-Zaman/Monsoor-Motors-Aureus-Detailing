@@ -9,8 +9,9 @@ The wear-and-tear sentence from the listing is kept so the post stays honest. No
 
 2015 Mitsubishi Outlander LS for sale in Perth: $8,730
 
-An affordable 5-seat family SUV. Automatic, 2.0L petrol, 256,085 km, grey, registered until 08/01/2027.
+An affordable 5-seat family SUV. Automatic, 2.0L petrol, 256,085 km, grey.
 
+✅ Registered until 08/01/2027
 ✅ Reverse camera
 ✅ Bluetooth
 ✅ Cruise control
@@ -41,7 +42,7 @@ Message us or call to book an inspection or test drive.
 
 ## Google Business Profile post (short)
 
-2015 Mitsubishi Outlander LS for sale in Victoria Park, Perth. 5-seat SUV, automatic, 2.0L petrol, 256,085 km. Reverse camera, Bluetooth, cruise control and climate control. $8,730 excluding government charges. Finance available. Call 0434 137 393 or visit 530 Albany Highway, Victoria Park. MD32748.
+2015 Mitsubishi Outlander LS for sale in Victoria Park, Perth. 5-seat SUV, automatic, 2.0L petrol, 256,085 km, registered until 08/01/2027. Reverse camera, Bluetooth, cruise control and climate control. $8,730 excluding government charges. Finance available. Call 0434 137 393 or visit 530 Albany Highway, Victoria Park. MD32748.
 
 ## Image alt text
 

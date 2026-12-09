@@ -18,7 +18,7 @@ Vehicle details:
 - Engine: 2.0L petrol
 - Colour: grey
 - Seats: 5
-- Rego: 1IKS086, expires 08/01/2027
+- Registered until 08/01/2027 (rego 1IKS086)
 
 Features & Highlights:
 - Automatic transmission

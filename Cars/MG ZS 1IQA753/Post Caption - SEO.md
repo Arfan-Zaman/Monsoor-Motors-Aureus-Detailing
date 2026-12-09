@@ -11,6 +11,7 @@ Owner confirmed on 9 Dec 2026: the car comes with manufacturer warranty.
 
 One owner, 54,421 km, automatic. A late-model compact SUV in white with a black interior, 1.5L petrol, registered until 28/02/2027.
 
+✅ Registered until 28/02/2027
 ✅ Apple CarPlay & Android Auto
 ✅ Reverse camera and 360° camera
 ✅ Rear parking sensors
@@ -41,7 +42,7 @@ Message us or call to book an inspection or test drive.
 
 ## Google Business Profile post (short)
 
-2025 MG ZS Vibe for sale in Victoria Park, Perth. One owner, 54,421 km, automatic, 1.5L petrol. Apple CarPlay and Android Auto, 360° camera, rear parking sensors, cruise control and lane keep assist. $18,450 excluding government charges, manufacturer warranty included. Finance available. Call 0434 137 393 or visit 530 Albany Highway, Victoria Park. MD32748.
+2025 MG ZS Vibe for sale in Victoria Park, Perth. One owner, 54,421 km, automatic, 1.5L petrol, registered until 28/02/2027. Apple CarPlay and Android Auto, 360° camera, rear parking sensors, cruise control and lane keep assist. $18,450 excluding government charges, manufacturer warranty included. Finance available. Call 0434 137 393 or visit 530 Albany Highway, Victoria Park. MD32748.
 
 ## Image alt text
 

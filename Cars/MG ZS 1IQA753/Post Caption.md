@@ -19,7 +19,7 @@ Vehicle details:
 - Odometer: 54,421 km
 - Colour: white, black interior
 - Owners: 1
-- Rego: 1IQA753, expires 28/02/2027
+- Registered until 28/02/2027 (rego 1IQA753)
 
 Features & Highlights:
 - Apple CarPlay & Android Auto
