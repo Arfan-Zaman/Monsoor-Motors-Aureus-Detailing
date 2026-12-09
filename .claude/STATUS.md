@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 10 Dec 2026: Yaris 1JBL761 scheduled on Facebook
+- **Did:** scheduled on the Monsoor Motors Facebook Page in Meta Business Suite (timezone Australia/Broken_Hill = Adelaide time): the reel with music for Thu 10 Dec 6:00 pm, and the seven-card photo post for Thu 10 Dec 7:30 pm. Both use the SEO Facebook caption. Reel also shares to the Page story. Boost offer declined.
+- **Files:** none (Business Suite only).
+- **Next:** nothing; both publish on their own. Instagram is not connected to the Page.
+
 ## 10 Dec 2026: Toyota Yaris Ascent 1JBL761 sale set (all flaws kept)
 - **Did:** made the full set for the white 2019 Yaris Ascent (stock 94, $13,950, 111,596 km, rego to 27/06/2027, 6 month warranty). Six studio frames keep every real flaw: bonnet dent, scuffs behind the front left wheel, faded door pillars, scuffed wheel covers, red mark on the rear bumper, used floor mat. Seventh card is the real odometer photo. Cards with fact chips, ribbon animated hero card, carousel, reel with music, both captions (the captions name the flaws).
 - **Files:** `Cars/Toyota Yaris 1JBL761/` (Original, Generated, cards.json, prompts log, Post Caption.md, Post Caption - SEO.md, Final - Ready to Post); copy in `Monsoor Motors/Cars/`.

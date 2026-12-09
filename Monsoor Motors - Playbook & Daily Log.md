@@ -247,3 +247,4 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Outlander 1JCL153 reel with music: `2018 Mitsubishi Outlander ES 1JCL153 - Reel with music.mp4` (21 s, original synthesised track via new `Tools/car_sale_soundtrack.py`), saved in the car folder; Higgsfield upload 3701092e.
 
 - Toyota Yaris Ascent 1JBL761 (stock 94, $13,950): full sale set in `Cars/Toyota Yaris 1JBL761/`, made with all real flaws kept on the owner's instruction (bonnet dent, front-left scuffs, faded pillars, scuffed wheel covers). 6 studio frames (12 credits) + real odometer photo, cards, ribbon animation, carousel, reel with music, captions that name the flaws.
+- Yaris 1JBL761 scheduled on the Facebook Page: reel Thu 10 Dec 6:00 pm, seven-card photo post 7:30 pm (Adelaide time), SEO caption on both.
