@@ -6,6 +6,8 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ## 9 Dec 2026: Toyota HiAce Commuter studio set finished (9 frames)
 
+**Update 4:** price settled at $34,990; nine cards, caption and animated card re-rendered. Files: `cards.json`, `Post Caption.md`, `Final - Ready to Post/`. Next: owner confirms ramp or lift wording, then post.
+
 **Update 3:** cards re-made from the owner's real listing text; animated hero card added (`Tools/car_sale_card_video.py`); caption file written. Next: owner confirms the price ($34,990 or $36,990) and ramp or lift wording.
 
 **Update 2:** nine branded sale cards made in the owner's demo layout with `Tools/car_sale_cards.py`; files in `Final - Ready to Post/`. Next: owner confirms seats, cruise control and price wording, then caption and posting.

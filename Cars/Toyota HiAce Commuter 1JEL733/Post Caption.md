@@ -1,7 +1,6 @@
 # 2014 Toyota HiAce Commuter: post caption
 
-Source: listing text supplied by the owner, 9 Dec 2026. PRICE TO CONFIRM: the listing says $34,990,
-the owner's message said $36,990 (cards currently show $36,990).
+Source: listing text supplied by the owner, 9 Dec 2026. Price confirmed by the owner: $34,990.
 
 ---
 
@@ -9,7 +8,7 @@ the owner's message said $36,990 (cards currently show $36,990).
 
 Purpose-built for disability transport, community services and NDIS providers, this 2014 Toyota HiAce Commuter offers outstanding practicality, reliability and accessibility with only 208,725 km. Powered by Toyota's proven 3.0L Turbo Diesel engine and automatic transmission, this vehicle is ready for commercial or personal use.
 
-Price: [CONFIRM]
+Price: $34,990
 
 Equipped with wheelchair access and configured to accommodate up to 2 wheelchairs, this HiAce provides flexible transport solutions. The removable and movable seating configuration allows the cabin layout to be adjusted to suit passenger and wheelchair requirements.
 
