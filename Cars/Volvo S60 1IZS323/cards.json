@@ -37,7 +37,7 @@
    "file": "01_front34.jpg",
    "out": "01_hero.jpg",
    "hero": true,
-   "shift": -130,
+   "shift": -150,
    "cutout": "01_front34_cutout.png",
    "plate": "00_empty_room.jpg"
   },

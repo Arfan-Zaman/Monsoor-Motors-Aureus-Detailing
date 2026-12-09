@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026: Volvo S60 1IZS323 rebuilt in the new "Speed" card design (v5)
+- **What I did:** Owner asked for a more modern, bolder card design. Showed six mock-ups (A Glass, B Editorial, C Bento, then D Sticker Pop, E Stacked Type, F Speed); owner chose **F Speed**. Built it as a reusable design: leaning outlined model name with a motion-echo trail behind the car, diagonal racing stripes, slanted navy base, italic slanted price and spec chips. Re-rendered all eight Volvo cards and the reel (car drop and dust kept, stripes shoot across, outlined name falls in and fans out, price and chips race in), same CC0 music.
+- **Files changed:** `Tools/car_sale_cards_v5.py` (new), `Tools/car_sale_reel_v5.py` (new), `Cars/Volvo S60 1IZS323/` (cards.json hero shift, Final - Ready to Post, Design options), playbook, generation log.
+- **What's next:** Owner reviews the Speed set and says when to schedule the Volvo. Use v5 for the next cars unless told otherwise.
+
 ## 10 Dec 2026: Kluger scheduled on Facebook; Volvo S60 1IZS323 sale set with drop animation (v4)
 - **What I did:** Scheduled the Kluger 1DDP822 on the Monsoor Motors Facebook page for Sat 12 Dec 2026, Adelaide time: reel 4:00 pm, ten-photo post 5:30 pm, new sales caption with the Book Now link. Built the 2019 Volvo S60 T5 R-Design 1IZS323 set from the 14 listing photos: nine studio frames with every real part named in the prompt (none rejected), eight v3 cards with a white model name, a new animation (car drops in, squash, dust, shockwave ring, white name falls behind the car), mixed slide transitions, reel with CC0 music "Circuit Synthwave Alt", captions.
 - **Files changed:** `Cars/Toyota Kluger 1DDP822/Post Caption - Facebook.md`, `Cars/Volvo S60 1IZS323/` (new), `Tools/car_sale_reel_v4.py` (new), `Tools/car_sale_cards_v3.py` (name_style, name_cap options), playbook, generation log.
