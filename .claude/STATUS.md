@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: report, CRM planning added
+- **Did:** added "CRM for Monsoor Motors" (in planning) to the focus-next section of the 28-day report.
+- **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf)
+- **Next:** owner reviews and sends.
+
 ## 10 Dec 2026: report, specialist SEO work added
 - **Did:** added the SEO and ads specialist work to the report and content list (owner-supplied): competitor keyword and Perth market research, Monsoor blog written for the new site, Aureus blog and content finished and ready to publish.
 - **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf, Content-List-Both-Businesses.md)

@@ -166,6 +166,7 @@ bullets([
     "The new website.||Launch on 16 December, then point every post and profile to it to lift link clicks. Publish the two service pages.",
     "YouTube and LinkedIn.||Upload the finished reels as YouTube Shorts and publish the two prepared LinkedIn posts, then one post a week on each.",
     "Google profile.||Next week: weekly Updates, products and services, and a second category.",
+    "CRM for Monsoor Motors.||We are planning a customer system to track every enquiry, follow-up and sale in one place.",
     "Instagram.||Get the Monsoor profile working and linked to the Facebook page so every reel goes to both.",
     "Aureus Detailing.||Schedule the ten finished posts and start collecting Google reviews.",
 ])
