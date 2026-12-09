@@ -4,7 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
-## 9 Dec 2026: Toyota HiAce Commuter studio shots (in progress)
+## 9 Dec 2026: Toyota HiAce Commuter studio set finished (9 frames)
+
+**Update:** owner approved the hero framing; front, both rear three-quarters and rear re-made to match (8 credits, 28 in total). Next: price, year, rego and seats, then the branded post.
+
+### Earlier the same day
 
 **What I did**
 - Unpacked the 21 HiAce photos and made grey-studio versions in Higgsfield: 9 first drafts, then a re-shot hero (front three-quarter) with proper studio framing after the owner asked for a real car-shoot look. 20 credits used.

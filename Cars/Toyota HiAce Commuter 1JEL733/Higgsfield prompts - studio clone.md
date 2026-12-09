@@ -31,7 +31,11 @@ backdrop; the owner asked for a real studio-shoot look. Approved-style hero: job
 ## Jobs
 | Shot | Reference photo (upload id) | Job | Status |
 |---|---|---|---|
-| 01 front three-quarter, new framing | `172046` (`0b52eea7`) + studio ref | `bfab14d2-9b4e-47cb-a9bb-f5aa98f3a538` | Hero, waiting for owner's OK |
+| 01 front three-quarter, new framing | `172046` (`0b52eea7`) + studio ref | `bfab14d2-9b4e-47cb-a9bb-f5aa98f3a538` | Keep. Owner approved the framing 9 Dec 2026 |
+| 02 front, new framing | `172035` (`fc727696`) + hero job as studio and scale reference | `516e6dfa-a594-4f8a-ac53-8c6c788bc310` | Keep |
+| 03 right rear three-quarter, new framing | `172132` (`e9a07fa5`) + hero job | `58dbea02-3041-45a8-8fad-18b7dc06f252` | Keep; sticker text soft at this size |
+| 04 rear, new framing | `172120` (`ab040dc0`) + hero job | `36b0aa34-a223-4db6-8010-f1dbb9cabc8f` | Keep; sticker reads correctly |
+| 05 left rear three-quarter, new framing | `172107` (`0632698a`) + hero job | `af1f247d-bdc6-4562-a0eb-5dd5b3330ec2` | Keep; sticker shows the wheelchair symbol only |
 | 01 front three-quarter v1 | `172046` (`0b52eea7`) | `3e9ee8cd` | Old framing |
 | 02 front v1 | `172035` (`fc727696`) | `0665ae5a` | Old framing |
 | 03 rear three-quarter v1 | `172132` (`e9a07fa5`) | `e50cbd80` | Old framing; sticker text soft |
@@ -43,4 +47,4 @@ backdrop; the owner asked for a real studio-shoot look. Approved-style hero: job
 | 09 front cabin | `172346` (`d601cf63`) | `fd09da0a` | Keep; loose tissue box removed from the footwell |
 
 Full prompt text is stored with each job in Higgsfield. Still needed before branding: price, year,
-rego, seats, and the owner's OK on the hero; then exteriors 02-05 in the new framing.
+rego and seats. For exteriors 02-05 the approved hero job was passed as image reference 2: it kept the room, light and van size the same in every frame.
