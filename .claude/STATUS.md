@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: lead plan, market research tools
+- **Did:** added Google Keyword Planner and Google Trends to the lead plan (phase 2) as the market research tools. Main-folder copy updated. The copy sent on WhatsApp earlier does not have this line.
+- **Files:** Reports/2026-12-10-28-day-progress-report/ (make_plan.py, Monsoor-Work-Overview-and-Lead-Plan.docx/.pdf)
+- **Next:** before 15 Dec: ad account, budget, lead form.
+
 ## 10 Dec 2026: reports sent on WhatsApp
 - **Did:** on the owner request, sent the two final PDFs (28-day progress report, work overview and lead plan) to the "Monsoor Mama" chat on WhatsApp Web, 12:35 am. No caption added. Final files also copied to Monsoor Motors/Reports/2026-12-10 Progress Report in the main folder.
 - **Files:** none changed.

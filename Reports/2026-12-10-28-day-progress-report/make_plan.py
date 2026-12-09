@@ -99,6 +99,7 @@ h("4. The plan, and when leads are expected", new_page=True)
 pic("roadmap.png", after=2)
 bullets([
     "Phase 2, to 4 January: launch.||Paid ads start on 15 December as Meta lead ads for hybrid imports, \"we buy cars\" and finance, shown to Perth people. The form opens inside Facebook and Instagram, so the ads can run one day before the new website goes live on 16 December. In the same weeks: tracking for calls, forms and messages, the CRM, the Google profile, Instagram and the blogs.",
+    "Market research tools.||Google Keyword Planner shows what Perth buyers search for and how often. Google Trends shows when demand rises and falls. We use both to choose ad keywords, blog topics and the cars to feature.",
     "Phase 3, 5 January to 1 February: build lead flow.||Keep the ads that bring enquiries and stop the ones that do not. Send ad traffic to the new website. Reply to every lead the same day from the CRM. Three yard videos a week feed the ads.",
     "Phase 4, February to April: grow.||Put more budget behind the ads that bring enquiries, publish a blog or service page each week, and collect reviews after every sale and detail.",
 ])
