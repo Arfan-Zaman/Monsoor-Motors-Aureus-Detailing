@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 10 Dec 2026: Toyota Kluger 1DDP822 sale set, new bold card design (v3)
+- **Did:** nine studio frames of the 2009 Kluger Altitude that match the real car (first set overdid the flaws and was redone: only the real roof-edge peel, one small dent on each rear door, rusty tow bar, armrest split). New card design v3 "bold block" (giant model name behind the car, stamped price block, number tiles, caption bar on slides) and a new animation (shutters, letter drop, price count-up, tile flips, cards push up). Reel uses a CC0 track from Freesound. Captions written.
+- **Files:** `Cars/Toyota Kluger 1DDP822/` (Original, Generated, cards.json, Final - Ready to Post, Music, captions, prompts), `Tools/car_sale_cards_v3.py`, `Tools/car_sale_reel_v3.py`, generation log, playbook.
+- **Next:** owner reviews the new design; rego on the listing expired 23/11/2026 so no rego line is shown; tailgate badge reads KX-R while the listing says Altitude (owner to confirm).
+
 ## 10 Dec 2026: Outlander ES 1JCL153 scheduled on Facebook; Yaris captions checked
 - **Did:** scheduled on the Monsoor Motors Facebook Page (Business Suite, Adelaide time): Outlander ES 1JCL153 reel with music for Fri 11 Dec 4:30 pm and the seven-card photo post for Fri 11 Dec 6:00 pm. Both carry the full SEO caption plus a "Book Now" line with the listing link (same pattern as the owner's Outlander LS posts). Checked the two Yaris posts in the scheduled list: full caption on both, no listing link.
 - **Files:** none (Business Suite only).

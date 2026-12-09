@@ -1,0 +1,111 @@
+{
+ "car": {
+  "year": "2009",
+  "make": "Toyota",
+  "model": "Kluger",
+  "model_full": "Kluger Altitude",
+  "tagline": "V6 Family SUV",
+  "price": "$5,459",
+  "price_note": "",
+  "spec": "328,243 km",
+  "services": "BUY · SELL · IMPORT · FINANCE",
+  "stats": [
+   [
+    "328,243",
+    "KM"
+   ],
+   [
+    "3.5L V6",
+    "PETROL"
+   ],
+   [
+    "AUTO",
+    "5 SEATS"
+   ],
+   [
+    "6 MONTH",
+    "WARRANTY"
+   ]
+  ]
+ },
+ "source": "Generated",
+ "out": "Final - Ready to Post",
+ "cards": [
+  {
+   "file": "01_front34.jpg",
+   "out": "01_hero.jpg",
+   "hero": true,
+   "shift": -130,
+   "cutout": "01_front34_cutout.png"
+  },
+  {
+   "file": "02_front.jpg",
+   "out": "02_front.jpg",
+   "label": "Front view",
+   "zoom": 1.25,
+   "origin": "50% 50%",
+   "shift": -40,
+   "info": "Nudge bar fitted"
+  },
+  {
+   "file": "03_left_side.jpg",
+   "out": "03_left_side.jpg",
+   "label": "Left side",
+   "shift": -40,
+   "info": "Honest condition|Small door dent shown"
+  },
+  {
+   "file": "04_right_side.jpg",
+   "out": "04_right_side.jpg",
+   "label": "Right side",
+   "shift": -40,
+   "info": "Honest condition|Roof paint peel shown"
+  },
+  {
+   "file": "05_rear.jpg",
+   "out": "05_rear.jpg",
+   "label": "Rear view",
+   "zoom": 1.25,
+   "origin": "50% 50%",
+   "shift": -40,
+   "info": "Tow bar fitted"
+  },
+  {
+   "file": "06_dashboard.jpg",
+   "out": "06_dashboard.jpg",
+   "label": "Dashboard",
+   "shift": -60,
+   "info": "Automatic|Cruise Control"
+  },
+  {
+   "file": "07_driver_seat.jpg",
+   "out": "07_driver_seat.jpg",
+   "label": "Driver's seat",
+   "shift": -60,
+   "info": "Included in the price|6 Month Warranty"
+  },
+  {
+   "file": "08_rear_seats.jpg",
+   "out": "08_rear_seats.jpg",
+   "label": "Rear seats",
+   "shift": -60,
+   "info": "5 seats|Rear air vents"
+  },
+  {
+   "file": "09_boot.jpg",
+   "out": "09_boot.jpg",
+   "label": "Boot",
+   "shift": -60,
+   "info": "Big cargo space"
+  },
+  {
+   "file": "10_odometer_real_photo.jpg",
+   "out": "10_odometer.jpg",
+   "label": "Odometer",
+   "zoom": 1.3,
+   "origin": "50% 78%",
+   "pos": "50% 78%",
+   "info": "Real photo|328,243 km"
+  }
+ ]
+}
