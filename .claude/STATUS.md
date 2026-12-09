@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 9 Dec 2026: MG ZS 1IQA753 studio set (9 frames)
+- **Did:** extracted 28 yard photos, generated nine studio frames matching the real car, cut out the hero.
+- **Files:** `Cars/MG ZS 1IQA753/` (Original, Generated, prompts file), generation log, playbook.
+- **Next:** owner gives year, price and features; then cards, animated card and SEO caption with `Tools/car_sale_cards.py` and `Tools/car_sale_card_video.py`.
+
 ## 9 Dec 2026: Toyota HiAce Commuter studio set finished (9 frames)
 
 **Update 5:** whole HiAce set copied to the main `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/` folder, card scripts to `Monsoor Motors/Tools/`. Next: ramp or lift wording, then post.
