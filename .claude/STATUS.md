@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 10 Dec 2026: online car sales growth plan
+
+**What I did**
+- Researched how Australian used-car buyers shop online, speed-to-lead studies and Japan import rules. Broke a car sale into its steps and found the two points to push: Japan pre-orders (no stock capital needed) and running the online enquiry funnel from Adelaide. Wrote a 90-day plan with a weekly scoreboard.
+
+**Files changed**
+- `Strategy/Online Car Sales Growth Plan.md` (new)
+- `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
+
+**What's next**
+- Agree commission and lead tracking with Monsor in writing; collect the last 12 months' sales numbers; confirm pre-order terms and importable models.
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**

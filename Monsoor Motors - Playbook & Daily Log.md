@@ -83,6 +83,9 @@
 - `Social Media Calendar/Weekly-Social-Calendar.html`: day-by-day count of static posts and videos (posting 4 days: Mon, Wed, Fri, Sat, all between 5 and 8:30 pm Perth; each business 2 videos + 4–6 statics a week: Monsoor 5 static, videos Wed/Sat; Aureus 4 static, videos Mon/Fri) only (owner asked to keep just the "what to post each day" table; the dated 4-week plan was removed, still in git history). Published (private) at https://claude.ai/artifact/MMmN4vcyPAr3dKavoG2JsT
 - `Social Media Calendar/Weekly-Social-Calendar.pdf`: one-page A4 landscape PDF of the same table (printed with headless Chrome; Montserrat installed locally)
 
+### Online car sales growth plan
+- `Strategy/Online Car Sales Growth Plan.md`: 10 Dec 2026. Core idea: "Monsoor Japan Direct" pre-orders sold fully online, plus a fast-reply enquiry funnel run from Adelaide. Numbers marked [assume] are placeholders until Monsoor's real data is in.
+
 ### Working / older versions
 - `Ready Posts/Facebook Cover/`: earlier cover drafts (plain navy, studio, showroom versions) + `_safe-zone-check.jpg`
 
