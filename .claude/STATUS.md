@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 10 Dec 2026: Kluger scheduled on Facebook; Volvo S60 1IZS323 sale set with drop animation (v4)
+- **What I did:** Scheduled the Kluger 1DDP822 on the Monsoor Motors Facebook page for Sat 12 Dec 2026, Adelaide time: reel 4:00 pm, ten-photo post 5:30 pm, new sales caption with the Book Now link. Built the 2019 Volvo S60 T5 R-Design 1IZS323 set from the 14 listing photos: nine studio frames with every real part named in the prompt (none rejected), eight v3 cards with a white model name, a new animation (car drops in, squash, dust, shockwave ring, white name falls behind the car), mixed slide transitions, reel with CC0 music "Circuit Synthwave Alt", captions.
+- **Files changed:** `Cars/Toyota Kluger 1DDP822/Post Caption - Facebook.md`, `Cars/Volvo S60 1IZS323/` (new), `Tools/car_sale_reel_v4.py` (new), `Tools/car_sale_cards_v3.py` (name_style, name_cap options), playbook, generation log.
+- **What's next:** Owner reviews the Volvo set and says when to schedule it. Check the rear bumper frame against the car (lower bumper is not in any photo). Listing rego expiry 29/09/2026 has passed, so no rego line is shown.
+
 ## 10 Dec 2026: Toyota Kluger 1DDP822 sale set, new bold card design (v3)
 - **Did:** nine studio frames of the 2009 Kluger Altitude that match the real car (first set overdid the flaws and was redone: only the real roof-edge peel, one small dent on each rear door, rusty tow bar, armrest split). New card design v3 "bold block" (giant model name behind the car, stamped price block, number tiles, caption bar on slides) and a new animation (shutters, letter drop, price count-up, tile flips, cards push up). Reel uses a CC0 track from Freesound. Captions written.
 - **Files:** `Cars/Toyota Kluger 1DDP822/` (Original, Generated, cards.json, Final - Ready to Post, Music, captions, prompts), `Tools/car_sale_cards_v3.py`, `Tools/car_sale_reel_v3.py`, generation log, playbook.

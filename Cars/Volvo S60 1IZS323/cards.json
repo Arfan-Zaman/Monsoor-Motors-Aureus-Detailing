@@ -1,0 +1,98 @@
+{
+ "car": {
+  "year": "2019",
+  "make": "Volvo",
+  "model": "S60",
+  "model_full": "S60 T5 R-Design",
+  "tagline": "Turbo Sports Sedan",
+  "price": "$19,999",
+  "price_note": "",
+  "spec": "108,572 km",
+  "services": "BUY · SELL · IMPORT · FINANCE",
+  "stats": [
+   [
+    "108,572",
+    "KM"
+   ],
+   [
+    "2.0L TURBO",
+    "PETROL"
+   ],
+   [
+    "AUTO",
+    "5 SEATS"
+   ],
+   [
+    "6 MONTH",
+    "WARRANTY"
+   ]
+  ],
+  "name_style": "color:#FFFFFF;text-shadow:9px 9px 0 #0F2747;top:118px",
+  "name_cap": 340
+ },
+ "source": "Generated",
+ "out": "Final - Ready to Post",
+ "cards": [
+  {
+   "file": "01_front34.jpg",
+   "out": "01_hero.jpg",
+   "hero": true,
+   "shift": -130,
+   "cutout": "01_front34_cutout.png",
+   "plate": "00_empty_room.jpg"
+  },
+  {
+   "file": "02_front.jpg",
+   "out": "02_front.jpg",
+   "label": "Front view",
+   "zoom": 1.2,
+   "origin": "50% 50%",
+   "shift": -40,
+   "info": "R-Design styling"
+  },
+  {
+   "file": "03_right_side.jpg",
+   "out": "03_right_side.jpg",
+   "label": "Side view",
+   "shift": -40,
+   "info": "19 inch alloy wheels"
+  },
+  {
+   "file": "04_rear.jpg",
+   "out": "04_rear.jpg",
+   "label": "Rear view",
+   "zoom": 1.2,
+   "origin": "50% 50%",
+   "shift": -40,
+   "info": "T5 2.0L Turbo"
+  },
+  {
+   "file": "05_dashboard.jpg",
+   "out": "05_dashboard.jpg",
+   "label": "Dashboard",
+   "shift": -60,
+   "info": "Touchscreen|Reverse Camera"
+  },
+  {
+   "file": "06_driver_area.jpg",
+   "out": "06_driver_area.jpg",
+   "label": "Driver's seat",
+   "shift": -60,
+   "info": "Paddle shifters|Leather Sports Seats"
+  },
+  {
+   "file": "07_rear_seats.jpg",
+   "out": "07_rear_seats.jpg",
+   "label": "Rear seats",
+   "shift": -60,
+   "info": "Included in the price|6 Month Warranty"
+  },
+  {
+   "file": "08_glass_roof.jpg",
+   "out": "08_glass_roof.jpg",
+   "label": "Glass roof",
+   "shift": -60,
+   "info": "Panoramic Sunroof"
+  }
+ ]
+}

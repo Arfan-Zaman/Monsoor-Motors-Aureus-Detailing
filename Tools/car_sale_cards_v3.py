@@ -78,7 +78,7 @@ def photo_style(c):
 def hero_body(car, c, src, cut):
     """Hero card. Layers back to front: photo, type behind the car, car cut-out, panels."""
     word = car["model"].upper()
-    size = fit(word, 1010, 0.72, 300)
+    size = fit(word, 1010, 0.72, car.get("name_cap", 300))
     letters = "".join(f'<span class="lt">{ch}</span>' for ch in word)
     stats = car.get("stats", [])
     vs = fit(max((s[0] for s in stats), key=len), 1080 / max(len(stats), 1) - 40, 0.66, 58) if stats else 50
@@ -92,7 +92,7 @@ def hero_body(car, c, src, cut):
 <img class="photo" id="bg" src="{src.as_uri()}" style="{st}">
 <div class="layer" id="behind">
  <div class="yr" id="yr"><b>{car['year']}</b>{car['make'].upper()}</div>
- <div class="big" id="big" style="font-size:{size}px">{letters}</div>
+ <div class="big" id="big" style="font-size:{size}px;{car.get('name_style', '')}">{letters}</div>
 </div>
 {cutimg}
 <div class="layer" id="front">
