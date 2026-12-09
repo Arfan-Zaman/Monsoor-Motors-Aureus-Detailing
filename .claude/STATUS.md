@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: Perth market research
+- **Did:** three-page research document on the letterhead: which cars Perth wants (Ubersuggest Perth search volumes by model, national AADA best sellers), hybrids and imports, how buyers shop, market conditions, our website vs Westside Auto, and seven focus points to sell more cars. Three charts. Figures marked national unless Perth/WA.
+- **Files:** Reports/2026-12-10-market-research/ (make_market_charts.py, make_market.py, charts/, Monsoor-Perth-Market-Research.docx/.pdf); copy in Monsoor Motors/Reports/2026-12-10 Progress Report/
+- **Next:** owner reviews; stock buying decisions (HiLux, RAV4, Corolla); model pages on the new website.
+
 ## 10 Dec 2026: lead plan, market research tools
 - **Did:** added Google Keyword Planner and Google Trends to the lead plan (phase 2) as the market research tools. Main-folder copy updated. The copy sent on WhatsApp earlier does not have this line.
 - **Files:** Reports/2026-12-10-28-day-progress-report/ (make_plan.py, Monsoor-Work-Overview-and-Lead-Plan.docx/.pdf)
