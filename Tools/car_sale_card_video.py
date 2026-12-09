@@ -78,7 +78,7 @@ def page(car, c, src, cut):
  <div class="stripe" id="s1" style="left:0;width:150px;background:#0F2747;opacity:.92"></div>
  <div class="stripe" id="s2" style="left:-90px;width:46px;background:#FF5F15"></div>
  <div class="ghost" id="ghost">{word}</div>
- <div class="title"><div class="l1" id="l1">{car['year']} {car['make'].upper()}</div><div class="l2" id="l2"><span>{word}</span></div></div>
+ <div class="title"><div class="l1" id="l1">{car['year']} {car['make'].upper()}</div><div class="l2" id="l2" style="font-size:{min(128, int(780 / max(len(word), 1)))}px"><span>{word}</span></div></div>
  <div class="band" id="band">{car['tagline'].upper()}</div>
  <div class="price" id="price" style="bottom:{106 + 84 + 150 + 14}px"><div class="only">ONLY</div><div class="amt">{car['price']}</div>{note}<div class="shine" id="shine"></div></div>
 </div>

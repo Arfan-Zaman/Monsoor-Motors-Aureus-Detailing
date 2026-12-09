@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 9 Dec 2026: Mitsubishi Outlander LS 1IKS086 full set
+- **Did:** nine studio frames from the 15 yard photos, nine cards at $8,730, animated hero card, 25 s carousel, both captions (from the website listing, stock 113). Card title auto-shrinks for long model names; new carousel tool.
+- **Files:** `Cars/Mitsubishi Outlander 1IKS086/` (all), `Tools/car_sale_cards.py`, `Tools/car_sale_card_video.py`, `Tools/car_sale_carousel_video.py`, playbook, generation log. Copied to `Monsoor Motors/Cars/` and `Monsoor Motors/Tools/`.
+- **Next:** owner reviews and posts. Open: website HiAce price ($36,990) differs from the cards ($34,990); MG ZS website sentence is missing the word "warranty".
+
 ## 9 Dec 2026: MG ZS Vibe animated carousel
 - **Did:** one 25 s video (1080x1350, silent): animated hero card, then the other eight cards slide in from the right with varied lengths. Made with ffmpeg xfade slideleft, no credits.
 - **Files:** `Cars/MG ZS 1IQA753/Final - Ready to Post/10_carousel_animated.mp4` (local and main folder; Higgsfield upload 783cbd73).

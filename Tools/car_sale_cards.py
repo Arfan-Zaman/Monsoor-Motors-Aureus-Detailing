@@ -105,7 +105,7 @@ def hero_html(car, c, src):
     feats = "".join(f'<div class="f">{ICONS[i]}{t}</div>' for i, t in car["features"])
     note = f'<div class="note">{car["price_note"]}</div>' if car.get("price_note") else ""
     return f"""<div class="card">{photo_tag(src, c)}{logo_block(car['services'])}
-<div class="title"><div class="l1">{car['year']} {car['make'].upper()}</div><div class="l2"><span>{car['model'].upper()}</span></div></div>
+<div class="title"><div class="l1">{car['year']} {car['make'].upper()}</div><div class="l2" style="font-size:{min(128, int(780 / max(len(car['model']), 1)))}px"><span>{car['model'].upper()}</span></div></div>
 <div class="band">{car['tagline'].upper()}</div>
 <div class="price" style="bottom:{106 + 84 + 150 + 14}px"><div class="only">ONLY</div><div class="amt">{car['price']}</div>{note}</div>
 <div class="feat" style="bottom:{106 + 84}px">{feats}</div>
