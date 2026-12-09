@@ -248,3 +248,4 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 
 - Toyota Yaris Ascent 1JBL761 (stock 94, $13,950): full sale set in `Cars/Toyota Yaris 1JBL761/`, made with all real flaws kept on the owner's instruction (bonnet dent, front-left scuffs, faded pillars, scuffed wheel covers). 6 studio frames (12 credits) + real odometer photo, cards, ribbon animation, carousel, reel with music, captions that name the flaws.
 - Yaris 1JBL761 scheduled on the Facebook Page: reel Thu 10 Dec 6:00 pm, seven-card photo post 7:30 pm (Adelaide time), SEO caption on both.
+- Outlander ES 1JCL153 scheduled on the Facebook Page: reel Fri 11 Dec 4:30 pm, seven-card photo post 6:00 pm (Adelaide time), SEO caption with Book Now listing link. Car post captions now follow: headline, Book Now link, details, contact, hashtags.

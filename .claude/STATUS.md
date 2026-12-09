@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 10 Dec 2026: Outlander ES 1JCL153 scheduled on Facebook; Yaris captions checked
+- **Did:** scheduled on the Monsoor Motors Facebook Page (Business Suite, Adelaide time): Outlander ES 1JCL153 reel with music for Fri 11 Dec 4:30 pm and the seven-card photo post for Fri 11 Dec 6:00 pm. Both carry the full SEO caption plus a "Book Now" line with the listing link (same pattern as the owner's Outlander LS posts). Checked the two Yaris posts in the scheduled list: full caption on both, no listing link.
+- **Files:** none (Business Suite only).
+- **Next:** owner decides whether to add the "Book Now" listing link to the two Yaris posts before 6 pm today.
+
 ## 10 Dec 2026: Yaris 1JBL761 scheduled on Facebook
 - **Did:** scheduled on the Monsoor Motors Facebook Page in Meta Business Suite (timezone Australia/Broken_Hill = Adelaide time): the reel with music for Thu 10 Dec 6:00 pm, and the seven-card photo post for Thu 10 Dec 7:30 pm. Both use the SEO Facebook caption. Reel also shares to the Page story. Boost offer declined.
 - **Files:** none (Business Suite only).
