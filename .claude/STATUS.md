@@ -1,7 +1,7 @@
 # Status
 
-## 9 Dec 2026 — C-HR carousel reel scheduled on Facebook
-- Did: scheduled the 27 s C-HR reel with the full caption on the Monsoor Motors Facebook Page for Fri 11 Dec 2026, 9:00 pm Perth (Business Suite shows 11:30 pm, its timezone is Australia/Broken_Hill). Copyright check passed; also shares to the Page story.
+## 9 Dec 2026 — C-HR carousel reel scheduled on Facebook (9 pm Adelaide)
+- Did: scheduled the 27 s C-HR reel with the full caption on the Monsoor Motors Facebook Page for Fri 11 Dec 2026, 9:00 pm Adelaide time (rescheduled from 9 pm Perth at owner request; Business Suite timezone is Australia/Broken_Hill = Adelaide). Copyright check passed; also shares to the Page story.
 - Files: none (Meta Business Suite only).
 - Next: Business Suite timezone is Broken Hill, not Perth; owner may want to change it in Page settings. Instagram is not connected to the Page.
 
