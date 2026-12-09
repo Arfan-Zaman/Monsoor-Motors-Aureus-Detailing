@@ -105,6 +105,8 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 
 - `Tools/publish_aureus_public.sh`: publishes a clean public copy of the Aureus Detailing folder to github.com/Arfan-Zaman/Aureus-Detailing (fresh single commit, private items left out).
 
+- `Tools/car_sale_cards.py`: Branded sale cards (1080×1350 at 2x) in the owner's demo layout: logo panel, model title, price flag, feature strip, model strip, footer. Reads `cards.json` in the car folder, renders with headless Chrome. Run: `/opt/miniconda3/bin/python -I Tools/car_sale_cards.py "Cars/<car folder>"`
+
 ## 6. Platform guidelines we follow
 
 **Facebook cover (2026)**
@@ -223,3 +225,4 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Decisions / feedback: owner wants sale shots to look like a real car shoot in the grey concrete studio, and the framing settled before generating (level camera about 1.2 m, 50mm, wall-floor line visible, van about 70% of the width). Hero first for approval.
 - To-do next: owner's OK on the hero, then the other four exteriors; price, year, rego and seats for the branded post.
 - Later the same day: owner approved the hero framing; the other four exteriors were re-made to match (28 credits in total). Final 9 frames in `Cars/Toyota HiAce Commuter 1JEL733/Generated/`. Still to do: branded sale post once price, year, rego and seats are known.
+- Sale cards: owner sent a demo card (red and black) and asked for the same concept in our colours on all nine photos. Built with the new `Tools/car_sale_cards.py` (navy, orange accent, Montserrat); details from his demo: 2014, $34,980, 12 seater, air con front and rear, Bluetooth, reverse camera, cruise control; wheelchair lift added from the photos. Output in `Cars/Toyota HiAce Commuter 1JEL733/Final - Ready to Post/`. To confirm with owner: seat count, cruise control, and whether the price is drive-away.

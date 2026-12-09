@@ -6,6 +6,8 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ## 9 Dec 2026: Toyota HiAce Commuter studio set finished (9 frames)
 
+**Update 2:** nine branded sale cards made in the owner's demo layout with `Tools/car_sale_cards.py`; files in `Final - Ready to Post/`. Next: owner confirms seats, cruise control and price wording, then caption and posting.
+
 **Update:** owner approved the hero framing; front, both rear three-quarters and rear re-made to match (8 credits, 28 in total). Next: price, year, rego and seats, then the branded post.
 
 ### Earlier the same day
