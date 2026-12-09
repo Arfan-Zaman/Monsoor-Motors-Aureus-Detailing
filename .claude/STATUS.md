@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: 28-day progress report
+- **Did:** report to the Director on the letterhead (Word + PDF): Monsoor Facebook last 28 days against the previous 28 (views 9,153 to 47,147, interactions 58 to 709, follows 17 to 40, link clicks 51 to 44), work delivered, the SEO and ads specialist and developer updates, costs, decisions needed, next focus.
+- **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, Monsoor-28-Day-Progress-Report.docx/.pdf)
+- **Next:** owner reviews and edits; add Instagram, Google Business Profile and website numbers if wanted. Yard shoot guideline letter is parked until asked for.
+
 ## 10 Dec 2026: yard shoot guideline letter
 - **Did:** two-page guideline letter to the yard team on the Monsoor letterhead (three videos, phone filming steps, rules, how to send footage), Word and PDF. Checked Facebook views by month for 2026: August was the top month (about 59.0K), last 30 days 47.6K.
 - **Files:** Ready Posts/2026-12-09-yard-shoot-guideline/ (make_guideline.py, Monsoor-Yard-Shoot-Guideline.docx/.pdf)
