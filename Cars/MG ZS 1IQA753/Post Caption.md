@@ -32,10 +32,11 @@ Features & Highlights:
 - Bluetooth
 - Alloy wheels
 
+Comes with manufacturer warranty, included in the advertised price.
 Finance and Extended Warranty options available on all vehicles.
 
 For test drives and inspections, please visit:
 Monsoor Motors, 530 Albany Highway, Victoria Park WA 6100
 0434 137 393 · monsoormotors.com.au · MV Dealer Licence MD32748
 
-Note: the website says "Comes with manufacturer with the advertised price." A word is missing (most likely "warranty"). The warranty line is left out of this caption until the owner confirms what is included.
+Note: owner confirmed on 9 Dec 2026 that the car comes with manufacturer warranty.
