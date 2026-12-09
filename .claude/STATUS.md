@@ -1,5 +1,10 @@
 # Status
 
+## 9 Dec 2026 — C-HR carousel reel scheduled on Facebook
+- Did: scheduled the 27 s C-HR reel with the full caption on the Monsoor Motors Facebook Page for Fri 11 Dec 2026, 9:00 pm Perth (Business Suite shows 11:30 pm, its timezone is Australia/Broken_Hill). Copyright check passed; also shares to the Page story.
+- Files: none (Meta Business Suite only).
+- Next: Business Suite timezone is Broken Hill, not Perth; owner may want to change it in Page settings. Instagram is not connected to the Page.
+
 ## 9 Dec 2026 — C-HR carousel: smoother cut-outs, sound from frame one
 - Did: re-cut the black and pearl white C-HRs from the original auction photos with BiRefNet (old isnet cuts kept in cutouts/v1-isnet/); soundtrack now hits at 0.0 s (kick + impact, first kick was being dropped). Re-rendered the video and the static post; Ad Planner and ~/Downloads updated.
 - Files: Ready Posts/2026-12-08-chr-1-booked-2-left/ (cutouts, make_post_cards.py, post PNG), Ready Posts/2026-12-09-chr-carousel-animation/ (make_carousel_video.py, make_soundtrack.py).
