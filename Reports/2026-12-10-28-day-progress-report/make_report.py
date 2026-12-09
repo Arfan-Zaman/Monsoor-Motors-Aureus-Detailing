@@ -60,42 +60,39 @@ def table(rows, widths):
                 r.bold = True
     d.add_paragraph().paragraph_format.space_after = Pt(2)
 
-add("10 December 2026")
-add("To: Mohammod A Monsor, Director", after=2)
-add("From: Md Arfan Uz Zaman, CEO – AI, Digital Marketing & Business Development")
-p = add("28-Day Progress Report", after=2, size=17, bold=True); p.runs[0].font.color.rgb = NAVY
-add("Monsoor Motors and Aureus Detailing · 11 November to 8 December 2026", after=8)
+from docx.shared import Cm
+CH = os.path.join(HERE, "charts")
+def pic(name, w=17.0, after=6):
+    p = d.add_paragraph(); p.add_run().add_picture(os.path.join(CH, name), width=Cm(w))
+    p.paragraph_format.space_after = Pt(after)
 
-h("Summary")
+add("10 December 2026", after=2)
+add("To: Mohammod A Monsor, Director  ·  From: Md Arfan Uz Zaman, CEO – AI, Digital Marketing & Business Development", size=9)
+p = add("28-Day Progress Report", after=2, size=19, bold=True); p.runs[0].font.color.rgb = NAVY
+add("Monsoor Motors and Aureus Detailing · 11 November to 8 December 2026, against the 28 days before", after=8)
+
+pic("tiles.png", after=4)
+add("Monsoor Motors Facebook page. 988 followers: 86% in Australia and 73.5% in Perth.", size=9, after=8)
+pic("daily.png", after=2)
+pic("compare.png", after=4)
 bullets([
-    "Facebook views on the Monsoor Motors page rose from about 9,150 to about 47,150 against the 28 days before (up 415%).",
-    "People who interacted with our posts rose from 58 to 709. New followers rose from 17 to 40. The page now has 988 followers, 86% in Australia.",
-    "Link clicks to the website fell slightly, from 51 to 44.",
-    "The team grew: an SEO and ads specialist started on 27 November, and a developer built the Aureus Detailing website. The new Monsoor Motors website is due on Wednesday 16 December.",
-    "Aureus Detailing now has its own brand, signage, flyers, Facebook page and ten finished posts ready to schedule.",
+    "Views grew about five times, from 9,153 to 47,147. Interactions grew from 58 to 709.",
+    "Page visits nearly doubled and new follows more than doubled, from 17 to 40.",
+    "Link clicks to the website dipped from 51 to 44. The new website is the fix for this.",
 ])
 
-h("Monsoor Motors Facebook page: last 28 days against the previous 28")
-from docx.shared import Cm
-table([
-    ["Measure", "14 Oct – 10 Nov", "11 Nov – 8 Dec", "Change"],
-    ["Views", "9,153", "47,147", "+415%"],
-    ["Viewers (people who saw us)", "about 2,300", "about 10,600", "+357%"],
-    ["Content interactions", "58", "709", "+1,122%"],
-    ["Page visits", "1,371", "2,681", "+96%"],
-    ["New follows", "17", "40", "+135%"],
-    ["Link clicks", "51", "44", "–14%"],
-], [Cm(6.2), Cm(3.6), Cm(3.6), Cm(2.6)])
+h("What our audience responds to", new_page=True)
+pic("top.png", after=2)
 bullets([
-    "Best post:||the Mercedes-Benz reel on 20 November, with 5,795 views, 142 interactions and 27 shares.",
-    "What works:||videos with staff or customers on camera, and posts that ask a question. Plain \"for sale\" listings get the fewest views.",
-    "Audience:||73.5% of followers are in Perth. About 90% are men, and the largest age group is 25 to 34.",
-    "For context:||August 2026 is still the highest month this year (about 59,000 views). I could not confirm from the page whether any views in either period came from paid ads.",
+    "People on camera win.||Six of the top eight posts show staff, a customer or the owner.",
+    "Questions get replies.||\"Black or pearl white?\" and \"Can you get finance on a used car?\" were shared 8 and 11 times.",
+    "Plain listings lose.||\"For sale\" videos with a feature list had the fewest views (39 to 196).",
+    "Who is watching:||about 90% men, and the largest age group is 25 to 34.",
 ])
 
 h("Other channels")
 table([
-    ["Channel", "11 Nov", "10 Dec", "Note"],
+    ["Channel", "11 Nov", "10 Dec", "Status"],
     ["Monsoor on Google: rating", "5.0", "5.0", "Held"],
     ["Monsoor on Google: reviews", "34", "36", "+2"],
     ["Aureus on Google", "Not verified", "Listed on Maps", "No reviews yet"],
@@ -104,36 +101,32 @@ table([
     ["Monsoor Instagram", "Not created", "Created 18 Nov", "Profile not loading"],
     ["Aureus Instagram", "Not created", "1 post, 0 followers", "New"],
 ], [Cm(5.2), Cm(3.2), Cm(4.2), Cm(3.4)])
-bullets([
-    "YouTube:||the Monsoor Motors channel is set up and linked to the Facebook page. Nothing has been published on it yet.",
-    "LinkedIn:||the Monsoor Motors company page is live under \"Used Cars and Japanese Hybrid Imports Perth\". Two posts (business fleet imports, and who we are) are written and designed but not yet published.",
-    "Instagram:||it is not linked to the Facebook page in Meta Business Suite, so there are no insight numbers. The @monsoor.motors profile was not loading when checked on 10 December.",
-    "Google:||views and calls for the period could not be read from this login. In October the Monsoor profile had 347 views and 46 calls.",
-])
+add("Instagram is not yet linked to the Facebook page, so it has no insight numbers. Google views and calls for the period "
+    "could not be read from this login; in October the Monsoor profile had 347 views and 46 calls.", size=9)
 
-h("Work delivered in the period")
+h("What is done already", new_page=True)
 bullets([
     "Monsoor social content:||8 happy-customer posts; sale sets for the Mercedes ML300, Kluger, Lexus, Elantra, Mazda 3, HiAce, MG ZS and Outlander; the C-HR \"1 booked, 2 left\" post; 2 LinkedIn posts.",
     "Monsoor video:||C-HR hybrid reels, the finance reel, the \"We buy cars\" yard reel, the first Car Smarts buyer-education episode, the PPSR skit and the CEO intro film with its teaser.",
-    "Monsoor brand and print:||Facebook cover, the 602 × 207 cm display board with a print-ready file, and A5 and A4 flyers. Instagram @monsoor.motors was created on 18 November.",
-    "Aureus Detailing:||new Facebook page (18 November), covers, launch ad and brand reels, A-frame sign, two flyers, tax invoice template, a wash-bay studio plan with a budget, and ten posts (four reels, the rest statics and carousels).",
+    "Monsoor brand and print:||Facebook cover, the 602 × 207 cm display board with a print-ready file, and A5 and A4 flyers.",
+    "Aureus Detailing:||new Facebook page, covers, launch ad and brand reels, A-frame sign, two flyers, tax invoice template, a wash-bay studio plan with a budget, and ten finished posts (four reels, the rest statics and carousels).",
     "Website and SEO:||SEO audit, two service-page drafts (Japanese import cars Perth, sell my car Perth), a Perth used-car keyword list and blog post, and the developer brief for the Aureus website.",
     "Planning and systems:||a four-week social calendar for both brands, a Meta ad plan with seven scripts for hybrid imports, a playbook and daily log, and about 50 reusable scripts so repeat work is faster.",
 ])
-
-h("Team and partners")
-add("SEO and ads specialist (started 27 November). ", after=3).runs[0].bold = True
+add("Team", after=3, bold=True)
 bullets([
-    "YouTube channel set up for Monsoor Motors. No videos are on it yet.",
-    "Aureus Detailing: three Facebook posts, one Instagram reel and one LinkedIn post published. LinkedIn company pages opened for both brands.",
-    "Monsoor Motors: three Facebook reels published. Google Business Profile updated.",
-    "Keyword research for both brands is in progress.",
-        "Still open: the Aureus Instagram account shows as suspended and needs verifying, and the Monsoor Instagram is not yet verified.",
+    "SEO and ads specialist (from 27 November):||set up the Monsoor YouTube channel and LinkedIn pages for both brands; published three Monsoor reels, three Aureus Facebook posts, one Instagram reel and one LinkedIn post; updated the Google Business Profile. Keyword research for both brands is in progress.",
+    "Website developer:||the Aureus Detailing website is built and set up for search engines. The new Monsoor Motors website is due on Wednesday 16 December 2026.",
 ])
-add("Website developer. ", after=3).runs[0].bold = True
+
+h("Where we focus next")
 bullets([
-    "The Aureus Detailing website is built and set up for search engines.",
-    "The new Monsoor Motors website is in progress and due on Wednesday 16 December 2026.",
+    "Staff-led yard videos.||Three a week, filmed on a phone in the yard. This is the format Perth viewers watch and share.",
+    "Followers and comments.||One question post a week and a same-day reply to every comment, to turn viewers into followers.",
+    "The new website.||Launch on 16 December, then point every post and profile to it to lift link clicks. Publish the two service pages.",
+    "YouTube and LinkedIn.||Upload the finished reels as YouTube Shorts and publish the two prepared LinkedIn posts, then one post a week on each.",
+    "Instagram.||Get the Monsoor profile working and linked to the Facebook page so every reel goes to both.",
+    "Aureus Detailing.||Schedule the ten finished posts and start collecting Google reviews.",
 ])
 
 add("")

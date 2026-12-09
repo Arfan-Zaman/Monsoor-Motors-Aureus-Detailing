@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: report with charts
+- **Did:** rebuilt the 28-day report with four charts in Monsoor colours (headline tiles, views per day, before and after, top posts), removed the line about ad views and the August context, and ended on what is done already and where we focus next. Three pages.
+- **Files:** Reports/2026-12-10-28-day-progress-report/ (make_charts.py, charts/, make_report.py, .docx, .pdf)
+- **Next:** owner reviews and sends to the Director.
+
 ## 10 Dec 2026: report reworked to work and performance only
 - **Did:** removed the costs, decisions and next-focus sections from the 28-day report; added Monsoor YouTube (channel set up, no videos) and LinkedIn (page live, 1 follower, no posts published) to an Other channels table. Two pages.
 - **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf)
