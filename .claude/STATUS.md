@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 10 Dec 2026: Mitsubishi Outlander ES 7 Seat 1JCL153 full set, new animation design
+- **Did:** confirmed it is a different car from 1IKS086; found its listing (stock 111, $18,950, 102,037 km, rego to 17/12/2026). Seven studio frames (14 credits), seven cards with a bold fact chip, new hero animation with running orange and navy ribbons, punch-in facts and a counting price, 21 s carousel, two captions.
+- **Files:** `Cars/Mitsubishi Outlander 1JCL153/` (also in `Monsoor Motors/Cars/`); new `Tools/car_sale_card_video_v2.py`; `Tools/car_sale_cards.py` takes `"info"` per card. Higgsfield video uploads: d310d706 c8d0a58b.
+- **Next:** owner reviews the new animation. Rego runs out on 17/12/2026: renew or drop the line. No rear-seat photo was supplied, so there is no rear-seat card.
+
 ## 9 Dec 2026: Rego expiry on Outlander and MG ZS posts
 - **Did:** added "Rego to ..." to both hero cards and all four captions; re-rendered both animated cards and carousels.
 - **Files:** `Cars/Mitsubishi Outlander 1IKS086/` and `Cars/MG ZS 1IQA753/` (cards.json, captions, Final - Ready to Post); copied to `Monsoor Motors/Cars/`. Higgsfield uploads: e3c9affb bfe6881e a0d112dd 806456fa.

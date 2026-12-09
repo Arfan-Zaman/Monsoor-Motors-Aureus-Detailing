@@ -73,6 +73,9 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0F2747;font-fam
 .model .nm{font-weight:900;font-style:italic;font-size:33px;letter-spacing:.500px;margin-left:16px;white-space:nowrap}
 .model .sp{margin-left:auto;margin-right:40px;font-weight:700;font-size:21px;text-align:right;line-height:1.25;white-space:nowrap}
 .model .sp b{font-weight:900;font-size:36px;font-style:italic}
+.info{position:absolute;left:0;bottom:214px;background:#0F2747;color:#F7F5F2;font-weight:900;font-style:italic;font-size:46px;letter-spacing:.5px;
+  line-height:1;padding:20px 76px 20px 44px;border-left:14px solid #FF5F15;clip-path:polygon(0 0,100%% 0,calc(100%% - 40px) 100%%,0 100%%);white-space:nowrap}
+.info small{display:block;font-weight:700;font-style:normal;font-size:19px;letter-spacing:2.5px;color:#FF5F15;margin-bottom:7px}
 .foot{position:absolute;left:0;bottom:0;width:1080px;height:106px;background:#0A1C35;display:flex;align-items:center;padding:0 34px;border-top:4px solid #FF5F15}
 .foot .i{display:flex;align-items:center;gap:13px;font-weight:700;font-size:21px;line-height:1.22}
 .foot .i svg{width:38px;height:38px;flex:none}
@@ -116,7 +119,11 @@ def hero_html(car, c, src):
 def slide_html(car, c, src):
     lab = c["label"].upper()
     w = 34 + 70 + 48 + int(len(html.unescape(lab)) * 26.5)
-    return f"""<div class="card">{photo_tag(src, c)}{logo_block(car['services'])}
+    info = ""
+    if c.get("info"):  # optional bold fact: "small line|BIG LINE" or just "BIG LINE"
+        a, _, b = c["info"].rpartition("|")
+        info = f'<div class="info">{f"<small>{a.upper()}</small>" if a else ""}{b.upper()}</div>'
+    return f"""<div class="card">{photo_tag(src, c)}{logo_block(car['services'])}{info}
 <div class="labeledge" style="width:{w}px"></div><div class="label">{lab}</div>
 <div class="model" style="bottom:106px"><div class="yr">{car['year']}</div><div class="nm">{car['make'].upper()} {car['model_full'].upper()}</div><div class="sp"><b>{car['price']}</b></div></div>
 {FOOT}</div>"""
