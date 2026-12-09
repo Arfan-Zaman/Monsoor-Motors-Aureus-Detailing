@@ -122,12 +122,12 @@ table([
     ["Reviews", "34", "36"],
     ["Reviews with an owner reply", "9", "12"],
     ["Photos on the listing", "3", "7"],
-    ["Business description", "6 words: \"Buy, Sale & Trade of Used cars\"", "New 100-word description written and submitted"],
+    ["Business description", "6 words: \"Buy, Sale & Trade of Used cars\"", "New full description, live on Google Search under \"From Monsoor Motors\""],
     ["Phone number", "0434 137 393", "0434 137 393, same as our posts and print"],
 ], [Cm(5.0), Cm(5.4), Cm(5.8)])
 bullets([
-    "What is better now:||two new five-star reviews, three more reviews answered, more than double the photos (the newest added in the last week), and a full description that names Victoria Park, used cars, Japanese imports and finance.",
-    "Still to show:||the new description is not yet visible on the public listing, and the profile has no Updates (posts) yet. The category is still \"Car dealer\" only.",
+    "What is better now:||two new five-star reviews, three more reviews answered, more than double the photos (the newest added in the last week), and a full description live on Google Search that names Victoria Park, used cars and Japanese hybrid imports. An appointments link to our website also shows on the profile.",
+    "Still to do:||the profile has no Updates (posts), products or services listed yet, and the category is still \"Car dealer\" only.",
     "Before we started:||the profile had 347 views, 46 calls and 88 website clicks in October. Views and calls for the last 28 days could not be read from this login.",
 ])
 

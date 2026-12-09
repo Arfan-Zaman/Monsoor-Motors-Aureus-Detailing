@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: Google profile rechecked on Google Search
+- **Did:** rechecked the Monsoor Google profile on Google Search. The new description is live under "From Monsoor Motors" (Maps About tab does not show it), and an appointments link to the website shows. Corrected the report. Still no Updates, products or services; category still Car dealer only.
+- **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf)
+- **Next:** owner reviews and sends.
+
 ## 10 Dec 2026: report, Google profile changes and Facebook post list
 - **Did:** added to the 28-day report a table of the 19 posts published on the Monsoor Facebook page from 15 Nov to 10 Dec (23,598 views, 421 interactions, plus 12 stories) and a before and now table for the Monsoor Google profile (reviews 34 to 36, owner replies 9 to 12, photos 3 to 7, new description submitted but not yet public).
 - **Files:** Reports/2026-12-10-28-day-progress-report/ (make_report.py, .docx, .pdf)
