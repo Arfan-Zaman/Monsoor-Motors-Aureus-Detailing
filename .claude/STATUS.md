@@ -1,6 +1,11 @@
 # Status
 
 
+## 10 Dec 2026: yard shoot guideline letter
+- **Did:** two-page guideline letter to the yard team on the Monsoor letterhead (three videos, phone filming steps, rules, how to send footage), Word and PDF. Checked Facebook views by month for 2026: August was the top month (about 59.0K), last 30 days 47.6K.
+- **Files:** Ready Posts/2026-12-09-yard-shoot-guideline/ (make_guideline.py, Monsoor-Yard-Shoot-Guideline.docx/.pdf)
+- **Next:** owner reads the letter, Monsor confirms the warranty line and who is on camera, then send to the team. Letterhead template footer still has the [ABN] placeholder.
+
 ## 9 Dec 2026: Monsoor Facebook page analysis
 - **Did:** read the Page and Meta Business Suite insights (last 30 days: 47.6K views, 10.6K viewers, 712 interactions, 41 follows; 988 followers, 86% Australia, 73.5% Perth). Gave the owner content focus areas. Nothing posted or changed on the Page.
 - **Files:** none (analysis given in chat).
