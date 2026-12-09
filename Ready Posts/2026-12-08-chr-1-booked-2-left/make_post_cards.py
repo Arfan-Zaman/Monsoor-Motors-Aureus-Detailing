@@ -69,8 +69,8 @@ def main(cuts, out):
     text_c(d, 296, "2 LEFT.", fh, ORANGE)
 
     # two available cars, one card each
-    specs = [("bruno_cut.png", 0, "Mode-Bruno", "Japan-only · 106,000 km"),
-             ("wbroof_cut.png", 4, "2018 C-HR Hybrid", "White · black roof · body kit")]
+    specs = [("bruno_cut.png", 0, "2019 C-HR Mode-Bruno", "Japan-only · 106k km"),
+             ("wbroof_cut.png", 4, "2019 C-HR Hybrid", "Pearl white · 44k km")]
     for k, (fn, er, name, fact) in enumerate(specs):
         x0 = 40 + k * 510; x1 = x0 + 490; y0, y1 = 448, 900
         card(im, x0, y0, x1, y1)
@@ -96,7 +96,7 @@ def main(cuts, out):
     d = ImageDraw.Draw(im)
     tx = x0 + 56 + c.width
     d.text((tx, y0 + 48), "Black C-HR Hybrid", font=font(32, b"Bold"), fill=WARM)
-    d.text((tx, y0 + 96), "13,857 km · body kit", font=font(24, b"Medium"), fill=(247, 245, 242, 205))
+    d.text((tx, y0 + 96), "2019 · 101k km · body kit", font=font(24, b"Medium"), fill=(247, 245, 242, 205))
     f = font(34, b"ExtraBold"); tw = d.textlength("PRE-BOOKED", font=f)
     bx1 = x1 - 34; bx0 = bx1 - tw - 52
     d.rounded_rectangle((bx0, y0 + 62, bx1, y0 + 124), 14, fill=ORANGE)

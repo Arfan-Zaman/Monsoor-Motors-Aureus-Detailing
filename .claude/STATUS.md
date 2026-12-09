@@ -1,6 +1,11 @@
 # Status
 
 
+## 9 Dec 2026: C-HR static facts corrected
+- **Did:** owner corrections: all three 2019; Mode-Bruno 106k km; pearl white single tone 44k km; black 101k km. Image and caption updated, Ad Planner copy replaced.
+- **Files:** Ready Posts/2026-12-08-chr-1-booked-2-left/ (make_post_cards.py, PNG, Caption.md)
+- **Open:** the pearl white auction photo shows a black roof; owner to confirm it is the right photo.
+
 ## 9 Dec 2026: LinkedIn "Who we are" carousel
 - **Did:** 5-slide company-voice carousel (who we are, what we do, how we import, how we work, contact) as PNGs + PDF document post; caption; 2-page team brief. Copied to Ad Planner and Downloads.
 - **Files:** Ready Posts/2026-12-09-linkedin-who-we-are-carousel/
