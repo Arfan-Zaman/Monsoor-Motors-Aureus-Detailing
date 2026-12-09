@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 9 Dec 2026: MG ZS Vibe animated carousel
+- **Did:** one 25 s video (1080x1350, silent): animated hero card, then the other eight cards slide in from the right with varied lengths. Made with ffmpeg xfade slideleft, no credits.
+- **Files:** `Cars/MG ZS 1IQA753/Final - Ready to Post/10_carousel_animated.mp4` (local and main folder; Higgsfield upload 783cbd73).
+- **Next:** owner reviews; add music or change speed if asked.
+
 ## 9 Dec 2026: MG ZS Vibe 1IQA753 cards, animated card and captions
 - **Did:** read the website listing (2025 MG ZS Vibe MY25, $18,450 exc. gov. charges, 54,421 km, one owner); built nine branded cards, the animated hero card and both captions.
 - **Files:** `Cars/MG ZS 1IQA753/cards.json`, `Final - Ready to Post/`, `Post Caption.md`, `Post Caption - SEO.md`; copied to `Monsoor Motors/Cars/MG ZS 1IQA753/`.
