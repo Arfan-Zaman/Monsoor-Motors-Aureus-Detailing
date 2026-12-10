@@ -1,0 +1,129 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+      color: #f7f5f2;
+    }
+    #lg-stage {
+      position: absolute;
+      inset: 0;
+    }
+    /* Official logo, split into layers that share one viewBox (552 x 428), shown at 1.5x */
+    #lg-mark {
+      position: absolute;
+      left: 546px;
+      top: 96px;
+      width: 828px;
+      height: 642px;
+    }
+    .lg-layer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 828px;
+      height: 642px;
+    }
+    .lg-layer img {
+      display: block;
+      width: 828px;
+      height: 642px;
+    }
+    /* Sun shows only above the car's baseline, so it rises from behind the car */
+    #lg-sunclip {
+      clip-path: inset(0% 0% 56.6% 0%);
+    }
+    #lg-road {
+      position: absolute;
+      left: 668px;
+      top: 375px;
+      width: 600px;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, rgba(255, 95, 21, 0) 0%, #ff5f15 70%, #ffd2b8 100%);
+      transform-origin: 0% 50%;
+    }
+    #lg-contact {
+      position: absolute;
+      left: 0;
+      top: 846px;
+      width: 1920px;
+      text-align: center;
+    }
+    #lg-rule {
+      width: 980px;
+      height: 2px;
+      margin: 0 auto 30px;
+      background: linear-gradient(90deg, rgba(255, 95, 21, 0) 0%, #ff8a4c 30%, #ff5f15 50%, #ff8a4c 70%, rgba(255, 95, 21, 0) 100%);
+    }
+    #lg-items {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      font-weight: 600;
+      font-size: 32px;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .lg-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffa36b, #c2410c);
+    }
+    #lg-items b {
+      font-weight: 700;
+      color: #ff8a4c;
+    }
+  </style>
+  <div id="root" data-composition-id="logo" data-width="1920" data-height="1080">
+    <div id="lg-stage">
+      <div id="lg-mark" data-layout-allow-overlap>
+        <div class="lg-layer" id="lg-sunclip"><img id="lg-sun" src="assets/logo-sun.svg" alt="" /></div>
+        <div class="lg-layer" id="lg-carclip"><img id="lg-car" src="assets/logo-car.svg" alt="" /></div>
+        <div class="lg-layer" id="lg-wordwrap"><img id="lg-word" src="assets/logo-word.svg" alt="Monsoor Motors" /></div>
+        <div class="lg-layer" id="lg-tagwrap"><img id="lg-tag" src="assets/logo-tag.svg" alt="Built on trust. Driven by community!" /></div>
+      </div>
+      <div id="lg-road" data-layout-ignore></div>
+      <div id="lg-contact">
+        <div id="lg-rule"></div>
+        <div id="lg-items">
+          <span id="lg-i1">monsoormotors.com.au</span>
+          <i class="lg-dot" id="lg-d1"></i>
+          <span id="lg-i2"><b>0434 137 393</b></span>
+          <i class="lg-dot" id="lg-d2"></i>
+          <span id="lg-i3">530 Albany Hwy, Victoria Park WA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Car drives in: a wipe led by a road light along its baseline (lands on the music's impact).
+      tl.fromTo("#lg-carclip", { clipPath: "inset(0% 85% 0% 14%)" }, { clipPath: "inset(0% 14% 0% 14%)", duration: 0.95, ease: "expo.out" }, 0.02);
+      tl.fromTo("#lg-road", { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.95, ease: "expo.out" }, 0.02);
+      tl.to("#lg-road", { opacity: 0, duration: 0.5, ease: "power2.out" }, 0.9);
+      // Sun rises from behind the car.
+      tl.fromTo("#lg-sun", { y: 110 }, { y: 0, duration: 1.5, ease: "power3.out" }, 0.3);
+      // Wordmark and tagline.
+      tl.fromTo("#lg-word", { opacity: 0, y: 34, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, 1.0);
+      tl.fromTo("#lg-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 1.75);
+      // Contact bar.
+      tl.fromTo("#lg-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.9, ease: "expo.out" }, 2.3);
+      ["#lg-i1", "#lg-d1", "#lg-i2", "#lg-d2", "#lg-i3"].forEach(function (id, i) {
+        tl.fromTo(id, { opacity: 0, filter: "blur(8px)", y: 12 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.45, ease: "expo.out" }, 2.45 + i * 0.08);
+      });
+      // Clean handoff into the video.
+      tl.to("#lg-stage", { opacity: 0, filter: "blur(6px)", duration: 0.4, ease: "power2.in" }, 5.55);
+      window.__timelines["logo"] = tl;
+    })();
+  </script>
+</template>

@@ -4,6 +4,21 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026: 30 s YouTube intro (Monsoor Motors)
+
+**What I did**
+- Built a 30 s, 1080p, 60 fps YouTube intro in HyperFrames: a hook, the honest-way promise, Import/Buy/Sell motion icons, trust cards, and the logo reveal with contact details. The music is an original score written in code, so it's copyright-free.
+
+**Files changed**
+- `Brand Kit/03 Video/YouTube Intro/` (project, spec, music script), `.gitignore`
+- `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
+- Video: `Brand Kit/03 Video/Monsoor-Motors-YouTube-Intro-30s-1080p60.mp4` (on this Mac only)
+
+**What's next**
+- Owner's notes on the cut. Optional short 5–7 s sting version.
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**

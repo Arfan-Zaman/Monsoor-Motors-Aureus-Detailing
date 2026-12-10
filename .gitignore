@@ -28,3 +28,8 @@ HR/
 *.webm
 *.mkv
 Car wash/Reference/breakdown/stems/
+
+# HyperFrames video projects: render caches and audio stems (rebuild music with tools/make_audio.py)
+**/.hyperframes/
+**/renders/
+Brand Kit/03 Video/YouTube Intro/assets/*.wav

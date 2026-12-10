@@ -1,0 +1,151 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+    }
+    /* Night road rushing to the horizon */
+    #hk-roadwrap {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      perspective: 700px;
+      perspective-origin: 50% 560px;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 540px, #000 760px);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 540px, #000 760px);
+    }
+    #hk-road {
+      position: absolute;
+      left: -540px;
+      top: 560px;
+      width: 3000px;
+      height: 2400px;
+      transform-origin: 50% 0%;
+      transform: rotateX(80deg);
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) 1338px, rgba(247,245,242,0.32) 1338px, rgba(247,245,242,0.32) 1346px, rgba(0,0,0,0) 1346px, rgba(0,0,0,0) 1654px, rgba(247,245,242,0.32) 1654px, rgba(247,245,242,0.32) 1662px, rgba(0,0,0,0) 1662px),
+        linear-gradient(180deg, rgba(11, 29, 56, 0) 0%, rgba(11, 29, 56, 0.85) 100%);
+    }
+    #hk-dashes {
+      position: absolute;
+      left: 1494px;
+      top: 0;
+      width: 12px;
+      height: 2400px;
+      background: repeating-linear-gradient(180deg, rgba(255, 138, 76, 0.85) 0 90px, rgba(255, 138, 76, 0) 90px 220px);
+    }
+    #hk-lights {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-horizon {
+      position: absolute;
+      z-index: 2;
+      left: 160px;
+      top: 556px;
+      width: 1600px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255, 95, 21, 0), rgba(255, 138, 76, 0.55), rgba(255, 95, 21, 0));
+    }
+    /* Light trails */
+    .hk-trail {
+      position: absolute;
+      left: 0;
+      height: 6px;
+      width: 1100px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(255, 95, 21, 0) 0%, rgba(194, 65, 12, 0.7) 45%, #ff5f15 80%, #ffd2b8 100%);
+      box-shadow: 0 0 18px rgba(255, 95, 21, 0.65), 0 0 46px rgba(255, 95, 21, 0.35);
+    }
+    #hk-trail1 { top: 820px; }
+    #hk-trail2 { top: 900px; height: 4px; width: 900px; }
+    #hk-trail3 { top: 556px; height: 3px; width: 1300px; }
+    /* Headline */
+    #hk-copy {
+      position: absolute;
+      left: 0;
+      top: 150px;
+      width: 1920px;
+      text-align: center;
+      color: #f7f5f2;
+    }
+    .hk-line {
+      display: block;
+      font-weight: 800;
+      font-size: 104px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .hk-line.quiet {
+      font-weight: 500;
+      font-size: 64px;
+      color: #c9d1dc;
+      letter-spacing: -0.01em;
+      margin: 14px 0 10px;
+    }
+    .hk-w {
+      display: inline-block;
+      margin: 0 0.12em;
+    }
+    .og {
+      background: linear-gradient(100deg, #ffa36b 0%, #ff5f15 45%, #c2410c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding-right: 0.06em;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hk-roadwrap" data-layout-allow-overflow data-layout-ignore>
+      <div id="hk-road"><div id="hk-dashes"></div></div>
+    </div>
+    <div id="hk-lights" data-layout-allow-overflow data-layout-ignore>
+      <div id="hk-horizon"></div>
+      <div id="hk-trail1" class="hk-trail"></div>
+      <div id="hk-trail2" class="hk-trail"></div>
+      <div id="hk-trail3" class="hk-trail"></div>
+    </div>
+    <div id="hk-copy">
+      <span class="hk-line"><span class="hk-w" id="hk-w1">Buying</span><span class="hk-w" id="hk-w2">a</span><span class="hk-w" id="hk-w3">car</span></span>
+      <span class="hk-line quiet"><span class="hk-w" id="hk-w4">shouldn't</span><span class="hk-w" id="hk-w5">feel</span><span class="hk-w" id="hk-w6">like</span></span>
+      <span class="hk-line"><span class="hk-w" id="hk-w7">a</span><span class="hk-w og" id="hk-w8">gamble.</span></span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Road: opens from black, dashes rush toward camera at constant speed.
+      tl.fromTo("#hk-roadwrap, #hk-lights", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, 0);
+      tl.fromTo("#hk-dashes", { backgroundPositionY: "0px" }, { backgroundPositionY: "2200px", duration: 4, ease: "none" }, 0);
+      tl.fromTo("#hk-horizon", { scaleX: 0.2, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1.2, ease: "expo.out" }, 0.15);
+      // Two trails whip past, low in frame (hit 1).
+      tl.fromTo("#hk-trail1", { x: -1300, opacity: 1, filter: "blur(2px)" }, { x: 2300, duration: 0.75, ease: "power2.inOut" }, 0.3);
+      tl.fromTo("#hk-trail2", { x: 2100, opacity: 1, scaleX: -1, filter: "blur(2px)" }, { x: -1100, duration: 0.85, ease: "power2.inOut" }, 0.55);
+      // Headline, word by word, blur to sharp.
+      const words = [
+        ["#hk-w1", 0.7], ["#hk-w2", 0.77], ["#hk-w3", 0.84],
+        ["#hk-w4", 1.3], ["#hk-w5", 1.37], ["#hk-w6", 1.44],
+        ["#hk-w7", 1.9]
+      ];
+      words.forEach(function (w) {
+        tl.fromTo(w[0], { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, w[1]);
+      });
+      // The payoff word lands a beat later, with a little more weight.
+      tl.fromTo("#hk-w8", { opacity: 0, filter: "blur(14px)", scale: 1.18 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.5, ease: "expo.out" }, 2.05);
+      // Exit: words blur out, last trail streaks along the horizon and becomes the next scene's line.
+      tl.to("#hk-copy", { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, 3.55);
+      tl.to("#hk-road", { opacity: 0, duration: 0.35, ease: "power2.in" }, 3.55);
+      tl.fromTo("#hk-trail3", { x: -1400, opacity: 1 }, { x: 310, duration: 0.42, ease: "power3.out" }, 3.55);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

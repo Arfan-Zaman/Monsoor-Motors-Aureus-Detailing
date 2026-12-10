@@ -1,0 +1,325 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+      color: #f7f5f2;
+    }
+    .pl-panel {
+      position: absolute;
+      inset: 0;
+    }
+    .pl-text {
+      position: absolute;
+      left: 190px;
+      top: 250px;
+      width: 900px;
+    }
+    .pl-index {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.2em;
+      color: #ff8a4c;
+      margin-bottom: 10px;
+    }
+    .pl-index i {
+      display: block;
+      width: 70px;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #ff5f15, #c2410c);
+    }
+    .pl-label {
+      display: block;
+      font-weight: 800;
+      font-size: 156px;
+      line-height: 1.02;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .pl-l {
+      display: inline-block;
+    }
+    .pl-title {
+      display: block;
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 1.18;
+      margin-top: 26px;
+      letter-spacing: -0.01em;
+    }
+    .pl-w {
+      display: inline-block;
+      margin-right: 0.26em;
+    }
+    .pl-sub {
+      display: block;
+      font-weight: 500;
+      font-size: 36px;
+      line-height: 1.35;
+      color: #aeb9c8;
+      margin-top: 18px;
+    }
+    .og {
+      background: linear-gradient(100deg, #ffa36b 0%, #ff5f15 45%, #c2410c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .pl-icon {
+      position: absolute;
+      left: 1140px;
+      top: 200px;
+      width: 600px;
+      height: 600px;
+    }
+    .pl-icon svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 600px;
+      height: 600px;
+      overflow: visible;
+    }
+    .draw {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+    }
+    #pl-plane {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #ffd2b8 30%, #ff5f15 70%);
+      box-shadow: 0 0 22px rgba(255, 95, 21, 0.9), 0 0 60px rgba(255, 95, 21, 0.45);
+      offset-path: path("M470,150 C330,60 110,190 140,460");
+      offset-rotate: 0deg;
+      offset-anchor: center;
+    }
+    .svg-label {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 6px;
+    }
+    /* Progress rail */
+    #pl-rail {
+      position: absolute;
+      left: 190px;
+      top: 910px;
+      width: 1540px;
+      display: flex;
+      gap: 28px;
+    }
+    .pl-seg {
+      flex: 1;
+    }
+    .pl-seg span {
+      display: block;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.26em;
+      color: #f7f5f2;
+      margin-bottom: 12px;
+    }
+    .pl-track {
+      position: relative;
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(247, 245, 242, 0.14);
+      overflow: hidden;
+    }
+    .pl-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #c2410c, #ff5f15 60%, #ffa36b);
+      transform-origin: 0% 50%;
+    }
+  </style>
+  <div id="root" data-composition-id="pillars" data-width="1920" data-height="1080">
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <linearGradient id="pl-og" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffa36b" />
+          <stop offset="0.5" stop-color="#ff5f15" />
+          <stop offset="1" stop-color="#c2410c" />
+        </linearGradient>
+        <linearGradient id="pl-og-h" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#c2410c" />
+          <stop offset="0.6" stop-color="#ff5f15" />
+          <stop offset="1" stop-color="#ffa36b" />
+        </linearGradient>
+        <pattern id="pl-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="2.2" fill="rgba(247,245,242,0.16)" />
+        </pattern>
+        <radialGradient id="pl-dotmask-g" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0.35" stop-color="#fff" />
+          <stop offset="1" stop-color="#000" />
+        </radialGradient>
+        <mask id="pl-dotmask">
+          <rect width="600" height="600" fill="url(#pl-dotmask-g)" />
+        </mask>
+      </defs>
+    </svg>
+
+    <!-- 01 IMPORT -->
+    <div class="pl-panel" id="pl-p1">
+      <div class="pl-text">
+        <div class="pl-index" id="pl-i1">01 <i></i></div>
+        <span class="pl-label" id="pl-lab1"><span class="pl-l">I</span><span class="pl-l">M</span><span class="pl-l">P</span><span class="pl-l">O</span><span class="pl-l">R</span><span class="pl-l">T</span></span>
+        <span class="pl-title" id="pl-t1"><span class="pl-w">Hand-picked</span><span class="pl-w">at</span><span class="pl-w og">Japanese</span><span class="pl-w">auctions.</span></span>
+        <span class="pl-sub" id="pl-s1">You see the auction sheet before we bid.</span>
+      </div>
+      <div class="pl-icon" id="pl-ic1" data-layout-allow-overflow>
+        <svg viewBox="0 0 600 600">
+          <rect id="pl-grid" width="600" height="600" fill="url(#pl-dots)" mask="url(#pl-dotmask)" />
+          <path id="pl-route-shadow" class="draw" pathLength="1" d="M470,150 C330,60 110,190 140,460" stroke="rgba(247,245,242,0.18)" stroke-width="3" />
+          <path id="pl-route" class="draw" pathLength="1" d="M470,150 C330,60 110,190 140,460" stroke="url(#pl-og)" stroke-width="5" />
+          <circle id="pl-jp" cx="470" cy="150" r="12" fill="#0f2747" stroke="#f7f5f2" stroke-width="4" />
+          <circle id="pl-perth-ring" cx="140" cy="460" r="16" fill="none" stroke="#ff5f15" stroke-width="3" />
+          <circle id="pl-perth" cx="140" cy="460" r="14" fill="url(#pl-og)" />
+          <text id="pl-jp-t" class="svg-label" x="470" y="112" text-anchor="middle" fill="#f7f5f2">JAPAN</text>
+          <text id="pl-pe-t" class="svg-label" x="140" y="522" text-anchor="middle" fill="#ff8a4c">PERTH</text>
+        </svg>
+        <div id="pl-plane"></div>
+      </div>
+    </div>
+
+    <!-- 02 BUY -->
+    <div class="pl-panel" id="pl-p2">
+      <div class="pl-text">
+        <div class="pl-index" id="pl-i2">02 <i></i></div>
+        <span class="pl-label" id="pl-lab2"><span class="pl-l">B</span><span class="pl-l">U</span><span class="pl-l">Y</span></span>
+        <span class="pl-title" id="pl-t2"><span class="pl-w og">Quality</span><span class="pl-w">used</span><span class="pl-w">cars.</span></span>
+        <span class="pl-sub" id="pl-s2">Finance and warranty options available.</span>
+      </div>
+      <div class="pl-icon" id="pl-ic2" data-layout-allow-overflow>
+        <svg viewBox="0 0 600 600">
+          <path id="pl-gbase" class="draw" pathLength="1" d="M109.5,450 A220,220 0 1 1 490.5,450" stroke="rgba(247,245,242,0.16)" stroke-width="14" />
+          <path id="pl-gfill" class="draw" pathLength="1" d="M109.5,450 A220,220 0 1 1 490.5,450" stroke="url(#pl-og-h)" stroke-width="14" />
+          <g id="pl-ticks" stroke="#f7f5f2" stroke-width="4" stroke-linecap="round">
+            <line x1="126.8" y1="440.0" x2="154.5" y2="424.0" />
+            <line x1="105.0" y1="384.5" x2="126.5" y2="379.6" />
+            <line x1="100.6" y1="325.1" x2="122.5" y2="326.7" />
+            <line x1="113.8" y1="266.9" x2="134.3" y2="275.0" />
+            <line x1="143.6" y1="215.3" x2="160.8" y2="229.0" />
+            <line x1="187.3" y1="174.8" x2="199.7" y2="192.9" />
+            <line x1="241.0" y1="148.9" x2="247.5" y2="169.9" />
+            <line x1="300.0" y1="140.0" x2="300.0" y2="172.0" />
+            <line x1="359.0" y1="148.9" x2="352.5" y2="169.9" />
+            <line x1="412.7" y1="174.8" x2="400.3" y2="192.9" />
+            <line x1="456.4" y1="215.3" x2="439.2" y2="229.0" />
+            <line x1="486.2" y1="266.9" x2="465.7" y2="275.0" />
+            <line x1="499.4" y1="325.1" x2="477.5" y2="326.7" />
+            <line x1="495.0" y1="384.5" x2="473.5" y2="379.6" />
+            <line x1="473.2" y1="440.0" x2="445.5" y2="424.0" />
+          </g>
+          <line id="pl-needle" x1="300" y1="340" x2="300" y2="168" stroke="#ff5f15" stroke-width="8" stroke-linecap="round" />
+          <circle id="pl-hub" cx="300" cy="340" r="20" fill="#0f2747" stroke="#ff5f15" stroke-width="5" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- 03 SELL -->
+    <div class="pl-panel" id="pl-p3">
+      <div class="pl-text">
+        <div class="pl-index" id="pl-i3">03 <i></i></div>
+        <span class="pl-label" id="pl-lab3"><span class="pl-l">S</span><span class="pl-l">E</span><span class="pl-l">L</span><span class="pl-l">L</span></span>
+        <span class="pl-title" id="pl-t3"><span class="pl-w og">Fair</span><span class="pl-w">offers</span><span class="pl-w">on</span><span class="pl-w">your</span><span class="pl-w">car.</span></span>
+        <span class="pl-sub" id="pl-s3">Honest valuation. No pressure.</span>
+      </div>
+      <div class="pl-icon" id="pl-ic3" data-layout-allow-overflow>
+        <svg viewBox="0 0 600 600">
+          <g id="pl-tag">
+            <path id="pl-string" class="draw" pathLength="1" d="M150,300 C90,210 80,140 130,90" stroke="rgba(247,245,242,0.55)" stroke-width="4" />
+            <path id="pl-tagshape" class="draw" pathLength="1" d="M175,170 L460,170 Q500,170 500,210 L500,450 Q500,490 460,490 L175,490 L80,330 Z" stroke="#f7f5f2" stroke-width="8" />
+            <circle id="pl-hole" cx="150" cy="300" r="20" fill="none" stroke="#f7f5f2" stroke-width="6" />
+            <path id="pl-tick" class="draw" pathLength="1" d="M235,335 L300,398 L425,262" stroke="url(#pl-og)" stroke-width="22" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div id="pl-rail">
+      <div class="pl-seg"><span id="pl-rl1">IMPORT</span><div class="pl-track"><div class="pl-fill" id="pl-f1"></div></div></div>
+      <div class="pl-seg"><span id="pl-rl2">BUY</span><div class="pl-track"><div class="pl-fill" id="pl-f2"></div></div></div>
+      <div class="pl-seg"><span id="pl-rl3">SELL</span><div class="pl-track"><div class="pl-fill" id="pl-f3"></div></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const q = function (s) { return document.querySelectorAll(s); };
+
+      function panelIn(n, b) {
+        const p = "#pl-p" + n;
+        tl.fromTo(p, { x: 260, opacity: 0, filter: "blur(16px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, b);
+        tl.fromTo("#pl-i" + n, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, b + 0.08);
+        tl.fromTo(q("#pl-lab" + n + " .pl-l"), { opacity: 0, y: 46, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out", stagger: 0.04 }, b + 0.12);
+        tl.fromTo(q("#pl-t" + n + " .pl-w"), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", stagger: 0.08 }, b + 0.6);
+        tl.fromTo("#pl-s" + n, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, b + 1.15);
+        // Rail
+        tl.fromTo("#pl-f" + n, { scaleX: 0 }, { scaleX: 1, duration: 4, ease: "none" }, b);
+        tl.fromTo("#pl-rl" + n, { opacity: 0.35, color: "#f7f5f2" }, { opacity: 1, color: "#ff8a4c", duration: 0.3, ease: "power2.out" }, b + 0.1);
+      }
+      function panelOut(n, at) {
+        tl.to("#pl-p" + n, { x: -300, opacity: 0, filter: "blur(16px)", duration: 0.32, ease: "power3.in" }, at);
+        tl.to("#pl-rl" + n, { color: "#f7f5f2", opacity: 0.6, duration: 0.3, ease: "power2.out" }, at + 0.2);
+      }
+
+      // Rail arrives once.
+      tl.fromTo("#pl-rail", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.2);
+
+      // 01 IMPORT: flight route Japan to Perth.
+      panelIn(1, 0);
+      tl.fromTo("#pl-grid", { opacity: 0 }, { opacity: 1, duration: 1, ease: "power2.out" }, 0.1);
+      tl.fromTo("#pl-jp", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.3);
+      tl.fromTo("#pl-jp-t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.4);
+      tl.fromTo("#pl-route-shadow", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 0.4);
+      tl.fromTo("#pl-route", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, 0.55);
+      tl.fromTo("#pl-plane", { offsetDistance: "0%", opacity: 0 }, { offsetDistance: "100%", opacity: 1, duration: 1.6, ease: "power2.inOut" }, 0.55);
+      tl.fromTo("#pl-perth", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 2.1);
+      tl.fromTo("#pl-perth-ring", { scale: 1, opacity: 0.9, transformOrigin: "50% 50%" }, { scale: 3.2, opacity: 0, duration: 0.9, ease: "expo.out" }, 2.15);
+      tl.fromTo("#pl-pe-t", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 2.15);
+      tl.to("#pl-plane", { scale: 0.6, opacity: 0, duration: 0.3, ease: "power2.out" }, 2.15);
+      panelOut(1, 3.68);
+
+      // 02 BUY: gauge draws, needle sweeps up with a settled spring.
+      panelIn(2, 4);
+      tl.fromTo("#pl-gbase", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, 4.2);
+      tl.fromTo(q("#pl-ticks line"), { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.035, ease: "power1.out" }, 4.3);
+      tl.fromTo("#pl-hub", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 4.35);
+      tl.fromTo("#pl-needle", { rotation: -120, svgOrigin: "300 340" }, { rotation: 64, svgOrigin: "300 340", duration: 1.5, ease: "back.out(1.15)" }, 4.75);
+      tl.fromTo("#pl-gfill", { strokeDashoffset: 1 }, { strokeDashoffset: 0.24, duration: 1.5, ease: "back.out(1.15)" }, 4.75);
+      panelOut(2, 7.68);
+
+      // 03 SELL: tag draws, swings on its string, the tick lands.
+      panelIn(3, 8);
+      tl.fromTo("#pl-tag", { rotation: -9, svgOrigin: "150 300" }, { rotation: 0, svgOrigin: "150 300", duration: 1.6, ease: "elastic.out(1, 0.55)" }, 8.25);
+      tl.fromTo("#pl-string", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 8.2);
+      tl.fromTo("#pl-tagshape", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, 8.3);
+      tl.fromTo("#pl-hole", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 8.6);
+      tl.fromTo("#pl-tick", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.42, ease: "power3.out" }, 9.45);
+      // Exit to the promise cards.
+      tl.to("#pl-p3", { scale: 0.94, opacity: 0, filter: "blur(14px)", duration: 0.32, ease: "power3.in" }, 11.68);
+      tl.to("#pl-rail", { opacity: 0, y: 20, duration: 0.3, ease: "power3.in" }, 11.68);
+
+      window.__timelines["pillars"] = tl;
+    })();
+  </script>
+</template>

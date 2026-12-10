@@ -1,0 +1,164 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+      color: #f7f5f2;
+    }
+    #tr-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #tr-kicker {
+      position: absolute;
+      left: 0;
+      top: 210px;
+      width: 1920px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.4em;
+    }
+    #tr-head {
+      position: absolute;
+      left: 0;
+      top: 268px;
+      width: 1920px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 88px;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .tr-w {
+      display: inline-block;
+      margin: 0 0.12em;
+    }
+    .og {
+      background: linear-gradient(100deg, #ffa36b 0%, #ff5f15 45%, #c2410c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    #tr-cards {
+      position: absolute;
+      left: 110px;
+      top: 500px;
+      width: 1700px;
+      display: flex;
+      gap: 30px;
+    }
+    .tr-card {
+      flex: 1;
+      height: 320px;
+      border-radius: 28px;
+      padding: 40px 30px;
+      background: linear-gradient(160deg, rgba(38, 84, 140, 0.42) 0%, rgba(15, 39, 71, 0.55) 60%, rgba(7, 20, 38, 0.6) 100%);
+      border: 1.5px solid rgba(247, 245, 242, 0.14);
+      box-shadow: 0 30px 60px rgba(2, 8, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .tr-ic {
+      width: 76px;
+      height: 76px;
+      margin-bottom: 26px;
+    }
+    .tr-ic svg {
+      width: 76px;
+      height: 76px;
+      overflow: visible;
+    }
+    .draw {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+    }
+    .tr-t {
+      display: block;
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 1.15;
+    }
+    .tr-s {
+      display: block;
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 1.3;
+      white-space: nowrap;
+      color: #aeb9c8;
+      margin-top: 10px;
+    }
+  </style>
+  <div id="root" data-composition-id="trust" data-width="1920" data-height="1080">
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <linearGradient id="tr-og" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffa36b" />
+          <stop offset="0.5" stop-color="#ff5f15" />
+          <stop offset="1" stop-color="#c2410c" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <div id="tr-stage">
+      <div id="tr-kicker" class="og">THE MONSOOR PROMISE</div>
+      <div id="tr-head"><span class="tr-w" id="tr-w1">Straight</span><span class="tr-w" id="tr-w2">answers.</span><span class="tr-w og" id="tr-w3">Fair</span><span class="tr-w og" id="tr-w4">prices.</span></div>
+      <div id="tr-cards">
+        <div class="tr-card" id="tr-c1">
+          <div class="tr-ic"><svg viewBox="0 0 64 64">
+            <path id="tr-shield" class="draw" pathLength="1" d="M32,4 L56,13 L56,31 C56,46 45,56 32,60 C19,56 8,46 8,31 L8,13 Z" stroke="url(#tr-og)" stroke-width="4" />
+            <path id="tr-check" class="draw" pathLength="1" d="M21,32 L29,40 L44,24" stroke="#f7f5f2" stroke-width="4.5" />
+          </svg></div>
+          <span class="tr-t">Licensed WA dealer</span>
+          <span class="tr-s">MV Dealership Licence MD32748</span>
+        </div>
+        <div class="tr-card" id="tr-c2">
+          <div class="tr-ic"><svg viewBox="0 0 64 64">
+            <path id="tr-home" class="draw" pathLength="1" d="M8,30 L32,9 L56,30 M14,25 L14,56 L50,56 L50,25" stroke="url(#tr-og)" stroke-width="4" />
+            <path id="tr-heart" class="draw" pathLength="1" d="M32,48 C24,42 22,38 22,34 C22,30 25,28 28,28 C30,28 31,29 32,31 C33,29 34,28 36,28 C39,28 42,30 42,34 C42,38 40,42 32,48 Z" stroke="#f7f5f2" stroke-width="3.5" />
+          </svg></div>
+          <span class="tr-t">Family-run and local</span>
+          <span class="tr-s">530 Albany Hwy, Victoria Park</span>
+        </div>
+        <div class="tr-card" id="tr-c3">
+          <div class="tr-ic"><svg viewBox="0 0 64 64">
+            <path id="tr-key" class="draw" pathLength="1" d="M26,38 A14,14 0 1 1 36,28 L58,28 L58,36 L52,36 L52,42 L46,42 L46,36 L36,36" stroke="url(#tr-og)" stroke-width="4" />
+            <circle id="tr-keyhole" cx="20" cy="30" r="4" fill="#f7f5f2" />
+          </svg></div>
+          <span class="tr-t">Drive-away prices</span>
+          <span class="tr-s">No surprises at the counter</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#tr-kicker", { opacity: 0, scale: 1.12, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0.05);
+      ["#tr-w1", "#tr-w2", "#tr-w3", "#tr-w4"].forEach(function (id, i) {
+        tl.fromTo(id, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power4.out" }, 0.3 + i * 0.09);
+      });
+      ["#tr-c1", "#tr-c2", "#tr-c3"].forEach(function (id, i) {
+        tl.fromTo(id, { opacity: 0, y: 70, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, 0.75 + i * 0.14);
+      });
+      tl.fromTo("#tr-shield", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 0.95);
+      tl.fromTo("#tr-check", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power3.out" }, 1.55);
+      tl.fromTo("#tr-home", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 1.1);
+      tl.fromTo("#tr-heart", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 1.65);
+      tl.fromTo("#tr-key", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 1.25);
+      tl.fromTo("#tr-keyhole", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 1.9);
+      // Exit: the world pulls back and dims into the logo moment.
+      tl.to("#tr-stage", { scale: 0.92, opacity: 0, filter: "blur(16px)", duration: 0.34, ease: "power3.in" }, 3.66);
+      window.__timelines["trust"] = tl;
+    })();
+  </script>
+</template>

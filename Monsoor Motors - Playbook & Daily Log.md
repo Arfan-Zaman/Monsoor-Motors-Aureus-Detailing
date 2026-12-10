@@ -83,6 +83,12 @@
 - `Social Media Calendar/Weekly-Social-Calendar.html`: day-by-day count of static posts and videos (posting 4 days: Mon, Wed, Fri, Sat, all between 5 and 8:30 pm Perth; each business 2 videos + 4–6 statics a week: Monsoor 5 static, videos Wed/Sat; Aureus 4 static, videos Mon/Fri) only (owner asked to keep just the "what to post each day" table; the dated 4-week plan was removed, still in git history). Published (private) at https://claude.ai/artifact/MMmN4vcyPAr3dKavoG2JsT
 - `Social Media Calendar/Weekly-Social-Calendar.pdf`: one-page A4 landscape PDF of the same table (printed with headless Chrome; Montserrat installed locally)
 
+### YouTube intro video (Monsoor Motors, 30 s)
+- `Brand Kit/03 Video/Monsoor-Motors-YouTube-Intro-30s-1080p60.mp4`: 1920×1080, 60 fps, about 30 s (video files stay on this Mac, not in git)
+- `Brand Kit/03 Video/YouTube Intro/`: the editable HyperFrames project (HTML + GSAP). `SPEC.md` has the shot plan. Preview: `npx hyperframes preview`; re-render: `npx hyperframes render --fps 60 --quality high`
+- Story: hook "Buying a car shouldn't feel like a gamble." → "At Monsoor Motors, we do it the honest way." (sunrise) → 01 Import (Japan → Perth route, auction sheet before we bid) → 02 Buy (gauge, finance and warranty) → 03 Sell (price tag, fair offers) → The Monsoor Promise (licence MD32748, family-run Victoria Park, drive-away prices) → logo reveal (sun rises behind car) + website, phone, address
+- Music: original score composed in code (`YouTube Intro/tools/make_audio.py`, seeded, 120 BPM), so it's copyright-free and owned by us. Run the script and re-normalise with ffmpeg loudnorm to rebuild the `.wav` files (not in git)
+
 ### Working / older versions
 - `Ready Posts/Facebook Cover/`: earlier cover drafts (plain navy, studio, showroom versions) + `_safe-zone-check.jpg`
 
@@ -209,6 +215,12 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Files: `Social Media Calendar/Weekly-Social-Calendar.html`
 - Decisions / feedback: owner wants the calendar as statics + videos per day: 2 videos and 4–6 static posts per week for each business; big posts Tue/Wed evenings; Monsoor feed stays real photos only (no AI label).
 - To-do next: owner confirms C-HR and Golf stock/prices, finance wording, drive-away inclusions, holiday hours, customer permissions; then schedule week 1 in Meta Business Suite.
+
+### 2026-12-11 (Fri)
+- What we made / changed: 30 s YouTube intro for Monsoor Motors built in HyperFrames: deep navy and orange gradients, a night-road hook, sunrise, Import/Buy/Sell motion icons, trust cards, and the official logo revealed in layers (sun, car, wordmark, tagline: no recolouring or glow). Original music and sound effects synthesised in code.
+- Files: `Brand Kit/03 Video/YouTube Intro/` (project), `Brand Kit/03 Video/Monsoor-Motors-YouTube-Intro-30s-1080p60.mp4` (local only)
+- Decisions / feedback: owner asked for 30 s, a hook that pulls viewers and builds trust, navy and orange gradients, iconic motion graphics, and copyright-free music. Local MusicGen weights are non-commercial, so we wrote our own score instead.
+- To-do next: owner watches it and gives notes; optionally add a 5–7 s short sting version for every video.
 
 <!-- Next entry template:
 ### YYYY-MM-DD (Day)
