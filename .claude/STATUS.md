@@ -1,6 +1,11 @@
 # Status
 
 
+## 11 Dec 2026: "The Coin Tray" v2, story captions and Monsoor end card
+- **Did:** owner asked for text to make the story clearer and a Monsoor Motors card at the end. Added ten short captions (year labels in orange, one line each, navy band, Montserrat) and replaced the banner strip with a full end card (logo, "Every car carries a family's story.", phone, website, address, licence). Film is now 61 s, 29.8 MB, -13.8 LUFS. No credits spent. Not posted or scheduled.
+- **Files:** Short Films/01 The Coin Tray/make_film.py, overlays/ (caption and end card HTML and PNG); The-Coin-Tray.mp4 local only
+- **Next:** owner watches with sound and gives notes. Then caption, AI label and schedule if approved. Open: which scheduled posts to delete; PPSR reel wording.
+
 ## 11 Dec 2026: "The Coin Tray" short film, first full cut
 - **Did:** painted shots 2 to 8 from the Blender layouts (14 credits), animated them on Seedance 2.0 Mini (56 credits), wrote an original piano score in code, cut the 60 s film with natural sound and the Monsoor banner end card. 1080x1920, 24 fps, 30.8 MB, -13.8 LUFS. Balance 126.41. Not posted or scheduled.
 - **Files:** Short Films/01 The Coin Tray/ (The-Coin-Tray.mp4 local only, make_film.py, make_music.py, frames/, prompts/, clips/ and audio/ local only); .gitignore (Short Films audio); GENERATION-LOG.md
