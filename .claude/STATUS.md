@@ -1,6 +1,11 @@
 # Status
 
 
+## 11 Dec 2026: "The Coin Tray" scheduled on Facebook
+- **Did:** owner approved and asked to schedule. Scheduled the film as a reel on the Monsoor Motors page for Fri 18 Dec 2026, 4:30 pm Adelaide time (also shares to the Page story). Caption says it is an animated short made with AI tools. Auto closed captions turned off (wordless film). Uploaded a 9.65 MB copy (The-Coin-Tray-upload.mp4) because the browser upload limit is 10 MB. Seen in the Scheduled list.
+- **Files:** this file, playbook; The-Coin-Tray-upload.mp4 local only
+- **Next:** that Friday now has two posts (film 4:30 pm, BMW X1 7:00 pm). Open: which scheduled posts to delete; PPSR reel wording (Tue 15 Dec).
+
 ## 11 Dec 2026: "The Coin Tray" v2, story captions and Monsoor end card
 - **Did:** owner asked for text to make the story clearer and a Monsoor Motors card at the end. Added ten short captions (year labels in orange, one line each, navy band, Montserrat) and replaced the banner strip with a full end card (logo, "Every car carries a family's story.", phone, website, address, licence). Film is now 61 s, 29.8 MB, -13.8 LUFS. No credits spent. Not posted or scheduled.
 - **Files:** Short Films/01 The Coin Tray/make_film.py, overlays/ (caption and end card HTML and PNG); The-Coin-Tray.mp4 local only
