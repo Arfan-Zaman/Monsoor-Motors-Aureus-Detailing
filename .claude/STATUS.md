@@ -4,6 +4,21 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 10 Dec 2026: why no enquiries + Marketplace listings for all 17 cars
+
+**What I did**
+- Diagnosed the lack of enquiries: almost every search that finds Monsoor is for its name, none of the 17 cars ($5k–19k, mostly 200,000+ km) are on Facebook Marketplace, listing titles are in capitals with chassis codes, and nothing is tracked.
+- Wrote ready-to-paste Marketplace listings for all 17 cars, plus a Facebook group post template.
+
+**Files changed**
+- `Strategy/Marketplace Listings - Current Stock.md` (new)
+- `.claude/STATUS.md`
+
+**What's next**
+- Confirm drive-away pricing and the flagged km/colour details with Monsor, photograph the cars, list the first 5 on Marketplace.
+
+---
+
 ## 10 Dec 2026: online car sales growth plan
 
 **What I did**
