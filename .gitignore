@@ -33,3 +33,5 @@ Car wash/Reference/breakdown/stems/
 **/.hyperframes/
 **/renders/
 Brand Kit/03 Video/YouTube Intro/assets/*.wav
+**/.thumbnails/
+**/.waveform-cache/
