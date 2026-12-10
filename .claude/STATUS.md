@@ -1,5 +1,10 @@
 # Status
 
+
+## 11 Dec 2026: animated short film "The Coin Tray" (story and Blender blockout)
+- **Did:** owner asked for a real animated short, not a dealership ad. Researched which animated shorts get views (wordless, object or animal hero, family and memory). Wrote "The Coin Tray": one family car across 20 years, wordless, loops, Monsoor banner only as a 3 s end card. Blocked and rendered the eight shots in Blender as layout references. Earlier car-buying story "68,000" kept as a second option. No Higgsfield credits spent.
+- **Files:** Short Films/01 The Coin Tray/ (Story.md, blockout.py, blockout/shot01-08.png, _sheet.jpg); Education Series/S01 The Bargain/ (Story.md, blockout.py, blockout/)
+- **Next:** owner approval of story and layouts, then a 12 credit look test (one painted frame plus one 10 s Seedance 2.0 Mini shot). Open: which scheduled posts to delete; PPSR reel (Tue 15 Dec) says PPSR never shows odometer, WA Consumer Protection says it sometimes may.
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
 
 ---
