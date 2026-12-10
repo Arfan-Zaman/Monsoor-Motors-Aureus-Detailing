@@ -258,3 +258,4 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - 11 Dec 2026: owner wanted a more modern, bold, eye-catching card design. Rejected Glass, Editorial and Bento (liked only the outlined model name behind the car); chose "Speed" from the second round. Volvo S60 set rebuilt in it (`car_sale_cards_v5.py`, `car_sale_reel_v5.py`). Mock-ups kept in `Cars/Volvo S60 1IZS323/Design options/`.
 - 11 Dec 2026: owner wants every reel to end on a bold "Call us" card (phone, email, address popping up) and every photo to carry animated story text. Built into v5; Volvo reel re-rendered (29 s).
 - Volvo S60 1IZS323 reel scheduled on Facebook for Mon 14 Dec 2026, 8:00 pm Adelaide time. Photo post not scheduled yet.
+- Happy Customer posts: Prado, i30 and Kia Rio were posted 15 Nov. Scheduled Toyota Yaris for Sun 13 Dec 7:00 pm and Mazda CX-5 for Wed 16 Dec 3:00 pm (Adelaide time). BMW X1 still unposted.

@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026: two Happy Customer posts scheduled on Facebook
+- **What I did:** Checked the 8 Happy Customer posts against the Facebook page. Already posted: Prado, Hyundai i30, Kia Rio (all 15 Nov). Not posted: Toyota Yaris, Mazda CX-5 (two photos), BMW X1. Scheduled the Yaris for Sun 13 Dec 2026, 7:00 pm and the Mazda CX-5 (both photos) for Wed 16 Dec 2026, 3:00 pm, Adelaide time, with the saved captions. Both share to the Page story. Seen in the Scheduled list. Also copied the missing C-HR Hybrid (black) folder to the local main copy.
+- **Files changed:** this file, playbook.
+- **What's next:** BMW X1 customer post is the only one left. Six raw customer photos (Prado rear and front, Honda Civic, two Nissan X-Trail, BMW side) have no post made. Customer permission and car names were never confirmed in writing.
+
 ## 11 Dec 2026: Volvo S60 1IZS323 reel scheduled on Facebook
 - **What I did:** Scheduled the Volvo S60 story reel (29 s, Speed design, Call us ending) on the Monsoor Motors Facebook page for Mon 14 Dec 2026, 8:00 pm Adelaide time (Meta Business Suite, Australia/Broken_Hill), with the Facebook caption (Book Now link, WOVR line). Shares to the Page story too. Seen in the Scheduled list.
 - **Files changed:** this file, playbook.
