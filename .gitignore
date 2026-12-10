@@ -28,3 +28,6 @@ HR/
 *.webm
 *.mkv
 Car wash/Reference/breakdown/stems/
+
+# Car Smarts narration clips (audio stays local; job ids are in the generation log)
+Education Series/*/audio/

@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026: Car Smarts E02, E03, E04 built and scheduled on Facebook
+- **What I did:** Built three education pieces for next week and scheduled them on the Monsoor Motors Facebook page (Adelaide time). E02 "The $2 PPSR check" animated reel (50 s): Tue 15 Dec, 7:00 pm. E03 "Japanese auction grades explained" six-card carousel: Thu 17 Dec, 7:00 pm. E04 "Before you sign: no cooling-off period in WA" animated reel (47 s): Sat 19 Dec, 5:30 pm. Facts checked on ppsr.gov.au/carcheck and consumerprotection.wa.gov.au on 11 Dec. Narration is the Car Smarts preset voice; every line was transcribed and matches the script (one line came back with stray words and was redone). All three seen in the Scheduled list. Higgsfield spend: 8.70 credits (208.16 left).
+- **Files changed:** `Tools/car_smarts.py` (new), `Education Series/art.py`, `Education Series/E02 PPSR Check/`, `E03 Auction Grades/`, `E04 Before You Sign/` (episode files, captions, cards), `.gitignore` (narration audio stays local), generation log, playbook, this file.
+- **What's next:** Meta's composer showed no AI label switch for the two reels (AI voice); add the label on the published reels if Facebook offers it. Plan the week of 20 Dec.
+
 ## 11 Dec 2026: BMW X1 Happy Customer post scheduled
 - **What I did:** Scheduled the BMW X1 Happy Customer post on the Monsoor Motors Facebook page for Fri 18 Dec 2026, 7:00 pm Adelaide time (owner gave the day, I chose the time). Saved caption plus the Victoria Park and phone line. Shares to the Page story. Seen in the Scheduled list.
 - **Files changed:** this file, playbook.
