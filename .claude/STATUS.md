@@ -1,6 +1,11 @@
 # Status
 
 
+## 11 Dec 2026: "The Coin Tray" short film, first full cut
+- **Did:** painted shots 2 to 8 from the Blender layouts (14 credits), animated them on Seedance 2.0 Mini (56 credits), wrote an original piano score in code, cut the 60 s film with natural sound and the Monsoor banner end card. 1080x1920, 24 fps, 30.8 MB, -13.8 LUFS. Balance 126.41. Not posted or scheduled.
+- **Files:** Short Films/01 The Coin Tray/ (The-Coin-Tray.mp4 local only, make_film.py, make_music.py, frames/, prompts/, clips/ and audio/ local only); .gitignore (Short Films audio); GENERATION-LOG.md
+- **Next:** owner watches with sound and gives notes. Then caption, AI label and schedule if approved. Open: which scheduled posts to delete; PPSR reel wording.
+
 ## 11 Dec 2026: "The Coin Tray" look test (shot 1)
 - **Did:** tidied the car park layout in Blender, uploaded shot 1 as reference, painted it with GPT Image 2.6 (1.75 credits), animated 10 s on Seedance 2.0 Mini with native audio (10 credits). Balance 196.41.
 - **Files:** Short Films/01 The Coin Tray/ (blockout.py, blockout/, frames/shot01-painted.png, prompts/shot01-video.txt, clips/shot01-test.mp4 local only); GENERATION-LOG.md

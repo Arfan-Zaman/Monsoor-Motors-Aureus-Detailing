@@ -31,3 +31,6 @@ Car wash/Reference/breakdown/stems/
 
 # Car Smarts narration clips (audio stays local; job ids are in the generation log)
 Education Series/*/audio/
+
+# Short films: score and clips stay local
+Short Films/*/audio/
