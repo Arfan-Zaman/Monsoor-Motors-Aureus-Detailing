@@ -84,7 +84,8 @@
 - `Social Media Calendar/Weekly-Social-Calendar.pdf`: one-page A4 landscape PDF of the same table (printed with headless Chrome; Montserrat installed locally)
 
 ### YouTube intro video (Monsoor Motors, 30 s)
-- `Brand Kit/03 Video/Monsoor-Motors-YouTube-Intro-30s-1080p60.mp4`: 1920×1080, 60 fps, about 30 s (video files stay on this Mac, not in git)
+- **Current: `Brand Kit/03 Video/Monsoor-Motors-YouTube-Intro-30s-3D-1080p60.mp4`** (version 2, 3D WebGL world: night drive, light trails, city, globe / gauge / price-tag set pieces, sun glides into the logo). Owner chose 3D motion graphics with no AI footage, after finding version 1 boring.
+- Version 1 (flat 2D, rejected as boring): `Brand Kit/03 Video/Monsoor-Motors-YouTube-Intro-30s-1080p60.mp4`. Video files stay on this Mac, not in git
 - `Brand Kit/03 Video/YouTube Intro/`: the editable HyperFrames project (HTML + GSAP). `SPEC.md` has the shot plan. Preview: `npx hyperframes preview`; re-render: `npx hyperframes render --fps 60 --quality high`
 - Story: hook "Buying a car shouldn't feel like a gamble." → "At Monsoor Motors, we do it the honest way." (sunrise) → 01 Import (Japan → Perth route, auction sheet before we bid) → 02 Buy (gauge, finance and warranty) → 03 Sell (price tag, fair offers) → The Monsoor Promise (licence MD32748, family-run Victoria Park, drive-away prices) → logo reveal (sun rises behind car) + website, phone, address
 - Music: original score composed in code (`YouTube Intro/tools/make_audio.py`, seeded, 120 BPM), so it's copyright-free and owned by us. Run the script and re-normalise with ffmpeg loudnorm to rebuild the `.wav` files (not in git)
@@ -221,6 +222,12 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Files: `Brand Kit/03 Video/YouTube Intro/` (project), `Brand Kit/03 Video/Monsoor-Motors-YouTube-Intro-30s-1080p60.mp4` (local only)
 - Decisions / feedback: owner asked for 30 s, a hook that pulls viewers and builds trust, navy and orange gradients, iconic motion graphics, and copyright-free music. Local MusicGen weights are non-commercial, so we wrote our own score instead.
 - To-do next: owner watches it and gives notes; optionally add a 5–7 s short sting version for every video.
+
+### 2026-12-11 (Fri), later
+- What we made / changed: YouTube intro version 2. The owner said version 1 was boring and chose "3D motion graphics, no AI" over AI footage or real photos. Rebuilt it as one Three.js world: night drive, light trails (left-hand traffic), city, a globe with a Japan → Perth route, a 3D gauge, an extruded price tag, and the horizon sun gliding into the official logo's sun.
+- Files: `Brand Kit/03 Video/YouTube Intro/compositions/world.html` (new), all text scenes rewritten, `bg.html` removed; video `Monsoor-Motors-YouTube-Intro-30s-3D-1080p60.mp4` (local only)
+- Decisions / feedback: flat text-on-gradient reads as boring; the owner wants real visual depth. Avoid AI footage for brand films when an AI label would be needed.
+- To-do next: owner review of version 2.
 
 <!-- Next entry template:
 ### YYYY-MM-DD (Day)

@@ -352,11 +352,11 @@ place_st(sfx, whoosh(0.5, 450, 2800, 0.7, -0.6, 0.45, peak=0.66), 11.52)
 place_st(sfx, whoosh(0.6, 300, 2200, 0.5, -0.8, 0.5, peak=0.6), 15.47)
 place_st(sfx, whoosh(0.65, 250, 1800, 0.0, 0.0, 0.42, peak=0.62), 19.45)
 # Pops on landings
-place_st(sfx, pop(0.35), 8 + 2.1 + 1 / 60)        # Perth pin lands
-place_st(sfx, pop(0.3), 16 + 1.45 + 0.42 + 1 / 60)  # tick lands
-# Soft thumps as the promise cards land
-for i in range(3):
-    place_st(sfx, thump(0.28), 20 + 0.82 + i * 0.14)
+place_st(sfx, pop(0.35), 10.55 + 1 / 60)          # Perth pin lands on the globe
+place_st(sfx, pop(0.3), 17.55 + 1 / 60)            # tick lands on the 3D tag
+# Thumps as "Licensed. Local. Honest." land, one per beat
+for i, at in enumerate((20.3, 20.8, 21.3)):
+    place_st(sfx, thump(0.3 + 0.08 * i), at + 0.05)
 
 sfx /= max(1e-9, np.max(np.abs(sfx))) / 0.7
 wavfile.write(os.path.join(OUT, "sfx_raw.wav"), SR, (sfx * 32767).astype(np.int16))

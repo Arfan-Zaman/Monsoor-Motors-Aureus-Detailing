@@ -4,6 +4,21 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026: YouTube intro version 2 (3D)
+
+**What I did**
+- Rebuilt the intro as a 3D WebGL brand film after the owner found version 1 boring: a night drive with light trails, three 3D set pieces (globe, gauge, price tag), and the sun gliding into the logo. Sound effects re-timed.
+
+**Files changed**
+- `Brand Kit/03 Video/YouTube Intro/` (`world.html` new; text scenes, spec and audio script updated; `bg.html` removed)
+- `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
+- Video: `Brand Kit/03 Video/Monsoor-Motors-YouTube-Intro-30s-3D-1080p60.mp4` (on this Mac only)
+
+**What's next**
+- Owner's notes on version 2.
+
+---
+
 ## 11 Dec 2026: 30 s YouTube intro (Monsoor Motors)
 
 **What I did**

@@ -12,6 +12,19 @@
       font-family: "Montserrat", sans-serif;
       color: #f7f5f2;
     }
+    #lg-scrim {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(ellipse 62% 58% at 50% 42%, rgba(7, 20, 38, 0.82) 0%, rgba(7, 20, 38, 0.6) 55%, rgba(4, 10, 22, 0.35) 100%);
+    }
+    #lg-flash {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(circle at 52% 25%, rgba(255, 210, 184, 0.95) 0%, rgba(255, 95, 21, 0.55) 25%, rgba(255, 95, 21, 0) 60%);
+      mix-blend-mode: screen;
+    }
     #lg-stage {
       position: absolute;
       inset: 0;
@@ -84,6 +97,8 @@
     }
   </style>
   <div id="root" data-composition-id="logo" data-width="1920" data-height="1080">
+    <div id="lg-scrim"></div>
+    <div id="lg-flash"></div>
     <div id="lg-stage">
       <div id="lg-mark" data-layout-allow-overlap>
         <div class="lg-layer" id="lg-sunclip"><img id="lg-sun" src="assets/logo-sun.svg" alt="" /></div>
@@ -107,12 +122,15 @@
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#lg-scrim", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.inOut" }, 1.25);
+      tl.fromTo("#lg-flash", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, 0.0);
+      tl.to("#lg-flash", { opacity: 0, duration: 0.7, ease: "power2.out" }, 0.08);
       // Car drives in: a wipe led by a road light along its baseline (lands on the music's impact).
-      tl.fromTo("#lg-carclip", { clipPath: "inset(0% 85% 0% 14%)" }, { clipPath: "inset(0% 14% 0% 14%)", duration: 0.95, ease: "expo.out" }, 0.02);
-      tl.fromTo("#lg-road", { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.95, ease: "expo.out" }, 0.02);
-      tl.to("#lg-road", { opacity: 0, duration: 0.5, ease: "power2.out" }, 0.9);
-      // Sun rises from behind the car.
-      tl.fromTo("#lg-sun", { y: 110 }, { y: 0, duration: 1.5, ease: "power3.out" }, 0.3);
+      tl.fromTo("#lg-carclip", { clipPath: "inset(0% 85% 0% 14%)" }, { clipPath: "inset(0% 14% 0% 14%)", duration: 1.0, ease: "expo.out" }, 0.3);
+      tl.fromTo("#lg-road", { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 1.0, ease: "expo.out" }, 0.3);
+      tl.to("#lg-road", { opacity: 0, duration: 0.5, ease: "power2.out" }, 1.2);
+      // The 3D sun glides into this exact spot; the official sun takes over as it lands.
+      tl.fromTo("#lg-sun", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 0.98);
       // Wordmark and tagline.
       tl.fromTo("#lg-word", { opacity: 0, y: 34, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, 1.0);
       tl.fromTo("#lg-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 1.75);
@@ -123,6 +141,7 @@
       });
       // Clean handoff into the video.
       tl.to("#lg-stage", { opacity: 0, filter: "blur(6px)", duration: 0.4, ease: "power2.in" }, 5.55);
+      tl.to("#lg-scrim", { opacity: 0.6, duration: 0.4, ease: "power2.in" }, 5.55);
       window.__timelines["logo"] = tl;
     })();
   </script>

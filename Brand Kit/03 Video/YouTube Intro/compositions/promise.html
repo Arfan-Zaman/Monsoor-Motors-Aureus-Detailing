@@ -15,63 +15,21 @@
       position: absolute;
       inset: 0;
     }
-    /* Sun rising behind a horizon: clipped above the line */
-    #pr-sunclip {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 1920px;
-      height: 736px;
-      overflow: hidden;
-    }
-    #pr-haze {
-      position: absolute;
-      left: 460px;
-      top: 330px;
-      width: 1000px;
-      height: 820px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at 50% 55%, rgba(255, 95, 21, 0.42) 0%, rgba(194, 65, 12, 0.18) 38%, rgba(194, 65, 12, 0) 70%);
-    }
-    #pr-sun {
-      position: absolute;
-      left: 750px;
-      top: 526px;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 50% 30%, #ffb27f 0%, #ff8a4c 22%, #ff5f15 55%, #c2410c 100%);
-    }
-    #pr-line {
-      position: absolute;
-      left: 160px;
-      top: 735px;
-      width: 1600px;
-      height: 3px;
-      background: linear-gradient(90deg, rgba(255, 95, 21, 0) 0%, #ff8a4c 35%, #ffd2b8 50%, #ff8a4c 65%, rgba(255, 95, 21, 0) 100%);
-    }
-    #pr-reflect {
-      position: absolute;
-      left: 560px;
-      top: 738px;
-      width: 800px;
-      height: 200px;
-      background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255, 95, 21, 0.28) 0%, rgba(255, 95, 21, 0) 100%);
-    }
     #pr-copy {
       position: absolute;
       left: 0;
-      top: 170px;
+      top: 110px;
       width: 1920px;
       text-align: center;
+      color: #f7f5f2;
+      text-shadow: 0 6px 40px rgba(3, 9, 20, 0.75);
     }
     #pr-kicker {
       display: block;
       font-weight: 600;
-      font-size: 46px;
-      letter-spacing: 0.01em;
-      color: #c9d1dc;
-      margin-bottom: 18px;
+      font-size: 52px;
+      color: #d5dce6;
+      margin-bottom: 6px;
     }
     #pr-kicker b {
       font-weight: 800;
@@ -80,55 +38,49 @@
     .pr-line {
       display: block;
       font-weight: 800;
-      font-size: 100px;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      color: #f7f5f2;
+      font-size: 132px;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
     }
     .pr-w {
       display: inline-block;
-      margin: 0 0.12em;
+      margin: 0 0.1em;
     }
     .og {
-      background: linear-gradient(100deg, #ffa36b 0%, #ff5f15 45%, #c2410c 100%);
+      background: linear-gradient(100deg, #ffb27f 0%, #ff5f15 45%, #c2410c 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      padding-right: 0.06em;
+      text-shadow: none;
+      padding-right: 0.05em;
+    }
+    #pr-under {
+      width: 520px;
+      height: 6px;
+      margin: 22px auto 0;
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(255, 95, 21, 0), #ff5f15 30%, #ffb27f 50%, #ff5f15 70%, rgba(255, 95, 21, 0));
     }
   </style>
   <div id="root" data-composition-id="promise" data-width="1920" data-height="1080">
     <div id="pr-stage">
-      <div id="pr-sunclip" data-layout-ignore>
-        <div id="pr-haze"></div>
-        <div id="pr-sun"></div>
-      </div>
-      <div id="pr-reflect" data-layout-ignore></div>
-      <div id="pr-line" data-layout-ignore></div>
       <div id="pr-copy">
-        <span id="pr-kicker">At <b>Monsoor Motors</b>,</span>
-        <span class="pr-line"><span class="pr-w" id="pr-w1">we</span><span class="pr-w" id="pr-w2">do</span><span class="pr-w" id="pr-w3">it</span><span class="pr-w" id="pr-w4">the</span><span class="pr-w og" id="pr-w5">honest</span><span class="pr-w" id="pr-w6">way.</span></span>
+        <span id="pr-kicker">At <b>Monsoor Motors</b>, we do it</span>
+        <span class="pr-line"><span class="pr-w" id="pr-w1">the</span><span class="pr-w og" id="pr-w2">honest</span><span class="pr-w" id="pr-w3">way.</span></span>
+        <div id="pr-under"></div>
       </div>
     </div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      // The hook's last trail lands as this horizon line: it is already full width, then flares.
-      tl.fromTo("#pr-line", { scaleX: 0.82, opacity: 0.85 }, { scaleX: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, 0);
-      // Sun rises behind the horizon.
-      tl.fromTo("#pr-sun", { y: 140 }, { y: -150, duration: 2.4, ease: "power2.out" }, 0.05);
-      tl.fromTo("#pr-haze", { opacity: 0, y: 120 }, { opacity: 1, y: -60, duration: 2.4, ease: "power2.out" }, 0.05);
-      tl.fromTo("#pr-reflect", { opacity: 0, scaleX: 0.4 }, { opacity: 1, scaleX: 1, duration: 1.4, ease: "power2.out" }, 0.3);
-      // Copy: kicker blurs in as a line, then the promise word by word.
-      tl.fromTo("#pr-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 0.45);
-      ["#pr-w1", "#pr-w2", "#pr-w3", "#pr-w4"].forEach(function (id, i) {
-        tl.fromTo(id, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.95 + i * 0.07);
-      });
-      tl.fromTo("#pr-w5", { opacity: 0, filter: "blur(14px)", y: 18 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.5, ease: "expo.out" }, 1.3);
-      tl.fromTo("#pr-w6", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 1.42);
-      // Exit: whip left with horizontal smear; the next scene arrives from the right.
-      tl.to("#pr-stage", { x: -520, opacity: 0, filter: "blur(14px)", duration: 0.32, ease: "power3.in" }, 3.68);
+      tl.fromTo("#pr-kicker", { opacity: 0, filter: "blur(10px)", y: 14 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.4, ease: "expo.out" }, 0.55);
+      tl.fromTo("#pr-w1", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.1);
+      tl.fromTo("#pr-w2", { opacity: 0, y: 40, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.25);
+      tl.fromTo("#pr-w3", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.45);
+      tl.fromTo("#pr-under", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.9, ease: "expo.out" }, 1.55);
+      // Exit: whip left as the camera starts to pan toward the first set piece.
+      tl.to("#pr-stage", { x: -560, opacity: 0, filter: "blur(16px)", duration: 0.32, ease: "power3.in" }, 3.66);
       window.__timelines["promise"] = tl;
     })();
   </script>
