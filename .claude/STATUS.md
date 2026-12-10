@@ -1,6 +1,11 @@
 # Status
 
 
+## 11 Dec 2026: "The Coin Tray" look test (shot 1)
+- **Did:** tidied the car park layout in Blender, uploaded shot 1 as reference, painted it with GPT Image 2.6 (1.75 credits), animated 10 s on Seedance 2.0 Mini with native audio (10 credits). Balance 196.41.
+- **Files:** Short Films/01 The Coin Tray/ (blockout.py, blockout/, frames/shot01-painted.png, prompts/shot01-video.txt, clips/shot01-test.mp4 local only); GENERATION-LOG.md
+- **Next:** owner verdict on the look. If yes: paint and animate shots 2 to 8 (about 82 credits), cut with music, add banner end card. Open: which scheduled posts to delete; PPSR reel wording.
+
 ## 11 Dec 2026: animated short film "The Coin Tray" (story and Blender blockout)
 - **Did:** owner asked for a real animated short, not a dealership ad. Researched which animated shorts get views (wordless, object or animal hero, family and memory). Wrote "The Coin Tray": one family car across 20 years, wordless, loops, Monsoor banner only as a 3 s end card. Blocked and rendered the eight shots in Blender as layout references. Earlier car-buying story "68,000" kept as a second option. No Higgsfield credits spent.
 - **Files:** Short Films/01 The Coin Tray/ (Story.md, blockout.py, blockout/shot01-08.png, _sheet.jpg); Education Series/S01 The Bargain/ (Story.md, blockout.py, blockout/)
