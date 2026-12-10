@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=2560, height=1440" />
+    <title>Monsoor Motors: YouTube banner (3D)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/Montserrat-Variable.ttf") format("truetype");
+        font-weight: 100 900;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 2560px; height: 1440px; overflow: hidden; background: #071426; }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Montserrat", sans-serif; }
+      /* Soft navy band behind the safe zone so the type reads over the lights */
+      #bn-scrim {
+        position: absolute; left: 0; top: 0; width: 2560px; height: 1440px; z-index: 2;
+        background:
+          radial-gradient(ellipse 34% 22% at 28% 50%, rgba(5, 13, 28, 0.62) 0%, rgba(5, 13, 28, 0) 100%),
+          radial-gradient(ellipse 30% 22% at 70% 50%, rgba(5, 13, 28, 0.58) 0%, rgba(5, 13, 28, 0) 100%);
+      }
+      /* YouTube's always-visible safe zone: 1546 x 423, centred */
+      #bn-safe {
+        position: absolute; left: 507px; top: 508px; width: 1546px; height: 423px; z-index: 3;
+        display: flex; align-items: center; justify-content: space-between; padding: 0 44px;
+      }
+      #bn-logo { display: block; height: 184px; width: auto; }
+      #bn-rule {
+        width: 4px; height: 230px; border-radius: 4px;
+        background: linear-gradient(180deg, rgba(255, 95, 21, 0), #ff5f15 30%, #ffb27f 50%, #ff5f15 70%, rgba(255, 95, 21, 0));
+      }
+      #bn-copy { color: #f7f5f2; text-shadow: 0 6px 34px rgba(3, 9, 20, 0.8); }
+      #bn-services {
+        display: flex; align-items: center; gap: 22px;
+        font-weight: 800; font-size: 54px; letter-spacing: 0.02em; line-height: 1; white-space: nowrap;
+      }
+      #bn-services i { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #ffb27f, #c2410c); }
+      #bn-local { margin-top: 26px; font-weight: 600; font-size: 40px; line-height: 1.15; color: #e3e8ef; white-space: nowrap; }
+      .og {
+        background: linear-gradient(100deg, #ffb27f 0%, #ff5f15 45%, #c2410c 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+      }
+      #bn-contact { margin-top: 22px; font-weight: 600; font-size: 31px; color: #c2ccd9; white-space: nowrap; }
+      #bn-contact b { color: #ff8a4c; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="2560" data-height="1440">
+      <div
+        id="world"
+        class="clip"
+        data-composition-id="world"
+        data-composition-src="compositions/world.html"
+        data-start="0"
+        data-duration="1"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="2560"
+        data-height="1440"
+        style="z-index: 1"
+      ></div>
+      <div id="bn-scrim" class="clip" data-start="0" data-duration="1" data-track-index="1"></div>
+      <div id="bn-safe" class="clip" data-start="0" data-duration="1" data-track-index="1">
+        <img id="bn-logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="Monsoor Motors" />
+        <div id="bn-rule"></div>
+        <div id="bn-copy">
+          <div id="bn-services">IMPORT <i></i> BUY <i></i> SELL</div>
+          <div id="bn-local">Your local <span class="og">Perth</span> car dealer</div>
+          <div id="bn-contact"><b>0434 137 393</b> · monsoormotors.com.au</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

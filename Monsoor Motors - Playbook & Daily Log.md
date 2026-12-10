@@ -90,6 +90,11 @@
 - Story: hook "Buying a car shouldn't feel like a gamble." → "At Monsoor Motors, we do it the honest way." (sunrise) → 01 Import (Japan → Perth route, auction sheet before we bid) → 02 Buy (gauge, finance and warranty) → 03 Sell (price tag, fair offers) → The Monsoor Promise (licence MD32748, family-run Victoria Park, drive-away prices) → logo reveal (sun rises behind car) + website, phone, address
 - Music: original score composed in code (`YouTube Intro/tools/make_audio.py`, seeded, 120 BPM), so it's copyright-free and owned by us. Run the script and re-normalise with ffmpeg loudnorm to rebuild the `.wav` files (not in git)
 
+### YouTube channel banner (3D, matches the intro)
+- `Brand Kit/02 Social Media/Covers/YouTube-Banner-3D-2560x1440.png`: upload this (2560×1440, 0.8 MB). Night road and city from the 3D intro, warm horizon glow, white horizontal logo left; IMPORT · BUY · SELL, "Your local Perth car dealer", 0434 137 393 · monsoormotors.com.au on the right
+- `Brand Kit/02 Social Media/Covers/YouTube-Banner-3D-safe-zone-1546x423.png`: what every device shows (the centre 1546×423); all logo and text sit inside it with about 44 px to spare
+- Source: `Brand Kit/02 Social Media/Covers/YouTube Banner 3D/` (HyperFrames; the 3D world frozen at t = 7.3 s, with the scene's sun hidden so the logo's sun is the only one)
+
 ### Working / older versions
 - `Ready Posts/Facebook Cover/`: earlier cover drafts (plain navy, studio, showroom versions) + `_safe-zone-check.jpg`
 
@@ -228,6 +233,12 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Files: `Brand Kit/03 Video/YouTube Intro/compositions/world.html` (new), all text scenes rewritten, `bg.html` removed; video `Monsoor-Motors-YouTube-Intro-30s-3D-1080p60.mp4` (local only)
 - Decisions / feedback: flat text-on-gradient reads as boring; the owner wants real visual depth. Avoid AI footage for brand films when an AI label would be needed.
 - To-do next: owner review of version 2.
+
+### 2026-12-11 (Fri), YouTube banner
+- What we made / changed: 3D YouTube channel banner matching intro version 2; owner picked "match the 3D intro" and asked for the 1546×423 safe zone.
+- Files: `Brand Kit/02 Social Media/Covers/YouTube-Banner-3D-2560x1440.png`, `...-safe-zone-1546x423.png`, project `YouTube Banner 3D/`
+- Decisions / feedback: full-quality intro uploaded to the owner's personal Drive (My Drive › Monsoor Motors content). Only one sun on the banner (the logo's).
+- To-do next: upload the banner in YouTube Studio › Customisation › Branding.
 
 <!-- Next entry template:
 ### YYYY-MM-DD (Day)
