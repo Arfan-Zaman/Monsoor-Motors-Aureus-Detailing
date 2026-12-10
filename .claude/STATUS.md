@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026: BMW X1 Happy Customer post scheduled
+- **What I did:** Scheduled the BMW X1 Happy Customer post on the Monsoor Motors Facebook page for Fri 18 Dec 2026, 7:00 pm Adelaide time (owner gave the day, I chose the time). Saved caption plus the Victoria Park and phone line. Shares to the Page story. Seen in the Scheduled list.
+- **Files changed:** this file, playbook.
+- **What's next:** All 8 Happy Customer posts are now posted or scheduled. Six raw customer-yard photos (cars only) have no post made.
+
 ## 11 Dec 2026: two Happy Customer posts scheduled on Facebook
 - **What I did:** Checked the 8 Happy Customer posts against the Facebook page. Already posted: Prado, Hyundai i30, Kia Rio (all 15 Nov). Not posted: Toyota Yaris, Mazda CX-5 (two photos), BMW X1. Scheduled the Yaris for Sun 13 Dec 2026, 7:00 pm and the Mazda CX-5 (both photos) for Wed 16 Dec 2026, 3:00 pm, Adelaide time, with the saved captions. Both share to the Page story. Seen in the Scheduled list. Also copied the missing C-HR Hybrid (black) folder to the local main copy.
 - **Files changed:** this file, playbook.
