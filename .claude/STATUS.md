@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026 (Bruno real auction photo; flyer all real)
+- **Did:** filed the Bruno's 10 auction studio photos; front three-quarter white-balanced and upscaled to 4K (2 credits) and used on its card. All three cards now use real auction photos.
+- **Files:** `Cars/Toyota C-HR Hybrid Bruno (white-brown roof)/Auction studio/`; `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF, html)
+- **Next:** owner checks; send the flyer to the people who asked.
+
 ## 11 Dec 2026 (real auction photos)
 - **Did:** pearl and black cards now use the real auction studio photos, white-balanced (new `Tools/awb_fix.py`) and upscaled to 4K; photo boxes changed to 1.40:1 so each car shows whole. Bruno keeps its studio frame (no auction photo). 12 credits, 8 of them wasted on an outpaint that redrew the black car.
 - **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF, chr-flyer.html); each car's `Auction studio/`; `Tools/awb_fix.py`
