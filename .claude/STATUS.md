@@ -1,6 +1,11 @@
 # Status
 
 
+## 12 Dec 2026 — Car Smarts E03 auction-grades carousel rescheduled
+- **Did:** the E03 carousel (first scheduled for Thu 17 Dec 7:00 pm) was no longer in Scheduled, Drafts or Published; cause unknown. Owner said to reschedule. Scheduled again on the Monsoor Motors page for Thu 17 Dec 2026, 10:30 pm Adelaide time (8:00 pm Perth), six cards, saved Facebook caption, boost declined. Seen in the Scheduled list.
+- **Files:** this file, playbook.
+- **Next:** still open: which scheduled posts to delete; whether a warranty applies to the Civic. Plan the week of 20 Dec.
+
 ## 12 Dec 2026 — Civic 1FAE916 reel and photo post scheduled on Facebook
 - **Did:** owner asked for Tuesday at the best-reach time. Page audience is 73.6% Perth; Meta's "Active times" peak is 12:30 am Adelaide time (10:00 pm Perth). Scheduled on the Monsoor Motors page for Tue 15 Dec 2026: 11-card photo post at 9:00 pm Adelaide time (6:30 pm Perth) and the animated reel at 11:30 pm Adelaide time (9:00 pm Perth, just ahead of the peak; also shares to the Page story). Both carry the caption plus a Book Now link to the listing. Auto captions off on the reel. Boost declined. Both seen in the Planner.
 - **Files:** this file, playbook; `Civic-reel-upload.mp4` (8.8 MB upload copy, local only).
