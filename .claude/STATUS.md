@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026 (black front lifted)
+- **Did:** black C-HR front was too dark after the contrast boost; shadows lifted locally (contrast kept at +12%). Flyer re-rendered. No credits.
+- **Files:** `Cars/Toyota C-HR Hybrid (black)/Auction studio/black_auction_graded_4k.jpg`, flyer_crop.jpg; `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF)
+- **Next:** owner checks and sends the flyer.
+
 ## 11 Dec 2026 (colour grade)
 - **Did:** matched the two whites (pearl was slightly blue, Bruno slightly yellow) to the same neutral pearl white from measured paint patches; black car contrast +15%. Flyer re-rendered. No credits.
 - **Files:** each car's `Auction studio/` (graded 4K files, flyer_crop.jpg); `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF)
