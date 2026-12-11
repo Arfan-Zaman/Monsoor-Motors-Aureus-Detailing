@@ -1,6 +1,11 @@
 # Status
 
 
+## 12 Dec 2026 — Civic 1FAE916 reel and photo post scheduled on Facebook
+- **Did:** owner asked for Tuesday at the best-reach time. Page audience is 73.6% Perth; Meta's "Active times" peak is 12:30 am Adelaide time (10:00 pm Perth). Scheduled on the Monsoor Motors page for Tue 15 Dec 2026: 11-card photo post at 9:00 pm Adelaide time (6:30 pm Perth) and the animated reel at 11:30 pm Adelaide time (9:00 pm Perth, just ahead of the peak; also shares to the Page story). Both carry the caption plus a Book Now link to the listing. Auto captions off on the reel. Boost declined. Both seen in the Planner.
+- **Files:** this file, playbook; `Civic-reel-upload.mp4` (8.8 MB upload copy, local only).
+- **Next:** the Planner shows nothing on Thu 17 Dec, although Car Smarts E03 was scheduled for 7:00 pm that day: check with the owner. Still open: which scheduled posts to delete; whether a warranty applies to the Civic.
+
 ## 11 Dec 2026 — Civic: animated reel with CC0 music and sound effects
 - **Did:** built the reel for the v7 tacho design (32.5 s, 1080x1350, 30 fps): the dial revs up, the name lands, the car drives in, the price counts up, then the nine photo cards and the Call Us card. Music: "Full of Energy" by code_box (Freesound, CC0). Sound effects (all CC0): engine rev, whoosh on the car and every photo change, thud on the name, cash register on the price. Mixed to -14 LUFS.
 - **Files:** `Tools/car_sale_reel_v7.py`, `Cars/Honda Civic 1FAE916/Music/` (track, sfx, LICENCE.md), `Final - Ready to Post/2007 Honda Civic VTi-L 1FAE916 - Reel with music.mp4` and `10_carousel_animated.mp4` (silent). Videos stay local, not in git.
