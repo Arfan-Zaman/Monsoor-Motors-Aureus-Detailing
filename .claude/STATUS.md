@@ -4,6 +4,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026: new sign reel, 10 s, with music
+- **Did:** recut the sign story as a 10 s reel. Both shots fill the full 9:16 frame (the horizontal clip is cropped with a slow pan from "BUY SELL IMPORT" to the logo and phone). Music is "Heroic Age" by Kevin MacLeod (incompetech.com, CC BY 4.0, from 45 s), with site sound under it, at −14 LUFS.
+- **Files:** `Ready Posts/2026-12-11-new-sign-story/make_reel.py` (video stays local).
+- **Next:** credit in the caption: "Music: Heroic Age by Kevin MacLeod (incompetech.com), CC BY 4.0". Arfan picks FB/IG, then upload.
+
+---
+
 ## 11 Dec 2026: new sign install story (Monsoor)
 - **Did:** cut the two WhatsApp clips of the new yard sign going up into a 15.4 s 1080×1920 story. Light AWB and exposure fix only (vertical clip warmed and given more contrast, horizontal clip's magenta cast removed), cut on the boom-lift pan, horizontal reveal over a blurred fill, location label, navy watermark, Monsoor end card, natural site sound. Car-yard ending left out (plates).
 - **Files:** `Ready Posts/2026-12-11-new-sign-story/make_story.py` (video file stays local, not in git).
