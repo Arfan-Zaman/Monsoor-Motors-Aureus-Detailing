@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026 (pearl white C-HR updated)
+- **Did:** big card now shows 44,000 km (team's figure) and half leather; filed the pearl white C-HR's 13 photos.
+- **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF, html); `Cars/Toyota C-HR Hybrid G (pearl white)/` (DETAILS.md, Photos 2026-12-11/)
+- **Next:** swap in sharper photos when the cars land at the yard.
+
 ## 11 Dec 2026 (flyer complete)
 - **Did:** added the black C-HR (2019 G, Mode-Nero kit, 101,000 km) to card 3; all three cards now have full details. Filed its 14 photos and details.
 - **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF, html); `Cars/Toyota C-HR Hybrid (black)/` (DETAILS.md, Photos 2026-12-11/)

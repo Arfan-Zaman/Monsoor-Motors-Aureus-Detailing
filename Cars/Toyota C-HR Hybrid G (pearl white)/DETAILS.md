@@ -4,10 +4,11 @@ Details read from the auction sheet, 11 Dec 2026. The auction sheet itself is no
 
 - 2019 Toyota C-HR G, 1.8 hybrid
 - Pearl white, one colour (not two-tone)
-- 43,649 km
+- 43,649 km on the auction sheet (team says 44k km; flyer shows 44,000 km)
 - Modellista Aero body kit
 - Genuine 9-inch navigation, reversing camera, blind-spot monitor
-- LED headlights, radar cruise control, seat heaters, push-button start
+- LED headlights, radar cruise control, seat heaters, push-button start, half-leather seats
 - Alloy wheels
 
-Price: not supplied yet.
+Price: call for price. Bought; arriving at the Monsoor Motors yard.
+Photos: `Photos 2026-12-11/` (WhatsApp copies); flyer uses `CHR-PearlWhite-front-three-quarter.jpg`.
