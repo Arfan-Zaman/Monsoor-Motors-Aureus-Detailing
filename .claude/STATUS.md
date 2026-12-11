@@ -1,6 +1,11 @@
 # Status
 
 
+## 11 Dec 2026 — Civic: template options, round 2
+- **Did:** owner asked for better proportions and relevant designs. Re-rendered three hero options on one grid (60 px margins, car about 86% of the width, info panel the bottom third) with car-themed elements: spec icons, a road-line divider, and a tachometer dial in option B. A Brochure, B Tacho, C Showroom window.
+- **Files:** `Cars/Honda Civic 1FAE916/Template options/` (options_A_B_C.jpg, option_A/B/C.jpg, render_options.py).
+- **Next:** owner picks one, then build it as `Tools/car_sale_cards_v7.py` and render the full Civic set.
+
 ## 11 Dec 2026 — Civic: grade undone (white balance only), arch template dropped
 - **Did:** owner rejected the colour grade and the v6 arch template ("cheap"). Frames redone from the originals with white balance only (interiors' warm cast removed, exteriors unchanged). Arch card set removed. Three new hero options rendered for him to pick: A Gallery, B Cover, C Night glow.
 - **Files:** `Tools/studio_grade.py` (white balance only by default), `Cars/Honda Civic 1FAE916/Generated/`, `Final - Ready to Post/` (v5 set rebuilt), `Template options/`. `Tools/car_sale_cards_v6.py` is kept but rejected; do not use.
