@@ -4,7 +4,7 @@ Supplied by the team, 11 Dec 2026.
 
 - 2019 Toyota C-HR Hybrid, G "Mode-Bruno" grade
 - Modellista Aero body kit
-- Pearl two-tone paint (pearl white, brown roof)
+- Pearl white with a brown roof (two-tone)
 - 106,000 km
 - Push-button start
 - Half-leather seats
