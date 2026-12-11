@@ -1,6 +1,12 @@
 # Status
 
 
+## 11 Dec 2026: The Coin Tray uploaded to Arfan's Google Drive
+- Created `Monsoor Motors content/Short Film - The Coin Tray/` in Arfan's personal Drive (through Chrome) and uploaded `The-Coin-Tray-upload.mp4` (9.2 MB copy; browser upload limit is 10 MB). Folder: https://drive.google.com/drive/folders/1u-GP7xT7H-WV7cvQaOyyTK9ZNBwMsR_F
+- Note: the parent folder is "anyone with the link can view", so the new folder inherits that.
+- Files: `.claude/STATUS.md` (Drive only; no project files changed)
+- Next: drag the full-quality `The-Coin-Tray.mp4` (28.5 MB) into the same Drive folder by hand if wanted.
+
 ## 11 Dec 2026: "The Coin Tray" scheduled on Facebook
 - **Did:** owner approved and asked to schedule. Scheduled the film as a reel on the Monsoor Motors page for Fri 18 Dec 2026, 4:30 pm Adelaide time (also shares to the Page story). Caption says it is an animated short made with AI tools. Auto closed captions turned off (wordless film). Uploaded a 9.65 MB copy (The-Coin-Tray-upload.mp4) because the browser upload limit is 10 MB. Seen in the Scheduled list.
 - **Files:** this file, playbook; The-Coin-Tray-upload.mp4 local only
