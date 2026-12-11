@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026 (Bruno same angle)
+- **Did:** Bruno card now uses the front-left auction photo (upscaled from the 170x135 listing thumbnail; an invented front emblem removed), so all three cars face the same way. 4 credits.
+- **Files:** `Cars/Toyota C-HR Hybrid Bruno (white-brown roof)/Auction studio/` (bruno_auction_front34_left_4k_final.jpg, flyer_crop.jpg); `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF)
+- **Next:** if the full-size first auction photo of the Bruno turns up, swap it in.
+
 ## 11 Dec 2026 (Bruno real auction photo; flyer all real)
 - **Did:** filed the Bruno's 10 auction studio photos; front three-quarter white-balanced and upscaled to 4K (2 credits) and used on its card. All three cards now use real auction photos.
 - **Files:** `Cars/Toyota C-HR Hybrid Bruno (white-brown roof)/Auction studio/`; `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF, html)
