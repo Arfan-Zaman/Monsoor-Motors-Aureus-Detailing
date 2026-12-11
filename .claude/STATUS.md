@@ -1,6 +1,11 @@
 # Status
 
 
+## 11 Dec 2026: Honda Civic 1FAE916 hero checked part by part and fixed
+- Compared the hero with the real photos part by part and measured the paint. Fixed three mismatches with one edit (2 credits, job 6c24dff7): silver strip on the lower doors made body-colour, plate made dark with the silver bracket, paint made the real richer blue. Door handles are now chrome like the real car.
+- Files: `Cars/Honda Civic 1FAE916/Generated/01_front34.jpg`, `Higgsfield prompts - studio clone.md`
+- Next: owner's OK on the hero, then the other angles, cut-out, sale cards and caption.
+
 ## 11 Dec 2026: Honda Civic VTi-L 1FAE916, studio hero frame
 - Unpacked the 22 Civic photos into `Cars/Honda Civic 1FAE916/Original/`, checked them on close crops (no marks found), wrote the hero prompt and generated the front three-quarter studio frame (2 credits, job 7febc166). It matches real photo 04.
 - Files: `Cars/Honda Civic 1FAE916/` (Original, Generated/01_front34.jpg, prompt-01-hero.txt, Higgsfield prompts - studio clone.md)
