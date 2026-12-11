@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 12 Dec 2026 (pearl photo matched)
+- **Did:** graded the pearl car's photo to match the Bruno and black (brighter, neutral instead of dark and warm). Local, no credits.
+- **Files:** `Cars/Toyota C-HR Hybrid G (pearl white)/Auction studio/pearl_auction_matched_4k.jpg`, flyer_crop.jpg; `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF)
+- **Next:** owner checks and sends the flyer.
+
 ## 12 Dec 2026 (row layout refreshed)
 - **Did:** owner preferred the row layout over the comparison; rebuilt it fresher: numbered cards, orange edition pills, km as a big stat, colour swatches, tick feature chips, "Call for price" button, "All 2019 · 1.8 Hybrid · G grade" tag. Comparison kept as `chr-flyer-v3-compare.html`.
 - **Files:** `Ready Posts/C-HR Arriving Soon/` (chr-flyer.html, jpg, A4 PDF)
