@@ -1,6 +1,11 @@
 # Status
 
 
+## 11 Dec 2026 — Civic frames graded; new "arch" card template (v6)
+- **Did:** graded and white-balanced the nine Civic studio frames (brighter studio, deeper blacks, more contrast, warm cast removed from the interiors; paint hue unchanged at 222). Built a new sale-card template, v6 "arch": architectural shapes (orange arch, navy stairs, quarter circles, ring, dot grid), brand colours only. Owner chose "Architectural blocks".
+- **Files:** `Tools/studio_grade.py`, `Tools/car_sale_cards_v6.py`, `Cars/Honda Civic 1FAE916/Generated/` (graded; originals in `Generated/ungraded/`), `Final - Ready to Post (Arch)/` (new set), `Final - Ready to Post/` (v5 set, rebuilt with graded frames).
+- **Next:** Arfan picks which set to post. Still open: which scheduled posts to delete; whether a warranty applies to the Civic.
+
 ## 11 Dec 2026 — Honda Civic 1FAE916 sale set finished
 - **Did:** fixed the hero again (removed a silver sliver and light haze on the rear quarter that the real car does not have), generated the other eight studio frames, checked each against its real photo, built the 10 sale cards + Call Us card (v5 design) and wrote the caption. Odometer card uses the real photo (183,205 km). No warranty line on the cards.
 - **Files:** `Cars/Honda Civic 1FAE916/Generated/` (01–09 + cut-out + real odometer photo), `cards.json`, `Final - Ready to Post/` (01–11, contact sheet, caption.txt).
