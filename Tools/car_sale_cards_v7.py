@@ -7,9 +7,10 @@ Same cards.json as v3 / v5 (hero needs the "cutout"). Design chosen by the owner
 11 Dec 2026: option B "Tacho", then "instead of navy use more orange". Orange is the main colour here
 by the owner's choice (the brand guide's "orange as accent only" does not apply to this template).
 Hero: orange ground, a tachometer dial behind the car cut-out (white ticks, navy redline), the model
-name in solid warm white, and a warm white info panel with navy text, spec icons and a road-line divider.
+name in solid warm white, and the price, phone and spec icons straight on the orange, which deepens toward the bottom (one
+continuous orange gradient, no separate panel: owner's note "blend the background with the ending").
 Grid: 60 px margins, info panel is the bottom third. Slides and the Call Us card reuse the v5 layout,
-with the slants removed and an orange base.
+with the slants removed; the photo fades into an orange gradient base, no hard edge.
 Colours: orange #FF5F15 (and darker / lighter shades of it), navy #0F2747, warm white #F7F5F2. Montserrat.
 """
 import json, math, sys
@@ -55,6 +56,7 @@ def dial(cx, cy, r, major, minor, red):
         big = i % 10 == 0
         col = red if i >= 68 else (major if big else minor)
         x, y = cx + r * math.cos(math.radians(ang)), cy + r * math.sin(math.radians(ang))
+        if y > 890: continue                      # keep the dial clear of the text below the car
         out += (f'<div class="tk" style="left:{x:.1f}px;top:{y:.1f}px;width:{44 if big else 22}px;height:{5 if big else 3}px;'
                 f'background:{col};transform:rotate({ang + 180:.2f}deg)"></div>')
     return out
@@ -64,7 +66,8 @@ CSS = v.CSS + f"""
 /* v7: no slants, orange base */
 .sk{{transform:none}} .sk>span{{transform:none}}
 .head,.ph,.price b,.sp b,.eph b,.eline,.st{{font-style:normal}}
-.pan{{clip-path:none;background:{O}}} .edge{{clip-path:none;height:10px;background:{W}}}
+.pan{{clip-path:none;background:linear-gradient({O},{OD})}}
+.edge{{clip-path:none;height:110px;transform:translateY(-96px);background:linear-gradient(rgba(255,95,21,0),{O})}}
 .kick{{color:{N}}} .ph{{color:{N}}}
 .yr,.count{{border-radius:30px}}
 .sp{{background:{W};border-radius:18px;box-shadow:none;padding:12px 28px 12px 28px;text-align:center}}
@@ -81,16 +84,15 @@ CSS = v.CSS + f"""
 .end .eline{{color:{N}}}
 .end .ebot{{border-top-color:{W}}}
 /* hero */
-.h7{{background:radial-gradient(760px 620px at 50% 45%,{OL},{O} 58%,{OD} 100%)}}
+.h7{{background:radial-gradient(760px 620px at 50% 45%,{OL},rgba(255,138,77,0) 70%),linear-gradient({O} 0%,{O} 55%,{OD} 100%)}}
 .a{{position:absolute}}
-.panel{{position:absolute;left:0;top:912px;width:1080px;height:438px;background:{W};border-radius:44px 44px 0 0}}
-.lab7{{font-size:15px;letter-spacing:6px;font-weight:700;color:{O};white-space:nowrap}}
+.lab7{{font-size:15px;letter-spacing:6px;font-weight:700;color:{N};white-space:nowrap}}
 .sp7{{position:absolute;left:60px;top:1166px;width:960px;display:grid}}
-.sp7 div{{display:flex;align-items:center;gap:12px;padding-left:20px;border-left:1px solid rgba(15,39,71,.22)}}
+.sp7 div{{display:flex;align-items:center;gap:12px;padding-left:20px;border-left:1px solid rgba(247,245,242,.4)}}
 .sp7 div:first-child{{padding-left:0;border-left:0}}
-.sp7 b{{display:block;font-weight:800;font-size:27px;line-height:1.1;color:{N};white-space:nowrap}}
-.sp7 i{{font-style:normal;display:block;font-size:12.5px;letter-spacing:2.5px;font-weight:700;margin-top:4px;color:rgba(15,39,71,.65);white-space:nowrap}}
-.foot7{{position:absolute;left:60px;right:60px;bottom:34px;font-size:15px;font-weight:500;display:flex;justify-content:space-between;color:rgba(15,39,71,.75)}}
+.sp7 b{{display:block;font-weight:800;font-size:27px;line-height:1.1;color:{W};white-space:nowrap}}
+.sp7 i{{font-style:normal;display:block;font-size:12.5px;letter-spacing:2.5px;font-weight:700;margin-top:4px;color:{N};white-space:nowrap}}
+.foot7{{position:absolute;left:60px;right:60px;bottom:34px;font-size:15px;font-weight:500;display:flex;justify-content:space-between;color:{W}}}
 """
 
 
@@ -99,7 +101,7 @@ def hero_body(car, c, src, cut, pre="", mid="", post=""):
     size = k.fit(word, 900, 0.72, car.get("name_cap7", 236))
     st = k.photo_style(c)
     stats = car.get("stats", [])
-    cols = "".join(f'<div>{icon(icon_for(val, lab), O)}<span><b>{val.title() if val.isupper() else val}</b><i>{lab}</i></span></div>'
+    cols = "".join(f'<div>{icon(icon_for(val, lab), W)}<span><b>{val.title() if val.isupper() else val}</b><i>{lab}</i></span></div>'
                    for val, lab in stats)
     variant = car.get("model_full", word).upper().replace(word, "", 1).strip().replace("VTI", "VTi")
     kick = " · ".join(x for x in (variant, car.get("tagline", "").upper()) if x)
@@ -110,14 +112,13 @@ def hero_body(car, c, src, cut, pre="", mid="", post=""):
 <div class="a" style="left:0;top:176px;width:1080px;text-align:center;font-size:{size}px;font-weight:900;letter-spacing:2px;line-height:1;color:{W};white-space:nowrap">{word}</div>
 <div class="a" style="left:70px;top:852px;width:940px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,28,53,.55),rgba(10,28,53,0))"></div>
 <div class="layer" id="carw"><img class="photo" id="cut" src="{img.as_uri()}" style="{st}"></div>
-<div class="panel"></div>
 <img class="a" src="{LOGO_WHITE.as_uri()}" style="left:60px;top:44px;height:96px">
 <div class="a" style="right:60px;top:74px;font-size:22px;letter-spacing:8px;font-weight:700;white-space:nowrap">{car['year']} <span style="color:{N}">{car['make'].upper()}</span></div>
 <div class="a lab7" style="left:60px;top:946px">{kick}</div>
-<div class="a" style="left:56px;top:962px;font-size:124px;font-weight:900;letter-spacing:-4px;line-height:1.12;color:{N}">{car['price']}</div>
-<div class="a" style="left:62px;top:1102px;font-size:14px;font-weight:500;color:rgba(15,39,71,.65)">{note}</div>
-<div class="a lab7" style="right:60px;top:972px;text-align:right">CALL OR TEXT<div style="font-size:50px;letter-spacing:-.5px;color:{N};font-weight:800;margin-top:8px">{v.PHONE}</div></div>
-<div class="a" style="left:60px;top:1140px;width:960px;height:0;border-top:3px dashed {O}"></div>
+<div class="a" style="left:56px;top:962px;font-size:124px;font-weight:900;letter-spacing:-4px;line-height:1.12;color:{W}">{car['price']}</div>
+<div class="a" style="left:62px;top:1102px;font-size:14px;font-weight:600;color:{N}">{note}</div>
+<div class="a lab7" style="right:60px;top:972px;text-align:right">CALL OR TEXT<div style="font-size:50px;letter-spacing:-.5px;color:{W};font-weight:800;margin-top:8px">{v.PHONE}</div></div>
+<div class="a" style="left:60px;top:1140px;width:960px;height:0;border-top:3px dashed {W}"></div>
 <div class="sp7" style="grid-template-columns:repeat({max(len(stats), 1)},1fr)">{cols}</div>
 <div class="foot7"><span>{v.ADDRESS} 6100</span><span>monsoormotors.com.au · MV Dealer Licence MD32748</span></div></div>"""
 

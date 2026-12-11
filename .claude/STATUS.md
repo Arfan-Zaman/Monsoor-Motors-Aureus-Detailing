@@ -1,6 +1,11 @@
 # Status
 
 
+## 11 Dec 2026 — Civic: v7 cards now one orange gradient, background blends into the base
+- **Did:** owner asked for an orange gradient with the background blending into the bottom. Hero: one continuous orange gradient (no white panel), text straight on it, dial kept clear of the text. Slides: the studio photo fades into the orange gradient base, no hard edge. Reframed the front, rear and boot cards so the car sits above the fade.
+- **Files:** `Tools/car_sale_cards_v7.py`, `Cars/Honda Civic 1FAE916/cards.json`, `Final - Ready to Post/`.
+- **Next:** owner approves, then post or schedule. Still open: which scheduled posts to delete; whether a warranty applies to the Civic.
+
 ## 11 Dec 2026 — Civic: v7 "tacho" template in orange, full set built
 - **Did:** owner picked option B (Tacho) and asked for more orange instead of navy. Built it as a reusable template: orange ground, tachometer dial behind the car, warm white info panel, spec icons, road-line divider; slides and Call Us card on an orange base. Rendered the full Civic set (10 cards + Call Us) with the white-balanced photos.
 - **Files:** `Tools/car_sale_cards_v7.py`, `Cars/Honda Civic 1FAE916/Final - Ready to Post/` (now the v7 set; the v5 set can be rebuilt with `car_sale_cards_v5.py`).

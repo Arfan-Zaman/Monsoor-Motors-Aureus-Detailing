@@ -42,32 +42,32 @@
    "file": "02_front.jpg",
    "out": "02_front.jpg",
    "label": "Front view",
-   "zoom": 1.2,
-   "origin": "50% 50%",
-   "shift": -40,
+   "zoom": 1.1,
+   "origin": "50% 30%",
+   "shift": -300,
    "info": "Clean, tidy sedan"
   },
   {
    "file": "03_rear_left.jpg",
    "out": "03_rear_left.jpg",
    "label": "Left side",
-   "shift": -40,
+   "shift": -95,
    "info": "Alloy wheels"
   },
   {
    "file": "04_rear_right.jpg",
    "out": "04_rear_right.jpg",
    "label": "Right side",
-   "shift": -40,
+   "shift": -95,
    "info": "VTi-L model"
   },
   {
    "file": "05_rear.jpg",
    "out": "05_rear.jpg",
    "label": "Rear view",
-   "zoom": 1.2,
-   "origin": "50% 50%",
-   "shift": -40,
+   "zoom": 1.1,
+   "origin": "50% 30%",
+   "shift": -300,
    "info": "Clean PPSR report"
   },
   {
@@ -95,7 +95,7 @@
    "file": "09_boot.jpg",
    "out": "09_boot.jpg",
    "label": "Boot",
-   "shift": -60,
+   "shift": -150,
    "info": "Big sedan boot"
   },
   {
