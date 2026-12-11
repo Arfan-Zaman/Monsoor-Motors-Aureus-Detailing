@@ -4,6 +4,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026: new sign reel v2: sharper, colour matched, new music
+- **Did:** AI-upscaled both WhatsApp clips with Real-ESRGAN (new `Tools/upscale_video.py`). Redid colour from the sky (60% AWB) and matched paving saturation across shots, with no crushed shadows. New music: "Hymn to the Dawn" by Scott Buckley (CC BY 4.0), climax timed to hit on the finished-sign reveal at 5.7 s.
+- **Files:** `Tools/upscale_video.py`, `Ready Posts/2026-12-11-new-sign-story/make_reel.py`, playbook section 5 (video stays local).
+- **Next:** caption credit: "Music: Hymn to the Dawn by Scott Buckley (scottbuckley.com.au), CC BY 4.0". Arfan picks FB/IG, then upload.
+
+---
+
 ## 11 Dec 2026: new sign reel, 10 s, with music
 - **Did:** recut the sign story as a 10 s reel. Both shots fill the full 9:16 frame (the horizontal clip is cropped with a slow pan from "BUY SELL IMPORT" to the logo and phone). Music is "Heroic Age" by Kevin MacLeod (incompetech.com, CC BY 4.0, from 45 s), with site sound under it, at −14 LUFS.
 - **Files:** `Ready Posts/2026-12-11-new-sign-story/make_reel.py` (video stays local).
