@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026 (headlights)
+- **Did:** headlights on all three C-HRs redone to match the real 2019 G LED lamp; only the lamp areas pasted onto the approved frames so nothing else changed. 6 credits. Flyer re-rendered.
+- **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF); each car's `Generated/` (final, before-headlights, headlight_edit_raw)
+- **Next:** owner checks the flyer.
+
 ## 11 Dec 2026 (Bruno wheels and paint, round 2)
 - **Did:** Bruno now has the factory G 18-inch wheel (same as the pearl G; Toyota release confirms black wheels are Mode-Nero only) and the real muted cocoa Brown Mica paint, matched to a swatch cut from the real roof photo. 4 credits. Flyer re-rendered.
 - **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF, prompts file, Reference close-ups/); `Cars/Toyota C-HR Hybrid Bruno (white-brown roof)/Generated/`
