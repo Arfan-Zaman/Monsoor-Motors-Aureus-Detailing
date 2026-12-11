@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><title>C-HR Hybrid flyer</title>
+<style>
+@font-face{font-family:M;src:url("../../Brand Kit/00 Fonts/Montserrat-Variable.ttf");font-weight:100 900}
+:root{--navy:#0F2747;--orange:#FF5F15;--white:#F7F5F2;--h:1350px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:var(--h);font-family:M,sans-serif;color:var(--navy);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--orange);padding:44px 48px 0;display:flex;flex-direction:column;gap:22px;overflow:hidden;position:relative}
+body.a4{--h:1527px}
+@page{size:A4;margin:0}
+@media print{html,body{zoom:.7349}}
+/* soft navy tint shapes, brand colours only */
+body::before{content:"";position:absolute;right:-180px;top:-200px;width:620px;height:620px;border-radius:50%;background:rgba(255,255,255,.10)}
+header{display:flex;align-items:center;justify-content:space-between;position:relative}
+.logo{background:var(--white);border-radius:26px;padding:20px 30px}
+.logo img{height:96px;display:block}
+.pill{background:var(--navy);color:var(--white);border-radius:999px;padding:14px 26px;font-weight:700;font-size:21px;letter-spacing:.3px;text-align:center;line-height:1.3}
+.pill b{color:var(--orange)}
+h1{font-size:86px;font-weight:900;line-height:1;letter-spacing:-3px;position:relative;white-space:nowrap}
+.banner{display:inline-flex;align-items:baseline;gap:18px;background:var(--navy);color:var(--white);padding:16px 34px 18px 30px;clip-path:polygon(0 0,100% 0,96.5% 100%,0 100%);align-self:flex-start;margin-top:-6px}
+.banner .big{font-size:46px;font-weight:900;letter-spacing:-1px}
+.banner .small{font-size:23px;font-weight:600;color:#FFB08A}
+.grid{flex:1;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:18px;min-height:0}
+.card{background:var(--white);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 26px rgba(15,39,71,.22)}
+.hero{grid-row:1/3}
+.photo{flex:1;min-height:0;background:#d9d6d1 center/cover no-repeat}
+.cap{padding:14px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.card:not(.hero) .cap{padding:12px 16px 14px;gap:7px}
+.card:not(.hero) .t{font-size:22px}
+.card:not(.hero) .s{font-size:17px;margin-top:2px}
+.card:not(.hero) .price{font-size:14px;padding:7px 12px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.t{font-weight:800;font-size:25px;line-height:1.15}
+.hero .t{font-size:31px}
+.s{font-weight:500;font-size:19px;opacity:.8;margin-top:3px}
+.hero .s{font-size:22px}
+.price{background:var(--navy);color:var(--white);border-radius:999px;font-weight:800;font-size:16px;padding:9px 15px;white-space:nowrap}
+.hero .price{font-size:20px;padding:11px 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{border:2px solid var(--navy);border-radius:999px;font-weight:700;font-size:16px;padding:5px 12px}
+.chips.sm{flex-wrap:nowrap}.chips.sm .chip{font-size:14px;padding:3px 10px}
+.steps{background:var(--white);border-radius:22px;display:grid;grid-template-columns:repeat(3,1fr);padding:18px 20px;gap:14px}
+.step{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;line-height:1.2}
+.n{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:var(--white);font-weight:900;font-size:22px;display:grid;place-items:center}
+footer{background:var(--navy);color:var(--white);margin:0 -48px;padding:24px 48px 26px;display:flex;flex-direction:column;gap:14px}
+.cta{display:flex;align-items:center;justify-content:space-between}
+.cta .q{font-size:30px;font-weight:800}
+.call{background:var(--orange);color:var(--white);border-radius:999px;font-weight:900;font-size:34px;padding:14px 34px;letter-spacing:.5px}
+.fine{font-size:18px;font-weight:500;opacity:.85;display:flex;justify-content:space-between}
+</style></head>
+<body>
+<header>
+  <div class="logo"><img src="../../Brand Kit/01 Logo/Monsoor-Logo-Horizontal-Navy.png" alt="Monsoor Motors"></div>
+  <div class="pill">Victoria Park · Perth<br><b>Licensed dealer</b></div>
+</header>
+<h1>Toyota C-HR Hybrid</h1>
+<div class="banner"><span class="big">3 arriving soon</span><span class="small">to our Victoria Park yard</span></div>
+
+<section class="grid">
+  <div class="card hero">
+    <div class="photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid G (pearl white)/CHR-PearlWhite-front-three-quarter.jpg');background-position:30% 62%"></div>
+    <div class="cap">
+      <div class="row"><div><div class="t">2019 Toyota C-HR G</div><div class="s">43,649 km · Pearl white · Modellista kit</div></div><span class="price">Call for price</span></div>
+      <div class="chips"><span class="chip">Radar cruise</span><span class="chip">Blind-spot monitor</span><span class="chip">Reversing camera</span><span class="chip">9" navigation</span><span class="chip">LED headlights</span><span class="chip">Seat heaters</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid Bruno (white-brown roof)/Photos 2026-12-11/CHR-Bruno-01.jpg');background-position:50% 22%"></div>
+    <div class="cap">
+      <div class="row"><div><div class="t">2019 C-HR G Mode-Bruno</div><div class="s">106,000 km · Pearl two-tone</div></div></div>
+      <div class="chips sm"><span class="chip">Modellista kit</span><span class="chip">Radar cruise</span><span class="chip">Half leather</span></div>
+      <div class="row"><span class="price">Call for price</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid (black)/C-HR-auction-front.jpg');background-position:50% 40%"></div>
+    <div class="cap">
+      <div class="row"><div><div class="t">Toyota C-HR Hybrid</div><div class="s">Black · Body kit</div></div></div>
+      <div class="chips sm"><span class="chip">Details on request</span></div>
+      <div class="row"><span class="price">Call for price</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="step"><span class="n">1</span>Call to reserve yours</div>
+  <div class="step"><span class="n">2</span>See it at our Victoria Park yard</div>
+  <div class="step"><span class="n">3</span>Finance, warranty &amp; rent to own</div>
+</section>
+
+<footer>
+  <div class="cta"><span class="q">Ask us about these C-HRs</span><span class="call">0434 137 393</span></div>
+  <div class="fine"><span>530 Albany Hwy, Victoria Park WA 6100</span><span>monsoormotors.com.au</span><span>MD32748</span></div>
+</footer>
+<script>if(location.hash=="#a4")document.body.classList.add("a4")</script>
+</body></html>

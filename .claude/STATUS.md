@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026 (flyer built)
+- **Did:** built the C-HR Hybrid flyer (Carbarn-style layout in Monsoor orange and navy): three cars "arriving soon to our Victoria Park yard", all "Call for price", 3-step strip, call button.
+- **Files:** `Ready Posts/C-HR Arriving Soon/` (Monsoor-CHR-Hybrid-Flyer-1080x1350.jpg, Monsoor-CHR-Hybrid-Flyer-A4.pdf, chr-flyer.html source); `Cars/Toyota C-HR Hybrid G (pearl white)/`
+- **Next:** black C-HR year, km and features (card says "Details on request"); swap in sharper photos when the cars land.
+
 ## 11 Dec 2026
 - **Did:** started the 3 C-HR stock flyer. Filed 15 photos of the white C-HR Hybrid with the brown (Bruno) roof.
 - **Files:** `Cars/Toyota C-HR Hybrid Bruno (white-brown roof)/Photos 2026-12-11/` (CHR-Bruno-01 to 15, 640x480 WhatsApp copies)
