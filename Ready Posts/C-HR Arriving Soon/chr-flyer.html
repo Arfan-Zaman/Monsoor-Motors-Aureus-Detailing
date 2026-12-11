@@ -1,77 +1,96 @@
 <!DOCTYPE html>
-<html lang="en-AU"><head><meta charset="utf-8"><title>C-HR Hybrid flyer v2</title>
+<html lang="en-AU"><head><meta charset="utf-8"><title>C-HR Hybrid comparison flyer</title>
 <style>
 @font-face{font-family:M;src:url("../../Brand Kit/00 Fonts/Montserrat-Variable.ttf");font-weight:100 900}
-:root{--navy:#0F2747;--orange:#FF5F15;--white:#F7F5F2;--h:1350px}
+:root{--navy:#0F2747;--orange:#FF5F15;--white:#F7F5F2;--line:#E4DFD8;--h:1350px}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:var(--h);font-family:M,sans-serif;color:var(--navy)}
-body{background:var(--orange);padding:30px 48px 0;display:flex;flex-direction:column;gap:13px;overflow:hidden;position:relative}
+body{background:var(--orange);display:flex;flex-direction:column;overflow:hidden;position:relative}
 body.a4{--h:1527px}
-body::before{content:"";position:absolute;right:-200px;top:-230px;width:640px;height:640px;border-radius:50%;background:rgba(255,255,255,.10)}
-header{display:flex;align-items:center;justify-content:space-between;position:relative}
-.logo{background:var(--white);border-radius:24px;padding:16px 26px}
-.logo img{height:74px;display:block}
-.pill{background:var(--navy);color:var(--white);border-radius:999px;padding:13px 24px;font-weight:700;font-size:20px;text-align:center;line-height:1.3}
+body::before{content:"";position:absolute;right:-220px;top:-250px;width:660px;height:660px;border-radius:50%;background:rgba(255,255,255,.10)}
+.top{padding:32px 44px 0;display:flex;flex-direction:column;gap:14px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between}
+.logo{background:var(--white);border-radius:22px;padding:14px 24px}
+.logo img{height:70px;display:block}
+.pill{background:var(--navy);color:var(--white);border-radius:999px;padding:12px 22px;font-weight:700;font-size:19px;text-align:center;line-height:1.3}
 .pill b{color:var(--orange)}
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;position:relative}
-h1{font-size:68px;font-weight:900;line-height:1;letter-spacing:-2.5px;white-space:nowrap}
-.banner{display:flex;align-items:baseline;gap:14px;background:var(--navy);color:var(--white);padding:12px 30px 14px 24px;clip-path:polygon(0 0,100% 0,97% 100%,0 100%);align-self:flex-start}
-.banner .big{font-size:32px;font-weight:900;letter-spacing:-.5px}
-.banner .small{font-size:21px;font-weight:600;color:#FFB08A}
-.list{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0}
-.car{flex:1;min-height:0;background:var(--white);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:416px 1fr;box-shadow:0 8px 22px rgba(15,39,71,.2)}
-.photo{background:#cfcfcd center/cover no-repeat}
-body.a4 .car{grid-template-columns:478px 1fr}
-.car:nth-child(1) .photo,.car:nth-child(3) .photo{background-position:left center}
-.info{padding:18px 22px 16px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.t{white-space:nowrap;font-weight:900;font-size:27px;line-height:1.1;letter-spacing:-.3px}
-.s{font-weight:700;font-size:20px;color:var(--orange)}
-ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:2px}
-li{font-weight:600;font-size:16.5px;line-height:1.25;padding-left:20px;position:relative}
-li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--orange)}
-.price{align-self:flex-start;background:var(--navy);color:var(--white);border-radius:999px;font-weight:800;font-size:17px;padding:8px 18px;margin-top:4px}
-footer{background:var(--navy);color:var(--white);margin:0 -48px;padding:20px 48px 22px;display:flex;flex-direction:column;gap:12px}
+h1{font-size:66px;font-weight:900;line-height:1;letter-spacing:-2.5px}
+.sub{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{background:var(--navy);color:var(--white);font-weight:800;font-size:22px;padding:9px 18px;border-radius:12px}
+.tag.o{background:var(--white);color:var(--navy)}
+.panel{margin:18px 44px 0;background:var(--white);border-radius:26px;padding:18px 18px 16px;box-shadow:0 10px 28px rgba(15,39,71,.25);flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+.grid{display:grid;grid-template-columns:118px repeat(3,1fr);column-gap:12px;flex:1;align-content:space-between}
+.cell{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:18.5px;line-height:1.2;padding:9px 4px;border-top:1.5px solid var(--line)}
+.lab{justify-content:flex-start;text-align:left;font-size:14px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#6B7486}
+.photo{border-radius:16px;aspect-ratio:1.4;background:#ddd center/cover no-repeat;border:none;padding:0}
+.name{border:none;padding:10px 0 6px;flex-direction:column;gap:2px}
+.name .n{background:var(--navy);color:var(--white);border-radius:999px;font-weight:900;font-size:19px;padding:8px 14px;white-space:nowrap}
+.name .y{font-size:14px;font-weight:700;color:#6B7486;margin-top:5px}
+.km{font-size:24px;font-weight:900}
+.tick{color:var(--orange);font-size:26px;font-weight:900}
+.ask{font-size:15px;font-weight:700;color:#6B7486}
+.small{font-size:15.5px;font-weight:700}
+.price{border-top:1.5px solid var(--line)}
+.price span{background:var(--orange);color:var(--white);border-radius:999px;font-weight:900;font-size:17px;padding:9px 16px;white-space:nowrap}
+.blank{border:none}
+footer{background:var(--navy);color:var(--white);padding:20px 44px 22px;margin-top:20px;display:flex;flex-direction:column;gap:12px}
 .cta{display:flex;align-items:center;justify-content:space-between}
 .cta .q{font-size:26px;font-weight:800;line-height:1.25}
 .cta .q span{display:block;font-size:19px;font-weight:600;color:#FFB08A}
 .call{background:var(--orange);color:var(--white);border-radius:999px;font-weight:900;font-size:34px;padding:12px 32px;letter-spacing:.5px}
 .fine{font-size:17px;font-weight:500;opacity:.85;display:flex;justify-content:space-between}
+body.a4 .cell{padding:13px 4px}
 </style></head>
 <body>
-<header>
-  <div class="logo"><img src="../../Brand Kit/01 Logo/Monsoor-Logo-Horizontal-Navy.png" alt="Monsoor Motors"></div>
-  <div class="pill">Victoria Park · Perth<br><b>Licensed dealer</b></div>
-</header>
-<div class="head"><h1>Toyota C-HR Hybrid</h1></div>
-<div class="banner"><span class="big">3 arriving soon</span><span class="small">to our Victoria Park yard</span></div>
+<div class="top">
+  <header>
+    <div class="logo"><img src="../../Brand Kit/01 Logo/Monsoor-Logo-Horizontal-Navy.png" alt="Monsoor Motors"></div>
+    <div class="pill">Victoria Park · Perth<br><b>Licensed dealer</b></div>
+  </header>
+  <h1>Toyota C-HR Hybrid</h1>
+  <div class="sub"><span class="tag">3 arriving soon</span><span class="tag o">All 2019 · 1.8 Hybrid · G grade</span></div>
+</div>
 
-<section class="list">
-  <div class="car">
-    <div class="photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid G (pearl white)/Auction studio/flyer_crop.jpg')"></div>
-    <div class="info">
-      <div class="t">2019 C-HR G</div>
-      <div class="s">44,000 km · Pearl white</div>
-      <ul><li>Modellista Aero kit</li><li>Radar cruise</li><li>Blind-spot monitor</li><li>Reversing camera</li><li>Seat heaters</li><li>Half leather</li></ul>
-      <span class="price">Call for price</span>
-    </div>
-  </div>
-  <div class="car">
-    <div class="photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid Bruno (white-brown roof)/Auction studio/flyer_crop.jpg')"></div>
-    <div class="info">
-      <div class="t">2019 C-HR G Mode‑Bruno</div>
-      <div class="s">106,000 km · Pearl two-tone</div>
-      <ul><li>Modellista Aero kit</li><li>Radar cruise</li><li>Half leather</li><li>Push start</li></ul>
-      <span class="price">Call for price</span>
-    </div>
-  </div>
-  <div class="car">
-    <div class="photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid (black)/Auction studio/flyer_crop.jpg')"></div>
-    <div class="info">
-      <div class="t">2019 C-HR G Mode‑Nero</div>
-      <div class="s">101,000 km · Black</div>
-      <ul><li>Mode-Nero body kit</li><li>Radar cruise</li><li>Half leather</li><li>Seat heaters</li></ul>
-      <span class="price">Call for price</span>
-    </div>
+<section class="panel">
+  <div class="grid">
+    <div class="cell blank"></div>
+    <div class="cell photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid G (pearl white)/Auction studio/flyer_crop.jpg')"></div>
+    <div class="cell photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid Bruno (white-brown roof)/Auction studio/flyer_crop.jpg')"></div>
+    <div class="cell photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid (black)/Auction studio/flyer_crop.jpg')"></div>
+
+    <div class="cell blank"></div>
+    <div class="cell name"><span class="n">C-HR G</span></div>
+    <div class="cell name"><span class="n">G Mode‑Bruno</span></div>
+    <div class="cell name"><span class="n">G Mode‑Nero</span></div>
+
+    <div class="cell lab">Km</div>
+    <div class="cell km">44,000</div><div class="cell km">106,000</div><div class="cell km">101,000</div>
+
+    <div class="cell lab">Colour</div>
+    <div class="cell">Pearl white</div><div class="cell">Pearl white,<br>brown roof</div><div class="cell">Black</div>
+
+    <div class="cell lab">Body kit</div>
+    <div class="cell">Modellista Aero</div><div class="cell">Modellista Aero</div><div class="cell">Mode‑Nero</div>
+
+    <div class="cell lab">Radar cruise</div>
+    <div class="cell tick">✓</div><div class="cell tick">✓</div><div class="cell tick">✓</div>
+
+    <div class="cell lab">Half leather</div>
+    <div class="cell tick">✓</div><div class="cell tick">✓</div><div class="cell tick">✓</div>
+
+    <div class="cell lab">Push start</div>
+    <div class="cell tick">✓</div><div class="cell tick">✓</div><div class="cell tick">✓</div>
+
+    <div class="cell lab">Seat heaters</div>
+    <div class="cell tick">✓</div><div class="cell ask">Ask us</div><div class="cell tick">✓</div>
+
+    <div class="cell lab">Stand-out</div>
+    <div class="cell small">Blind-spot monitor,<br>reversing camera</div>
+    <div class="cell small">Japan-only edition,<br>brown interior</div>
+    <div class="cell small">LED daytime<br>lights in the lip</div>
+
+    <div class="cell lab">Price</div>
+    <div class="cell price"><span>Call for price</span></div><div class="cell price"><span>Call for price</span></div><div class="cell price"><span>Call for price</span></div>
   </div>
 </section>
 
