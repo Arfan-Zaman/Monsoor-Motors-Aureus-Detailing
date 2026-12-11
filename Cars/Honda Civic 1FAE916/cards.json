@@ -1,0 +1,111 @@
+{
+ "car": {
+  "year": "2007",
+  "make": "Honda",
+  "model": "Civic",
+  "model_full": "Civic VTi-L",
+  "tagline": "Automatic Sedan",
+  "price": "$8,990",
+  "price_note": "Excl. govt charges",
+  "spec": "183,205 km",
+  "services": "BUY · SELL · IMPORT · FINANCE",
+  "stats": [
+   [
+    "183,205",
+    "KM"
+   ],
+   [
+    "4 CYL",
+    "PETROL"
+   ],
+   [
+    "AUTO",
+    "5 SEATS"
+   ],
+   [
+    "FULL",
+    "SERVICE HISTORY"
+   ]
+  ]
+ },
+ "source": "Generated",
+ "out": "Final - Ready to Post",
+ "cards": [
+  {
+   "file": "01_front34.jpg",
+   "out": "01_hero.jpg",
+   "hero": true,
+   "shift": -150,
+   "cutout": "01_front34_cutout.png"
+  },
+  {
+   "file": "02_front.jpg",
+   "out": "02_front.jpg",
+   "label": "Front view",
+   "zoom": 1.2,
+   "origin": "50% 50%",
+   "shift": -40,
+   "info": "Clean, tidy sedan"
+  },
+  {
+   "file": "03_rear_left.jpg",
+   "out": "03_rear_left.jpg",
+   "label": "Left side",
+   "shift": -40,
+   "info": "Alloy wheels"
+  },
+  {
+   "file": "04_rear_right.jpg",
+   "out": "04_rear_right.jpg",
+   "label": "Right side",
+   "shift": -40,
+   "info": "VTi-L model"
+  },
+  {
+   "file": "05_rear.jpg",
+   "out": "05_rear.jpg",
+   "label": "Rear view",
+   "zoom": 1.2,
+   "origin": "50% 50%",
+   "shift": -40,
+   "info": "Clean PPSR report"
+  },
+  {
+   "file": "06_dashboard.jpg",
+   "out": "06_dashboard.jpg",
+   "label": "Dashboard",
+   "shift": -60,
+   "info": "Automatic|Cold air conditioning"
+  },
+  {
+   "file": "07_front_seats.jpg",
+   "out": "07_front_seats.jpg",
+   "label": "Front seats",
+   "shift": -60,
+   "info": "Clean cloth interior"
+  },
+  {
+   "file": "08_rear_seats.jpg",
+   "out": "08_rear_seats.jpg",
+   "label": "Rear seats",
+   "shift": -60,
+   "info": "5 seats"
+  },
+  {
+   "file": "09_boot.jpg",
+   "out": "09_boot.jpg",
+   "label": "Boot",
+   "shift": -60,
+   "info": "Big sedan boot"
+  },
+  {
+   "file": "10_odometer_real_photo.jpg",
+   "out": "10_odometer.jpg",
+   "label": "Odometer",
+   "zoom": 1.2,
+   "origin": "50% 84%",
+   "info": "Real photo|183,205 km",
+   "shift": -300
+  }
+ ]
+}

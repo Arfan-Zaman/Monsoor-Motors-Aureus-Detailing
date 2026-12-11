@@ -1,6 +1,11 @@
 # Status
 
 
+## 11 Dec 2026 — Honda Civic 1FAE916 sale set finished
+- **Did:** fixed the hero again (removed a silver sliver and light haze on the rear quarter that the real car does not have), generated the other eight studio frames, checked each against its real photo, built the 10 sale cards + Call Us card (v5 design) and wrote the caption. Odometer card uses the real photo (183,205 km). No warranty line on the cards.
+- **Files:** `Cars/Honda Civic 1FAE916/Generated/` (01–09 + cut-out + real odometer photo), `cards.json`, `Final - Ready to Post/` (01–11, contact sheet, caption.txt).
+- **Next:** Arfan to approve, then post or schedule. Still open: which scheduled posts to delete; whether a warranty applies to the Civic.
+
 ## 11 Dec 2026: Honda Civic 1FAE916 hero checked part by part and fixed
 - Compared the hero with the real photos part by part and measured the paint. Fixed three mismatches with one edit (2 credits, job 6c24dff7): silver strip on the lower doors made body-colour, plate made dark with the silver bracket, paint made the real richer blue. Door handles are now chrome like the real car.
 - Files: `Cars/Honda Civic 1FAE916/Generated/01_front34.jpg`, `Higgsfield prompts - studio clone.md`
