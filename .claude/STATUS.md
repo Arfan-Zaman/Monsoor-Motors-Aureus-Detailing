@@ -1,6 +1,11 @@
 # Status
 
 
+## 11 Dec 2026 — Civic: v7 "tacho" template in orange, full set built
+- **Did:** owner picked option B (Tacho) and asked for more orange instead of navy. Built it as a reusable template: orange ground, tachometer dial behind the car, warm white info panel, spec icons, road-line divider; slides and Call Us card on an orange base. Rendered the full Civic set (10 cards + Call Us) with the white-balanced photos.
+- **Files:** `Tools/car_sale_cards_v7.py`, `Cars/Honda Civic 1FAE916/Final - Ready to Post/` (now the v7 set; the v5 set can be rebuilt with `car_sale_cards_v5.py`).
+- **Next:** owner approves, then post or schedule. Still open: which scheduled posts to delete; whether a warranty applies to the Civic.
+
 ## 11 Dec 2026 — Civic: template options, round 2
 - **Did:** owner asked for better proportions and relevant designs. Re-rendered three hero options on one grid (60 px margins, car about 86% of the width, info panel the bottom third) with car-themed elements: spec icons, a road-line divider, and a tachometer dial in option B. A Brochure, B Tacho, C Showroom window.
 - **Files:** `Cars/Honda Civic 1FAE916/Template options/` (options_A_B_C.jpg, option_A/B/C.jpg, render_options.py).
