@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026 (black C-HR sticker)
+- **Did:** black C-HR's bonnet sticker moved to the car's left side and made a thin white decal with the small TRD box, like the real one; flyer re-rendered. 2 credits.
+- **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF); `Cars/Toyota C-HR Hybrid (black)/Generated/`
+- **Next:** owner checks and sends the flyer.
+
 ## 11 Dec 2026 (body kits checked and fixed)
 - **Did:** compared each C-HR's body kit and paint to the real photos. Black: LED strips moved under the fog lights, LED fogs. Bruno: fog lights removed (real car has none), brown V bar made deeper. Pearl matched. Flyer re-rendered. 4 credits.
 - **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF, prompts file, Reference close-ups/); each car's `Generated/` (old versions kept with suffixes)

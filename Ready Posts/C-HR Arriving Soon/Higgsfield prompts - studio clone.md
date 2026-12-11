@@ -8,7 +8,7 @@ Flyer crops: same crop size for every car (`flyer_crop.jpg` in each car's `Gener
 |---|---|---|
 | Pearl white G | acf7825f-9ffb-46fb-a7ba-005755bbc760 | refs: yard photos 01, 13, 02 + room |
 | Bruno two-tone | 6b9360c9-cb5b-4a89-9f9c-bb245b019d87 (edit of 9b46ecca) | v1 621ebe93 had bright silver wheels (real: dark smoked gunmetal), fixed in 17d9c3ed; that one added a Toyota badge on the front bar. The real Bruno has NO front badge, only a smooth brown bar; removed in 9b46ecca |
-| Black Mode-Nero | 7a300602-1c85-46c4-b2e0-35518abfd7c2 (edit of c1506207) | refs: yard photos 01, 03, 02 + pearl frame |
+| Black Mode-Nero | 4d1c979e-6bd1-4d60-b5f9-a5a9ad3c5e44 (edits of c1506207: lip 7a300602, sticker 4d1c979e) | refs: yard photos 01, 03, 02 + pearl frame |
 
 Lessons: check wheels and the front badge against the real photos at full size; the model adds a Toyota emblem by default.
 Credits: 10 (five frames).
@@ -20,3 +20,4 @@ Each car compared part by part, real yard close-up against the generated frame. 
 - Bruno: real car has no round fog lights (plain gloss black pockets) and a thicker, deeper brown V bar. Fixed in 6b9360c9 with `bruno-lower-front.jpg`, `bruno-front-bar.jpg`.
 - Shades: pearl white and the bruno chocolate-brown metallic checked by eye against daylight photos (yard photos have a blue overcast cast, so numbers mislead). Match.
 Total credits for the flyer images: 14.
+- Black bonnet sticker (2 credits, job 4d1c979e): the model had made a big chrome "Mode-Nero" script above the near (car's right) headlight. The real one is a thin white script decal with a small boxed TRD badge on the car's LEFT side, i.e. above the far headlight in this front-left view. Refs `black-bonnet-sticker.jpg`, `black-sticker-position.jpg`. Total for the flyer images now 16 credits.
