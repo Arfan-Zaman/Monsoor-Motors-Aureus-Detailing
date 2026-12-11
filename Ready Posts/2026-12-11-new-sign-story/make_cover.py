@@ -15,6 +15,28 @@ def grade_b(im):
     r,g,b = im.split(); im = Image.merge("RGB",(r.point(lambda v:min(255,v*1.036)),g,b.point(lambda v:v*0.968)))
     im = im.point(lambda v: 255*((v/255)**(1/1.06)))
     return ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.03)).enhance(0.93)
+def pop(im):  # cover A only, asked for 12 Dec: richer colour, a bit more punch and local contrast
+    import numpy as np
+    x = np.asarray(im).astype(float)/255
+    mx, mn = x.max(2, keepdims=True), x.min(2, keepdims=True); sat = (mx-mn)
+    L = x.mean(2, keepdims=True); k = 0.5*(1-sat)        # vibrance: lift muted colours more than strong ones
+    x = L + (x-L)*(1+k); x = np.clip(x,0,1)
+    x = 0.5 + (x-0.5)*1.10                                 # contrast
+    x = np.clip(x,0,1)**0.82                               # brighter midtones (asked 12 Dec)
+    im = Image.fromarray((np.clip(x,0,1)*255).astype("uint8"))
+    im = ImageEnhance.Color(im).enhance(1.18)
+    im = ImageEnhance.Brightness(im).enhance(1.04)
+    # keep the printed sign on brand orange (#FF5F15, hue ~19 deg): camera rendered it red; cap its saturation
+    import cv2
+    hsv = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2HSV).astype(float)
+    h, s_, v = hsv[...,0], hsv[...,1], hsv[...,2]
+    w = np.clip((s_-110)/60, 0, 1) * ((h < 14) | (h > 176))      # strong reds/oranges only
+    h2 = np.where(h > 176, h-180, h)
+    hsv[...,0] = np.mod(h2 + w*np.clip(9.5-h2, 0, 7), 180)          # move towards hue 9.5 (opencv) = 19 deg
+    hsv[...,1] = s_ - w*np.clip(s_-215, 0, None)*0.9
+    hsv[...,2] = v + w*np.clip(245-v, 0, None)*0.25
+    im = Image.fromarray(cv2.cvtColor(np.clip(hsv,0,255).astype("uint8"), cv2.COLOR_HSV2RGB))
+    return im.filter(ImageFilter.UnsharpMask(radius=40, percent=18, threshold=2))
 def watermark(c):
     wm = Image.open(ROOT/"Brand Kit/01 Logo/Watermark/Watermark-Navy.png").convert("RGBA")
     wm = wm.resize((300, int(300*wm.height/wm.width)), Image.LANCZOS); wm.putalpha(wm.getchannel("A").point(lambda v:int(v*.55)))
@@ -33,7 +55,7 @@ def strip(c, y, h=230, l1="OUR NEW SIGN", l2=("IS ","UP")):
     d.text(((1080-w3)/2, y+212), s3, font=f3, fill=(205,214,226))
 
 # Option A: finished sign, 4:5 photo in the grid zone, navy above and below
-a = grade_a(Image.open(A).convert("RGB")).crop((240, 40, 1960, 2190)).resize((1080,1350), Image.LANCZOS)
+a = pop(grade_a(Image.open(A).convert("RGB"))).crop((240, 40, 1960, 2190)).resize((1080,1350), Image.LANCZOS)
 ca = Image.new("RGBA", (1080,1920), (*NAVY,255)); ca.paste(a, (0,285))
 strip(ca, 1340, 295)
 logo = Image.open(ROOT/"Brand Kit/01 Logo/Monsoor-Logo-Horizontal-White.png").convert("RGBA")

@@ -4,6 +4,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 12 Dec 2026: cover A brighter, colour popped
+- **Did:** cover A photo got a vibrance and contrast boost and brighter midtones. The sign's orange was held on brand (#FF5F15, hue about 18°) and capped so it doesn't clip red. Cover B unchanged.
+- **Files:** `Ready Posts/2026-12-11-new-sign-story/make_cover.py`, `Cover-A-Finished-Sign.jpg`.
+- **Next:** post the reel with cover A and the Facebook caption once Arfan says where.
+
+---
+
 ## 12 Dec 2026: covers for the new sign reel
 - **Did:** two 1080×1920 cover options from upscaled reel frames, graded to match the reel, with headline and address kept inside the 4:5 grid crop. A: the finished sign in a navy frame with the logo bar ("OUR NEW SIGN IS UP"). B: the install, full frame ("NEW SIGN GOING UP").
 - **Files:** `Ready Posts/2026-12-11-new-sign-story/make_cover.py`, `Cover-A-Finished-Sign.jpg`, `Cover-B-Install.jpg`.
