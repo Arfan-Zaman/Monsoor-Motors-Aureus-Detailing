@@ -57,7 +57,7 @@ def dial(cx, cy, r, major, minor, red):
         col = red if i >= 68 else (major if big else minor)
         x, y = cx + r * math.cos(math.radians(ang)), cy + r * math.sin(math.radians(ang))
         if y > 890: continue                      # keep the dial clear of the text below the car
-        out += (f'<div class="tk" style="left:{x:.1f}px;top:{y:.1f}px;width:{44 if big else 22}px;height:{5 if big else 3}px;'
+        out += (f'<div class="tk" data-i="{i}" style="left:{x:.1f}px;top:{y:.1f}px;width:{44 if big else 22}px;height:{5 if big else 3}px;'
                 f'background:{col};transform:rotate({ang + 180:.2f}deg)"></div>')
     return out
 
@@ -107,20 +107,20 @@ def hero_body(car, c, src, cut, pre="", mid="", post=""):
     kick = " · ".join(x for x in (variant, car.get("tagline", "").upper()) if x)
     note = car.get("price_note", "")
     img = cut if cut else src
-    return f"""<div class="card h7">
+    return f"""<div class="card h7" id="card">
 {dial(540, 620, 470, W, "rgba(247,245,242,.6)", N)}
-<div class="a" style="left:0;top:176px;width:1080px;text-align:center;font-size:{size}px;font-weight:900;letter-spacing:2px;line-height:1;color:{W};white-space:nowrap">{word}</div>
-<div class="a" style="left:70px;top:852px;width:940px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,28,53,.55),rgba(10,28,53,0))"></div>
+<div class="a" style="left:0;top:176px;width:1080px;text-align:center;font-size:{size}px;font-weight:900;letter-spacing:2px;line-height:1;color:{W};white-space:nowrap" id="name">{word}</div>
+<div class="a" id="shadow" style="left:70px;top:852px;width:940px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,28,53,.55),rgba(10,28,53,0))"></div>
 <div class="layer" id="carw"><img class="photo" id="cut" src="{img.as_uri()}" style="{st}"></div>
-<img class="a" src="{LOGO_WHITE.as_uri()}" style="left:60px;top:44px;height:96px">
-<div class="a" style="right:60px;top:74px;font-size:22px;letter-spacing:8px;font-weight:700;white-space:nowrap">{car['year']} <span style="color:{N}">{car['make'].upper()}</span></div>
-<div class="a lab7" style="left:60px;top:946px">{kick}</div>
-<div class="a" style="left:56px;top:962px;font-size:124px;font-weight:900;letter-spacing:-4px;line-height:1.12;color:{W}">{car['price']}</div>
-<div class="a" style="left:62px;top:1102px;font-size:14px;font-weight:600;color:{N}">{note}</div>
-<div class="a lab7" style="right:60px;top:972px;text-align:right">CALL OR TEXT<div style="font-size:50px;letter-spacing:-.5px;color:{W};font-weight:800;margin-top:8px">{v.PHONE}</div></div>
-<div class="a" style="left:60px;top:1140px;width:960px;height:0;border-top:3px dashed {W}"></div>
+<img class="a" id="logo" src="{LOGO_WHITE.as_uri()}" style="left:60px;top:44px;height:96px">
+<div class="a" id="yr" style="right:60px;top:74px;font-size:22px;letter-spacing:8px;font-weight:700;white-space:nowrap">{car['year']} <span style="color:{N}">{car['make'].upper()}</span></div>
+<div class="a lab7" id="kick" style="left:60px;top:946px">{kick}</div>
+<div class="a" style="left:56px;top:962px;font-size:124px;font-weight:900;letter-spacing:-4px;line-height:1.12;color:{W}" id="amt" data-v="{car['price']}">{car['price']}</div>
+<div class="a" id="note" style="left:62px;top:1102px;font-size:14px;font-weight:600;color:{N}">{note}</div>
+<div class="a lab7" id="call" style="right:60px;top:972px;text-align:right">CALL OR TEXT<div style="font-size:50px;letter-spacing:-.5px;color:{W};font-weight:800;margin-top:8px">{v.PHONE}</div></div>
+<div class="a" id="road" style="left:60px;top:1140px;width:960px;height:0;border-top:3px dashed {W}"></div>
 <div class="sp7" style="grid-template-columns:repeat({max(len(stats), 1)},1fr)">{cols}</div>
-<div class="foot7"><span>{v.ADDRESS} 6100</span><span>monsoormotors.com.au · MV Dealer Licence MD32748</span></div></div>"""
+<div class="foot7" id="foot"><span>{v.ADDRESS} 6100</span><span>monsoormotors.com.au · MV Dealer Licence MD32748</span></div></div>"""
 
 
 _end_v5 = v.end_body

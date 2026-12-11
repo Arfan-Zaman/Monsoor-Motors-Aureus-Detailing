@@ -1,6 +1,11 @@
 # Status
 
 
+## 11 Dec 2026 — Civic: animated reel with CC0 music and sound effects
+- **Did:** built the reel for the v7 tacho design (32.5 s, 1080x1350, 30 fps): the dial revs up, the name lands, the car drives in, the price counts up, then the nine photo cards and the Call Us card. Music: "Full of Energy" by code_box (Freesound, CC0). Sound effects (all CC0): engine rev, whoosh on the car and every photo change, thud on the name, cash register on the price. Mixed to -14 LUFS.
+- **Files:** `Tools/car_sale_reel_v7.py`, `Cars/Honda Civic 1FAE916/Music/` (track, sfx, LICENCE.md), `Final - Ready to Post/2007 Honda Civic VTi-L 1FAE916 - Reel with music.mp4` and `10_carousel_animated.mp4` (silent). Videos stay local, not in git.
+- **Next:** owner approves, then post or schedule the reel and the photo post. Still open: which scheduled posts to delete; whether a warranty applies to the Civic.
+
 ## 11 Dec 2026 — Civic: v7 cards now one orange gradient, background blends into the base
 - **Did:** owner asked for an orange gradient with the background blending into the bottom. Hero: one continuous orange gradient (no white panel), text straight on it, dial kept clear of the text. Slides: the studio photo fades into the orange gradient base, no hard edge. Reframed the front, rear and boot cards so the car sits above the fade.
 - **Files:** `Tools/car_sale_cards_v7.py`, `Cars/Honda Civic 1FAE916/cards.json`, `Final - Ready to Post/`.
