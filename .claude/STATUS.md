@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026 (Bruno wheels and brown)
+- **Did:** Bruno's wheels made dark smoked gunmetal and its brown a real chocolate metallic, matched to the real photos (two edits, 4 credits). Flyer re-rendered.
+- **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF); `Cars/Toyota C-HR Hybrid Bruno (white-brown roof)/Generated/`
+- **Next:** owner checks and sends the flyer.
+
 ## 11 Dec 2026 (black C-HR sticker)
 - **Did:** black C-HR's bonnet sticker moved to the car's left side and made a thin white decal with the small TRD box, like the real one; flyer re-rendered. 2 credits.
 - **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF); `Cars/Toyota C-HR Hybrid (black)/Generated/`
