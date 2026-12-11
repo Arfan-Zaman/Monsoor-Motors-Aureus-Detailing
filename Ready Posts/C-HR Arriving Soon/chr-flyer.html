@@ -5,22 +5,23 @@
 :root{--navy:#0F2747;--orange:#FF5F15;--white:#F7F5F2;--h:1350px}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:var(--h);font-family:M,sans-serif;color:var(--navy)}
-body{background:var(--orange);padding:38px 48px 0;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative}
+body{background:var(--orange);padding:30px 48px 0;display:flex;flex-direction:column;gap:13px;overflow:hidden;position:relative}
 body.a4{--h:1527px}
 body::before{content:"";position:absolute;right:-200px;top:-230px;width:640px;height:640px;border-radius:50%;background:rgba(255,255,255,.10)}
 header{display:flex;align-items:center;justify-content:space-between;position:relative}
 .logo{background:var(--white);border-radius:24px;padding:16px 26px}
-.logo img{height:84px;display:block}
+.logo img{height:74px;display:block}
 .pill{background:var(--navy);color:var(--white);border-radius:999px;padding:13px 24px;font-weight:700;font-size:20px;text-align:center;line-height:1.3}
 .pill b{color:var(--orange)}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;position:relative}
-h1{font-size:76px;font-weight:900;line-height:1;letter-spacing:-2.5px;white-space:nowrap}
+h1{font-size:68px;font-weight:900;line-height:1;letter-spacing:-2.5px;white-space:nowrap}
 .banner{display:flex;align-items:baseline;gap:14px;background:var(--navy);color:var(--white);padding:12px 30px 14px 24px;clip-path:polygon(0 0,100% 0,97% 100%,0 100%);align-self:flex-start}
-.banner .big{font-size:36px;font-weight:900;letter-spacing:-.5px}
+.banner .big{font-size:32px;font-weight:900;letter-spacing:-.5px}
 .banner .small{font-size:21px;font-weight:600;color:#FFB08A}
 .list{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0}
-.car{flex:1;min-height:0;background:var(--white);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:540px 1fr;box-shadow:0 8px 22px rgba(15,39,71,.2)}
+.car{flex:1;min-height:0;background:var(--white);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:416px 1fr;box-shadow:0 8px 22px rgba(15,39,71,.2)}
 .photo{background:#cfcfcd center/cover no-repeat}
+.car:nth-child(1) .photo,.car:nth-child(3) .photo{background-position:left center}
 .info{padding:18px 22px 16px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 .t{white-space:nowrap;font-weight:900;font-size:27px;line-height:1.1;letter-spacing:-.3px}
 .s{font-weight:700;font-size:20px;color:var(--orange)}
@@ -45,7 +46,7 @@ footer{background:var(--navy);color:var(--white);margin:0 -48px;padding:20px 48p
 
 <section class="list">
   <div class="car">
-    <div class="photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid G (pearl white)/Generated/flyer_crop.jpg')"></div>
+    <div class="photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid G (pearl white)/Auction studio/flyer_crop.jpg')"></div>
     <div class="info">
       <div class="t">2019 C-HR G</div>
       <div class="s">44,000 km · Pearl white</div>
@@ -54,7 +55,7 @@ footer{background:var(--navy);color:var(--white);margin:0 -48px;padding:20px 48p
     </div>
   </div>
   <div class="car">
-    <div class="photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid Bruno (white-brown roof)/Generated/flyer_crop.jpg')"></div>
+    <div class="photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid Bruno (white-brown roof)/Generated/flyer_crop_164.jpg')"></div>
     <div class="info">
       <div class="t">2019 C-HR G Mode‑Bruno</div>
       <div class="s">106,000 km · Pearl two-tone</div>
@@ -63,7 +64,7 @@ footer{background:var(--navy);color:var(--white);margin:0 -48px;padding:20px 48p
     </div>
   </div>
   <div class="car">
-    <div class="photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid (black)/Generated/flyer_crop.jpg')"></div>
+    <div class="photo" style="background-image:url('../../Cars/Toyota C-HR Hybrid (black)/Auction studio/flyer_crop.jpg')"></div>
     <div class="info">
       <div class="t">2019 C-HR G Mode‑Nero</div>
       <div class="s">101,000 km · Black</div>

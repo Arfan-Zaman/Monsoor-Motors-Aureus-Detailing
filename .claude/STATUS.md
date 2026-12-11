@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026 (real auction photos)
+- **Did:** pearl and black cards now use the real auction studio photos, white-balanced (new `Tools/awb_fix.py`) and upscaled to 4K; photo boxes changed to 1.40:1 so each car shows whole. Bruno keeps its studio frame (no auction photo). 12 credits, 8 of them wasted on an outpaint that redrew the black car.
+- **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF, chr-flyer.html); each car's `Auction studio/`; `Tools/awb_fix.py`
+- **Next:** owner decides on the Bruno (studio frame or a real photo).
+
 ## 11 Dec 2026 (headlights)
 - **Did:** headlights on all three C-HRs redone to match the real 2019 G LED lamp; only the lamp areas pasted onto the approved frames so nothing else changed. 6 credits. Flyer re-rendered.
 - **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF); each car's `Generated/` (final, before-headlights, headlight_edit_raw)
