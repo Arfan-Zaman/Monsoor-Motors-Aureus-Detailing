@@ -1,6 +1,11 @@
 # Status
 
 
+## 11 Dec 2026: Honda Civic VTi-L 1FAE916, studio hero frame
+- Unpacked the 22 Civic photos into `Cars/Honda Civic 1FAE916/Original/`, checked them on close crops (no marks found), wrote the hero prompt and generated the front three-quarter studio frame (2 credits, job 7febc166). It matches real photo 04.
+- Files: `Cars/Honda Civic 1FAE916/` (Original, Generated/01_front34.jpg, prompt-01-hero.txt, Higgsfield prompts - studio clone.md)
+- Next: owner's OK on the hero, then the other angles (about 18 credits), cut-out, sale cards and caption.
+
 ## 11 Dec 2026: The Coin Tray uploaded to Arfan's Google Drive
 - Created `Monsoor Motors content/Short Film - The Coin Tray/` in Arfan's personal Drive (through Chrome) and uploaded `The-Coin-Tray-upload.mp4` (9.2 MB copy; browser upload limit is 10 MB). Folder: https://drive.google.com/drive/folders/1u-GP7xT7H-WV7cvQaOyyTK9ZNBwMsR_F
 - Note: the parent folder is "anyone with the link can view", so the new folder inherits that.
