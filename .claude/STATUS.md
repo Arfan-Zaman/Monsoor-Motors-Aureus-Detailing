@@ -1,6 +1,11 @@
 # Status
 
 
+## 11 Dec 2026 — Civic: grade undone (white balance only), arch template dropped
+- **Did:** owner rejected the colour grade and the v6 arch template ("cheap"). Frames redone from the originals with white balance only (interiors' warm cast removed, exteriors unchanged). Arch card set removed. Three new hero options rendered for him to pick: A Gallery, B Cover, C Night glow.
+- **Files:** `Tools/studio_grade.py` (white balance only by default), `Cars/Honda Civic 1FAE916/Generated/`, `Final - Ready to Post/` (v5 set rebuilt), `Template options/`. `Tools/car_sale_cards_v6.py` is kept but rejected; do not use.
+- **Next:** owner picks a template option, then build it as a tool and render the full set.
+
 ## 11 Dec 2026 — Civic frames graded; new "arch" card template (v6)
 - **Did:** graded and white-balanced the nine Civic studio frames (brighter studio, deeper blacks, more contrast, warm cast removed from the interiors; paint hue unchanged at 222). Built a new sale-card template, v6 "arch": architectural shapes (orange arch, navy stairs, quarter circles, ring, dot grid), brand colours only. Owner chose "Architectural blocks".
 - **Files:** `Tools/studio_grade.py`, `Tools/car_sale_cards_v6.py`, `Cars/Honda Civic 1FAE916/Generated/` (graded; originals in `Generated/ungraded/`), `Final - Ready to Post (Arch)/` (new set), `Final - Ready to Post/` (v5 set, rebuilt with graded frames).

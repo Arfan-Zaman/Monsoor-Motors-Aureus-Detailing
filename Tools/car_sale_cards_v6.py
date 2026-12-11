@@ -1,5 +1,7 @@
 #!/opt/miniconda3/bin/python -I
-"""Monsoor Motors sale cards, design v6 "arch" (1080x1350, rendered at 2x).
+"""REJECTED by the owner on 11 Dec 2026 ("cheap"). Do not use; kept for reference only.
+
+Monsoor Motors sale cards, design v6 "arch" (1080x1350, rendered at 2x).
 
 Usage:  /opt/miniconda3/bin/python -I Tools/car_sale_cards_v6.py "Cars/<car folder>" ["Output folder name"]
 

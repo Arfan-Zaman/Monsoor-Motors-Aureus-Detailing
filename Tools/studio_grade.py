@@ -1,7 +1,9 @@
 #!/usr/bin/env python
-"""Light, natural grade for studio car frames: white balance, levels, gentle contrast.
+"""White balance for studio car frames. Default is white balance ONLY (owner's rule, 11 Dec 2026:
+"just adjust AWB, not colour grade"; the full grade was rejected). Add --grade for the old
+levels + contrast grade, only if the owner asks for it.
 
-Usage: python -I Tools/studio_grade.py "Cars/<car folder>" [--hero-cutout 01_front34_cutout.png]
+Usage: python -I Tools/studio_grade.py "Cars/<car folder>" [--hero-cutout 01_front34_cutout.png] [--grade]
 
 Reads Generated/ungraded/*.jpg (made on first run from Generated/0*.jpg, so the grade is
 never applied twice) and writes the graded frames back to Generated/.
@@ -23,12 +25,16 @@ def params(rgb):
     h = rgb.shape[0]
     ref = np.median(rgb[: int(h * 0.15)].reshape(-1, 3), 0)
     wb = ref.mean() / ref                      # make the reference neutral
-    wb = 1 + (wb - 1) * 0.85
     gain = float(np.clip(WALL / ref.mean(), 1.0, 1.45))
     return wb, gain
 
 
+FULL = "--grade" in sys.argv
+
+
 def grade(rgb, wb, gain):
+    if not FULL:                                   # white balance only, brightness untouched
+        return np.uint8(np.clip(rgb * wb, 0, 255) + 0.5)
     x = rgb * wb * gain / 255.0
     lum = x @ np.array([0.2126, 0.7152, 0.0722])
     # black point, then soft shoulder so highlights roll off instead of clipping
