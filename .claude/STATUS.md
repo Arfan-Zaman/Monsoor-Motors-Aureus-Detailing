@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026 (colour grade)
+- **Did:** matched the two whites (pearl was slightly blue, Bruno slightly yellow) to the same neutral pearl white from measured paint patches; black car contrast +15%. Flyer re-rendered. No credits.
+- **Files:** each car's `Auction studio/` (graded 4K files, flyer_crop.jpg); `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF)
+- **Next:** owner checks and sends the flyer.
+
 ## 11 Dec 2026 (Bruno same angle)
 - **Did:** Bruno card now uses the front-left auction photo (upscaled from the 170x135 listing thumbnail; an invented front emblem removed), so all three cars face the same way. 4 credits.
 - **Files:** `Cars/Toyota C-HR Hybrid Bruno (white-brown roof)/Auction studio/` (bruno_auction_front34_left_4k_final.jpg, flyer_crop.jpg); `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF)
