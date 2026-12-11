@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026 (flyer v2: studio photos, equal cars)
+- **Did:** made studio frames of all three C-HRs from the yard photos (Higgsfield, 10 credits), fixed the Bruno's wheels and removed a front badge it doesn't have; new layout with three equal-size cars and details beside each.
+- **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF, chr-flyer.html, chr-flyer-v1.html, prompts file); each car's `Generated/` folder
+- **Next:** owner checks the flyer; send to the people who asked.
+
 ## 11 Dec 2026 (pearl white C-HR updated)
 - **Did:** big card now shows 44,000 km (team's figure) and half leather; filed the pearl white C-HR's 13 photos.
 - **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF, html); `Cars/Toyota C-HR Hybrid G (pearl white)/` (DETAILS.md, Photos 2026-12-11/)
