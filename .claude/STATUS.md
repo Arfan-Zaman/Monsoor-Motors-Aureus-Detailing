@@ -1,5 +1,11 @@
 # Status
 
+## 11 Dec 2026
+- **Did:** started the 3 C-HR stock flyer. Filed 15 photos of the white C-HR Hybrid with the brown (Bruno) roof.
+- **Files:** `Cars/Toyota C-HR Hybrid Bruno (white-brown roof)/Photos 2026-12-11/` (CHR-Bruno-01 to 15, 640x480 WhatsApp copies)
+- **Next:** get the photos and details (year, grade, km, price) for the other two C-HRs, and the full-size originals, then build the flyer.
+
+
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
 
 ---
