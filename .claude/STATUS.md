@@ -4,6 +4,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 12 Dec 2026: covers for the new sign reel
+- **Did:** two 1080×1920 cover options from upscaled reel frames, graded to match the reel, with headline and address kept inside the 4:5 grid crop. A: the finished sign in a navy frame with the logo bar ("OUR NEW SIGN IS UP"). B: the install, full frame ("NEW SIGN GOING UP").
+- **Files:** `Ready Posts/2026-12-11-new-sign-story/make_cover.py`, `Cover-A-Finished-Sign.jpg`, `Cover-B-Install.jpg`.
+- **Next:** Arfan picks a cover, then posts the reel with the Facebook caption.
+
+---
+
 ## 11 Dec 2026: new sign reel v2: sharper, colour matched, new music
 - **Did:** AI-upscaled both WhatsApp clips with Real-ESRGAN (new `Tools/upscale_video.py`). Redid colour from the sky (60% AWB) and matched paving saturation across shots, with no crushed shadows. New music: "Hymn to the Dawn" by Scott Buckley (CC BY 4.0), climax timed to hit on the finished-sign reveal at 5.7 s.
 - **Files:** `Tools/upscale_video.py`, `Ready Posts/2026-12-11-new-sign-story/make_reel.py`, playbook section 5 (video stays local).
