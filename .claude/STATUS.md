@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 12 Dec 2026 (row layout refreshed)
+- **Did:** owner preferred the row layout over the comparison; rebuilt it fresher: numbered cards, orange edition pills, km as a big stat, colour swatches, tick feature chips, "Call for price" button, "All 2019 · 1.8 Hybrid · G grade" tag. Comparison kept as `chr-flyer-v3-compare.html`.
+- **Files:** `Ready Posts/C-HR Arriving Soon/` (chr-flyer.html, jpg, A4 PDF)
+- **Next:** owner checks and sends the flyer.
+
 ## 12 Dec 2026 (new comparison template)
 - **Did:** replaced the row layout with a side-by-side comparison template (owner's pick from three options): three equal real photos, model pills, matching spec rows (km, colour, kit, radar cruise, half leather, push start, seat heaters, stand-out, price). Bruno seat heaters shown as "Ask us" (not in the team's list). Old layout kept as `chr-flyer-v2-rows.html`.
 - **Files:** `Ready Posts/C-HR Arriving Soon/` (chr-flyer.html, jpg, A4 PDF)
