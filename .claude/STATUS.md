@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026 (body kits checked and fixed)
+- **Did:** compared each C-HR's body kit and paint to the real photos. Black: LED strips moved under the fog lights, LED fogs. Bruno: fog lights removed (real car has none), brown V bar made deeper. Pearl matched. Flyer re-rendered. 4 credits.
+- **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF, prompts file, Reference close-ups/); each car's `Generated/` (old versions kept with suffixes)
+- **Next:** owner checks the flyer and sends it.
+
 ## 11 Dec 2026 (flyer v2: studio photos, equal cars)
 - **Did:** made studio frames of all three C-HRs from the yard photos (Higgsfield, 10 credits), fixed the Bruno's wheels and removed a front badge it doesn't have; new layout with three equal-size cars and details beside each.
 - **Files:** `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF, chr-flyer.html, chr-flyer-v1.html, prompts file); each car's `Generated/` folder

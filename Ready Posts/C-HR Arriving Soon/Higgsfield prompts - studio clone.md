@@ -7,8 +7,16 @@ Flyer crops: same crop size for every car (`flyer_crop.jpg` in each car's `Gener
 | Car | Final job | Notes |
 |---|---|---|
 | Pearl white G | acf7825f-9ffb-46fb-a7ba-005755bbc760 | refs: yard photos 01, 13, 02 + room |
-| Bruno two-tone | 9b46ecca-b539-4e5e-88a7-69c31836ca88 | v1 621ebe93 had bright silver wheels (real: dark smoked gunmetal), fixed in 17d9c3ed; that one added a Toyota badge on the front bar. The real Bruno has NO front badge, only a smooth brown bar; removed in 9b46ecca |
-| Black Mode-Nero | c1506207-3d08-475d-a023-939689eeea50 | refs: yard photos 01, 03, 02 + pearl frame |
+| Bruno two-tone | 6b9360c9-cb5b-4a89-9f9c-bb245b019d87 (edit of 9b46ecca) | v1 621ebe93 had bright silver wheels (real: dark smoked gunmetal), fixed in 17d9c3ed; that one added a Toyota badge on the front bar. The real Bruno has NO front badge, only a smooth brown bar; removed in 9b46ecca |
+| Black Mode-Nero | 7a300602-1c85-46c4-b2e0-35518abfd7c2 (edit of c1506207) | refs: yard photos 01, 03, 02 + pearl frame |
 
 Lessons: check wheels and the front badge against the real photos at full size; the model adds a Toyota emblem by default.
 Credits: 10 (five frames).
+
+## Body-kit check and edits (11 Dec 2026, 4 credits)
+Each car compared part by part, real yard close-up against the generated frame. Close-up references uploaded from `Reference close-ups/`.
+- Pearl white: Modellista lip (black lower section, chrome strip), mesh, gill vents, two-tone wheels, weather shields all match. No edit.
+- Black Mode-Nero: LED strips were at the outer lip corners; real ones sit in the lip directly under each fog light. Fog lights were halogen; real are LED. Fixed in 7a300602 with `black-lip-left/right.jpg`.
+- Bruno: real car has no round fog lights (plain gloss black pockets) and a thicker, deeper brown V bar. Fixed in 6b9360c9 with `bruno-lower-front.jpg`, `bruno-front-bar.jpg`.
+- Shades: pearl white and the bruno chocolate-brown metallic checked by eye against daylight photos (yard photos have a blue overcast cast, so numbers mislead). Match.
+Total credits for the flyer images: 14.
