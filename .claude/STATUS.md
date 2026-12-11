@@ -4,6 +4,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 11 Dec 2026: new sign install story (Monsoor)
+- **Did:** cut the two WhatsApp clips of the new yard sign going up into a 15.4 s 1080×1920 story. Light AWB and exposure fix only (vertical clip warmed and given more contrast, horizontal clip's magenta cast removed), cut on the boom-lift pan, horizontal reveal over a blurred fill, location label, navy watermark, Monsoor end card, natural site sound. Car-yard ending left out (plates).
+- **Files:** `Ready Posts/2026-12-11-new-sign-story/make_story.py` (video file stays local, not in git).
+- **Next:** Arfan picks where to post it (FB/IG story), then upload.
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**
