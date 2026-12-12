@@ -217,3 +217,4 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Decisions / feedback:
 - To-do next:
 -->
+- 13 Dec 2026: Car Smarts E06 "Who goes first?" (20 s, AutoDad-style top-down 3D quiz, Blender EEVEE + HyperFrames, natural colours, our navy car with bonnet logo, CC0 music, no voiceover, no credits). Scheduled on Facebook for Fri 18 Dec 2026, 7:00 pm Perth; Drive folder "13.12.2026 - Car Smarts E06 Who Goes First". Files in `Monsoor Motors/Education Series/E06 Who Goes First/`. Research behind it: `Facebook/Research/`.

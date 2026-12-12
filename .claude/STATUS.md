@@ -4,6 +4,21 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: E06 "Who goes first?" scheduled on Facebook + saved to Drive
+
+**What I did**
+- Arfan approved the reel and the caption, and asked for Friday. Scheduled it as a reel on the Monsoor Motors page for **Fri 18 Dec 2026, 7:00 pm Perth** (9:30 pm Australia/Broken_Hill in the scheduler), shared to the Page story, original audio kept. Uploaded the 5.9 MB copy. Seen in the Scheduled list ("Processing").
+- Saved to Google Drive: Monsoor motors content → "13.12.2026 - Car Smarts E06 Who Goes First" (reel, cover, captions).
+- Copied the reel, cover and captions to the main folder `Monsoor Motors/Education Series/E06 Who Goes First/` (local only).
+
+**Files changed**
+- `.claude/STATUS.md`, playbook daily log
+
+**What's next**
+- After it goes live on Friday, pin the answer comment ("Answer: B…") from E06-Captions.md.
+
+---
+
 ## 13 Dec 2026: E06 "Who goes first?" reel rendered (palette A)
 
 **What I did**
