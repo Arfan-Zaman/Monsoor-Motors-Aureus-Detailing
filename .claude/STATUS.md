@@ -1,6 +1,11 @@
 # Status
 
 
+## 13 Dec 2026 — Mercedes reel published, photo post scheduled
+- **Did:** owner asked to post the reel now with the same Facebook music as the HiAce reel, and the photos tomorrow. HiAce reel music is "Inappropriate" by Mark Rudin (Facebook library). Published the Mercedes reel at 12:50 am Sun 13 Dec Adelaide time (10:20 pm Sat Perth) with that track, a silent upload copy (8.7 MB), the caption with the Book Now link, auto captions off, shared to the Page story; Facebook said no copyright issues. Scheduled the nine-card photo post for Sun 13 Dec 2026, 9:30 pm Adelaide (7:00 pm Perth); first set for Mon 14 by mistake, then moved to Sunday. Boost declined.
+- **Files:** this file, playbook; `Mercedes-reel-upload.mp4` (local only).
+- **Next:** check the reel and the 9:30 pm post went out. Still open: battery warning check, which scheduled posts to delete, merge to main, Civic warranty.
+
 ## 13 Dec 2026 — Mercedes: Editorial (v8) card set and new reel
 - **Did:** owner picked option D, then asked for a navy shade at the top and the hero name as a glowing orange outline. Built the template as a tool, rendered nine cards, built a new reel animation (push-in, name rises behind the car, price counts up, chips pop, digits land on the end card) with the CC0 music and effects.
 - **Files:** `Tools/car_sale_cards_v8.py`, `Tools/car_sale_reel_v8.py`, `Cars/Mercedes-Benz ML300 CDI 1IZW956/cards.json` (hero_name, hero_sub, stock, per-card v8 overrides), `Final - Ready to Post/` (01 to 09, contact sheet, reel mp4s local only), `Music/`.
