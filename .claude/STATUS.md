@@ -1,6 +1,11 @@
 # Status
 
 
+## 13 Dec 2026 — Mercedes: template options round 2 (modern fonts)
+- **Did:** owner asked for a better font and modern designs. Display fonts copied from the canvas-design skill into `Brand Kit/00 Fonts/Display (OFL)/` (Big Shoulders, Bricolage Grotesque, Instrument Sans, Geist Mono; all OFL, nothing downloaded). Rendered D Editorial, E Bento tiles, F Night glass. Listing re-read: unchanged ($10,990, $53 per week*, 187,409 km, stock 109).
+- **Files:** `Cars/Mercedes-Benz ML300 CDI 1IZW956/Template options/` (options_D_E_F.jpg, option_D/E/F.jpg, render_options_v2.py), `Brand Kit/00 Fonts/Display (OFL)/`.
+- **Next:** owner picks; build as `Tools/car_sale_cards_v8.py` plus slide cards and reel animation. Note: these fonts are outside the brand guide (Montserrat); owner asked for the change.
+
 ## 13 Dec 2026 — Mercedes: three bold template options for the owner's pick
 - **Did:** owner asked for a new bold template and animation. No new design skills in the skills catalogue; used the installed brand and motion design skills. Rendered three hero options on the Mercedes (brand colours, Montserrat): A Power slab, B Name behind the car, C Weekly price.
 - **Files:** `Cars/Mercedes-Benz ML300 CDI 1IZW956/Template options/` (options_A_B_C.jpg, option_A/B/C.jpg, render_options.py).
