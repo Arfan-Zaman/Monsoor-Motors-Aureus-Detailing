@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: Car Smarts E05 (auction sheet, 5 checks) scheduled on Facebook + saved to Drive
+- Did: scheduled the 74 s reel on the Monsoor Motors page for Thu 17 Dec 2026, 12:30 am Adelaide = **Wed 16 Dec, 10:00 pm Perth** (Meta "Active times" peak for our followers), via Meta Business Suite in Chrome: compressed 9 MB upload copy, Facebook caption, cover thumbnail (WRONG stamp frame), shared to Page story, auto captions on, copyright check passed. Seen in the Scheduled list ("Processing"). No AI-label option in the scheduler: add "Made with AI" after it goes live if wanted. Saved to Google Drive → Monsoor motors content → "13.12.2026 - Car Smarts Auction Sheet 5 Checks" (video, no-music cut, cover, captions, subtitles .srt).
+- Note: another session also named an episode "Car Smarts E05" (Truck Turning Space, Drive folder 13.12.2026). Episode numbers need sorting out.
+- Next: after it posts, check reach vs the 8 pm posts to see if the 10 pm peak slot works better.
+
 ## 13 Dec 2026: Car Smarts E05 v2 (open-source voice + car on the route)
 - Did: re-voiced all 11 lines with Kokoro-82M af_heart (open source, runs on this Mac; installed kokoro-onnx in ~/.venvs/kokoro), every line transcribed back; a top-down car now drives the Japan → Perth route with the orange line growing behind it; scene timings now follow the recording automatically; rendered 74 s at -14 LUFS plus no-music cut and cover.
 - Files: Education Series/E05 Auction Sheet 5 Checks/build_audio.py, build_video.py, E05-Captions.md; videos in Monsoor Motors/Ad Planner/Educational/ (v1 kept as "v1 (old voice)").
