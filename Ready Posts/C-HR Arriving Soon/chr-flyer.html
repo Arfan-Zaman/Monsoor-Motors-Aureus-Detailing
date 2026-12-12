@@ -17,7 +17,7 @@ h1{font-size:66px;font-weight:900;line-height:1;letter-spacing:-2.5px;position:r
 .sub{display:flex;gap:10px;align-items:center;position:relative}
 .tag{background:var(--navy);color:var(--white);font-weight:800;font-size:22px;padding:9px 18px;border-radius:12px}
 .tag.o{background:var(--white);color:var(--navy);font-weight:700}
-.list{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;margin-top:4px}
+.list{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;margin-top:4px}
 .car{flex:1;min-height:0;background:var(--white);border-radius:24px;display:grid;grid-template-columns:424px 1fr;gap:0;box-shadow:0 10px 24px rgba(15,39,71,.22);overflow:hidden;position:relative}
 .photo{background:#d9d6d1 left center/cover no-repeat;position:relative}
 .num{position:absolute;left:14px;top:12px;background:var(--navy);color:var(--white);font-weight:900;font-size:16px;letter-spacing:1px;border-radius:10px;padding:5px 10px}
@@ -40,6 +40,15 @@ h1{font-size:66px;font-weight:900;line-height:1;letter-spacing:-2.5px;position:r
 .foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
 .price{background:var(--navy);color:var(--white);border-radius:999px;font-weight:800;font-size:16px;padding:9px 18px}
 .note{font-size:13px;font-weight:700;color:var(--grey)}
+.pbox{display:flex;align-items:center;gap:10px}
+.pp{background:var(--navy);color:var(--white);border-radius:14px;padding:6px 14px 7px;display:flex;flex-direction:column;line-height:1.05}
+.pp small{font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#FFB08A}
+.pp b{font-size:27px;font-weight:900;letter-spacing:-.5px}
+.pd{font-size:15px;font-weight:700;color:var(--grey)}
+.notice{position:relative;background:var(--white);border-radius:18px;padding:12px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 20px rgba(15,39,71,.18)}
+.notice .nt{background:var(--orange);color:var(--white);font-weight:900;font-size:15px;letter-spacing:.6px;text-transform:uppercase;border-radius:10px;padding:8px 12px;white-space:nowrap}
+.notice p{font-size:17px;font-weight:700;line-height:1.3}
+.notice p span{color:var(--orange)}
 footer{background:var(--navy);color:var(--white);margin:6px -44px 0;padding:18px 44px 20px;display:flex;flex-direction:column;gap:10px}
 .cta{display:flex;align-items:center;justify-content:space-between}
 .cta .q{font-size:26px;font-weight:800;line-height:1.25}
@@ -54,7 +63,7 @@ body.a4 .car{grid-template-columns:486px 1fr}
   <div class="pill">Victoria Park · Perth<br><b>Licensed dealer</b></div>
 </header>
 <h1>Toyota C-HR Hybrid</h1>
-<div class="sub"><span class="tag">3 arriving soon</span><span class="tag o">All 2019 · 1.8 Hybrid · G grade</span></div>
+<div class="sub"><span class="tag">3 arriving soon · Pre-order now</span><span class="tag o">All 2019 · 1.8 Hybrid · G grade</span></div>
 
 <section class="list">
   <div class="car">
@@ -66,7 +75,7 @@ body.a4 .car{grid-template-columns:486px 1fr}
         <div class="stat"><span class="k">Colour</span><span class="v sm"><i class="sw pearl"></i>Pearl white</span></div>
       </div>
       <div class="chips"><span class="chip">Radar cruise</span><span class="chip">Blind-spot monitor</span><span class="chip">Reversing camera</span><span class="chip">Seat heaters</span><span class="chip">Half leather</span></div>
-      <div class="foot"><span class="price">Call for price</span></div>
+      <div class="foot"><div class="pbox"><span class="pp"><small>Pre-order from</small><b>$28,990</b></span><span class="pd">+ stamp duty</span></div></div>
     </div>
   </div>
   <div class="car">
@@ -78,7 +87,7 @@ body.a4 .car{grid-template-columns:486px 1fr}
         <div class="stat"><span class="k">Colour</span><span class="v sm"><i class="sw bruno"></i>Pearl, brown roof</span></div>
       </div>
       <div class="chips"><span class="chip">Modellista Aero kit</span><span class="chip">Radar cruise</span><span class="chip">Half leather</span><span class="chip">Push start</span><span class="chip">Brown interior</span></div>
-      <div class="foot"><span class="price">Call for price</span></div>
+      <div class="foot"><div class="pbox"><span class="pp"><small>Pre-order from</small><b>$26,990</b></span><span class="pd">+ stamp duty</span></div></div>
     </div>
   </div>
   <div class="car">
@@ -90,13 +99,15 @@ body.a4 .car{grid-template-columns:486px 1fr}
         <div class="stat"><span class="k">Colour</span><span class="v sm"><i class="sw black"></i>Black</span></div>
       </div>
       <div class="chips"><span class="chip">Radar cruise</span><span class="chip">Half leather</span><span class="chip">Seat heaters</span><span class="chip">Push start</span><span class="chip">LED lip lights</span></div>
-      <div class="foot"><span class="price">Call for price</span></div>
+      <div class="foot"><div class="pbox"><span class="pp"><small>Pre-order from</small><b>$25,990</b></span><span class="pd">+ stamp duty</span></div></div>
     </div>
   </div>
 </section>
 
+<div class="notice"><span class="nt">Pre-order prices</span><p>Pay your deposit <span>before the car lands</span> to lock in these prices. Once the cars arrive in Perth, the price goes up.</p></div>
+
 <footer>
-  <div class="cta"><span class="q">Call to reserve yours<span>Finance · Warranty · Rent to own</span></span><span class="call">0434 137 393</span></div>
+  <div class="cta"><span class="q">Pre-order yours today<span>Finance · Warranty · Rent to own</span></span><span class="call">0434 137 393</span></div>
   <div class="fine"><span>530 Albany Hwy, Victoria Park WA 6100</span><span>monsoormotors.com.au</span><span>MD32748</span></div>
 </footer>
 <script>if(location.hash=="#a4")document.body.classList.add("a4")</script>

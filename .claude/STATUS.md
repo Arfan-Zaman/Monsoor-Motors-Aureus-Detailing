@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 12 Dec 2026 (pre-order prices)
+- **Did:** added the owner's pre-order prices (pearl from $28,990, Bruno from $26,990, black from $25,990, all + stamp duty) and a notice: deposit before the car lands; price goes up on arrival. Footer now "Pre-order yours today". Call-for-price version kept as `chr-flyer-v4-callforprice.html`.
+- **Files:** `Ready Posts/C-HR Arriving Soon/` (chr-flyer.html, jpg, A4 PDF); each car's DETAILS.md
+- **Next:** owner confirms the pearl's km (flyer 44,000; price note said "46km").
+
 ## 12 Dec 2026 (pearl photo matched)
 - **Did:** graded the pearl car's photo to match the Bruno and black (brighter, neutral instead of dark and warm). Local, no credits.
 - **Files:** `Cars/Toyota C-HR Hybrid G (pearl white)/Auction studio/pearl_auction_matched_4k.jpg`, flyer_crop.jpg; `Ready Posts/C-HR Arriving Soon/` (jpg, A4 PDF)

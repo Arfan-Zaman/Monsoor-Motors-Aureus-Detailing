@@ -10,5 +10,8 @@ Details read from the auction sheet, 11 Dec 2026. The auction sheet itself is no
 - LED headlights, radar cruise control, seat heaters, push-button start, half-leather seats
 - Alloy wheels
 
-Price: call for price. Bought; arriving at the Monsoor Motors yard.
+Price: see Pre-order pricing below.
 Photos: `Photos 2026-12-11/` (WhatsApp copies); flyer uses `CHR-PearlWhite-front-three-quarter.jpg`.
+
+## Pre-order pricing (owner, 12 Dec 2026)
+From $28,990 + stamp duty. Pre-order only: deposit before the car lands in Perth; price goes up on arrival.

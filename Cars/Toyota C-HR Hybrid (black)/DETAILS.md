@@ -9,5 +9,8 @@ Supplied by the team, 11 Dec 2026. Bought; arriving at the Monsoor Motors yard.
 - LED headlights, push-button start, half-leather seats, seat heaters, radar cruise control
 - Original alloy wheels
 
-Price: call for price.
+Price: see Pre-order pricing below.
 Photos: `Photos 2026-12-11/` (WhatsApp copies, 640x480); flyer uses `C-HR-auction-front.jpg`.
+
+## Pre-order pricing (owner, 12 Dec 2026)
+From $25,990 + stamp duty. Pre-order only: deposit before the car lands in Perth; price goes up on arrival.
