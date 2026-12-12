@@ -1,6 +1,11 @@
 # Status
 
 
+## 12 Dec 2026 — Mercedes ML 300 CDI: studio hero rejected, switched to real photos
+- **Did:** owner said the generated studio hero does not look like a real photo. Stopped generating. New tool `Tools/car_photo_natural.py` adjusts the real photos only (white balance from neutral pixels, black point, highlight roll-off, saturation x0.88; no sharpening, no AI). Ran it on photos 13, 18, 03, 17; plates blurred on 13 (boxes still too wide, tighten).
+- **Files:** `Tools/car_photo_natural.py`, `Cars/Mercedes-Benz ML300 CDI 1IZW956/Adjusted/`.
+- **Next:** owner's OK on the real-photo look, then all 18 photos, tight plate blur on every photo, v7 cards and caption. List `car_photo_natural.py` and `hf_put.py` in playbook section 5.
+
 ## 12 Dec 2026 — Mercedes-Benz ML 300 CDI 1IZW956: studio hero made, waiting for OK
 - **Did:** unzipped the 18 yard photos, read the listing ($10,990, 187,409 km, stock 109, 6-month warranty). Made the studio hero from real photo 13 (three passes, 6 credits): v1 rejected (headlights too yellow, paint flat), v2 matched headlights and paint to the real photo, v3 added the car's real hairline bumper split. White balance only on top (wall was slightly warm). Compared with photo 13 part by part.
 - **Files:** `Cars/Mercedes-Benz ML300 CDI 1IZW956/` (`Original/01-18.jpg`, `Generated/01_hero.png`, `01_hero_raw.png`, `prompt-01-hero.txt`, `Higgsfield prompts - studio clone.md`), `Tools/hf_put.py` (new upload helper), GENERATION-LOG.
