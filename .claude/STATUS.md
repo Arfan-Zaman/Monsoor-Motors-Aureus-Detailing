@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 12 Dec 2026 (filed in Monsoor Motors/Flyer)
+- **Did:** copied the final C-HR flyer files into the main Monsoor Motors folder with dated names and a README.
+- **Files:** `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/` (PRINT-A4.pdf, PRINT-3240x4050.png, WhatsApp-Facebook-1080x1350.jpg, Instagram-1080x1350.png, README.txt)
+- **Next:** print and send.
+
 ## 12 Dec 2026 (all cars same size)
 - **Did:** framed all three cars at the same size: each covers about 78% of its photo with about 7.5% space above the roof (measured car outlines; black car shot from a higher angle so matched by area, not width). Photo column 424 -> 370 px so the box shape (1.40) matches the photos and nothing is trimmed. Re-rendered print (3240x4050) and phone files; editor republished.
 - **Files:** `Ready Posts/C-HR Arriving Soon/FINAL/`; each car's `Auction studio/flyer_crop*.jpg`; `editor/` (index.html, render-print.html, img/)
