@@ -1,0 +1,18 @@
+# Mercedes-Benz ML 300 CDI 1IZW956: studio clone notes
+
+- Listing (read 12 Dec 2026): 2009 Mercedes-Benz ML 300CDI (4x4) W164, $10,990 excl. govt charges, stock no. 109, 187,409 km, black, 3.0L turbo diesel V6, automatic, 4MATIC, 5 seats. 6-month parts and labour warranty included in the advertised price.
+- Model: `gpt_image_2_6`, high, 2K, 4:5, PNG, 2 credits per frame. Folder `efcfe4d8-0cbc-4304-b008-bc02d73f9541`.
+- Room reference (image 2, room only): MG ZS hero job `733c2582-b2e0-4b75-ad89-7cd08cee35a8`.
+- Real photos uploaded: 13 (hero angle) `6d42445d-66c3-4e17-9ba3-8b4e325b3d3d`, 12 `1008190a-1ef3-40a3-99f4-82fc961cadc1`, 13 front close-up `3fb507ed-fe91-4cfd-8b4e-cc444163f562`.
+
+## Real details to keep (from photo 13)
+Solid black paint; slightly cloudy, off-white headlight lenses; three-bar grille with large star, small star badge on the bonnet; two bonnet vents; round chrome-ringed fog lights; black mesh lower grille; silver skid plate; hairline split in the front bumper beside the plate holder; silver five-twin-spoke alloys with brake dust and dull brown discs; silver mirror caps; weather shields; chrome lower-door strip; aluminium side steps with black dots; silver roof rails; tinted rear glass. Rear: "ML 300 CDI" left, "4MATIC" right, twin exhaust tips, silver rear skid plate, "DIESEL MOTORS" sticker at the top of the rear glass.
+
+## Jobs
+| Frame | Job | Result |
+|---|---|---|
+| Hero v1 (prompt-01-hero.txt) | 2d90713a | rejected: headlights too yellow, paint flat grey-black |
+| Hero v2 (edit of v1: headlights and paint matched to real photo) | a1ba3896 | good, bumper split missing |
+| Hero v3 (edit of v2: real hairline bumper split added) | fa8a3f96 | keep. `Generated/01_hero_raw.png`; `01_hero.png` = white balance only (wall measured R130 G129 B127, gains 0.987/0.998/1.015) |
+
+Waiting for the owner's OK on the hero before the other angles.

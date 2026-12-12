@@ -1,6 +1,11 @@
 # Status
 
 
+## 12 Dec 2026 — Mercedes-Benz ML 300 CDI 1IZW956: studio hero made, waiting for OK
+- **Did:** unzipped the 18 yard photos, read the listing ($10,990, 187,409 km, stock 109, 6-month warranty). Made the studio hero from real photo 13 (three passes, 6 credits): v1 rejected (headlights too yellow, paint flat), v2 matched headlights and paint to the real photo, v3 added the car's real hairline bumper split. White balance only on top (wall was slightly warm). Compared with photo 13 part by part.
+- **Files:** `Cars/Mercedes-Benz ML300 CDI 1IZW956/` (`Original/01-18.jpg`, `Generated/01_hero.png`, `01_hero_raw.png`, `prompt-01-hero.txt`, `Higgsfield prompts - studio clone.md`), `Tools/hf_put.py` (new upload helper), GENERATION-LOG.
+- **Next:** owner's OK on the hero, then the other angles (about 8 frames, 16 credits; about 48 left), v7 cards and caption. Still open: which scheduled posts to delete; merge branch into main; Civic warranty.
+
 ## 12 Dec 2026 — Car Smarts E03 auction-grades carousel rescheduled
 - **Did:** the E03 carousel (first scheduled for Thu 17 Dec 7:00 pm) was no longer in Scheduled, Drafts or Published; cause unknown. Owner said to reschedule. Scheduled again on the Monsoor Motors page for Thu 17 Dec 2026, 10:30 pm Adelaide time (8:00 pm Perth), six cards, saved Facebook caption, boost declined. Seen in the Scheduled list.
 - **Files:** this file, playbook.
