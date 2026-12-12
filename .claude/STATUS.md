@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026 (Bruno pill)
+- **Did:** Mode-Bruno card pill changed from "Japan-only" to "Modellista Aero" (duplicate kit tick removed). Print and phone files re-rendered; Monsoor Motors/Flyer copies replaced (same names, README notes the update); editor republished.
+- **Files:** `Ready Posts/C-HR Arriving Soon/FINAL/`; `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/`; `editor/index.html`, `render-print.html`
+- **Next:** print and send.
+
 ## 12 Dec 2026 (filed in Monsoor Motors/Flyer)
 - **Did:** copied the final C-HR flyer files into the main Monsoor Motors folder with dated names and a README.
 - **Files:** `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/` (PRINT-A4.pdf, PRINT-3240x4050.png, WhatsApp-Facebook-1080x1350.jpg, Instagram-1080x1350.png, README.txt)
