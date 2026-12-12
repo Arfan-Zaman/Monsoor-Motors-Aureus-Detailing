@@ -1,6 +1,11 @@
 # Status
 
 
+## 13 Dec 2026 — Mercedes: three bold template options for the owner's pick
+- **Did:** owner asked for a new bold template and animation. No new design skills in the skills catalogue; used the installed brand and motion design skills. Rendered three hero options on the Mercedes (brand colours, Montserrat): A Power slab, B Name behind the car, C Weekly price.
+- **Files:** `Cars/Mercedes-Benz ML300 CDI 1IZW956/Template options/` (options_A_B_C.jpg, option_A/B/C.jpg, render_options.py).
+- **Next:** owner picks one; build it as `Tools/car_sale_cards_v8.py` with slide cards and a new reel animation. C uses "$53 per week*": confirm the finance wording first.
+
 ## 12 Dec 2026 — Mercedes ML 300 CDI 1IZW956: studio set, v7 cards and caption done
 - **Did:** owner picked hero B (matte floor, softbox, grain). Made front, rear-left, rear, side, dashboard, rear seats in that style; dashboard redone once (passenger bolster had been drawn cracked; real one is a dull rubbed patch). Odometer is the real photo, natural adjustment only. Built nine v7 cards and the caption. Not scheduled or posted.
 - **Files:** `Cars/Mercedes-Benz ML300 CDI 1IZW956/` (`Generated/`, `cards.json`, `prompts-02-set.md`, `Final - Ready to Post/01-09 + caption.txt`), GENERATION-LOG, playbook.
