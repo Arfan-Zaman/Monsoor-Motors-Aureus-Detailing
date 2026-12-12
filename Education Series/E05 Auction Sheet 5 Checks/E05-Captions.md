@@ -1,8 +1,8 @@
 # Car Smarts E05: captions and post pack
 
-**Video:** `renders/E05-Auction-Sheet-5-Checks.mp4` (9:16, 1080×1920, 82 s). Cover: `renders/E05-Cover.jpg`.
+**Video:** `renders/E05-Auction-Sheet-5-Checks.mp4` (9:16, 1080×1920, 74 s, v2: Kokoro voice, car drives the Japan → Perth route). Cover: `renders/E05-Cover.jpg`.
 **Post time:** an evening slot, 5–8:30 pm Perth, per the social calendar.
-**AI label:** the narration is an AI voice. Turn on "AI info" / "Made with AI" where the platform asks.
+**AI label:** the narration is an AI voice (open-source Kokoro, af_heart). Turn on "AI info" / "Made with AI" where the platform asks.
 
 ## Facebook / Instagram
 Only 13,000 km… so it's a good car, right? Not so fast. 🚗

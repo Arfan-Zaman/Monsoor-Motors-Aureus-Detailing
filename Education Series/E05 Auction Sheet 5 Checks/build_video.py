@@ -9,7 +9,7 @@ import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 V = os.path.join(HERE, "video")
-W, H, FPS, TOTAL = 1080, 1920, 30, 82.0
+W, H, FPS = 1080, 1920, 30
 NAVY, ORANGE, WARM = "#0F2747", "#FF5F15", "#F7F5F2"
 
 WORDS = json.load(open(os.path.join(V, "assets", "words.json")))
@@ -22,15 +22,29 @@ def clean(s):
 def w(word, after=0.0, end=False):
     """Absolute start (or end) time of the first spoken `word` at or after `after`."""
     for a, b, t in WORDS:
-        if a >= after - 0.01 and clean(t) == clean(word):
+        if a >= after - 0.15 and clean(t) == clean(word):
             return b if end else a
     raise KeyError(f"{word!r} after {after}")
 
 
 # ---------------------------------------------------------------- scenes (absolute seconds)
-SCENES = [("hook", 0.0, 5.15), ("intro", 5.15, 12.95), ("grade", 12.95, 23.5), ("odo", 23.5, 37.25),
-          ("chassis", 37.25, 44.5), ("map", 44.5, 60.4), ("notes", 60.4, 68.05), ("story", 68.05, 75.95),
-          ("end", 75.95, TOTAL)]
+LINES = json.load(open(os.path.join(V, "assets", "lines.json")))
+TIMING = json.load(open(os.path.join(V, "assets", "timing.json")))
+TOTAL = TIMING["film"]
+
+
+def L(n):
+    """Start of narration line n (1-11)."""
+    return LINES[n - 1]["start"]
+
+
+def LE(n):
+    return LINES[n - 1]["end"]
+
+
+_b = [0.0] + [round(L(n) - 0.22, 3) for n in (3, 4, 5, 6, 7, 8, 9, 11)] + [TOTAL]
+SCENES = [(name, _b[i], _b[i + 1]) for i, name in
+          enumerate(["hook", "intro", "grade", "odo", "chassis", "map", "notes", "story", "end"])]
 START = {n: s for n, s, e in SCENES}
 SFX = []  # (abs time, file, volume)
 
@@ -349,22 +363,84 @@ def _flag_au(cx, cy, w_=180):
 FLAG_JP = _flag_jp(120, 70)
 FLAG_AU = _flag_au(640, 370)
 
+
+# ================================================================= the car that drives Japan -> Perth
+ROUTE = ((120, 70), (420, 40), (620, 160), (640, 360))   # same cubic as #in-path (svg units)
+
+
+def _bez(t):
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = ROUTE
+    m = 1 - t
+    x = m ** 3 * x0 + 3 * m * m * t * x1 + 3 * m * t * t * x2 + t ** 3 * x3
+    y = m ** 3 * y0 + 3 * m * m * t * y1 + 3 * m * t * t * y2 + t ** 3 * y3
+    return x, y
+
+
+def _car_keys(n=40):
+    dense = [_bez(i / 2000) for i in range(2001)]
+    cum = [0.0]
+    for (ax, ay), (bx, by) in zip(dense, dense[1:]):
+        cum.append(cum[-1] + math.hypot(bx - ax, by - ay))
+    total = cum[-1]
+
+    def at(frac):                     # point and heading at a fraction of the arc length
+        target, j = frac * total, 0
+        while j < len(cum) - 2 and cum[j + 1] < target:
+            j += 1
+        (ax, ay), (bx, by) = dense[j], dense[min(j + 1, len(dense) - 1)]
+        k = 0 if cum[j + 1] == cum[j] else (target - cum[j]) / (cum[j + 1] - cum[j])
+        return (ax + (bx - ax) * k, ay + (by - ay) * k, math.degrees(math.atan2(by - ay, bx - ax)),
+                (j + k) / 2000)
+
+    ease = lambda u: 2 * u * u if u < 0.5 else 1 - (-2 * u + 2) ** 2 / 2      # GSAP power2.inOut
+    keys, ds = [], []
+    for i in range(n + 1):
+        x, y, r, tb = at(ease(i / n))
+        ds.append(_split_d(tb))
+        sc = 780 / 700                       # svg viewBox "40 0 700 500" drawn 780 px wide
+        keys.append(f"x:{(x - 40) * sc - 55:.2f},y:{y * sc - 32:.2f},rotation:{r:.2f}")
+    return keys, ds
+
+
+def _split_d(t):
+    """The route's cubic cut at t (de Casteljau), as an SVG path with the same command shape."""
+    p0, p1, p2, p3 = ROUTE
+    lerp = lambda a, b: (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+    a, b, c = lerp(p0, p1), lerp(p1, p2), lerp(p2, p3)
+    d_, e = lerp(a, b), lerp(b, c)
+    f = lerp(d_, e)
+    return f"M{p0[0]} {p0[1]} C{a[0]:.2f} {a[1]:.2f} {d_[0]:.2f} {d_[1]:.2f} {f[0]:.2f} {f[1]:.2f}"
+
+
+CAR_KEYS, ROUTE_D = _car_keys()
+CAR_ICON = f"""<div id="in-car" style="position:absolute;left:0;top:0;width:110px;height:64px;opacity:0;transform-origin:55px 32px"><svg width="110" height="64" viewBox="-55 -32 110 64" style="overflow:visible"><g transform="scale(1.45)">
+  <ellipse cx="2" cy="4" rx="34" ry="16" fill="rgba(15,39,71,.18)"/>
+  <rect x="-23" y="-17" width="10" height="5" rx="2" fill="{NAVY}"/><rect x="13" y="-17" width="10" height="5" rx="2" fill="{NAVY}"/>
+  <rect x="-23" y="12" width="10" height="5" rx="2" fill="{NAVY}"/><rect x="13" y="12" width="10" height="5" rx="2" fill="{NAVY}"/>
+  <rect x="-32" y="-14" width="64" height="28" rx="11" fill="{NAVY}"/>
+  <path d="M6 -11 L16 -9 Q19 0 16 9 L6 11 Q8 0 6 -11 Z" fill="#DCE6F2"/>
+  <path d="M-18 -10 L-10 -11 Q-12 0 -10 11 L-18 10 Q-20 0 -18 -10 Z" fill="#DCE6F2"/>
+  <rect x="-9" y="-11" width="14" height="22" rx="3" fill="#1d3a66"/>
+  <rect x="28" y="-11" width="4" height="6" rx="2" fill="#FFF4C2"/><rect x="28" y="5" width="4" height="6" rx="2" fill="#FFF4C2"/>
+  <rect x="-32" y="-11" width="3" height="6" rx="1.5" fill="{ORANGE}"/><rect x="-32" y="5" width="3" height="6" rx="1.5" fill="{ORANGE}"/>
+</g></svg></div>"""
+
 # ================================================================= S2 intro
 def s_intro():
     tl = TL("intro")
-    t_buy, t_every, t_auc, t_insp, t_sheet, t_real = (w("Buying"), w("Every"), w("auction", 7), w("inspected."),
-                                                       w("sheet", 10), w("real", 11))
+    t_buy, t_every, t_auc, t_insp, t_sheet, t_real = (w("Buying"), w("Every"), w("auction", L(3)), w("inspected."),
+                                                       w("sheet", L(3)), w("real", L(3)))
     body = f"""
 <div class="title" id="in-q" style="position:absolute;left:150px;top:300px;width:780px">Buying a<br/>Japanese import?</div>
 <svg id="in-route" style="position:absolute;left:150px;top:520px;overflow:visible;transform-origin:0 0" width="780" height="560" viewBox="40 0 700 500">
-  <path id="in-path" d="M120 70 C 420 40, 620 160, 640 360" fill="none" stroke="{ORANGE}" stroke-width="7"
-     stroke-dasharray="1" stroke-dashoffset="1" pathLength="1" stroke-linecap="round"/>
+  <path id="in-path" d="{ROUTE_D[0]}" fill="none" stroke="{ORANGE}" stroke-width="7" stroke-linecap="round"/>
   {FLAG_JP}{FLAG_AU}
   <text x="120" y="170" text-anchor="middle" font-size="34" font-weight="800" fill="{NAVY}">JAPAN</text>
   <text x="120" y="203" text-anchor="middle" font-size="22" font-weight="600" fill="rgba(15,39,71,.55)">auction</text>
   <text x="640" y="455" text-anchor="middle" font-size="34" font-weight="800" fill="{NAVY}">PERTH, WA</text>
   <text x="640" y="488" text-anchor="middle" font-size="22" font-weight="600" fill="rgba(15,39,71,.55)">your driveway</text>
 </svg>
+<div id="in-carlayer" style="position:absolute;left:150px;top:520px;width:780px;height:560px;pointer-events:none">{CAR_ICON}</div>
 <div id="in-steps" style="position:absolute;left:150px;top:520px;width:780px">
   <div class="card" id="in-s1" style="position:relative;height:150px;display:flex;align-items:center;gap:26px;padding:0 34px;margin-bottom:26px">
     <div class="code" style="width:74px;height:74px;font-size:34px">1</div>
@@ -380,16 +456,28 @@ def s_intro():
     tl.inn("#in-q", t_buy - 0.1, y=30)
     tl.add(f"tl.fromTo('#in-route',{{opacity:0}},{{opacity:1,duration:0.3}},{tl.L(t_buy)});")
     tl.add(f"tl.fromTo('#in-fjp',{{opacity:0,scale:0.5,transformOrigin:'50% 50%'}},{{opacity:1,scale:1,duration:0.4,ease:'back.out(2.2)'}},{tl.L(t_buy + 0.05)});")
-    tl.draw("#in-path", t_buy + 0.3, 1.2)
-    tl.add(f"tl.fromTo('#in-fau',{{opacity:0,scale:0.5,transformOrigin:'50% 50%'}},{{opacity:1,scale:1,duration:0.4,ease:'back.out(2.2)'}},{tl.L(t_buy + 1.4)});"); sfx(t_buy + 1.45, "pop2.mp3", 0.45)
-    sfx(t_buy + 0.3, "whoosh3.mp3", 0.25)
-    tl.to("#in-route", t_every - 0.15, "opacity:0,y:-40", 0.35)
+    # the car drives Japan -> Perth; the line draws behind it (same arc-length timing, so its tip stays under the car)
+    d0 = t_buy + 0.35
+    drive = max(1.3, min(2.4, (t_auc - 0.75) - d0))
+    tl.add(f"tl.fromTo('#in-car',{{opacity:0}},{{opacity:1,duration:0.2}},{tl.L(d0 - 0.1)});")
+    tl.set("#in-car", d0 - 0.1, CAR_KEYS[0])
+    tl.set("#in-path", d0 - 0.1, f"attr:{{d:'{ROUTE_D[0]}'}}")
+    pk = ",".join("{attr:{d:'" + d_ + "'}" + f",duration:{drive / (len(ROUTE_D) - 1):.4f},ease:'none'" + "}" for d_ in ROUTE_D[1:])
+    tl.add(f"tl.to('#in-path',{{keyframes:[{pk}]}},{tl.L(d0)});")
+    kf = ",".join("{" + k + f",duration:{drive / (len(CAR_KEYS) - 1):.4f},ease:'none'" + "}" for k in CAR_KEYS[1:])
+    tl.add(f"tl.to('#in-car',{{keyframes:[{kf}]}},{tl.L(d0)});")
+    sfx(d0, "whoosh3.mp3", 0.25)
+    t_arr = d0 + drive
+    tl.add(f"tl.fromTo('#in-fau',{{opacity:0,scale:0.5,transformOrigin:'50% 50%'}},{{opacity:1,scale:1,duration:0.4,ease:'back.out(2.2)'}},{tl.L(t_arr - 0.15)});")
+    sfx(t_arr - 0.1, "pop2.mp3", 0.45)
+    tl.to("#in-car", t_arr - 0.05, "scale:0.0001,opacity:0", 0.25, "power2.in")
+    tl.to("#in-route", t_auc - 0.35, "opacity:0,y:-40", 0.3)
     for sel, t in (("#in-s1", t_auc), ("#in-s2", t_insp - 0.15), ("#in-s3", t_sheet - 0.1)):
         tl.inn(sel, t, y=50, dur=0.4)
         sfx(t + 0.02, "pop1.mp3", 0.35)
     tl.add(f"tl.fromTo('#in-real',{{opacity:0}},{{opacity:1,duration:0.3}},{tl.L(t_real - 0.1)});")
     tl.to("#in-s3", t_real, "scale:1.04", 0.35, "back.out(2)")
-    tl.out("#in-q,#in-steps", 12.95 - 0.28, dur=0.25)
+    tl.out("#in-q,#in-steps", START["grade"] - 0.28, dur=0.25)
     return body, tl
 
 
@@ -409,8 +497,8 @@ def vp_in(tl, p, t):
 def s_grade():
     tl, p, VH = TL("grade"), "gr", 560
     t0 = START["grade"]
-    t_grade, t_45, t_good, t_light = w("grade.", 13), w("4.5"), w("good,", 15), w("light")
-    t_ext, t_b1, t_b2, t_tidy = w("exterior"), w("B", 20), w("B", 21.2), w("Tidy")
+    t_grade, t_45, t_good, t_light = w("grade", L(4)), w("4.5"), w("good", L(4)), w("light")
+    t_ext, t_b1, t_b2, t_tidy = w("exterior"), w("B", L(4)), max(w("B", L(4)) + 0.45, w("Tidy") - 0.35), w("Tidy")
     body = header(p, 1, "", "The grade") + vp_block(p, 450, VH, [("r1", "gradeval"), ("r2", "extint")]) + f"""
 <div class="card" id="gr-c1" style="left:150px;top:1050px;width:780px;height:220px;display:flex;align-items:center;gap:34px;padding:0 40px">
   <div class="big" style="font-size:140px;color:{ORANGE};line-height:1">4.5</div>
@@ -447,7 +535,7 @@ def s_odo():
     tl, p, VH = TL("odo"), "od", 560
     t0 = START["odo"]
     t_read, t_low, t_see, t_renta, t_rental = w("reading."), w("Low"), w("See"), w("renta."), w("rental")
-    t_today, t_same, t_higher, t_never = w("today"), w("same.", 34), w("higher."), w("Never")
+    t_today, t_same, t_higher, t_never = w("today"), w("same", L(5)), w("higher."), w("Never")
     body = header(p, 2, "", "The odometer") + vp_block(p, 450, VH, [("r1", "odo"), ("r2", "use")]) + f"""
 <div class="card" id="od-c1" style="left:150px;top:1050px;width:780px;height:220px;padding:34px 40px">
   <div class="big" style="font-size:84px;line-height:1">13,354 km</div>
@@ -500,8 +588,8 @@ def s_odo():
 def s_chassis():
     tl, p, VH = TL("chassis"), "ch", 520
     t0 = START["chassis"]
-    t_num, t_sheet, t_match, t_exact, t_one, t_stop = (w("number.", 38), w("sheet", 39), w("match.", 40),
-                                                         w("Exactly."), w("One", 42), w("Stop."))
+    t_num, t_sheet, t_match, t_exact, t_one, t_stop = (w("number", L(6)), w("sheet", L(6)), w("match", L(6)),
+                                                         w("Exactly."), w("One", L(6)), w("Stop."))
     body = header(p, 3, "", "The chassis number") + vp_block(p, 450, VH, [("r1", "chassis")]) + f"""
 <div id="ch-cards" style="position:absolute;left:150px;top:1015px;width:780px">
   <div class="card" id="ch-a" style="position:relative;height:118px;display:flex;align-items:center;justify-content:space-between;padding:0 32px">
@@ -543,7 +631,7 @@ def s_chassis():
 def s_map():
     tl, p, VH = TL("map"), "mp", 590
     t0 = START["map"]
-    t_a, t_one, t_g, t_w, t_x, t_xx = (w("A", 46), w("one", 47.5), w("G"), w("W"), w("X", 55), w("Double"))
+    t_a, t_one, t_g, t_w, t_x, t_xx = (w("A", L(7)), w("one", w("A", L(7))), w("G"), w("W"), w("X", L(7)), w("Double"))
     chips = [("mp-ca", "A1", "Scratch · 1 = small, 3 = big", False), ("mp-cg", "G", "Chip in the windscreen", False),
              ("mp-cw", "W", "Repair mark / wavy panel", True), ("mp-cx", "X", "Part needs replacing", True),
              ("mp-cxx", "XX", "Already replaced", True)]
@@ -575,7 +663,7 @@ def s_map():
 def s_notes():
     tl, p, VH = TL("notes"), "nt", 560
     t0 = START["notes"]
-    t_notes, t_dirty, t_scr, t_thats, t_a1 = w("notes."), w("Slightly"), w("small", 65), w("That's"), w("A1")
+    t_notes, t_dirty, t_scr, t_thats, t_a1 = w("notes."), w("Slightly"), w("small", L(8)), w("That's"), w("A1")
     body = header(p, 5, "", "The inspector's notes") + vp_block(p, 450, VH, [("r1", "notes"), ("r2", "a1")]) + f"""
 <div class="chip" id="nt-c1" style="left:150px;top:1040px;width:780px;height:78px">
   <span style="font-family:'Noto Sans JP',sans-serif;font-size:32px">内装汚れ少</span><span style="color:{ORANGE}">→</span>Inside: slightly dirty</div>
@@ -603,8 +691,8 @@ def s_notes():
 # ================================================================= S8 same story + Monsoor + recap
 def s_story():
     tl, p = TL("story"), "st"
-    t_sheet, t_car, t_tell, t_pre, t_see, t_bid = (w("sheet", 68), w("car", 69), w("tell"), w("Pre-ordering"),
-                                                     w("see", 73), w("bid."))
+    t_sheet, t_car, t_tell, t_pre, t_see, t_bid = (w("sheet", L(9)), w("car", L(9)), w("tell"), w("Pre-ordering"),
+                                                     w("see", L(10)), w("bid."))
     items = ["The grade", "The odometer (and レンタ)", "The chassis number", "The car map", "The inspector's notes"]
     lis = "".join(f'<div class="chip" id="st-i{i}" style="position:relative;left:0;top:0;height:86px;margin-bottom:16px;font-size:34px">'
                   f'<span class="code" style="height:46px;min-width:46px;font-size:24px">{i + 1}</span>{t}'
@@ -647,8 +735,8 @@ def s_story():
 # ================================================================= S9 save / send + end card
 def s_end():
     tl = TL("end")
-    t_save, t_send = w("Save"), w("send", 76)
-    t_card = 78.95
+    t_save, t_send = w("Save"), w("send", L(11))
+    t_card = LE(11) + 0.25
     body = f"""
 <div id="en-btns" style="position:absolute;left:150px;top:760px;width:780px;display:flex;gap:26px">
   <div class="card" id="en-save" style="position:relative;flex:1;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
@@ -691,11 +779,12 @@ def s_bg():
     return body, tl
 
 
-FIX = {"kilometers.": "kilometres.", "Monsur.": "Monsoor.", "renta.": "“renta”."}
+FIX = {"kilometers.": "kilometres.", "kilometers,": "kilometres,", "Monsur.": "Monsoor.", "Mansoor,": "Monsoor?",
+       "Monsur,": "Monsoor?", "renta.": "“renta”.", "Wrong,": "Wrong."}
 
 
 def s_captions():
-    words = [(a, b, FIX.get(t, t)) for a, b, t in WORDS if a < 78.9]
+    words = [(a, b, FIX.get(t, t)) for a, b, t in WORDS if a < LE(11) + 0.1]
     chunks, cur = [], []
     for i, (a, b, t) in enumerate(words):
         cur.append((a, b, t))
@@ -753,7 +842,7 @@ def main():
     hosts.append(f'<div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" '
                  f'data-start="0" data-duration="{TOTAL}" data-track-index="2" data-track-kind="captions" '
                  f'data-width="{W}" data-height="{H}" style="z-index:3"></div>')
-    audio = [f'<audio id="vo" class="clip" src="assets/vo.wav" data-start="0" data-duration="78.9" data-track-index="10" data-volume="1"></audio>',
+    audio = [f'<audio id="vo" class="clip" src="assets/vo.wav" data-start="0" data-duration="{TIMING['narration']}" data-track-index="10" data-volume="1"></audio>',
              f'<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="{TOTAL}" data-track-index="11" data-volume="1"></audio>']
     # sound effects: alternate lanes so overlapping hits never share one
     dur = {"marker.mp3": 0.55, "paper.mp3": 0.82, "pop1.mp3": 0.67, "pop2.mp3": 0.64, "stamp.mp3": 0.22,

@@ -101,26 +101,26 @@ text.pen{font-family:Montserrat,sans-serif;font-style:italic;font-size:40px}
 <script>
 const tl = gsap.timeline({ paused: true });
 tl.set('#st-shs',{scale:0.35,transformOrigin:'0 0'},0.0);
-tl.fromTo('#st-sh',{opacity:0,x:-80,rotation:-4},{opacity:1,x:0,rotation:-2,duration:0.5,ease:'power3.out'},0.3);
-tl.fromTo('#st-car',{opacity:0,x:80,rotation:4},{opacity:1,x:0,rotation:2,duration:0.5,ease:'power3.out'},1.37);
-tl.fromTo('#st-eqs',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.38,ease:'back.out(2.2)'},2.06);
-tl.fromTo('#st-tt',{opacity:0,y:20,x:0},{opacity:1,y:0,x:0,duration:0.42,ease:'power3.out'},2.16);
-tl.to('#st-eq',{opacity:0,y:-40,duration:0.28,ease:'power2.in'},3.21);
-tl.fromTo('#st-list .title',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.42,ease:'power3.out'},3.41);
-tl.fromTo('#st-i0',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},3.56);
-tl.fromTo('#st-i1',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},3.68);
-tl.fromTo('#st-i2',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},3.8);
-tl.fromTo('#st-i3',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},3.92);
-tl.fromTo('#st-i4',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},4.04);
-tl.fromTo('#st-t0',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},5.29);
-tl.fromTo('#st-t1',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},5.42);
-tl.fromTo('#st-t2',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},5.55);
-tl.fromTo('#st-t3',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},5.68);
-tl.fromTo('#st-t4',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},5.81);
-tl.fromTo('#st-mm',{opacity:0,y:40,x:0},{opacity:1,y:0,x:0,duration:0.42,ease:'power3.out'},5.79);
-tl.to('#st-mm',{scale:1.03,duration:0.2,ease:'back.out(3)'},7.62);
-tl.to('#st-mm',{scale:1,duration:0.25,ease:'power2.inOut'},7.87);
-tl.to('#st-list,#st-mm',{opacity:0,y:-30,duration:0.25,ease:'power2.in'},7.62);
+tl.fromTo('#st-sh',{opacity:0,x:-80,rotation:-4},{opacity:1,x:0,rotation:-2,duration:0.5,ease:'power3.out'},0.03);
+tl.fromTo('#st-car',{opacity:0,x:80,rotation:4},{opacity:1,x:0,rotation:2,duration:0.5,ease:'power3.out'},0.71);
+tl.fromTo('#st-eqs',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.38,ease:'back.out(2.2)'},1.18);
+tl.fromTo('#st-tt',{opacity:0,y:20,x:0},{opacity:1,y:0,x:0,duration:0.42,ease:'power3.out'},1.28);
+tl.to('#st-eq',{opacity:0,y:-40,duration:0.28,ease:'power2.in'},2.78);
+tl.fromTo('#st-list .title',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.42,ease:'power3.out'},2.98);
+tl.fromTo('#st-i0',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},3.13);
+tl.fromTo('#st-i1',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},3.25);
+tl.fromTo('#st-i2',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},3.37);
+tl.fromTo('#st-i3',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},3.49);
+tl.fromTo('#st-i4',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},3.61);
+tl.fromTo('#st-t0',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},3.65);
+tl.fromTo('#st-t1',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},3.78);
+tl.fromTo('#st-t2',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},3.91);
+tl.fromTo('#st-t3',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},4.04);
+tl.fromTo('#st-t4',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},4.17);
+tl.fromTo('#st-mm',{opacity:0,y:40,x:0},{opacity:1,y:0,x:0,duration:0.42,ease:'power3.out'},4.15);
+tl.to('#st-mm',{scale:1.03,duration:0.2,ease:'back.out(3)'},5.83);
+tl.to('#st-mm',{scale:1,duration:0.25,ease:'power2.inOut'},6.08);
+tl.to('#st-list,#st-mm',{opacity:0,y:-30,duration:0.25,ease:'power2.in'},6.3);
 window.__timelines["story"] = tl;
 </script>
 </template>

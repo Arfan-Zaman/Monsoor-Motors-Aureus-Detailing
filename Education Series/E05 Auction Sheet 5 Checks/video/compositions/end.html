@@ -58,12 +58,12 @@ text.pen{font-family:Montserrat,sans-serif;font-style:italic;font-size:40px}
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
-tl.fromTo('#en-save',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.38,ease:'back.out(2.2)'},0.12);
-tl.fromTo('#en-send',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.38,ease:'back.out(2.2)'},1.18);
-tl.to('#en-send',{y:-8,duration:0.5,yoyo:true,repeat:1,ease:'sine.inOut'},1.63);
-tl.to('#en-btns',{opacity:0,y:-40,duration:0.3,ease:'power2.in'},2.65);
-tl.fromTo('#en-card',{opacity:0,y:40},{opacity:1,y:0,duration:0.6,ease:'power3.out'},3.0);
-tl.fromTo('#en-logo',{scale:0.94},{scale:1,duration:2.8,ease:'sine.out'},3.0);
+tl.fromTo('#en-save',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.38,ease:'back.out(2.2)'},0.19);
+tl.fromTo('#en-send',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.38,ease:'back.out(2.2)'},0.47);
+tl.to('#en-send',{y:-8,duration:0.5,yoyo:true,repeat:1,ease:'sine.inOut'},0.92);
+tl.to('#en-btns',{opacity:0,y:-40,duration:0.3,ease:'power2.in'},2.85);
+tl.fromTo('#en-card',{opacity:0,y:40},{opacity:1,y:0,duration:0.6,ease:'power3.out'},3.2);
+tl.fromTo('#en-logo',{scale:0.94},{scale:1,duration:2.8,ease:'sine.out'},3.2);
 window.__timelines["end"] = tl;
 </script>
 </template>
