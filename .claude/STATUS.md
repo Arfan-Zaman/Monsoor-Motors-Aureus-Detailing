@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: E07 study (what to make next)
+
+**What I did**
+- Studied the top reels of AutoDad, Visual Driving Lessons and Licence Mate plus their comments. Parking how-tos are by far the biggest (10M–83M views); roundabouts lead for Australian pages. Wrote three E07 options with WA rule notes.
+
+**Files changed**
+- `Facebook/Research/E07-Next-Reel-Study.md`, `.claude/STATUS.md`
+
+**What's next**
+- Arfan picks the E07 topic; then style frames for approval.
+
+---
+
 ## 13 Dec 2026: E06 "Who goes first?" scheduled on Facebook + saved to Drive
 
 **What I did**
