@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: E07 "Parallel parking in 3 steps", style frames for approval
+
+**What I did**
+- Built a straight Perth street scene in Blender (E06 look) with a simulated parallel-park path for our car (steering model, 7.2 m space, 28 cm minimum clearance, ends 20 cm off the kerb). Rendered three step style frames with overlays and wrote the 22 s plan.
+
+**Files changed**
+- `Monsoor Motors/Education Series/E07 Parallel Parking/` (E07-Plan.md, blender/scene.py, blender/styleframes.py, stills/)
+- `.claude/STATUS.md`
+
+**What's next**
+- Arfan approves the style frames; then animate, overlays, sound, render.
+
+---
+
 ## 13 Dec 2026: E07 study (what to make next)
 
 **What I did**
