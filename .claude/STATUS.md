@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: top 10 car-advice creators researched
+
+**What I did**
+- Started from CarLab's auction-sheet reel (1.4M views) and checked 13 Bangla car-advice creators on Facebook and YouTube: followers, top and typical reel views, reactions, comments and shares, and what the comments ask. Ranked the top 10 and noted what makes people engage, with 5 reel ideas for Monsoor.
+
+**Files changed**
+- `Facebook/Research/Car-Advice-Creators-Top-10.md`, `.claude/STATUS.md`
+
+**What's next**
+- Pick a reel idea from the list (for example, "How to spot a fake auction sheet") and script it.
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**
