@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 12 Dec 2026 (all cars same size)
+- **Did:** framed all three cars at the same size: each covers about 78% of its photo with about 7.5% space above the roof (measured car outlines; black car shot from a higher angle so matched by area, not width). Photo column 424 -> 370 px so the box shape (1.40) matches the photos and nothing is trimmed. Re-rendered print (3240x4050) and phone files; editor republished.
+- **Files:** `Ready Posts/C-HR Arriving Soon/FINAL/`; each car's `Auction studio/flyer_crop*.jpg`; `editor/` (index.html, render-print.html, img/)
+- **Next:** send the print PDF to the printer.
+
 ## 12 Dec 2026 (final for print)
 - **Did:** black C-HR photo reframed with roof space like the others (white auction border trimmed, plain wall/floor margins extended locally; car untouched). Owner's final design (headline 80, photos right) rebuilt at 3x (3240x4050, ~392 dpi at 210 mm wide) for the uncle's print. Fixed an editor bug that squared the phone button, tags and boxes (editable-text rule forced 4px corners); editor republished.
 - **Files:** `Ready Posts/C-HR Arriving Soon/FINAL/` (PRINT PNG 3240x4050, print PDF, 1080x1350 PNG and JPG); `Cars/Toyota C-HR Hybrid (black)/Auction studio/black_auction_graded_4k_widened.jpg`, flyer crops; `editor/render-print.html` (local print renderer)
