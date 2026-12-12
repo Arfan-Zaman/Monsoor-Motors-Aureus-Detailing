@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026 (later): E05 scheduled on Facebook, uploaded to Drive
+
+**What I did**
+- Scheduled the Car Smarts E05 reel on the Monsoor Motors Facebook Page for Sun 13 Dec 2026, 11:30 pm Adelaide clock (9:00 pm Perth), owner's choice; caption from E05-Captions.md; copyright check passed; auto captions on; shared to Story (default). Business Suite reel composer has no AI-label option. Verified in the Planner.
+- Google Drive: Monsoor motors content > "13.12.2026 - Car Smarts E05 Truck Turning Space" (reel, SRT, captions). The Drive connector caps uploads at about 7 MB, so the reel there is a 6.8 MB two-pass copy (SSIM 0.9988); the 11.8 MB master stays on the Mac.
+
+**Files changed**
+- `Monsoor Motors - Playbook & Daily Log.md`, this file. New on the Mac: `Final - Ready to Post/CarSmarts-E05-Truck-Turning-Space-upload.mp4`.
+
+**What's next**
+- Check the Scheduled list again tomorrow (posts can drop out); check the reel's reach after 24 h.
+
+---
+
 ## 13 Dec 2026 (later): E05 music added, final render
 
 **What I did**
