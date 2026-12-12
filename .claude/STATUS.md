@@ -1,3 +1,8 @@
+## 13 Dec 2026: Car Smarts E05 plan (auction sheet, 5 checks)
+- Did: downloaded the CarLab reference reel and transcribed it (whisper.cpp large-v3-turbo, Bangla); compared HyperFrames and Remotion online and picked HyperFrames; wrote the script and storyboard.
+- Files: Education Series/E05 Auction Sheet 5 Checks/E05-Plan.md
+- Next: Arfan approves the plan, then voice (preset 30fc8796), build and render.
+
 # Status
 
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
