@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 12 Dec 2026 (final for print)
+- **Did:** black C-HR photo reframed with roof space like the others (white auction border trimmed, plain wall/floor margins extended locally; car untouched). Owner's final design (headline 80, photos right) rebuilt at 3x (3240x4050, ~392 dpi at 210 mm wide) for the uncle's print. Fixed an editor bug that squared the phone button, tags and boxes (editable-text rule forced 4px corners); editor republished.
+- **Files:** `Ready Posts/C-HR Arriving Soon/FINAL/` (PRINT PNG 3240x4050, print PDF, 1080x1350 PNG and JPG); `Cars/Toyota C-HR Hybrid (black)/Auction studio/black_auction_graded_4k_widened.jpg`, flyer crops; `editor/render-print.html` (local print renderer)
+- **Next:** send the print PDF to the printer.
+
 ## 12 Dec 2026 (C-HR flyer FINAL)
 - **Did:** owner finished the design in the editor (photos on the right, bigger headline) and downloaded it; that is the final. Fixed the phone button's square corners (export bug) on the final file and in the editor (republished).
 - **Files:** `Ready Posts/C-HR Arriving Soon/FINAL/` (PNG, JPG for WhatsApp, print PDF 210 x 262.5 mm); editor `Ready Posts/C-HR Arriving Soon/editor/index.html`
