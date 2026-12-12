@@ -279,3 +279,8 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - New tools (section 5): `Tools/car_photo_natural.py` (white balance, black point, highlight roll-off, eased saturation for real photos; no AI), `Tools/hf_put.py` (uploads files to Higgsfield when the media_upload result is hidden by context-mode: one media_upload call per file, then `hf_put.py <source id> <file>`).
 - Credits: about 24 spent on this car; check balance before the next job.
 
+### 13 Dec 2026 (Mercedes ML 300 CDI: new Editorial template, v8)
+- Owner asked for a bolder, modern template and animation. Shown options A to F; he picked **D Editorial**, then asked for a navy shade at the top and the hero name as a glowing orange outline with a see-through fill.
+- New tools (section 5): `Tools/car_sale_cards_v8.py "Cars/<car>"` (Editorial cards: studio photo full frame, glowing orange outline name behind the car, navy top shade, price, spec chips; reads the same cards.json as v7 plus car.hero_name, car.hero_sub, car.stock and per-card "v8" overrides) and `Tools/car_sale_reel_v8.py "Cars/<car>" [music]` (matching reel; set REEL_PREVIEW_DIR for preview frames).
+- Fonts for this template: Big Shoulders, Instrument Sans, Geist Mono (OFL) in `Brand Kit/00 Fonts/Display (OFL)/`. Owner asked for a better font, so this template does not use Montserrat. Colours stay navy, orange, warm white.
+- Mercedes set re-rendered in v8 (replaces the v7 tacho cards in `Final - Ready to Post/`; v7 versions are in git history). Not scheduled.

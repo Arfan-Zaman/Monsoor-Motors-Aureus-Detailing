@@ -1,6 +1,11 @@
 # Status
 
 
+## 13 Dec 2026 — Mercedes: Editorial (v8) card set and new reel
+- **Did:** owner picked option D, then asked for a navy shade at the top and the hero name as a glowing orange outline. Built the template as a tool, rendered nine cards, built a new reel animation (push-in, name rises behind the car, price counts up, chips pop, digits land on the end card) with the CC0 music and effects.
+- **Files:** `Tools/car_sale_cards_v8.py`, `Tools/car_sale_reel_v8.py`, `Cars/Mercedes-Benz ML300 CDI 1IZW956/cards.json` (hero_name, hero_sub, stock, per-card v8 overrides), `Final - Ready to Post/` (01 to 09, contact sheet, reel mp4s local only), `Music/`.
+- **Next:** owner approves; then schedule. Still open: battery warning check, which scheduled posts to delete, merge to main, Civic warranty.
+
 ## 13 Dec 2026 — Mercedes: template options round 2 (modern fonts)
 - **Did:** owner asked for a better font and modern designs. Display fonts copied from the canvas-design skill into `Brand Kit/00 Fonts/Display (OFL)/` (Big Shoulders, Bricolage Grotesque, Instrument Sans, Geist Mono; all OFL, nothing downloaded). Rendered D Editorial, E Bento tiles, F Night glass. Listing re-read: unchanged ($10,990, $53 per week*, 187,409 km, stock 109).
 - **Files:** `Cars/Mercedes-Benz ML300 CDI 1IZW956/Template options/` (options_D_E_F.jpg, option_D/E/F.jpg, render_options_v2.py), `Brand Kit/00 Fonts/Display (OFL)/`.

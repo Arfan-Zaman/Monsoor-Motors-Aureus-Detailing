@@ -26,7 +26,10 @@
     "6 MONTH",
     "WARRANTY"
    ]
-  ]
+  ],
+  "hero_name": "ML 300",
+  "hero_sub": "CDI · 4MATIC · Stock 109",
+  "stock": "109"
  },
  "source": "Generated",
  "out": "Final - Ready to Post",
@@ -36,7 +39,11 @@
    "out": "01_hero.jpg",
    "hero": true,
    "shift": -150,
-   "cutout": "01_hero_cutout.png"
+   "cutout": "01_hero_cutout.png",
+   "v8": {
+    "shift": -70,
+    "zoom": 1.1
+   }
   },
   {
    "file": "02_front.jpg",
@@ -45,14 +52,20 @@
    "zoom": 1.25,
    "origin": "50% 55%",
    "shift": -300,
-   "info": "4MATIC all-wheel drive"
+   "info": "4MATIC all-wheel drive",
+   "v8": {
+    "shift": -150
+   }
   },
   {
    "file": "03_rear_left.jpg",
    "out": "03_rear_left.jpg",
    "label": "Rear three-quarter",
    "shift": -95,
-   "info": "Alloy wheels|Side steps"
+   "info": "Alloy wheels|Side steps",
+   "v8": {
+    "shift": -40
+   }
   },
   {
    "file": "04_rear.jpg",
@@ -61,14 +74,20 @@
    "zoom": 1.25,
    "origin": "50% 55%",
    "shift": -300,
-   "info": "Power tailgate"
+   "info": "Power tailgate",
+   "v8": {
+    "shift": -150
+   }
   },
   {
    "file": "05_side.jpg",
    "out": "05_side.jpg",
    "label": "Side view",
    "shift": -95,
-   "info": "Roof rails|Tinted rear glass"
+   "info": "Roof rails|Tinted rear glass",
+   "v8": {
+    "shift": -40
+   }
   },
   {
    "file": "06_dashboard_card.jpg",
@@ -91,7 +110,12 @@
    "zoom": 1.15,
    "origin": "50% 40%",
    "info": "Real photo|187,409 km",
-   "shift": -200
+   "shift": -200,
+   "v8": {
+    "shift": 120,
+    "zoom": 1.35,
+    "origin": "50% 40%"
+   }
   }
  ]
 }
