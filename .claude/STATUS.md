@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: animated car explainers, international and Australia
+
+**What I did**
+- Checked animated car-explainer pages worldwide and in Australia on Facebook and YouTube: followers, best and typical reel views, engagement and comments. AutoDad (typical 374K, best 83M) leads internationally; in Australia only Licence Mate (3.4K followers) does this style, so there's an opening for Monsoor.
+
+**Files changed**
+- `Facebook/Research/Animated-Car-Explainers-International-and-Australia.md`, `.claude/STATUS.md`
+
+**What's next**
+- Script a first top-down animated reel for Monsoor (for example, "Would you buy this car? Grade 3.5, 13,000 km").
+
+---
+
 ## 13 Dec 2026: top 10 car-advice creators researched
 
 **What I did**
