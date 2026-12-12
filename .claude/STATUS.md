@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: E06 "Who goes first?" 3D reel, style frames for approval
+
+**What I did**
+- Built an AutoDad-style top-down 3D intersection in Blender (Perth suburb, our navy car with the logo on the bonnet and an orange stripe) and rendered quiz style frames in two palettes: A natural colour, B brand colours only. Wrote the 20 s story plan.
+
+**Files changed**
+- `Monsoor Motors/Education Series/E06 Who Goes First/` (E06-Plan.md, blender/scene.py, blender/styleframe.py, blender/decal.png, stills/)
+- `.claude/STATUS.md`
+
+**What's next**
+- Arfan picks palette A or B and approves the story, then I animate, add music and SFX, and render the final reel.
+
+---
+
 ## 13 Dec 2026: animated car explainers, international and Australia
 
 **What I did**
