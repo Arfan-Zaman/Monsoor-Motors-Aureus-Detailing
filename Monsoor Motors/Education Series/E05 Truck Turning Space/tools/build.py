@@ -149,10 +149,10 @@ def captions(B, d):
     return f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; pointer-events: none; }}
-    .sub {{ position: absolute; left: 80px; right: 80px; top: 1262px; height: 120px; display: flex; align-items: center; justify-content: center; }}
+    .sub {{ position: absolute; left: 80px; right: 80px; top: 1300px; height: 120px; display: flex; align-items: center; justify-content: center; }}
     .sub p {{ display: inline-block; padding: 14px 30px; border-radius: 24px; background: #0F2747E8; box-shadow: 0 10px 30px #030B1766; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 52px; line-height: 1.15; color: #F7F5F2; text-align: center; white-space: nowrap; }}
     .sub .sw {{ display: inline-block; margin: 0 0.13em; }}
-    .cap {{ position: absolute; left: 110px; right: 110px; top: 392px; height: 250px; display: flex; align-items: flex-start; justify-content: center; }}
+    .cap {{ position: absolute; left: 110px; right: 110px; top: 468px; height: 250px; display: flex; align-items: flex-start; justify-content: center; }}
     .cap p {{ font-family: Montserrat, sans-serif; font-weight: 800; font-size: 56px; line-height: 1.17; color: #F7F5F2; text-align: center; letter-spacing: -0.5px; text-wrap: balance; }}
     .cap .w {{ display: inline-block; }}
     .cap .k {{ color: #FF5F15; }}
@@ -173,19 +173,19 @@ def header(B):
     return f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; pointer-events: none; }}
-    #hd-shade {{ position: absolute; left: 0; top: 0; width: 1080px; height: 860px; background: linear-gradient(180deg, #0F2747 0%, #0F2747 74%, #0F274700 100%); }}
-    #hd-logo {{ position: absolute; left: 120px; top: 292px; height: 54px; opacity: 0.92; }}
-    #hd-tag {{ position: absolute; right: 120px; top: 290px; height: 58px; padding: 0 24px; display: flex; align-items: center; border: 3px solid #FF5F15; border-radius: 40px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 5px; color: #F7F5F2; }}
+    #hd-shade {{ position: absolute; left: 0; top: 0; width: 1080px; height: 830px; background: linear-gradient(180deg, #0F2747 0%, #0F2747 82%, #0F274700 100%); }}
+    #hd-logo {{ position: absolute; left: 118px; top: 326px; height: 86px; }}
+    #hd-tag {{ position: absolute; right: 118px; top: 333px; height: 72px; padding: 0 30px; display: flex; align-items: center; border: 4px solid #FF5F15; border-radius: 40px; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 34px; letter-spacing: 5px; color: #F7F5F2; }}
     .hd-badge {{ position: absolute; left: 0; right: 0; top: 960px; display: flex; justify-content: center; }}
     .hd-badge div {{ display: flex; align-items: center; gap: 18px; padding: 22px 42px; border-radius: 60px; background: #F7F5F2; color: #0F2747; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 54px; letter-spacing: 6px; box-shadow: 0 18px 50px #030B1780; }}
-    #hd-sign {{ position: absolute; left: 0; right: 0; top: 690px; display: flex; justify-content: center; }}
+    #hd-sign {{ position: absolute; left: 0; right: 0; top: 760px; display: flex; justify-content: center; }}
     #hd-sign-in {{ display: flex; flex-direction: column; align-items: center; padding: 18px 40px; background: #FFD21A; border: 6px solid #111; border-radius: 10px; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 50px; line-height: 1.12; color: #111; letter-spacing: 1px; box-shadow: 0 20px 50px #030B1799; }}
     .hd-badge svg {{ width: 64px; height: 44px; }}
   </style>
   <div id="root" data-composition-id="header" data-width="1080" data-height="1920">
     <div id="hd-shade"></div>
     <img id="hd-logo" src="assets/logo-white.png" alt="Monsoor Motors" />
-    <div id="hd-tag">CAR SMARTS · 05</div>
+    <div id="hd-tag">CAR SMARTS</div>
     <div id="hd-rw" class="clip hd-badge" data-start="{B['rw']:.3f}" data-duration="{B['s3'] + 0.45 - B['rw']:.3f}" data-track-index="1">
       <div><svg viewBox="0 0 64 44"><path d="M30 4 L4 22 L30 40 Z M60 4 L34 22 L60 40 Z" fill="#FF5F15"/></svg>REWIND</div>
     </div>

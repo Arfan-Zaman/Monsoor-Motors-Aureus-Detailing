@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026 (later): E05 header reworked
+
+**What I did**
+- Header tag now reads "CAR SMARTS" (no episode number), heavier and bigger; Monsoor logo bigger and at full strength; header row moved lower. Captions, sign callout, subtitles and opening camera adjusted to fit. Re-rendered.
+
+**Files changed**
+- `Monsoor Motors/Education Series/E05 Truck Turning Space/` (tools/build.py, compositions/*.html, index.html)
+
+**What's next**
+- Music: waiting for the owner's OK to download CC0 tracks.
+
+---
+
 ## 13 Dec 2026 (later): E05 subtitles and post captions
 
 **What I did**

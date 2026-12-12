@@ -253,13 +253,13 @@
         [B.s10 + 1.9, 1900], [B.end, 420, "power2.in"]
       ];
       const cam = [ // [t, cx, cy, zoom]
-        [0, 400, 2230, 0.8], [B.s2 - 0.4, 400, 1500, 0.85, "power1.inOut"], [B.s2 + 0.25, 370, 1290, 1.2, "power3.out"],
-        [B.rw, 375, 1285, 1.24, "none"], [B.s3 - 0.1, 400, 2230, 0.8, "power3.inOut"],
+        [0, 400, 2170, 0.75], [B.s1 + 2.2, 400, 2170, 0.75, "none"], [B.s2 - 0.4, 400, 1500, 0.85, "power1.inOut"], [B.s2 + 0.25, 370, 1290, 1.2, "power3.out"],
+        [B.rw, 375, 1285, 1.24, "none"], [B.s3 - 0.1, 400, 2170, 0.75, "power3.inOut"],
         [B.s3 + 0.35, 330, 1820, 1.5, "power2.inOut"], [B.s4 - 0.15, 335, 1815, 1.55, "none"],
         [B.s4 + 0.6, 420, 1700, 0.95, "power2.inOut"], [B.s5 + 0.1, 420, 1360, 1.05, "power2.inOut"],
         [B.s6 + 0.4, 390, 1270, 1.25, "power2.inOut"], [B.s7, 390, 1265, 1.27, "none"],
         [B.s7 + 0.9, 380, 1150, 0.95, "power2.inOut"], [B.s8 + 0.2, 350, 1180, 1.0, "power1.inOut"],
-        [B.tt, 350, 1185, 1.02, "none"], [B.s9 - 0.05, 400, 2230, 0.8, "power3.inOut"],
+        [B.tt, 350, 1185, 1.02, "none"], [B.s9 - 0.05, 400, 2170, 0.75, "power3.inOut"],
         [B.s10 - 1.6, 440, 1640, 0.95, "power1.inOut"], [B.s10 - 0.9, 470, 1540, 1.7, "power3.inOut"],
         [B.s10 + 0.4, 470, 1535, 1.75, "none"], [B.s10 + 1.2, 400, 1250, 0.8, "power2.inOut"], [B.end, 400, 1000, 0.8, "power1.inOut"]
       ];
@@ -277,7 +277,7 @@
       function draw(t) {
         // camera
         const [ccx, ccy, z] = camAt(t);
-        elCam.setAttribute("transform", `translate(540 1010) scale(${z.toFixed(4)}) translate(${(-ccx).toFixed(2)} ${(-ccy).toFixed(2)})`);
+        elCam.setAttribute("transform", `translate(540 1045) scale(${z.toFixed(4)}) translate(${(-ccx).toFixed(2)} ${(-ccy).toFixed(2)})`);
 
         // truck
         const s = kf(t, sKeys), p = pose(s);
