@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026 (later): Car Smarts E05 finished with voice and sound
+
+**What I did**
+- Narrated all 11 lines in a young Australian male voice (owner asked for "young, like SA Police ads", then faster). One approved test clip is the voice reference for every line; every line transcribed and correct. 6 credits.
+- Retimed scenes and captions to the voice, added a synthesised sound bed (room tone, indicator tick-tock, label ticks, rewind sweep, whooshes, thump when the trailer hits the gap). Rendered 1080x1920, 47.1 s, -14.3 LUFS.
+
+**Files changed**
+- `Monsoor Motors/Education Series/E05 Truck Turning Space/` (tools/trim_vo.py, tools/sfx_bed.py, build.py, compositions). MP4 and audio stay local (not in git).
+
+**What's next**
+- Owner review of the MP4, then caption text and scheduling.
+
+---
+
 ## 13 Dec 2026: Car Smarts E05 "the gap beside a turning truck" reel (silent preview)
 
 **What I did**

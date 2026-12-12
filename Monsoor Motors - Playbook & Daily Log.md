@@ -217,3 +217,4 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Decisions / feedback:
 - To-do next:
 -->
+- 13 Dec 2026: Car Smarts E05 "the gap beside a turning truck" (remake of a CarLab Bangla reel, same information, original animation) built in HyperFrames at `Monsoor Motors/Education Series/E05 Truck Turning Space/` (in the worktree branch `claude/monsoor-motors-reel-ddaa4b`). Story script with hook, rewind and take two; truck motion uses real trailer physics. Voice: young Australian male (owner's request, like SA Police ads), seed_audio with reference job c158c9fa, speech_rate 25. Rebuild: `tools/trim_vo.py`, `tools/build.py --audio`, `tools/sfx_bed.py`, then `hyperframes render`. MP4 `renders/CarSmarts-E05-Truck-Turning-Space.mp4` (47.1 s). 6 Higgsfield credits.

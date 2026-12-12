@@ -89,8 +89,8 @@ def captions(B, d):
         groups.append(f'<div id="cap-{k}" class="clip cap" data-start="{st:.3f}" data-duration="{en - st:.3f}" data-track-index="1">'
                       f'<p>{words_html(cap)}</p></div>')
         n = len(words_html(cap).split('class="w')) - 1
-        js.append(f'  tl.fromTo("#cap-{k} p", {{opacity: {1 if k == "s1" else 0}, y: {0 if k == "s1" else 26}}}, {{opacity: 1, y: 0, duration: 0.32, ease: "power3.out"}}, {st:.3f});\n'
-                  f'  tl.fromTo("#cap-{k} .w", {{opacity: 0.28}}, {{opacity: 1, duration: 0.12, ease: "none", stagger: {d[i] / max(1, n) * 0.92:.3f}}}, {st + 0.05:.3f});')
+        js.append(f'  tl.fromTo("#cap-{k} p", {{opacity: {1 if k == "s1" else 0}, y: {0 if k == "s1" else 26}}}, {{opacity: 1, y: 0, duration: 0.32, ease: "power3.out"}}, {st:.3f});\n' +
+                  ('' if k == "s1" else f'  tl.fromTo("#cap-{k} .w", {{opacity: 0.28}}, {{opacity: 1, duration: 0.12, ease: "none", stagger: {d[i] / max(1, n) * 0.92:.3f}}}, {st + 0.05:.3f});'))
     return f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; pointer-events: none; }}
@@ -140,8 +140,6 @@ def header(B):
   </div>
   <script>
   const tl = gsap.timeline({{ paused: true }});
-  tl.fromTo("#hd-logo", {{opacity: 0, y: -14}}, {{opacity: 0.92, y: 0, duration: 0.5, ease: "power3.out"}}, 0.05);
-  tl.fromTo("#hd-tag", {{opacity: 0, y: -14}}, {{opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}}, 0.12);
   tl.fromTo("#hd-rw div", {{opacity: 0, scale: 0.6}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}}, {B['rw']:.3f});
   tl.to("#hd-rw div", {{opacity: 0, scale: 0.9, duration: 0.25, ease: "power2.in"}}, {B['s3'] + 0.15:.3f});
   tl.fromTo("#hd-tt div", {{opacity: 0, scale: 0.6}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}}, {B['tt']:.3f});
