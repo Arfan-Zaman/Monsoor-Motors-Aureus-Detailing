@@ -218,3 +218,8 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Decisions / feedback:
 - To-do next:
 -->
+
+### 12 Dec 2026: C-HR Hybrid pre-order flyer (final)
+- What we made: three-car C-HR Hybrid pre-order flyer (pearl G 44,000 km from $28,990; Mode-Bruno 106,000 km from $26,990; Mode-Nero 101,000 km from $25,990; all + stamp duty; pre-order prices need a deposit before the car lands, price rises on arrival). Real auction studio photos, white-balanced and upscaled to 4K. Final in `Ready Posts/C-HR Arriving Soon/FINAL/`.
+- Reusable: interactive flyer editor artifact (https://claude.ai/artifact/M1Ygsy82LwSPfFDaRPtujL; source `Ready Posts/C-HR Arriving Soon/editor/`), `Tools/awb_fix.py` (white balance from a neutral area).
+- Lessons: real auction photos beat AI studio frames for stock cars; never outpaint a real car photo (it redrew the car); check upscales for invented badges; the PNG export library mishandles `inset`, soft shadows and very large border-radius.

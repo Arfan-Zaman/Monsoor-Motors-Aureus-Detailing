@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 12 Dec 2026 (C-HR flyer FINAL)
+- **Did:** owner finished the design in the editor (photos on the right, bigger headline) and downloaded it; that is the final. Fixed the phone button's square corners (export bug) on the final file and in the editor (republished).
+- **Files:** `Ready Posts/C-HR Arriving Soon/FINAL/` (PNG, JPG for WhatsApp, print PDF 210 x 262.5 mm); editor `Ready Posts/C-HR Arriving Soon/editor/index.html`
+- **Next:** send the flyer to the people who asked; post when ready.
+
 ## 12 Dec 2026 (editable flyer in Claude)
 - **Did:** built and published an interactive C-HR flyer editor as a Claude artifact: click-to-edit text, colour pickers and presets, 3 layouts (Rows, Compare, Hero + 2), 4 sizes, fonts, radius, shadows, show/hide parts, per-car photo zoom and position, entrance animations and loop effects, undo/redo, PNG download (downloads capability) and saved designs (owner-only db).
 - **Link:** https://claude.ai/artifact/M1Ygsy82LwSPfFDaRPtujL (private to the owner; slug a20a4d25-a025-405d-899a-9b2ab647477f)
