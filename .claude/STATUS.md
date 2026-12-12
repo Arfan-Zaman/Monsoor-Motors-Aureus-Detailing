@@ -1,6 +1,11 @@
 # Status
 
 
+## 12 Dec 2026 — Mercedes ML 300 CDI: two new studio heroes for the owner's pick
+- **Did:** owner asked for the studio after all, but it must read as a real photo. Made two options (4 credits): A keeps the real car from photo 13 and changes only the surroundings; B is a new studio shot with matte dark floor, softbox reflections, grain. Hero v3 moved to `Generated/Rejected/`.
+- **Files:** `Cars/Mercedes-Benz ML300 CDI 1IZW956/Generated/hero_option_A_real-car-kept.png`, `hero_option_B_studio-camera.png`, notes file, GENERATION-LOG.
+- **Next:** owner picks A or B, then the other angles in that style (about 16 credits; about 44 left), cards, caption.
+
 ## 12 Dec 2026 — Mercedes ML 300 CDI: studio hero rejected, switched to real photos
 - **Did:** owner said the generated studio hero does not look like a real photo. Stopped generating. New tool `Tools/car_photo_natural.py` adjusts the real photos only (white balance from neutral pixels, black point, highlight roll-off, saturation x0.88; no sharpening, no AI). Ran it on photos 13, 18, 03, 17; plates blurred on 13 (boxes still too wide, tighten).
 - **Files:** `Tools/car_photo_natural.py`, `Cars/Mercedes-Benz ML300 CDI 1IZW956/Adjusted/`.

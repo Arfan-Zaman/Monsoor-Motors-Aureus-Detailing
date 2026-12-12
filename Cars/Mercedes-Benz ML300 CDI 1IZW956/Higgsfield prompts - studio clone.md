@@ -15,4 +15,10 @@ Solid black paint; slightly cloudy, off-white headlight lenses; three-bar grille
 | Hero v2 (edit of v1: headlights and paint matched to real photo) | a1ba3896 | good, bumper split missing |
 | Hero v3 (edit of v2: real hairline bumper split added) | fa8a3f96 | keep. `Generated/01_hero_raw.png`; `01_hero.png` = white balance only (wall measured R130 G129 B127, gains 0.987/0.998/1.015) |
 
-Waiting for the owner's OK on the hero before the other angles.
+| Hero v3 | - | **rejected by owner 12 Dec**: "not looking real as real photo" (glossy mirror floor, flat CG light). Moved to `Generated/Rejected/` |
+| Option A: edit of real photo 13, car kept as shot, only surroundings changed to a studio (matte dark floor, overhead softbox) 4:3 | 532867f1 | `Generated/hero_option_A_real-car-kept.png` |
+| Option B: new studio photograph, 70mm from 9 m, matte dark floor, softbox reflections, grain 4:5 | 47d9c132 | `Generated/hero_option_B_studio-camera.png` |
+
+Lesson: for a real-photo look use a matte dark floor (no mirror reflections), one overhead softbox with its reflection in the paint, wall falloff, grain and vignette; say "unretouched camera photograph", "no CGI smoothness".
+
+Waiting for the owner's pick between A and B before the other angles.
