@@ -21,4 +21,17 @@ Solid black paint; slightly cloudy, off-white headlight lenses; three-bar grille
 
 Lesson: for a real-photo look use a matte dark floor (no mirror reflections), one overhead softbox with its reflection in the paint, wall falloff, grain and vignette; say "unretouched camera photograph", "no CGI smoothness".
 
-Waiting for the owner's pick between A and B before the other angles.
+Owner picked **B** on 12 Dec 2026. Set made in that style (prompts in `prompts-02-set.md`, hero B job as image 2):
+
+| Frame | Real photo | Job |
+|---|---|---|
+| 02 front | 14 (c5a8ab97) | 9267be17 |
+| 03 rear-left three-quarter | 18 (43510e41) | 6aba6249 |
+| 04 rear | 10 (b4b393d6) | 0a3c1f6c |
+| 05 side | 17 (ad899344) | 67066558 |
+| 06 dashboard (edit of real photo, windows only) | 03 (1b1cc1a7) | b790efb1 rejected (passenger bolster drawn cracked; real one is only a dull rubbed patch) -> 992046ed keep |
+| 07 rear seats (edit of real photo, windows only) | 09 (929088a6) | c816056c |
+| 08 odometer | 05 | real photo, `Tools/car_photo_natural.py` only |
+| hero cut-out | - | fc6fe31f |
+
+Note: real dashboard photo 03 shows an "Auxiliary battery malfunction" message in the instrument display; it is kept in frame 06, not removed.

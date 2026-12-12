@@ -1,6 +1,11 @@
 # Status
 
 
+## 12 Dec 2026 — Mercedes ML 300 CDI 1IZW956: studio set, v7 cards and caption done
+- **Did:** owner picked hero B (matte floor, softbox, grain). Made front, rear-left, rear, side, dashboard, rear seats in that style; dashboard redone once (passenger bolster had been drawn cracked; real one is a dull rubbed patch). Odometer is the real photo, natural adjustment only. Built nine v7 cards and the caption. Not scheduled or posted.
+- **Files:** `Cars/Mercedes-Benz ML300 CDI 1IZW956/` (`Generated/`, `cards.json`, `prompts-02-set.md`, `Final - Ready to Post/01-09 + caption.txt`), GENERATION-LOG, playbook.
+- **Next:** owner to check the "Auxiliary battery malfunction" message seen in real dashboard photo 03. Owner's OK on the set, then schedule. Still open: which scheduled posts to delete; merge branch into main; Civic warranty.
+
 ## 12 Dec 2026 — Mercedes ML 300 CDI: two new studio heroes for the owner's pick
 - **Did:** owner asked for the studio after all, but it must read as a real photo. Made two options (4 credits): A keeps the real car from photo 13 and changes only the surroundings; B is a new studio shot with matte dark floor, softbox reflections, grain. Hero v3 moved to `Generated/Rejected/`.
 - **Files:** `Cars/Mercedes-Benz ML300 CDI 1IZW956/Generated/hero_option_A_real-car-kept.png`, `hero_option_B_studio-camera.png`, notes file, GENERATION-LOG.

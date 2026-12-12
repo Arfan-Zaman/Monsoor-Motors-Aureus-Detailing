@@ -272,3 +272,10 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - 11 Dec 2026: `Tools/car_sale_reel_v7.py "Cars/<car>" [music file]` makes the animated reel for the v7 tacho cards; CC0 sound effects named rev / whoosh / thud / chching in `<car>/Music/sfx/` are placed on the beats. Civic 1FAE916 reel made with CC0 music "Full of Energy" (code_box, Freesound 520192); licence note in the car's `Music/` folder.
 - 12 Dec 2026: Civic 1FAE916 scheduled on Facebook for Tue 15 Dec 2026: photo post 9:00 pm, reel 11:30 pm (Adelaide time; 6:30 pm and 9:00 pm in Perth). Best-reach rule: the page's followers are 73.6% Perth and Meta's Active times peak is about 10:00 pm Perth, so think in Perth time (Business Suite clock is Adelaide, 2.5 hours ahead in summer) and post in the 6:30 to 9:30 pm Perth window.
 - 12 Dec 2026 (later): Car Smarts E03 carousel had dropped out of the Facebook schedule (not in Scheduled, Drafts or Published). Rescheduled for Thu 17 Dec 2026, 10:30 pm Adelaide time (8:00 pm Perth). After scheduling, check the Scheduled list again a day later, since a post can drop out.
+
+### 12 Dec 2026 (Mercedes-Benz ML 300 CDI 1IZW956)
+- Owner rejected the first studio hero ("not looking real as real photo": glossy mirror floor, flat light) and the plain adjusted yard photos, then chose studio option B. **Studio look to reuse for dark cars:** matte dark sealed floor, one overhead softbox reflected in the paint, wall falloff, fine grain, "unretouched camera photograph". Interiors: edit the real photo and change only the view through the windows.
+- Nine v7 cards and caption in `Cars/Mercedes-Benz ML300 CDI 1IZW956/Final - Ready to Post/`. $10,990, 187,409 km, stock 109, 6-month warranty (from the listing). Not scheduled.
+- New tools (section 5): `Tools/car_photo_natural.py` (white balance, black point, highlight roll-off, eased saturation for real photos; no AI), `Tools/hf_put.py` (uploads files to Higgsfield when the media_upload result is hidden by context-mode: one media_upload call per file, then `hf_put.py <source id> <file>`).
+- Credits: about 24 spent on this car; check balance before the next job.
+

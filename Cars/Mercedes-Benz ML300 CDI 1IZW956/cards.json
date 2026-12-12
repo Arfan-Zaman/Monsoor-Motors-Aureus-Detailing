@@ -1,0 +1,97 @@
+{
+ "car": {
+  "year": "2009",
+  "make": "Mercedes-Benz",
+  "model": "ML 300 CDI",
+  "model_full": "ML 300 CDI 4MATIC",
+  "tagline": "Turbo Diesel SUV",
+  "price": "$10,990",
+  "price_note": "Excl. govt charges",
+  "spec": "187,409 km",
+  "services": "BUY · SELL · IMPORT · FINANCE",
+  "stats": [
+   [
+    "187,409",
+    "KM"
+   ],
+   [
+    "3.0L V6",
+    "TURBO DIESEL"
+   ],
+   [
+    "AUTO",
+    "4MATIC"
+   ],
+   [
+    "6 MONTH",
+    "WARRANTY"
+   ]
+  ]
+ },
+ "source": "Generated",
+ "out": "Final - Ready to Post",
+ "cards": [
+  {
+   "file": "01_hero.jpg",
+   "out": "01_hero.jpg",
+   "hero": true,
+   "shift": -150,
+   "cutout": "01_hero_cutout.png"
+  },
+  {
+   "file": "02_front.jpg",
+   "out": "02_front.jpg",
+   "label": "Front view",
+   "zoom": 1.25,
+   "origin": "50% 55%",
+   "shift": -300,
+   "info": "4MATIC all-wheel drive"
+  },
+  {
+   "file": "03_rear_left.jpg",
+   "out": "03_rear_left.jpg",
+   "label": "Rear three-quarter",
+   "shift": -95,
+   "info": "Alloy wheels|Side steps"
+  },
+  {
+   "file": "04_rear.jpg",
+   "out": "04_rear.jpg",
+   "label": "Rear view",
+   "zoom": 1.25,
+   "origin": "50% 55%",
+   "shift": -300,
+   "info": "Power tailgate"
+  },
+  {
+   "file": "05_side.jpg",
+   "out": "05_side.jpg",
+   "label": "Side view",
+   "shift": -95,
+   "info": "Roof rails|Tinted rear glass"
+  },
+  {
+   "file": "06_dashboard_card.jpg",
+   "out": "06_dashboard.jpg",
+   "label": "Dashboard",
+   "shift": 0,
+   "info": "Cruise control|Bluetooth"
+  },
+  {
+   "file": "07_rear_seats_card.jpg",
+   "out": "07_rear_seats.jpg",
+   "label": "Rear seats",
+   "shift": 0,
+   "info": "Leather and sunroof|Rear screens"
+  },
+  {
+   "file": "08_odometer_real_photo.jpg",
+   "out": "08_odometer.jpg",
+   "label": "Odometer",
+   "zoom": 1.15,
+   "origin": "50% 40%",
+   "info": "Real photo|187,409 km",
+   "shift": -200
+  }
+ ]
+}
