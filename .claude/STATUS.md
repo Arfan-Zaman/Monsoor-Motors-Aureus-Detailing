@@ -7,7 +7,7 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 ## 13 Dec 2026: Car Smarts E05 v2 (open-source voice + car on the route)
 - Did: re-voiced all 11 lines with Kokoro-82M af_heart (open source, runs on this Mac; installed kokoro-onnx in ~/.venvs/kokoro), every line transcribed back; a top-down car now drives the Japan → Perth route with the orange line growing behind it; scene timings now follow the recording automatically; rendered 74 s at -14 LUFS plus no-music cut and cover.
 - Files: Education Series/E05 Auction Sheet 5 Checks/build_audio.py, build_video.py, E05-Captions.md; videos in Monsoor Motors/Ad Planner/Educational/ (v1 kept as "v1 (old voice)").
-- Next: Arfan watches with sound and approves; post with the AI-voice label.
+- Next: approved by Arfan (13 Dec). Post in the 5–8:30 pm Perth slot with the AI-voice label.
 
 ## 13 Dec 2026: Car Smarts E05 built and rendered (auction sheet, 5 checks)
 - Did: recorded 11 narrator lines (preset voice 30fc8796, every line transcribed back, 2 retakes), built the animated explainer in HyperFrames from word timings (example sheet, rings, karaoke captions, licensed sound effects, CC0 music bed), added Japan and Australia flags on the import route, rendered 82 s at -14 LUFS plus a no-music cut and a cover.
