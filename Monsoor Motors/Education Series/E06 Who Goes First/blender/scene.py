@@ -36,7 +36,7 @@ PAL = {
     "A": dict(grass="#6E8B3D", grass2="#58732F", asphalt="#3A3D42", path="#C9C3B8", kerb="#D9D4CB",
               roof=["#A9543A", "#8E4A36", "#5D6670", "#B86A4B", "#3F4954"], wall="#E8DFD0",
               tree="#3F6B2A", tree2="#557F33", driveway="#B7AFA2", fence="#8B7B66",
-              hero=NAVY, other="#E8E6E1", parked=["#C8CCD2", "#9E1B1B", "#2E2E30", "#E8E6E1"], line=WHITE),
+              hero=NAVY, other="#A31F24", parked=["#C8CCD2", "#5B6B7A", "#2E2E30", "#E8E6E1"], line=WHITE),
     "B": dict(grass="#1B3A63", grass2="#16335A", asphalt="#0B1C33", path="#E9E4DC", kerb="#F7F5F2",
               roof=["#FF5F15", "#C9541C", "#2A4C7D", "#F7F5F2", "#36598C"], wall="#F7F5F2",
               tree="#244B7D", tree2="#2F5A92", driveway="#D8D2C8", fence="#2A4C7D",
@@ -367,7 +367,7 @@ def car(name, color, loc, heading_deg, logo=False):
     for s in (-1, 1):
         box(name + "_mir", (0.24, 0.12, 0.1), (s * 1.02, 0.62, 0.98), paint, bevel=0.04, parent=root)
         box(name + "_hl", (0.44, 0.09, 0.1), (s * 0.58, 2.27, 0.8), headm, bevel=0.03, parent=root)
-        box(name + "_tl", (0.44, 0.09, 0.1), (s * 0.58, -2.28, 0.84), tailm, bevel=0.03, parent=root)
+        box(name + "_tl", (0.44, 0.09, 0.1), (s * 0.58, -2.28, 0.84), mat("tail_" + name, "#B0101A", 0.3, emit="#FF1A1A", emit_str=0.0), bevel=0.03, parent=root)
     for sx_ in (-1, 1):
         for sy_ in (-1, 1):
             bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.34, depth=0.24,
@@ -397,6 +397,61 @@ co = link(bpy.data.objects.new("Cam", cam))
 co.location = (0.4, -3.0, 57)
 co.rotation_euler = (math.radians(0), 0, 0)
 scn.camera = co
+
+
+# ---------------------------------------------------------------- animation
+FPS, NF = 30, 600
+def approach(f, start, stop, f_stop=150):
+    t = min(1.0, max(0.0, f / f_stop))
+    return start + (stop - start) * (1 - (1 - t) ** 2)
+def launch(n, a=0.0045, vmax=0.27):
+    if n <= 0: return 0.0
+    n_acc = vmax / a
+    if n <= n_acc: return 0.5 * a * n * n
+    return 0.5 * a * n_acc * n_acc + vmax * (n - n_acc)
+A_GO, B_GO = 395, 330
+def hero_y(f):
+    return approach(f, -26.0, -9.2) if f < A_GO else -9.2 + launch(f - A_GO)
+def other_x(f):
+    return approach(f, 27.0, 8.6) if f < B_GO else 8.6 - launch(f - B_GO)
+def cam_z(f):
+    t = min(1.0, f / 160); e = 1 - (1 - t) ** 3
+    return 61.0 - 4.2 * e - 0.9 * max(0, (f - 160) / 440)
+def brake(f, go):
+    if f < 105: return 0.0
+    if f < 125: return 3.5 * (f - 105) / 20
+    if f < go: return 3.5
+    return max(0.0, 3.5 * (1 - (f - go) / 6))
+
+if args.anim:
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
+    scn.frame_start, scn.frame_end = 1, NF
+    hb = bpy.data.materials.get("tail_Hero"); ob = bpy.data.materials.get("tail_Other")
+    track = []
+    for f in range(1, NF + 1):
+        i = f - 1
+        hero.location.y = hero_y(i); hero.keyframe_insert("location", index=1, frame=f)
+        other.location.x = other_x(i); other.keyframe_insert("location", index=0, frame=f)
+        co.location.z = cam_z(i); co.keyframe_insert("location", index=2, frame=f)
+        co.location.x = 0.4 + 0.25 * math.sin(i / 140); co.keyframe_insert("location", index=0, frame=f)
+        for m_, go in ((hb, A_GO), (ob, B_GO)):
+            sock = m_.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+            sock.default_value = brake(i, go); sock.keyframe_insert("default_value", frame=f)
+    for f in range(1, NF + 1):
+        scn.frame_set(f)
+        def px(o):
+            v = world_to_camera_view(scn, co, o.matrix_world.translation + Vector((0, 0, 1.2)))
+            return [round(v.x * 1080, 1), round((1 - v.y) * 1920, 1)]
+        track.append({"f": f, "A": px(hero), "B": px(other)})
+    os.makedirs(args.anim, exist_ok=True)
+    json.dump(track, open(os.path.join(HERE, "..", "track.json"), "w"))
+    scn.render.filepath = os.path.join(args.anim, "f_")
+    scn.render.image_settings.file_format = "PNG"
+    scn.frame_start = args.start
+    scn.frame_end = args.end or NF
+    bpy.ops.render.render(animation=True)
+    print("RESULT anim", args.anim)
 
 scn.frame_set(args.frame)
 if args.save:

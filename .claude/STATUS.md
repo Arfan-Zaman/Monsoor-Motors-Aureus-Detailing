@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: E06 "Who goes first?" reel rendered (palette A)
+
+**What I did**
+- Animated the Blender 3D intersection (600 frames, EEVEE), with car B now deep red, then built the overlays in HyperFrames: quiz card, arrows, A/B badges, "Comment A or B", 3-2-1 countdown, "B goes first" reveal on the beat, and the end card. Added CC0 music and SFX. Final reel: 20 s, 1080×1920, −16.6 LUFS, peak −1 dB. Wrote the post captions.
+
+**Files changed**
+- `Monsoor Motors/Education Series/E06 Who Goes First/` (blender/scene.py, track.json, video/ HyperFrames project, E06-Captions.md). The MP4 `E06-Who-Goes-First.mp4` and audio stay local only (not in git).
+- `.claude/STATUS.md`
+
+**What's next**
+- Arfan reviews the reel; then schedule it on Facebook/Instagram with the caption and pin the answer comment.
+
+---
+
 ## 13 Dec 2026: E06 "Who goes first?" 3D reel, style frames for approval
 
 **What I did**
