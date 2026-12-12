@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026 (later): E05 subtitles and post captions
+
+**What I did**
+- Added burned-in subtitles to Car Smarts E05: 2-3 words at a time near the bottom, each word turns orange as it is spoken (word times from whisper on the real narration). Made `E05-Subtitles.srt` for upload. Re-rendered (47.1 s, -14.3 LUFS).
+- Wrote Facebook, Instagram and TikTok post captions in `E05-Captions.md`.
+
+**Files changed**
+- `Monsoor Motors/Education Series/E05 Truck Turning Space/` (tools/words.py, tools/build.py, compositions/captions.html, road.html, E05-Captions.md, E05-Subtitles.srt, words.json)
+
+**What's next**
+- Music: three CC0 tracks from Freesound shortlisted, waiting for the owner's OK to download.
+
+---
+
 ## 13 Dec 2026 (later): Car Smarts E05 finished with voice and sound
 
 **What I did**

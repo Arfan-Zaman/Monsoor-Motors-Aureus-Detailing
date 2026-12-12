@@ -78,6 +78,50 @@ def words_html(cap):
     return " ".join(out)
 
 
+def load_words():
+    f = HERE / "words.json"
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def sub_chunks(B, W):
+    """Bottom subtitles: up to 3 words, break after . , ? ! ; times from words.json."""
+    out = []
+    keys = [k for k, _, _ in LINES if k != "s11"]
+    for li, k in enumerate(keys):
+        ws = [(w["w"], B[k] + w["t0"], B[k] + w["t1"]) for w in W[k]]
+        chunks, cur = [], []
+        for w in ws:
+            cur.append(w)
+            if len(cur) == 3 or w[0][-1] in ".,?!":
+                chunks.append(cur); cur = []
+        if cur: chunks.append(cur)
+        nxt_line = B[keys[li + 1]] if li + 1 < len(keys) else B["end"] - 0.25
+        for ci, c in enumerate(chunks):
+            st = c[0][1] - 0.06
+            en = chunks[ci + 1][0][1] - 0.06 if ci + 1 < len(chunks) else min(c[-1][2] + 0.45, nxt_line - 0.05)
+            out.append((f"{k}-{ci}", st, max(en, st + 0.3), c))
+    return out
+
+
+def srt(B, W):
+    def ts(t):
+        ms = int(round(t * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s_, ms = divmod(ms, 1000)
+        return f"{h:02d}:{m:02d}:{s_:02d},{ms:03d}"
+    cues = []
+    for k, _, _ in LINES:
+        ws = W[k]; cur = []
+        for w in ws:
+            cur.append(w)
+            if w["w"][-1] in ".?!":
+                cues.append((B[k] + cur[0]["t0"], B[k] + cur[-1]["t1"] + 0.3, " ".join(x["w"] for x in cur))); cur = []
+        if cur: cues.append((B[k] + cur[0]["t0"], B[k] + cur[-1]["t1"] + 0.3, " ".join(x["w"] for x in cur)))
+    lines = []
+    for i, (a, b, t) in enumerate(cues, 1):
+        if i < len(cues): b = min(b, cues[i][0] - 0.02)
+        lines += [str(i), f"{ts(a)} --> {ts(b)}", t, ""]
+    return "\n".join(lines)
+
+
 def captions(B, d):
     groups, js = [], []
     for i, (k, cap, _) in enumerate(LINES):
@@ -91,9 +135,23 @@ def captions(B, d):
         n = len(words_html(cap).split('class="w')) - 1
         js.append(f'  tl.fromTo("#cap-{k} p", {{opacity: {1 if k == "s1" else 0}, y: {0 if k == "s1" else 26}}}, {{opacity: 1, y: 0, duration: 0.32, ease: "power3.out"}}, {st:.3f});\n' +
                   ('' if k == "s1" else f'  tl.fromTo("#cap-{k} .w", {{opacity: 0.28}}, {{opacity: 1, duration: 0.12, ease: "none", stagger: {d[i] / max(1, n) * 0.92:.3f}}}, {st + 0.05:.3f});'))
+    W = load_words()
+    if W:
+        for cid, st, en, c in sub_chunks(B, W):
+            spans = "".join(f'<span class="sw" id="sub-{cid}-{j}">{w[0]}</span>' for j, w in enumerate(c))
+            groups.append(f'<div id="sub-{cid}" class="clip sub" data-start="{st:.3f}" data-duration="{en - st:.3f}" data-track-index="2"><p>{spans}</p></div>')
+            if cid.endswith("-0"):
+                js.append(f'  tl.fromTo("#sub-{cid} p", {{opacity: 0, y: 16, scale: 0.94}}, {{opacity: 1, y: 0, scale: 1, duration: 0.16, ease: "power3.out"}}, {st:.3f});')
+            for j, w in enumerate(c):
+                off = c[j + 1][1] if j + 1 < len(c) else en
+                js.append(f'  tl.fromTo("#sub-{cid}-{j}", {{color: "#F7F5F2", scale: 1}}, {{color: "#FF5F15", scale: 1.06, duration: 0.07, ease: "power2.out", immediateRender: false}}, {w[1]:.3f});')
+                js.append(f'  tl.to("#sub-{cid}-{j}", {{color: "#F7F5F2", scale: 1, duration: 0.1, ease: "power2.out"}}, {max(w[1] + 0.08, off - 0.02):.3f});')
     return f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; pointer-events: none; }}
+    .sub {{ position: absolute; left: 80px; right: 80px; top: 1262px; height: 120px; display: flex; align-items: center; justify-content: center; }}
+    .sub p {{ display: inline-block; padding: 14px 30px; border-radius: 24px; background: #0F2747E8; box-shadow: 0 10px 30px #030B1766; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 52px; line-height: 1.15; color: #F7F5F2; text-align: center; white-space: nowrap; }}
+    .sub .sw {{ display: inline-block; margin: 0 0.13em; }}
     .cap {{ position: absolute; left: 110px; right: 110px; top: 392px; height: 250px; display: flex; align-items: flex-start; justify-content: center; }}
     .cap p {{ font-family: Montserrat, sans-serif; font-weight: 800; font-size: 56px; line-height: 1.17; color: #F7F5F2; text-align: center; letter-spacing: -0.5px; text-wrap: balance; }}
     .cap .w {{ display: inline-block; }}
@@ -244,6 +302,8 @@ def main():
     road = re.sub(r'(window\.__E05_BEATS \|\| )\{[^}]*\}', lambda m: m.group(1) + json.dumps(rb, separators=(",", ":")), road)
     (HERE / "compositions/road.html").write_text(road)
     (HERE / "compositions/captions.html").write_text(captions(B, d))
+    if load_words():
+        (HERE / "E05-Subtitles.srt").write_text(srt(B, load_words()))
     (HERE / "compositions/header.html").write_text(header(B))
     (HERE / "compositions/endcard.html").write_text(endcard(B["total"] - B["end"], d[-1]))
     (HERE / "index.html").write_text(index(B, d, audio_tags(B, d)))
