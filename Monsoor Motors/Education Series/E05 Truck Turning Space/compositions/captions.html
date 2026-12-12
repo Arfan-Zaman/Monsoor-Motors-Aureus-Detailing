@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 110px; right: 110px; top: 392px; height: 250px; display: flex; align-items: flex-start; justify-content: center; }
+    .cap p { font-family: Montserrat, sans-serif; font-weight: 800; font-size: 56px; line-height: 1.17; color: #F7F5F2; text-align: center; letter-spacing: -0.5px; text-wrap: balance; }
+    .cap .w { display: inline-block; }
+    .cap .k { color: #FF5F15; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+        <div id="cap-s1" class="clip cap" data-start="0.000" data-duration="5.446" data-track-index="1"><p><span class="w">Stuck</span> <span class="w">behind</span> <span class="w">a</span> <span class="w">truck,</span> <span class="w">and</span> <span class="w">a</span> <span class="w">gap</span> <span class="w">opens</span> <span class="w">on</span> <span class="w">its</span> <span class="w">left.</span> <span class="w k">Free</span> <span class="w k">lane,</span> <span class="w k">right?</span></p></div>
+    <div id="cap-s2" class="clip cap" data-start="5.486" data-duration="4.501" data-track-index="1"><p><span class="w k">Wrong.</span> <span class="w">You</span> <span class="w">just</span> <span class="w">drove</span> <span class="w">into</span> <span class="w">the</span> <span class="w">most</span> <span class="w">dangerous</span> <span class="w">spot</span> <span class="w">on</span> <span class="w">the</span> <span class="w">road.</span></p></div>
+    <div id="cap-s3" class="clip cap" data-start="10.577" data-duration="2.888" data-track-index="1"><p><span class="w k">Rewind.</span> <span class="w">See</span> <span class="w">that</span> <span class="w">blinker?</span> <span class="w">It's</span> <span class="w">turning</span> <span class="w">left.</span></p></div>
+    <div id="cap-s4" class="clip cap" data-start="13.505" data-duration="4.824" data-track-index="1"><p><span class="w">Too</span> <span class="w">long</span> <span class="w">to</span> <span class="w">turn</span> <span class="w">tight,</span> <span class="w">it</span> <span class="w k">swings</span> <span class="w k">out</span> <span class="w k">right</span> <span class="w">first.</span> <span class="w">That's</span> <span class="w">your</span> <span class="w">gap.</span></p></div>
+    <div id="cap-s5" class="clip cap" data-start="18.369" data-duration="4.178" data-track-index="1"><p><span class="w">And</span> <span class="w">from</span> <span class="w">the</span> <span class="w">cab?</span> <span class="w">You've</span> <span class="w">vanished.</span> <span class="w">You're</span> <span class="w">in</span> <span class="w">its</span> <span class="w k">blind</span> <span class="w k">spot.</span></p></div>
+    <div id="cap-s6" class="clip cap" data-start="22.587" data-duration="4.824" data-track-index="1"><p><span class="w">If</span> <span class="w">you</span> <span class="w">can't</span> <span class="w">see</span> <span class="w">the</span> <span class="w">driver</span> <span class="w">in</span> <span class="w">their</span> <span class="w k">mirror,</span> <span class="w">they</span> <span class="w">can't</span> <span class="w">see</span> <span class="w">you.</span></p></div>
+    <div id="cap-s7" class="clip cap" data-start="27.451" data-duration="4.823" data-track-index="1"><p><span class="w">Now</span> <span class="w">it</span> <span class="w">turns,</span> <span class="w">and</span> <span class="w">the</span> <span class="w">trailer's</span> <span class="w k">back</span> <span class="w k">wheels</span> <span class="w k">cut</span> <span class="w k">right</span> <span class="w k">across</span> <span class="w k">the</span> <span class="w k">gap.</span></p></div>
+    <div id="cap-s8" class="clip cap" data-start="32.314" data-duration="3.856" data-track-index="1"><p><span class="w">That</span> <span class="w">gap</span> <span class="w">was</span> <span class="w">never</span> <span class="w">yours.</span> <span class="w">It's</span> <span class="w">the</span> <span class="w">truck's</span> <span class="w k">turning</span> <span class="w k">space.</span></p></div>
+    <div id="cap-s9" class="clip cap" data-start="37.210" data-duration="4.501" data-track-index="1"><p><span class="w">So</span> <span class="w">when</span> <span class="w">a</span> <span class="w">truck's</span> <span class="w">indicating,</span> <span class="w k">hang</span> <span class="w k">back.</span> <span class="w">Even</span> <span class="w">the</span> <span class="w">sign</span> <span class="w">says</span> <span class="w">so.</span></p></div>
+    <div id="cap-s10" class="clip cap" data-start="41.751" data-duration="3.211" data-track-index="1"><p><span class="w">Give</span> <span class="w">it</span> <span class="w">room.</span> <span class="w">Let</span> <span class="w">it</span> <span class="w">finish.</span> <span class="w k">Then</span> <span class="w k">go.</span></p></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#cap-s1 p", {opacity: 1, y: 0}, {opacity: 1, y: 0, duration: 0.32, ease: "power3.out"}, 0.000);
+  tl.fromTo("#cap-s1 .w", {opacity: 0.28}, {opacity: 1, duration: 0.12, ease: "none", stagger: 0.320}, 0.050);
+  tl.fromTo("#cap-s2 p", {opacity: 0, y: 26}, {opacity: 1, y: 0, duration: 0.32, ease: "power3.out"}, 5.486);
+  tl.fromTo("#cap-s2 .w", {opacity: 0.28}, {opacity: 1, duration: 0.12, ease: "none", stagger: 0.324}, 5.536);
+  tl.fromTo("#cap-s3 p", {opacity: 0, y: 26}, {opacity: 1, y: 0, duration: 0.32, ease: "power3.out"}, 10.577);
+  tl.fromTo("#cap-s3 .w", {opacity: 0.28}, {opacity: 1, duration: 0.12, ease: "none", stagger: 0.343}, 10.627);
+  tl.fromTo("#cap-s4 p", {opacity: 0, y: 26}, {opacity: 1, y: 0, duration: 0.32, ease: "power3.out"}, 13.505);
+  tl.fromTo("#cap-s4 .w", {opacity: 0.28}, {opacity: 1, duration: 0.12, ease: "none", stagger: 0.322}, 13.555);
+  tl.fromTo("#cap-s5 p", {opacity: 0, y: 26}, {opacity: 1, y: 0, duration: 0.32, ease: "power3.out"}, 18.369);
+  tl.fromTo("#cap-s5 .w", {opacity: 0.28}, {opacity: 1, duration: 0.12, ease: "none", stagger: 0.326}, 18.419);
+  tl.fromTo("#cap-s6 p", {opacity: 0, y: 26}, {opacity: 1, y: 0, duration: 0.32, ease: "power3.out"}, 22.587);
+  tl.fromTo("#cap-s6 .w", {opacity: 0.28}, {opacity: 1, duration: 0.12, ease: "none", stagger: 0.322}, 22.637);
+  tl.fromTo("#cap-s7 p", {opacity: 0, y: 26}, {opacity: 1, y: 0, duration: 0.32, ease: "power3.out"}, 27.451);
+  tl.fromTo("#cap-s7 .w", {opacity: 0.28}, {opacity: 1, duration: 0.12, ease: "none", stagger: 0.322}, 27.501);
+  tl.fromTo("#cap-s8 p", {opacity: 0, y: 26}, {opacity: 1, y: 0, duration: 0.32, ease: "power3.out"}, 32.314);
+  tl.fromTo("#cap-s8 .w", {opacity: 0.28}, {opacity: 1, duration: 0.12, ease: "none", stagger: 0.329}, 32.364);
+  tl.fromTo("#cap-s9 p", {opacity: 0, y: 26}, {opacity: 1, y: 0, duration: 0.32, ease: "power3.out"}, 37.210);
+  tl.fromTo("#cap-s9 .w", {opacity: 0.28}, {opacity: 1, duration: 0.12, ease: "none", stagger: 0.324}, 37.260);
+  tl.fromTo("#cap-s10 p", {opacity: 0, y: 26}, {opacity: 1, y: 0, duration: 0.32, ease: "power3.out"}, 41.751);
+  tl.fromTo("#cap-s10 .w", {opacity: 0.28}, {opacity: 1, duration: 0.12, ease: "none", stagger: 0.337}, 41.801);
+  window.__timelines["captions"] = tl;
+  </script>
+</template>

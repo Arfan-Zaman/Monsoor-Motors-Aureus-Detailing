@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: Car Smarts E05 "the gap beside a turning truck" reel (silent preview)
+
+**What I did**
+- Remade a CarLab road-safety reel for Monsoor as an original HyperFrames explainer, written as a story: hook, "Wrong.", rewind, blind spot, mirror rule, trailer sweeps the gap, "take two", end card. Truck motion uses real trailer physics. Car Smarts navy/orange, Montserrat, logo, 0434 137 393.
+- Studio preview checked frame by frame; no check errors. Narration not generated yet (11 lines, 5.5 credits, preset voice 30fc8796), awaiting the owner's yes.
+
+**Files changed**
+- `Monsoor Motors/Education Series/E05 Truck Turning Space/` (index.html, compositions/*.html, tools/build.py)
+
+**What's next**
+- Generate narration, retime with `tools/build.py --audio`, add room tone and indicator ticks, render MP4, add playbook Daily Log entry.
+
+---
+
 ## 24 Nov 2026: posting times moved to 5–8:30 pm Perth
 
 **What I did**
