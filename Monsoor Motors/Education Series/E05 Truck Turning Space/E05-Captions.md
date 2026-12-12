@@ -52,4 +52,6 @@ For platforms that take a subtitle file (Facebook, YouTube), upload `E05-Subtitl
 
 ## Music credit
 
-(Fill in after the track is chosen. CC0 public domain, no credit required, but a thank-you line is good manners.)
+Music: "Commercial Music I Guess" by Seth_Makes_Sounds (Freesound 655513), CC0 public domain. No credit required.
+Optional thank-you line for the post: 🎵 Music: Seth_Makes_Sounds (Freesound, CC0)
+Source file: `Monsoor Motors/Brand Kit/03 Video/Music/2026-12-13 CC0 Freesound/`.

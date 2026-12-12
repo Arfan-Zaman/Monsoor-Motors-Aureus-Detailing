@@ -286,6 +286,9 @@ def audio_tags(B, d):
             tags.append(f'      <audio id="vo{i:02d}" class="clip" src="audio/{i:02d}.wav" data-start="{B[k]:.3f}" data-duration="{d[i-1]:.3f}" data-track-index="5" data-volume="1"></audio>')
     for f in sorted((HERE / "assets/sfx").glob("*.json")) if (HERE / "assets/sfx").exists() else []:
         pass
+    mus = HERE / "audio/music.wav"
+    if mus.exists():
+        tags.append(f'      <audio id="music" class="clip" src="audio/music.wav" data-start="0" data-duration="{B["total"]:.3f}" data-track-index="7" data-volume="1"></audio>')
     mix = HERE / "audio/sfx-bed.wav"
     if mix.exists():
         tags.append(f'      <audio id="sfxbed" class="clip" src="audio/sfx-bed.wav" data-start="0" data-duration="{B["total"]:.3f}" data-track-index="6" data-volume="1"></audio>')
