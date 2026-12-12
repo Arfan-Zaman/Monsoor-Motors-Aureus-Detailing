@@ -1,0 +1,126 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:Montserrat,sans-serif;color:#0F2747}
+.jp,.jpv .val{font-family:'Noto Sans JP',sans-serif}
+.card{position:absolute;background:#fff;border-radius:34px;box-shadow:0 22px 50px rgba(15,39,71,.13),0 2px 6px rgba(15,39,71,.06)}
+.head{position:absolute;left:150px;top:300px;width:780px}
+.prog{display:flex;gap:10px}
+.seg{flex:1;height:9px;border-radius:9px;background:rgba(15,39,71,.12);overflow:hidden}
+.seg i{display:block;height:100%;width:100%;background:#0F2747;transform-origin:0 50%}
+.seg.now i{background:#FF5F15}
+.kick{margin-top:22px;font-size:25px;font-weight:800;letter-spacing:.18em;color:#FF5F15}
+.title{font-size:62px;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin-top:6px}
+.vp{position:absolute;left:150px;width:780px;border-radius:30px;overflow:hidden;background:#E9ECF0;
+     box-shadow:0 22px 50px rgba(15,39,71,.14),0 2px 6px rgba(15,39,71,.06)}
+.sheet{position:absolute;left:0;top:0;width:1000px;height:1300px;background:#fff;box-shadow:0 0 0 2px rgba(15,39,71,.12),0 10px 30px rgba(15,39,71,.12)}
+.shead{position:absolute;left:0;top:0;width:1000px;height:70px;background:rgba(15,39,71,.07);
+        font-size:26px;font-weight:800;letter-spacing:.08em;padding:20px 24px;border-bottom:2px solid rgba(15,39,71,.35)}
+.extag{position:absolute;right:20px;top:15px;font-size:20px;letter-spacing:.14em;color:#FF5F15;
+        border:2.5px solid #FF5F15;border-radius:10px;padding:5px 12px}
+.cell{position:absolute;border-right:2px solid rgba(15,39,71,.28);border-bottom:2px solid rgba(15,39,71,.28);padding:9px 12px}
+.lab{font-size:15px;font-weight:700;letter-spacing:.06em;color:rgba(15,39,71,.55)}
+.lab .jp{font-weight:700;margin-right:4px}
+.val{font-weight:700;margin-top:4px;white-space:nowrap}
+.val.big{font-size:150px;font-weight:800;line-height:1;margin-top:28px;letter-spacing:-.04em;text-align:center}
+.pen{font-family:'Noto Sans JP',sans-serif;font-weight:700;fill:#1d3a7a;color:#1d3a7a}
+text.pen{font-family:Montserrat,sans-serif;font-style:italic;font-size:40px}
+.notesline{font-size:40px;margin-top:26px;letter-spacing:.04em}
+.svgsmall{font-size:20px;font-weight:700;fill:rgba(15,39,71,.5);letter-spacing:.12em}
+.carmap,.rings{position:absolute;left:0;top:0}
+.ring{fill:none;stroke:#FF5F15;stroke-width:7;stroke-linecap:butt;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.chip{position:absolute;background:#fff;border-radius:22px;box-shadow:0 12px 30px rgba(15,39,71,.12);
+       display:flex;align-items:center;gap:16px;padding:0 22px;font-size:30px;font-weight:700}
+.code{min-width:64px;height:52px;border-radius:14px;background:#0F2747;color:#fff;font-size:28px;font-weight:800;
+       display:flex;align-items:center;justify-content:center;padding:0 10px}
+.code.o{background:#FF5F15}
+.muted{color:rgba(15,39,71,.5);font-weight:600;font-size:22px}
+.big{font-weight:800;letter-spacing:-.03em}
+.tag{display:inline-block;background:#FF5F15;color:#fff;font-weight:800;border-radius:16px;padding:10px 20px}
+.ntag{display:inline-block;background:#0F2747;color:#fff;font-weight:800;border-radius:16px;padding:10px 20px}
+</style>
+<div id="root" data-composition-id="story" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+
+<div id="st-eq" style="position:absolute;left:150px;top:520px;width:780px;height:760px">
+  <div id="st-sh" style="position:absolute;left:0;top:60px;width:350px;height:455px;border-radius:16px;overflow:hidden;box-shadow:0 22px 50px rgba(15,39,71,.18)">
+    <div id="st-shs">
+<div class="sheet" id="st-sheet">
+ <div class="shead"><span class="jp">出品票</span> AUCTION INSPECTION SHEET <span class="extag">EXAMPLE</span></div>
+ <div class="cell " style="left:0px;top:70px;width:180px;height:100px"><div class="lab"><span class="jp">出品番号</span> LOT</div><div class="val" style="font-size:40px">4821</div></div>
+ <div class="cell " style="left:180px;top:70px;width:150px;height:100px"><div class="lab"><span class="jp">年式</span> YEAR</div><div class="val" style="font-size:40px">R1</div></div>
+ <div class="cell " style="left:330px;top:70px;width:310px;height:100px"><div class="lab"><span class="jp">車名</span> MODEL</div><div class="val" style="font-size:34px">TOYOTA C-HR</div></div>
+ <div class="cell gradebox" style="left:640px;top:70px;width:222px;height:260px">
+   <div class="lab"><span class="jp">評価点</span> GRADE</div><div class="val big">4.5</div></div>
+ <div class="cell " style="left:862px;top:70px;width:138px;height:130px"><div class="lab"><span class="jp">外装</span> EXT</div><div class="val" style="font-size:58px">B</div></div>
+ <div class="cell " style="left:862px;top:200px;width:138px;height:130px"><div class="lab"><span class="jp">内装</span> INT</div><div class="val" style="font-size:58px">B</div></div>
+ <div class="cell " style="left:0px;top:170px;width:330px;height:80px"><div class="lab"><span class="jp">型式</span> TYPE</div><div class="val" style="font-size:34px">6AA-ZYX10</div></div>
+ <div class="cell jpv" style="left:330px;top:170px;width:310px;height:80px"><div class="lab"><span class="jp">色</span> COLOUR</div><div class="val" style="font-size:32px">パール</div></div>
+ <div class="cell " style="left:0px;top:250px;width:330px;height:80px"><div class="lab"><span class="jp">走行</span> KM</div><div class="val" style="font-size:38px">13,354 km</div></div>
+ <div class="cell jpv" style="left:330px;top:250px;width:160px;height:80px"><div class="lab"><span class="jp">用途</span> USE</div><div class="val" style="font-size:36px">レンタ</div></div>
+ <div class="cell " style="left:490px;top:250px;width:70px;height:80px"><div class="lab"><span class="jp"></span> AT</div><div class="val" style="font-size:26px">FA</div></div>
+ <div class="cell " style="left:560px;top:250px;width:80px;height:80px"><div class="lab"><span class="jp"></span> CC</div><div class="val" style="font-size:24px">1800</div></div>
+ <div class="cell " style="left:0px;top:330px;width:640px;height:80px"><div class="lab"><span class="jp">車台番号</span> CHASSIS NO.</div><div class="val" style="font-size:40px">ZYX10-2104417</div></div>
+ <div class="cell " style="left:640px;top:330px;width:360px;height:80px"><div class="lab"><span class="jp">装備</span> EQUIP</div><div class="val" style="font-size:28px">AAC · PS · PW</div></div>
+ <div class="cell notes" style="left:0;top:410px;width:1000px;height:150px">
+   <div class="lab"><span class="jp">検査員報告</span> INSPECTOR'S NOTES</div>
+   <div class="pen notesline">内装汚れ少 ・ 外装小キズ有</div></div>
+ <div class="cell" style="left:0;top:560px;width:1000px;height:740px">
+   <div class="lab"><span class="jp">展開図</span> CAR MAP</div></div>
+ 
+<svg class="carmap" viewBox="0 0 1000 1300" width="1000" height="1300">
+ <g fill="none" stroke="#0F2747" stroke-width="3.5" stroke-linejoin="round" opacity=".85">
+  <rect x="352" y="660" width="296" height="590" rx="112"/>
+  <path d="M372 835 Q500 815 628 835 L600 925 Q500 912 400 925 Z"/>
+  <rect x="400" y="925" width="200" height="215" rx="22"/>
+  <path d="M400 1140 Q500 1150 600 1140 L622 1195 Q500 1212 378 1195 Z"/>
+  <line x1="372" y1="770" x2="628" y2="770"/>
+  <rect x="168" y="670" width="118" height="570" rx="52"/>
+  <line x1="168" y1="875" x2="286" y2="875"/><line x1="168" y1="1035" x2="286" y2="1035"/>
+  <path d="M168 735 A40 40 0 0 1 168 815"/><path d="M168 1100 A40 40 0 0 1 168 1180"/>
+  <rect x="714" y="670" width="118" height="570" rx="52"/>
+  <line x1="714" y1="875" x2="832" y2="875"/><line x1="714" y1="1035" x2="832" y2="1035"/>
+  <path d="M832 735 A40 40 0 0 0 832 815"/><path d="M832 1100 A40 40 0 0 0 832 1180"/>
+ </g>
+ <text x="500" y="642" text-anchor="middle" class="svgsmall">FRONT ▲</text>
+ <text x="227" y="985" text-anchor="middle" class="pen">A1</text>
+ <text x="500" y="895" text-anchor="middle" class="pen">G</text>
+</svg>
+ <svg class="rings" viewBox="0 0 1000 1300" width="1000" height="1300"></svg>
+</div></div></div>
+  <div id="st-eqs" class="big" style="position:absolute;left:350px;top:210px;width:100px;text-align:center;font-size:110px;color:#FF5F15">=</div>
+  <div class="card" id="st-car" style="left:450px;top:100px;width:330px;height:380px;overflow:hidden">
+    <img src="assets/car.jpg" style="position:absolute;left:-110px;top:0;width:510px;height:380px;object-fit:cover"/></div>
+  <div class="title" id="st-tt" style="position:absolute;left:0;top:-110px;width:780px;text-align:center">Same story</div>
+</div>
+<div id="st-list" style="position:absolute;left:150px;top:300px;width:780px">
+  <div class="title" style="font-size:54px;margin-bottom:26px">Before you buy, check:</div><div class="chip" id="st-i0" style="position:relative;left:0;top:0;height:86px;margin-bottom:16px;font-size:34px"><span class="code" style="height:46px;min-width:46px;font-size:24px">1</span>The grade<span id="st-t0" style="margin-left:auto;color:#FF5F15;font-size:34px;font-weight:900">✓</span></div><div class="chip" id="st-i1" style="position:relative;left:0;top:0;height:86px;margin-bottom:16px;font-size:34px"><span class="code" style="height:46px;min-width:46px;font-size:24px">2</span>The odometer (and レンタ)<span id="st-t1" style="margin-left:auto;color:#FF5F15;font-size:34px;font-weight:900">✓</span></div><div class="chip" id="st-i2" style="position:relative;left:0;top:0;height:86px;margin-bottom:16px;font-size:34px"><span class="code" style="height:46px;min-width:46px;font-size:24px">3</span>The chassis number<span id="st-t2" style="margin-left:auto;color:#FF5F15;font-size:34px;font-weight:900">✓</span></div><div class="chip" id="st-i3" style="position:relative;left:0;top:0;height:86px;margin-bottom:16px;font-size:34px"><span class="code" style="height:46px;min-width:46px;font-size:24px">4</span>The car map<span id="st-t3" style="margin-left:auto;color:#FF5F15;font-size:34px;font-weight:900">✓</span></div><div class="chip" id="st-i4" style="position:relative;left:0;top:0;height:86px;margin-bottom:16px;font-size:34px"><span class="code" style="height:46px;min-width:46px;font-size:24px">5</span>The inspector's notes<span id="st-t4" style="margin-left:auto;color:#FF5F15;font-size:34px;font-weight:900">✓</span></div></div>
+<div class="card" id="st-mm" style="left:150px;top:1150px;width:780px;height:150px;display:flex;align-items:center;gap:22px;padding:0 30px;background:#0F2747;color:#fff">
+  <img src="assets/icon-navy.png" style="width:84px;height:84px;filter:brightness(0) invert(1)"/>
+  <div style="font-size:36px;font-weight:700;line-height:1.25">Pre-order with Monsoor:<br/><span style="color:#FF5F15">see the sheet before we bid</span></div></div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.set('#st-shs',{scale:0.35,transformOrigin:'0 0'},0.0);
+tl.fromTo('#st-sh',{opacity:0,x:-80,rotation:-4},{opacity:1,x:0,rotation:-2,duration:0.5,ease:'power3.out'},0.3);
+tl.fromTo('#st-car',{opacity:0,x:80,rotation:4},{opacity:1,x:0,rotation:2,duration:0.5,ease:'power3.out'},1.37);
+tl.fromTo('#st-eqs',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.38,ease:'back.out(2.2)'},2.06);
+tl.fromTo('#st-tt',{opacity:0,y:20,x:0},{opacity:1,y:0,x:0,duration:0.42,ease:'power3.out'},2.16);
+tl.to('#st-eq',{opacity:0,y:-40,duration:0.28,ease:'power2.in'},3.21);
+tl.fromTo('#st-list .title',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.42,ease:'power3.out'},3.41);
+tl.fromTo('#st-i0',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},3.56);
+tl.fromTo('#st-i1',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},3.68);
+tl.fromTo('#st-i2',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},3.8);
+tl.fromTo('#st-i3',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},3.92);
+tl.fromTo('#st-i4',{opacity:0,y:30,x:0},{opacity:1,y:0,x:0,duration:0.3,ease:'power3.out'},4.04);
+tl.fromTo('#st-t0',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},5.29);
+tl.fromTo('#st-t1',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},5.42);
+tl.fromTo('#st-t2',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},5.55);
+tl.fromTo('#st-t3',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},5.68);
+tl.fromTo('#st-t4',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,ease:'back.out(2.2)'},5.81);
+tl.fromTo('#st-mm',{opacity:0,y:40,x:0},{opacity:1,y:0,x:0,duration:0.42,ease:'power3.out'},5.79);
+tl.to('#st-mm',{scale:1.03,duration:0.2,ease:'back.out(3)'},7.62);
+tl.to('#st-mm',{scale:1,duration:0.25,ease:'power2.inOut'},7.87);
+tl.to('#st-list,#st-mm',{opacity:0,y:-30,duration:0.25,ease:'power2.in'},7.62);
+window.__timelines["story"] = tl;
+</script>
+</template>

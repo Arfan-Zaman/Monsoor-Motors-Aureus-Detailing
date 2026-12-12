@@ -210,6 +210,13 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Decisions / feedback: owner wants the calendar as statics + videos per day: 2 videos and 4–6 static posts per week for each business; big posts Tue/Wed evenings; Monsoor feed stays real photos only (no AI label).
 - To-do next: owner confirms C-HR and Golf stock/prices, finance wording, drive-away inclusions, holiday hours, customer permissions; then schedule week 1 in Meta Business Suite.
 
+### 13 Dec 2026 (Sun) — Car Smarts E05: 5 checks on an auction sheet
+- What we made / changed: an 82 s animated explainer reel remade from the CarLab reel "How to check auction sheet" (Bangla, 704k views) for Monsoor in English: hook "Only 13,000 km. Good car? Wrong.", then grade → odometer + レンタ ex-rental flag → chassis number → car map codes → inspector's notes, then "Pre-ordering with Monsoor? You see the auction sheet before we bid", Save/Send and end card. Japan and Australia flags on the import route (Arfan's request).
+- Files: `Education Series/E05 Auction Sheet 5 Checks/` → `E05-Plan.md`, `E05-Captions.md`, `build_audio.py` (tightens pauses, joins the 11 lines), `build_video.py` (writes the HyperFrames project in `video/`, every reveal timed to the spoken word). Videos, audio and licensed sound effects stay local (`renders/`, `audio/`, `video/assets/sfx/`).
+- Tools: HyperFrames (HeyGen, HTML + GSAP → MP4) via the installed `hyperframes` skills, picked over Remotion after an online comparison; whisper.cpp `ggml-large-v3-turbo` (downloaded to `~/.cache/whisper.cpp/`) transcribes Bangla and checks every English voice line; yt-dlp downloads reference reels.
+- Decisions / feedback: Arfan: "don't use my saved rules, go beyond excellence" (build without stopping for approval); wants country flags in the import scene. Fixed one wrong fact from the reference: X = part needs replacing, XX = already replaced. Higgsfield workspace ran out of credits during the music step, so the bed is the CC0 Tropicorp track.
+- To-do next: Arfan watches with sound on; turn on the AI-voice label when posting; top up Higgsfield credits if an original music bed is wanted.
+
 <!-- Next entry template:
 ### YYYY-MM-DD (Day)
 - What we made / changed:

@@ -28,3 +28,10 @@ HR/
 *.webm
 *.mkv
 Car wash/Reference/breakdown/stems/
+
+# Car Smarts E05: audio stems, licensed sound effects and HyperFrames working files (kept on this Mac only)
+Education Series/*/audio/
+Education Series/*/video/assets/*.wav
+Education Series/*/video/assets/sfx/
+Education Series/*/video/.hyperframes/
+Education Series/*/renders/

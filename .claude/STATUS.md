@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: Car Smarts E05 built and rendered (auction sheet, 5 checks)
+- Did: recorded 11 narrator lines (preset voice 30fc8796, every line transcribed back, 2 retakes), built the animated explainer in HyperFrames from word timings (example sheet, rings, karaoke captions, licensed sound effects, CC0 music bed), added Japan and Australia flags on the import route, rendered 82 s at -14 LUFS plus a no-music cut and a cover.
+- Files: Education Series/E05 Auction Sheet 5 Checks/ (build_audio.py, build_video.py, video/, E05-Captions.md); videos copied to Monsoor Motors/Ad Planner/Educational/ (local only). .gitignore now keeps E05 audio, sound effects and renders out of git.
+- Next: Arfan watches with sound and approves; schedule it in the 5–8:30 pm Perth slot with the AI-voice label; Higgsfield needs a credit top-up before more generation.
+
 ## 13 Dec 2026: Car Smarts E05 plan (auction sheet, 5 checks)
 - Did: downloaded the CarLab reference reel and transcribed it (whisper.cpp large-v3-turbo, Bangla); compared HyperFrames and Remotion online and picked HyperFrames; wrote the script and storyboard.
 - Files: Education Series/E05 Auction Sheet 5 Checks/E05-Plan.md

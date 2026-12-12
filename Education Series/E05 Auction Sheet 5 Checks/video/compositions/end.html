@@ -1,0 +1,69 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:Montserrat,sans-serif;color:#0F2747}
+.jp,.jpv .val{font-family:'Noto Sans JP',sans-serif}
+.card{position:absolute;background:#fff;border-radius:34px;box-shadow:0 22px 50px rgba(15,39,71,.13),0 2px 6px rgba(15,39,71,.06)}
+.head{position:absolute;left:150px;top:300px;width:780px}
+.prog{display:flex;gap:10px}
+.seg{flex:1;height:9px;border-radius:9px;background:rgba(15,39,71,.12);overflow:hidden}
+.seg i{display:block;height:100%;width:100%;background:#0F2747;transform-origin:0 50%}
+.seg.now i{background:#FF5F15}
+.kick{margin-top:22px;font-size:25px;font-weight:800;letter-spacing:.18em;color:#FF5F15}
+.title{font-size:62px;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin-top:6px}
+.vp{position:absolute;left:150px;width:780px;border-radius:30px;overflow:hidden;background:#E9ECF0;
+     box-shadow:0 22px 50px rgba(15,39,71,.14),0 2px 6px rgba(15,39,71,.06)}
+.sheet{position:absolute;left:0;top:0;width:1000px;height:1300px;background:#fff;box-shadow:0 0 0 2px rgba(15,39,71,.12),0 10px 30px rgba(15,39,71,.12)}
+.shead{position:absolute;left:0;top:0;width:1000px;height:70px;background:rgba(15,39,71,.07);
+        font-size:26px;font-weight:800;letter-spacing:.08em;padding:20px 24px;border-bottom:2px solid rgba(15,39,71,.35)}
+.extag{position:absolute;right:20px;top:15px;font-size:20px;letter-spacing:.14em;color:#FF5F15;
+        border:2.5px solid #FF5F15;border-radius:10px;padding:5px 12px}
+.cell{position:absolute;border-right:2px solid rgba(15,39,71,.28);border-bottom:2px solid rgba(15,39,71,.28);padding:9px 12px}
+.lab{font-size:15px;font-weight:700;letter-spacing:.06em;color:rgba(15,39,71,.55)}
+.lab .jp{font-weight:700;margin-right:4px}
+.val{font-weight:700;margin-top:4px;white-space:nowrap}
+.val.big{font-size:150px;font-weight:800;line-height:1;margin-top:28px;letter-spacing:-.04em;text-align:center}
+.pen{font-family:'Noto Sans JP',sans-serif;font-weight:700;fill:#1d3a7a;color:#1d3a7a}
+text.pen{font-family:Montserrat,sans-serif;font-style:italic;font-size:40px}
+.notesline{font-size:40px;margin-top:26px;letter-spacing:.04em}
+.svgsmall{font-size:20px;font-weight:700;fill:rgba(15,39,71,.5);letter-spacing:.12em}
+.carmap,.rings{position:absolute;left:0;top:0}
+.ring{fill:none;stroke:#FF5F15;stroke-width:7;stroke-linecap:butt;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.chip{position:absolute;background:#fff;border-radius:22px;box-shadow:0 12px 30px rgba(15,39,71,.12);
+       display:flex;align-items:center;gap:16px;padding:0 22px;font-size:30px;font-weight:700}
+.code{min-width:64px;height:52px;border-radius:14px;background:#0F2747;color:#fff;font-size:28px;font-weight:800;
+       display:flex;align-items:center;justify-content:center;padding:0 10px}
+.code.o{background:#FF5F15}
+.muted{color:rgba(15,39,71,.5);font-weight:600;font-size:22px}
+.big{font-weight:800;letter-spacing:-.03em}
+.tag{display:inline-block;background:#FF5F15;color:#fff;font-weight:800;border-radius:16px;padding:10px 20px}
+.ntag{display:inline-block;background:#0F2747;color:#fff;font-weight:800;border-radius:16px;padding:10px 20px}
+</style>
+<div id="root" data-composition-id="end" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+
+<div id="en-btns" style="position:absolute;left:150px;top:760px;width:780px;display:flex;gap:26px">
+  <div class="card" id="en-save" style="position:relative;flex:1;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+    <svg width="54" height="64" viewBox="0 0 54 64"><path d="M6 4h42v56L27 46 6 60z" fill="#0F2747"/></svg>
+    <div style="font-size:36px;font-weight:800">Save</div></div>
+  <div class="card" id="en-send" style="position:relative;flex:1;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#FF5F15;color:#fff">
+    <svg width="64" height="60" viewBox="0 0 64 60"><path d="M2 28 62 2 44 58 30 36z" fill="#fff"/></svg>
+    <div style="font-size:36px;font-weight:800">Send to a mate</div></div></div>
+<div id="en-card" style="position:absolute;left:150px;top:420px;width:780px;text-align:center">
+  <img id="en-logo" src="assets/logo-navy.png" style="width:600px"/>
+  <div style="font-size:30px;font-weight:800;letter-spacing:.16em;color:#FF5F15;margin-top:26px">CAR SMARTS</div>
+  <div class="big" style="font-size:66px;margin-top:30px">0434 137 393</div>
+  <div style="font-size:34px;font-weight:700;margin-top:10px">monsoormotors.com.au</div>
+  <div class="muted" style="font-size:26px;margin-top:10px">530 Albany Hwy, Victoria Park WA · MD32748</div>
+  <div class="muted" style="font-size:19px;margin-top:40px;line-height:1.4">Example sheet for teaching. Layouts and grade rules<br/>vary between auction houses.</div></div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#en-save',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.38,ease:'back.out(2.2)'},0.12);
+tl.fromTo('#en-send',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.38,ease:'back.out(2.2)'},1.18);
+tl.to('#en-send',{y:-8,duration:0.5,yoyo:true,repeat:1,ease:'sine.inOut'},1.63);
+tl.to('#en-btns',{opacity:0,y:-40,duration:0.3,ease:'power2.in'},2.65);
+tl.fromTo('#en-card',{opacity:0,y:40},{opacity:1,y:0,duration:0.6,ease:'power3.out'},3.0);
+tl.fromTo('#en-logo',{scale:0.94},{scale:1,duration:2.8,ease:'sine.out'},3.0);
+window.__timelines["end"] = tl;
+</script>
+</template>
