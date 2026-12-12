@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C-HR flyer editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@400;600;700;800;900&family=Bebas+Neue&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--ui:#0F1626;--ui2:#18213A;--ui3:#24304F;--uitext:#E8ECF5;--uimuted:#8C97B2;--uiacc:#FF5F15}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Montserrat,system-ui,sans-serif;background:#0B101C;color:var(--uitext);display:grid;grid-template-columns:340px 1fr;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* ---------- side panel ---------- */
+aside{background:var(--ui);border-right:1px solid #1E2842;display:flex;flex-direction:column;min-height:0}
+.brand{padding:14px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #1E2842}
+.brand h2{font-size:15px;font-weight:800;letter-spacing:.2px}
+.brand small{display:block;font-size:11px;color:var(--uimuted);font-weight:600}
+.tabs{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid #1E2842;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--uimuted);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ui3);color:#fff}
+.pane{flex:1;overflow:auto;padding:12px 14px 30px;display:none}
+.pane.on{display:block}
+.grp{margin-bottom:16px}
+.grp h3{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--uimuted);margin-bottom:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0}
+.row label{font-size:13px;font-weight:600}
+.row input[type=range]{width:150px;accent-color:var(--uiacc)}
+.row input[type=color]{width:42px;height:28px;border:1px solid #2C3858;border-radius:8px;background:none;padding:2px;cursor:pointer}
+.row select,.fld input,.fld textarea{background:var(--ui2);border:1px solid #2C3858;border-radius:8px;padding:7px 9px;font-size:13px;width:100%}
+.row select{width:160px}
+.fld{margin:6px 0}
+.fld label{display:block;font-size:11px;font-weight:700;color:var(--uimuted);margin-bottom:4px}
+.fld textarea{resize:vertical;min-height:52px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chipbtn{background:var(--ui2);border:1px solid #2C3858;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer}
+.chipbtn[aria-pressed=true]{background:var(--uiacc);border-color:var(--uiacc);color:#fff}
+.sw{display:inline-flex;gap:4px;vertical-align:middle}
+.sw i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tgl{display:flex;align-items:center;justify-content:space-between;margin:7px 0;font-size:13px;font-weight:600}
+.tgl input{width:38px;height:20px;accent-color:var(--uiacc)}
+.car-ed{border:1px solid #24304F;border-radius:12px;padding:10px;margin-bottom:12px;background:#121a2e}
+.car-ed h4{font-size:13px;font-weight:800;margin-bottom:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{font-size:11.5px;color:var(--uimuted);line-height:1.45;margin-top:4px}
+.btn{background:var(--uiacc);border:0;color:#fff;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer}
+.btn.ghost{background:var(--ui2);border:1px solid #2C3858;color:var(--uitext)}
+.btn:disabled{opacity:.45;cursor:default}
+.saves{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.saves .s{display:flex;align-items:center;justify-content:space-between;background:var(--ui2);border:1px solid #2C3858;border-radius:10px;padding:7px 10px;font-size:13px}
+.saves .s span{font-weight:700}
+.saves .s div{display:flex;gap:6px}
+
+/* ---------- top bar + stage ---------- */
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #1E2842;background:#0E1424;flex-wrap:wrap}
+.bar .sep{flex:1}
+.bar .status{font-size:12px;color:var(--uimuted);font-weight:600}
+.view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:18px;position:relative}
+.fit{position:relative}
+#stage{transform-origin:top left;position:absolute;left:0;top:0}
+
+/* ---------- the flyer ---------- */
+.fl{--main:#FF5F15;--acc:#0F2747;--card:#F7F5F2;--ink:#0F2747;--muted:#6B7486;--soft:#FFB08A;--line:#E6E1DA;--r:24px;--hs:66px;--ff:Montserrat;
+  width:1080px;height:1350px;background:var(--bg);color:var(--ink);font-family:var(--ff),Montserrat,sans-serif;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:30px 44px 0;gap:14px}
+.fl.bgnavy .tag{background:var(--main);color:#fff}
+.fl.bgnavy .tag.o{background:var(--card);color:var(--acc)}
+.fl.bgnavy footer{background:#081629;border-top:1px solid rgba(255,255,255,.08)}
+.fl.bgnavy .blob{background:rgba(255,95,21,.12)}
+.fl .blob{position:absolute;right:-220px;top:-250px;width:660px;height:660px;border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none}
+.fl header{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.fl .logo{background:var(--card);border-radius:22px;padding:14px 24px}
+.fl .logo img{height:70px;display:block}
+.fl .pill{background:var(--acc);color:var(--card);border-radius:999px;padding:12px 22px;font-weight:700;font-size:19px;text-align:center;line-height:1.3}
+.fl .pill b{color:var(--main);display:block}
+.fl.bgnavy .pill b{color:var(--soft)}
+.fl h1{font-size:var(--hs);font-weight:900;line-height:1;letter-spacing:-.035em;position:relative;z-index:1}
+.fl.bgnavy h1{color:var(--card)}
+.fl .sub{display:flex;gap:10px;align-items:center;position:relative;z-index:1;flex-wrap:wrap}
+.fl .tag{background:var(--acc);color:var(--card);font-weight:800;font-size:22px;padding:9px 18px;border-radius:12px}
+.fl .tag.o{background:var(--card);color:var(--acc);font-weight:700}
+.fl .list{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;margin-top:4px;position:relative;z-index:1}
+.fl .car{flex:1;min-height:0;background:var(--card);border-radius:var(--r);display:grid;grid-template-columns:424px 1fr;overflow:hidden;position:relative}
+.fl.shadow .car,.fl.shadow .notice{box-shadow:0 10px 24px rgba(15,39,71,.22)}
+.fl.flip .car{grid-template-columns:1fr 424px}
+.fl.flip .car .photo{order:2}
+.fl .photo{position:relative;overflow:hidden;background:#d9d6d1}
+.fl .photo .ph{position:absolute;top:0;left:0;width:100%;height:100%;background-repeat:no-repeat;background-color:#d9d6d1}
+.fl .num{position:absolute;left:14px;top:12px;background:var(--acc);color:var(--card);font-weight:900;font-size:16px;letter-spacing:1px;border-radius:10px;padding:5px 10px;z-index:2}
+.fl .info{padding:16px 22px 16px 24px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.fl .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fl .t{font-weight:900;font-size:28px;letter-spacing:-.02em}
+.fl .ed{background:var(--main);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:6px 12px}
+.fl.bgnavy .ed{background:var(--acc)}
+.fl .stats{display:flex;gap:12px;margin-top:8px}
+.fl .stat{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.fl .stat .k{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.fl .stat .v{font-size:22px;font-weight:900;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.fl .stat .v.sm{font-size:17px}
+.fl .swd{width:20px;height:20px;border-radius:50%;border:1.5px solid #C9C3BA;flex:none}
+.fl .fchips{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.fl .chip{font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:6px}
+.fl .chip::before{content:"✓";color:var(--main);font-weight:900;font-size:17px}
+.fl.bgnavy .chip::before{color:var(--main)}
+.fl .foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.fl .pbox{display:flex;align-items:center;gap:10px}
+.fl .pp{background:var(--acc);color:var(--card);border-radius:14px;padding:6px 14px 7px;display:flex;flex-direction:column;line-height:1.05}
+.fl .pp small{font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--soft)}
+.fl .pp b{font-size:27px;font-weight:900;letter-spacing:-.02em}
+.fl .pd{font-size:15px;font-weight:700;color:var(--muted)}
+.fl .notice{position:relative;z-index:1;background:var(--card);border-radius:18px;padding:12px 18px;display:flex;align-items:center;gap:14px}
+.fl .notice .nt{background:var(--main);color:#fff;font-weight:900;font-size:15px;letter-spacing:.6px;text-transform:uppercase;border-radius:10px;padding:8px 12px;white-space:nowrap}
+.fl.bgnavy .notice .nt{background:var(--acc)}
+.fl .notice p{font-size:17px;font-weight:700;line-height:1.3}
+.fl .notice p em{font-style:normal;color:var(--main)}
+.fl footer{background:var(--acc);color:var(--card);margin:6px -44px 0;padding:18px 44px 20px;display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.fl .cta{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.fl .cta .q{font-size:26px;font-weight:800;line-height:1.25}
+.fl .cta .q span{display:block;font-size:19px;font-weight:600;color:var(--soft)}
+.fl .call{background:var(--main);color:#fff;border-radius:999px;font-weight:900;font-size:34px;padding:12px 32px;letter-spacing:.5px;white-space:nowrap}
+.fl.bgnavy .call{background:var(--soft);color:var(--acc)}
+.fl .fine{font-size:17px;font-weight:500;opacity:.85;display:flex;justify-content:space-between;gap:10px}
+
+/* compare layout */
+.fl .cmp{flex:1;min-height:0;background:var(--card);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative;z-index:1}
+.fl .col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fl .col .photo{border-radius:calc(var(--r) * .6);aspect-ratio:1.4;flex:none}
+.fl .col .t{font-size:22px;text-align:center}
+.fl .col .ed{align-self:center}
+.fl .col .cr{display:flex;justify-content:space-between;border-top:1.5px solid var(--line);padding:6px 2px;font-size:15px;font-weight:700;gap:6px}
+.fl .col .cr span:first-child{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;align-self:center}
+.fl .col .fchips{flex-direction:column;gap:4px;margin-top:2px}
+.fl .col .chip{font-size:14px}
+.fl .col .pbox{justify-content:center;margin-top:auto;flex-direction:column;gap:4px}
+
+/* hero layout */
+.fl .hero{flex:1;min-height:0;display:grid;grid-template-rows:1.25fr 1fr;gap:12px;position:relative;z-index:1}
+.fl .hero .big{background:var(--card);border-radius:var(--r);display:grid;grid-template-columns:1.35fr 1fr;overflow:hidden}
+.fl .hero .smalls{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
+.fl .hero .sm{background:var(--card);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:1fr auto;min-height:0}
+.fl .hero .sm .info{padding:10px 14px 12px;gap:6px}
+.fl .hero .sm .t{font-size:20px}
+.fl .hero .sm .stats{display:none}
+.fl .hero .sm .fchips{display:none}
+.fl .hero .sm .ed{font-size:12px}
+.fl .hero .sm .meta{font-size:14px;font-weight:700;color:var(--muted)}
+.fl .hero .sm .pp b{font-size:22px}
+.fl.shadow .hero .big,.fl.shadow .hero .sm,.fl.shadow .cmp{box-shadow:0 10px 24px rgba(15,39,71,.22)}
+/* the PNG renderer paints soft shadows as a grey film over rounded, clipped cards: export without them */
+.exporting .fl .car,.exporting .fl .notice,.exporting .fl .hero .big,.exporting .fl .hero .sm,.exporting .fl .cmp{box-shadow:none!important}
+
+/* hide toggles */
+.fl.no-num .num,.fl.no-notice .notice,.fl.no-ed .ed,.fl.no-sw .swd,.fl.no-blob .blob,.fl.no-fine .fine,.fl.no-pill .pill,.fl.no-sub .sub{display:none}
+.fl.no-feat .fchips{display:none}
+
+/* editable hints */
+#stage [contenteditable]{outline:none;border-radius:4px}
+#stage [contenteditable]:hover{box-shadow:0 0 0 2px rgba(80,160,255,.55)}
+#stage [contenteditable]:focus{box-shadow:0 0 0 2px #3B8BFF;background:rgba(59,139,255,.08)}
+.exporting [contenteditable]:hover,.exporting [contenteditable]:focus{box-shadow:none!important;background:none!important}
+
+/* ---------- animations ---------- */
+.fl.play .a{animation-duration:calc(var(--spd,1) * .8s);animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.fl.play.loop .a{animation-iteration-count:1}
+.fl.play.slide .a{animation-name:slideIn}
+.fl.play.fade .a{animation-name:fadeUp}
+.fl.play.pop .a{animation-name:popIn}
+.fl.play.drop .a{animation-name:dropIn}
+.fl.play.wipe .a{animation-name:wipeIn}
+.fl.play .a{animation-delay:calc(var(--i,0) * var(--spd,1) * .14s)}
+@keyframes slideIn{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(.85)}70%{opacity:1;transform:scale(1.03)}100%{transform:none}}
+@keyframes dropIn{0%{opacity:0;transform:translateY(-90px)}70%{opacity:1;transform:translateY(8px)}100%{transform:none}}
+@keyframes wipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.fl.fx-pulse .pp,.fl.fx-pulse .call{animation:pulse calc(var(--spd,1) * 1.6s) ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:none}50%{transform:scale(1.06)}}
+.fl.fx-shine .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:shine calc(var(--spd,1) * 3s) ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+.fl.fx-zoom .photo .ph{animation:kb calc(var(--spd,1) * 8s) ease-in-out infinite alternate}
+@keyframes kb{from{scale:1}to{scale:1.08}}
+.fl.fx-blob .blob{animation:blob calc(var(--spd,1) * 6s) ease-in-out infinite alternate}
+@keyframes blob{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,40px) scale(1.12)}}
+.fl.fx-tag .notice .nt,.fl.fx-tag .tag:first-child{animation:blink calc(var(--spd,1) * 1.2s) steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.55}}
+.exporting .fl *{animation:none!important;transition:none!important}
+.exporting .fl .photo::after{display:none}
+
+/* toast */
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1B2541;border:1px solid #2C3858;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media (max-width:820px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto}aside{max-height:46vh}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><div><h2>C-HR flyer editor</h2><small>Monsoor Motors · click any text on the flyer to edit</small></div></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-p="design" aria-selected="true">Design</button>
+    <button role="tab" data-p="cars">Cars</button>
+    <button role="tab" data-p="text">Text</button>
+    <button role="tab" data-p="motion">Animation</button>
+    <button role="tab" data-p="save">Save</button>
+  </div>
+
+  <section class="pane on" id="p-design">
+    <div class="grp"><h3>Theme presets</h3><div class="chips" id="presets"></div></div>
+    <div class="grp"><h3>Colours</h3>
+      <div class="row"><label>Main background</label><input type="color" data-c="main"></div>
+      <div class="row"><label>Accent (navy)</label><input type="color" data-c="acc"></div>
+      <div class="row"><label>Cards</label><input type="color" data-c="card"></div>
+      <div class="row"><label>Text</label><input type="color" data-c="ink"></div>
+      <div class="row"><label>Soft highlight</label><input type="color" data-c="soft"></div>
+      <p class="hint">Brand colours: orange #FF5F15, navy #0F2747, warm white #F7F5F2.</p>
+    </div>
+    <div class="grp"><h3>Layout</h3>
+      <div class="chips" id="layouts"></div>
+      <div class="row" style="margin-top:10px"><label>Size</label><select id="size"><option value="1080x1350">Feed 4:5 (1080×1350)</option><option value="1080x1080">Square (1080×1080)</option><option value="1080x1920">Story / Reel (1080×1920)</option><option value="1080x1527">A4 print shape</option></select></div>
+      <div class="tgl"><span>Photo on the right</span><input type="checkbox" id="flip"></div>
+    </div>
+    <div class="grp"><h3>Type & shape</h3>
+      <div class="row"><label>Font</label><select id="font"><option>Montserrat</option><option>Poppins</option><option value="Oswald">Oswald</option><option value="Bebas Neue">Bebas Neue (headline)</option></select></div>
+      <div class="row"><label>Headline size</label><input type="range" id="hs" min="44" max="96" step="1"></div>
+      <div class="row"><label>Corner radius</label><input type="range" id="radius" min="0" max="40" step="1"></div>
+      <div class="tgl"><span>Card shadows</span><input type="checkbox" id="shadow"></div>
+    </div>
+    <div class="grp"><h3>Show / hide</h3>
+      <div class="tgl"><span>Licensed dealer pill</span><input type="checkbox" data-s="pill"></div>
+      <div class="tgl"><span>Tags under headline</span><input type="checkbox" data-s="sub"></div>
+      <div class="tgl"><span>Card numbers</span><input type="checkbox" data-s="num"></div>
+      <div class="tgl"><span>Edition pills</span><input type="checkbox" data-s="ed"></div>
+      <div class="tgl"><span>Colour swatches</span><input type="checkbox" data-s="sw"></div>
+      <div class="tgl"><span>Feature ticks</span><input type="checkbox" data-s="feat"></div>
+      <div class="tgl"><span>Pre-order notice</span><input type="checkbox" data-s="notice"></div>
+      <div class="tgl"><span>Address line</span><input type="checkbox" data-s="fine"></div>
+      <div class="tgl"><span>Background circle</span><input type="checkbox" data-s="blob"></div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-cars"><div id="carEds"></div></section>
+
+  <section class="pane" id="p-text"><div id="textEds"></div><p class="hint">You can also click text directly on the flyer and type.</p></section>
+
+  <section class="pane" id="p-motion">
+    <div class="grp"><h3>Entrance</h3><div class="chips" id="entr"></div></div>
+    <div class="grp"><h3>Loop effects</h3><div class="chips" id="fx"></div></div>
+    <div class="grp"><h3>Timing</h3><div class="row"><label>Speed</label><input type="range" id="spd" min="0.4" max="2.5" step="0.1"></div><p class="hint">Lower is faster. Effects play on the page; the PNG export is the still, finished frame.</p></div>
+    <button class="btn" id="replay">▶ Replay animation</button>
+  </section>
+
+  <section class="pane" id="p-save">
+    <div class="grp"><h3>Saved designs</h3>
+      <div class="fld"><label>Name this design</label><input id="saveName" placeholder="e.g. Orange v2"></div>
+      <div style="display:flex;gap:8px"><button class="btn" id="saveBtn">Save design</button><button class="btn ghost" id="resetBtn">Reset to original</button></div>
+      <div class="saves" id="saves"></div>
+      <p class="hint" id="saveHint">Designs are saved in this artifact for you to reopen later.</p>
+    </div>
+  </section>
+</aside>
+
+<main>
+  <div class="bar">
+    <button class="btn ghost" id="undo" title="Undo (Ctrl/Cmd+Z)">↶ Undo</button>
+    <button class="btn ghost" id="redo" title="Redo">↷ Redo</button>
+    <button class="btn ghost" id="play2">▶ Play</button>
+    <span class="sep"></span>
+    <span class="status" id="status"></span>
+    <button class="btn" id="exportBtn">⬇ Download PNG</button>
+  </div>
+  <div class="view" id="view"><div class="fit" id="fit"><div id="stage"></div></div></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT = {
+  theme:{main:"#FF5F15",acc:"#0F2747",card:"#F7F5F2",ink:"#0F2747",soft:"#FFB08A"},
+  bgnavy:false, layout:"rows", size:"1080x1350", flip:false, font:"Montserrat", hs:66, radius:24, shadow:true,
+  show:{pill:true,sub:true,num:true,ed:true,sw:true,feat:true,notice:true,fine:true,blob:true},
+  anim:{entr:"fade",fx:[],spd:1},
+  text:{
+    headline:"Toyota C-HR Hybrid", tag1:"3 arriving soon · Pre-order now", tag2:"All 2019 · 1.8 Hybrid · G grade",
+    pill1:"Victoria Park · Perth", pill2:"Licensed dealer",
+    noticeTag:"Pre-order prices", notice:"Pay your deposit <em>before the car lands</em> to lock in these prices. Once the cars arrive in Perth, the price goes up.",
+    cta:"Pre-order yours today", cta2:"Finance · Warranty · Rent to own", phone:"0434 137 393",
+    addr:"530 Albany Hwy, Victoria Park WA 6100", web:"monsoormotors.com.au", lic:"MD32748",
+    priceLabel:"Pre-order from", priceNote:"+ stamp duty"
+  },
+  cars:[
+    {img:"img/pearl.jpg",name:"C-HR G",ed:"Modellista Aero",km:"44,000",colour:"Pearl white",sw:"pearl",feats:"Radar cruise, Blind-spot monitor, Reversing camera, Seat heaters, Half leather",price:"$28,990",zoom:1,x:0,y:0},
+    {img:"img/bruno.jpg",name:"C-HR G Mode‑Bruno",ed:"Japan-only",km:"106,000",colour:"Pearl, brown roof",sw:"bruno",feats:"Modellista Aero kit, Radar cruise, Half leather, Push start, Brown interior",price:"$26,990",zoom:1,x:0,y:0},
+    {img:"img/black.jpg",name:"C-HR G Mode‑Nero",ed:"Mode-Nero kit",km:"101,000",colour:"Black",sw:"black",feats:"Radar cruise, Half leather, Seat heaters, Push start, LED lip lights",price:"$25,990",zoom:1,x:0,y:0}
+  ]
+};
+const PRESETS = [
+  {n:"Monsoor orange",c:{main:"#FF5F15",acc:"#0F2747",card:"#F7F5F2",ink:"#0F2747",soft:"#FFB08A"},navy:false},
+  {n:"Navy night",c:{main:"#FF5F15",acc:"#0F2747",card:"#F7F5F2",ink:"#0F2747",soft:"#FFB08A"},navy:true},
+  {n:"Warm white",c:{main:"#F7F5F2",acc:"#0F2747",card:"#FFFFFF",ink:"#0F2747",soft:"#FF5F15"},navy:false},
+  {n:"Deep orange",c:{main:"#E14E0B",acc:"#0B1D36",card:"#FFF8F2",ink:"#0B1D36",soft:"#FFC2A1"},navy:false},
+  {n:"Sunset",c:{main:"#FF7A33",acc:"#14284B",card:"#FFF4EC",ink:"#14284B",soft:"#FFD3B8"},navy:false}
+];
+const LAYOUTS=[["rows","Rows"],["compare","Compare"],["hero","Hero + 2"]];
+const ENTR=[["none","None"],["fade","Fade up"],["slide","Slide in"],["pop","Pop"],["drop","Drop"],["wipe","Wipe"]];
+const FX=[["pulse","Price pulse"],["shine","Photo shine"],["zoom","Slow zoom"],["blob","Moving circle"],["tag","Blinking tags"]];
+const SWATCH={pearl:"radial-gradient(circle at 35% 30%,#fff,#ECE8E1 70%)",bruno:"linear-gradient(180deg,#5A3E33 0 45%,#F4F1EC 45%)",black:"radial-gradient(circle at 35% 30%,#555,#0d0d0f 70%)",grey:"radial-gradient(circle at 35% 30%,#bbb,#666 70%)",red:"radial-gradient(circle at 35% 30%,#e55,#8a1010 70%)",blue:"radial-gradient(circle at 35% 30%,#58c,#123a7a 70%)"};
+
+let S = clone(DEFAULT);
+let hist=[], fut=[];
+const $=s=>document.querySelector(s);
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+// notice text may contain <em>..</em> only; everything else escaped
+function richSafe(s){return esc(s).replace(/&lt;em&gt;/g,"<em>").replace(/&lt;\/em&gt;/g,"</em>")}
+function commit(){hist.push(JSON.stringify(S)); if(hist.length>80)hist.shift(); fut=[]; updUndo()}
+function updUndo(){$("#undo").disabled=!hist.length;$("#redo").disabled=!fut.length}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)}
+
+// ---------- render flyer ----------
+function ed(key,tag,cls,html){return `<${tag} class="${cls||""}" contenteditable="true" spellcheck="false" data-k="${key}">${html}</${tag}>`}
+function carBlock(c,i,mode){
+  const feats=c.feats.split(",").map(s=>s.trim()).filter(Boolean).map(f=>`<span class="chip">${esc(f)}</span>`).join("");
+  const photo=`<div class="photo"><div class="ph" data-ci="${i}" style="background-image:url('${esc(c.img)}')"></div><span class="num">0${i+1}</span></div>`;
+  const price=`<div class="pbox"><span class="pp"><small>${esc(S.text.priceLabel)}</small>${ed(`cars.${i}.price`,"b","",esc(c.price))}</span><span class="pd">${esc(S.text.priceNote)}</span></div>`;
+  const sw=`<i class="swd" style="background:${SWATCH[c.sw]||SWATCH.grey}"></i>`;
+  if(mode==="col"){
+    return `<div class="col a" style="--i:${i+2}">${photo}${ed(`cars.${i}.name`,"div","t",esc(c.name))}<span class="ed">${esc(c.ed)}</span>
+      <div class="cr"><span>Km</span>${ed(`cars.${i}.km`,"span","",esc(c.km))}</div>
+      <div class="cr"><span>Colour</span><span style="display:flex;align-items:center;gap:6px">${sw}${esc(c.colour)}</span></div>
+      <div class="fchips">${feats}</div>${price}</div>`;
+  }
+  if(mode==="sm"){
+    return `<div class="sm a" style="--i:${i+2}">${photo}<div class="info"><div class="head">${ed(`cars.${i}.name`,"span","t",esc(c.name))}<span class="ed">${esc(c.ed)}</span></div>
+      <div class="meta">${esc(c.km)} km · ${esc(c.colour)}</div><div class="foot">${price}</div></div></div>`;
+  }
+  const wrapCls=mode==="big"?"big a":"car a";
+  return `<div class="${wrapCls}" style="--i:${i+2}">${photo}<div class="info">
+    <div class="head">${ed(`cars.${i}.name`,"span","t",esc(c.name))}<span class="ed">${esc(c.ed)}</span></div>
+    <div class="stats"><div class="stat"><span class="k">Kilometres</span>${ed(`cars.${i}.km`,"span","v",esc(c.km))}</div>
+      <div class="stat"><span class="k">Colour</span><span class="v sm">${sw}${esc(c.colour)}</span></div></div>
+    <div class="fchips">${feats}</div><div class="foot">${price}</div></div></div>`;
+}
+function render(){
+  const [w,h]=S.size.split("x").map(Number);
+  const cls=["fl",S.shadow?"shadow":"",S.flip?"flip":"",S.bgnavy?"bgnavy":""];
+  for(const k in S.show) if(!S.show[k]) cls.push("no-"+k);
+  if(S.anim.entr!=="none") cls.push(S.anim.entr);
+  S.anim.fx.forEach(f=>cls.push("fx-"+f));
+  let body="";
+  if(S.layout==="compare") body=`<section class="cmp a" style="--i:1">${S.cars.map((c,i)=>carBlock(c,i,"col")).join("")}</section>`;
+  else if(S.layout==="hero") body=`<section class="hero">${carBlock(S.cars[0],0,"big")}<div class="smalls">${carBlock(S.cars[1],1,"sm")}${carBlock(S.cars[2],2,"sm")}</div></section>`;
+  else body=`<section class="list">${S.cars.map((c,i)=>carBlock(c,i,"row")).join("")}</section>`;
+  const T=S.text, logo=S.bgnavy?"img/logo-navy.png":"img/logo-navy.png";
+  $("#stage").innerHTML=`<div class="${cls.join(" ")}" id="fl" style="width:${w}px;height:${h}px;--main:${S.theme.main};--acc:${S.theme.acc};--card:${S.theme.card};--ink:${S.theme.ink};--soft:${S.theme.soft};--bg:${S.bgnavy?S.theme.acc:S.theme.main};--hs:${S.hs}px;--r:${S.radius}px;--ff:'${S.font}';--spd:${S.anim.spd}">
+    <div class="blob"></div>
+    <header class="a" style="--i:0"><div class="logo"><img alt="Monsoor Motors" src="${logo}"></div>
+      <div class="pill">${ed("text.pill1","span","",esc(T.pill1))}${ed("text.pill2","b","",esc(T.pill2))}</div></header>
+    ${ed("text.headline","h1","a",esc(T.headline)).replace('class="a"','class="a" style="--i:0"')}
+    <div class="sub a" style="--i:1">${ed("text.tag1","span","tag",esc(T.tag1))}${ed("text.tag2","span","tag o",esc(T.tag2))}</div>
+    ${body}
+    <div class="notice a" style="--i:5"><span class="nt">${esc(T.noticeTag)}</span>${ed("text.notice","p","",richSafe(T.notice))}</div>
+    <footer class="a" style="--i:6"><div class="cta"><span class="q">${ed("text.cta","span","",esc(T.cta)).replace('<span class=""','<span class="" style="display:inline;font-size:inherit;color:inherit;font-weight:inherit"')}<span>${esc(T.cta2)}</span></span>${ed("text.phone","span","call",esc(T.phone))}</div>
+      <div class="fine"><span>${esc(T.addr)}</span><span>${esc(T.web)}</span><span>${esc(T.lic)}</span></div></footer>
+  </div>`;
+  fitStage(); sizePhotos(); syncPanel(); replay(true);
+}
+// photos: cover-fit computed in px so the PNG export matches the screen exactly
+const IMG_RATIO=1.4;
+function sizePhotos(){
+  document.querySelectorAll("#stage .ph").forEach(el=>{
+    const c=S.cars[+el.dataset.ci], W=el.offsetWidth, H=el.offsetHeight; if(!W||!H) return;
+    const w=Math.max(W,H*IMG_RATIO)*c.zoom, h=w/IMG_RATIO;
+    el.style.backgroundSize=`${w}px ${h}px`;
+    el.style.backgroundPosition=`${(W-w)/2+c.x/100*W}px ${(H-h)/2+c.y/100*H}px`;
+  });
+}
+function fitStage(){
+  const [w,h]=S.size.split("x").map(Number), v=$("#view");
+  const sc=Math.min((v.clientWidth-36)/w,(v.clientHeight-36)/h,1);
+  $("#stage").style.transform=`scale(${sc})`; const f=$("#fit"); f.style.width=w*sc+"px"; f.style.height=h*sc+"px";
+  $("#status").textContent=`${w}×${h} · ${Math.round(sc*100)}%`;
+}
+function replay(soft){
+  const fl=$("#fl"); if(!fl) return;
+  if(S.anim.entr==="none"){fl.classList.remove("play");return}
+  fl.classList.remove("play"); void fl.offsetWidth; fl.classList.add("play");
+}
+
+// ---------- inline editing ----------
+function setPath(path,val){const p=path.split(".");let o=S;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=val}
+let typingCommitted=false;
+$("#stage").addEventListener("focusin",e=>{if(e.target.dataset.k){typingCommitted=false}});
+$("#stage").addEventListener("input",e=>{
+  const k=e.target.dataset.k; if(!k) return;
+  if(!typingCommitted){commit();typingCommitted=true}
+  let v = k==="text.notice" ? e.target.innerHTML.replace(/<(?!\/?em>)[^>]*>/g,"").replace(/&nbsp;/g," ") : e.target.textContent;
+  setPath(k,v); syncPanelText();
+});
+$("#stage").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.k){e.preventDefault();e.target.blur()}});
+
+// ---------- side panel ----------
+function chipGroup(el,items,isOn,onClick){
+  el.innerHTML=items.map(([v,l])=>`<button class="chipbtn" data-v="${v}">${l}</button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>onClick(b.dataset.v));
+  el._isOn=isOn;
+}
+function syncChips(el){el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",el._isOn(b.dataset.v)))}
+function buildPanel(){
+  $("#presets").innerHTML=PRESETS.map((p,i)=>`<button class="chipbtn" data-i="${i}"><span class="sw"><i style="background:${p.navy?p.c.acc:p.c.main}"></i><i style="background:${p.navy?p.c.main:p.c.acc}"></i></span> ${p.n}</button>`).join("");
+  $("#presets").querySelectorAll("button").forEach(b=>b.onclick=()=>{commit();const p=PRESETS[b.dataset.i];S.theme=clone(p.c);S.bgnavy=p.navy;render()});
+  chipGroup($("#layouts"),LAYOUTS,v=>S.layout===v,v=>{commit();S.layout=v;render()});
+  chipGroup($("#entr"),ENTR,v=>S.anim.entr===v,v=>{commit();S.anim.entr=v;render()});
+  chipGroup($("#fx"),FX,v=>S.anim.fx.includes(v),v=>{commit();const a=S.anim.fx;const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);render()});
+  document.querySelectorAll("[data-c]").forEach(inp=>{inp.addEventListener("focus",()=>commit());inp.addEventListener("input",()=>{S.theme[inp.dataset.c]=inp.value;render()})});
+  document.querySelectorAll("[data-s]").forEach(inp=>inp.onchange=()=>{commit();S.show[inp.dataset.s]=inp.checked;render()});
+  $("#size").onchange=e=>{commit();S.size=e.target.value;render()};
+  $("#font").onchange=e=>{commit();S.font=e.target.value;render()};
+  $("#flip").onchange=e=>{commit();S.flip=e.target.checked;render()};
+  $("#shadow").onchange=e=>{commit();S.shadow=e.target.checked;render()};
+  for(const id of ["hs","radius"]){const r=$("#"+id);r.addEventListener("pointerdown",()=>commit());r.oninput=()=>{S[id]=+r.value;render()}}
+  const sp=$("#spd");sp.addEventListener("pointerdown",()=>commit());sp.oninput=()=>{S.anim.spd=+sp.value;render()};
+  // cars
+  $("#carEds").innerHTML=S.cars.map((c,i)=>`<div class="car-ed"><h4>Car 0${i+1}</h4>
+    <div class="fld"><label>Name</label><input data-cf="${i}.name"></div>
+    <div class="two"><div class="fld"><label>Edition pill</label><input data-cf="${i}.ed"></div><div class="fld"><label>Price</label><input data-cf="${i}.price"></div></div>
+    <div class="two"><div class="fld"><label>Kilometres</label><input data-cf="${i}.km"></div><div class="fld"><label>Colour</label><input data-cf="${i}.colour"></div></div>
+    <div class="fld"><label>Features (comma separated)</label><textarea data-cf="${i}.feats"></textarea></div>
+    <div class="row"><label>Swatch</label><select data-cf="${i}.sw">${Object.keys(SWATCH).map(k=>`<option>${k}</option>`).join("")}</select></div>
+    <div class="row"><label>Photo zoom</label><input type="range" min="1" max="1.8" step="0.01" data-cr="${i}.zoom"></div>
+    <div class="row"><label>Move left/right</label><input type="range" min="-25" max="25" step="0.5" data-cr="${i}.x"></div>
+    <div class="row"><label>Move up/down</label><input type="range" min="-25" max="25" step="0.5" data-cr="${i}.y"></div></div>`).join("");
+  document.querySelectorAll("[data-cf]").forEach(inp=>{
+    inp.addEventListener("focus",()=>commit());
+    inp.addEventListener("input",()=>{const [i,k]=inp.dataset.cf.split(".");S.cars[i][k]=inp.value;render()});
+  });
+  document.querySelectorAll("[data-cr]").forEach(inp=>{
+    inp.addEventListener("pointerdown",()=>commit());
+    inp.addEventListener("input",()=>{const [i,k]=inp.dataset.cr.split(".");S.cars[i][k]=+inp.value;render()});
+  });
+  // text
+  const labels={headline:"Headline",tag1:"Tag 1",tag2:"Tag 2",pill1:"Top pill line 1",pill2:"Top pill line 2",noticeTag:"Notice label",notice:"Notice text (wrap a phrase in <em>…</em> to colour it)",cta:"Call-to-action",cta2:"Call-to-action line 2",phone:"Phone",priceLabel:"Price label",priceNote:"Price note",addr:"Address",web:"Website",lic:"Licence"};
+  $("#textEds").innerHTML=Object.keys(labels).map(k=>`<div class="fld"><label>${esc(labels[k])}</label>${k==="notice"?`<textarea data-tf="${k}"></textarea>`:`<input data-tf="${k}">`}</div>`).join("");
+  document.querySelectorAll("[data-tf]").forEach(inp=>{
+    inp.addEventListener("focus",()=>commit());
+    inp.addEventListener("input",()=>{S.text[inp.dataset.tf]=inp.value;render()});
+  });
+}
+function syncPanelText(){
+  document.querySelectorAll("[data-tf]").forEach(i=>{if(document.activeElement!==i)i.value=S.text[i.dataset.tf]});
+  document.querySelectorAll("[data-cf]").forEach(i=>{if(document.activeElement!==i){const [n,k]=i.dataset.cf.split(".");i.value=S.cars[n][k]}});
+}
+function syncPanel(){
+  document.querySelectorAll("[data-c]").forEach(i=>{if(document.activeElement!==i)i.value=S.theme[i.dataset.c]});
+  document.querySelectorAll("[data-s]").forEach(i=>i.checked=!!S.show[i.dataset.s]);
+  $("#size").value=S.size;$("#font").value=S.font;$("#flip").checked=S.flip;$("#shadow").checked=S.shadow;
+  $("#hs").value=S.hs;$("#radius").value=S.radius;$("#spd").value=S.anim.spd;
+  document.querySelectorAll("[data-cr]").forEach(i=>{if(document.activeElement!==i){const [n,k]=i.dataset.cr.split(".");i.value=S.cars[n][k]}});
+  [$("#layouts"),$("#entr"),$("#fx")].forEach(syncChips);
+  syncPanelText();
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.p));
+});
+$("#replay").onclick=()=>replay();$("#play2").onclick=()=>replay();
+$("#undo").onclick=()=>{if(!hist.length)return;fut.push(JSON.stringify(S));S=JSON.parse(hist.pop());render();updUndo()};
+$("#redo").onclick=()=>{if(!fut.length)return;hist.push(JSON.stringify(S));S=JSON.parse(fut.pop());render();updUndo()};
+document.addEventListener("keydown",e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="z"&&!e.target.closest("input,textarea,[contenteditable]")){e.preventDefault();(e.shiftKey?$("#redo"):$("#undo")).click()}
+});
+$("#resetBtn").onclick=()=>{commit();S=clone(DEFAULT);render();toast("Back to the original design")};
+window.addEventListener("resize",()=>{fitStage();sizePhotos()});
+
+// ---------- export PNG (downloads capability) ----------
+let downloads=null;
+$("#exportBtn").disabled=true;$("#exportBtn").title="Checking download permission…";
+async function doExport(){
+  const btn=$("#exportBtn");btn.disabled=true;const old=btn.textContent;btn.textContent="Rendering…";
+  document.activeElement&&document.activeElement.blur();
+  const stage=$("#stage"),tf=stage.style.transform;
+  document.body.classList.add("exporting");stage.style.transform="none";
+  try{
+    await document.fonts.ready;
+    const [w,h]=S.size.split("x").map(Number);
+    const canvas=await html2canvas($("#fl"),{scale:1,width:w,height:h,backgroundColor:null,useCORS:true,logging:false});
+    const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));
+    const name=`Monsoor-CHR-Flyer-${S.layout}-${w}x${h}.png`;
+    await downloads.save({filename:name,data:blob});
+    toast("Saved "+name);
+  }catch(err){toast(err&&err.message?("Download not saved: "+err.message):"Download not saved")}
+  finally{stage.style.transform=tf;document.body.classList.remove("exporting");btn.textContent=old;btn.disabled=false;fitStage()}
+}
+$("#exportBtn").onclick=doExport;
+
+// ---------- saved designs (db capability) ----------
+let db=null;
+function setSaveUI(on){$("#saveBtn").disabled=!on;if(!on)$("#saveHint").textContent="Saving needs you to be signed in to Claude with this artifact open.";}
+setSaveUI(false);
+async function listSaves(){
+  if(!db) return;
+  try{
+    const snap=await db.collection("designs").get();
+    const el=$("#saves");el.innerHTML="";
+    snap.docs.forEach(d=>{
+      const data=d.data();const row=document.createElement("div");row.className="s";
+      const name=document.createElement("span");name.textContent=data.name||d.id;
+      const box=document.createElement("div");
+      const lb=document.createElement("button");lb.className="btn ghost";lb.textContent="Open";
+      lb.onclick=()=>{try{commit();S=Object.assign(clone(DEFAULT),JSON.parse(data.state));render();toast("Opened "+(data.name||d.id))}catch(e){toast("Could not open")}};
+      const db2=document.createElement("button");db2.className="btn ghost";db2.textContent="Delete";
+      db2.onclick=async()=>{try{await db.doc("designs/"+d.id).delete();listSaves()}catch(e){toast("Could not delete")}};
+      box.append(lb,db2);row.append(name,box);el.append(row);
+    });
+    if(!snap.docs.length) el.innerHTML='<p class="hint">No saved designs yet.</p>';
+  }catch(e){$("#saves").innerHTML='<p class="hint">Could not load saved designs.</p>'}
+}
+$("#saveBtn").onclick=async()=>{
+  if(!db) return;
+  const name=($("#saveName").value||"Design").trim().slice(0,40);
+  const id=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"design";
+  try{await db.doc("designs/"+id).set({name,state:JSON.stringify(S),at:Date.now()});toast("Saved “"+name+"”");listSaves()}
+  catch(e){toast("Could not save"+(e&&e.message?": "+e.message:""))}
+};
+
+// ---------- start ----------
+buildPanel();render();updUndo();
+document.fonts && document.fonts.ready.then(()=>{fitStage();sizePhotos()});
+(async()=>{
+  if(!window.claude||!window.claude.use){ $("#exportBtn").title="Download works inside Claude"; return; }
+  claude.use("downloads").then(d=>{downloads=d;const b=$("#exportBtn");if(d){b.disabled=false;b.title="Download a PNG at full size"}else{b.title="Download isn't available in this view"}}).catch(()=>{});
+  claude.use("db").then(d=>{db=d;setSaveUI(!!d);if(d)listSaves()}).catch(()=>{});
+})();
+</script>
+</body>
+</html>

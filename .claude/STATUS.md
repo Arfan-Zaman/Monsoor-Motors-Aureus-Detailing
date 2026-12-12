@@ -4,6 +4,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 12 Dec 2026 (editable flyer in Claude)
+- **Did:** built and published an interactive C-HR flyer editor as a Claude artifact: click-to-edit text, colour pickers and presets, 3 layouts (Rows, Compare, Hero + 2), 4 sizes, fonts, radius, shadows, show/hide parts, per-car photo zoom and position, entrance animations and loop effects, undo/redo, PNG download (downloads capability) and saved designs (owner-only db).
+- **Link:** https://claude.ai/artifact/M1Ygsy82LwSPfFDaRPtujL (private to the owner; slug a20a4d25-a025-405d-899a-9b2ab647477f)
+- **Files:** `Ready Posts/C-HR Arriving Soon/editor/` (index.html, img/); `.claude/launch.json` (local preview server "chr-flyer-editor")
+- **Next:** owner plays with it; animations are on-screen only (PNG is the still). A video export can be made with HyperFrames if wanted.
+
 ## 12 Dec 2026 (pre-order prices)
 - **Did:** added the owner's pre-order prices (pearl from $28,990, Bruno from $26,990, black from $25,990, all + stamp duty) and a notice: deposit before the car lands; price goes up on arrival. Footer now "Pre-order yours today". Call-for-price version kept as `chr-flyer-v4-callforprice.html`.
 - **Files:** `Ready Posts/C-HR Arriving Soon/` (chr-flyer.html, jpg, A4 PDF); each car's DETAILS.md

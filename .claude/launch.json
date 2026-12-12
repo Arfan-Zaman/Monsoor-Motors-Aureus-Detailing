@@ -6,6 +6,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "4173", "--directory", "Aureus Detailing/07 Website"],
       "port": 4173
+    },
+    {
+      "name": "chr-flyer-editor",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4180", "--directory", "Ready Posts/C-HR Arriving Soon/editor"],
+      "port": 4180
     }
   ]
 }
