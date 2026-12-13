@@ -4,6 +4,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 14 Dec 2026 (ceramic coating blog feature image)
+- **What I did:** Made the feature image for the blog post "Ceramic Coating Benefits" on Higgsfield, Nano Banana Pro 4K (4 credits; no free image option exists on the account, unlimited mode needs a plan upgrade). Water beading on glossy midnight-blue paint in a dark studio. Saved a 4K master and a 1920 px web JPG.
+- **Files changed:** `Aureus Detailing/07 Website/blog-images/ceramic-coating-benefits-feature-4k.png`, `...-1920.jpg`, generation log.
+- **Next:** Upload the 1920 JPG as the post's feature/OG image on the website (it currently uses hero-door-detailing.jpg). 0.91 credits left.
+
+---
+
 ## 13 Dec 2026 (flyer back: $850 cut-off moved to $12k)
 - **What I did:** Moved the cut-off to $12,000, as the owner chose. Yaris ($13,100) and Mazda 3 ($12,100) now also get $850 off, so 6 cars get $850 and 5 get $650. Print files, PDFs and README rebuilt.
 - **Files changed:** `back/back.html`, `FINAL/Monsoor-Stock-List-BACK-*`, `FINAL/Monsoor-Flyer-2-SIDED-print.pdf`; the Flyer folder copies + README.
