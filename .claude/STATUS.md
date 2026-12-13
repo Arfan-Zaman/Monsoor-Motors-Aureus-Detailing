@@ -4,6 +4,16 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: E07 re-scheduled once, with the designed thumbnail
+
+**What I did**
+- Arfan deleted both earlier copies. Scheduled E07 again with the designed thumbnail, same caption: Thu 17 Dec, 8:30 pm Adelaide = 6:00 pm Perth. Post ID 1723717419359637. Checked: it is the only E07 copy in the Scheduled list.
+
+**What's next**
+- After it goes live, pin the first comment: "Which step trips you up most: 1, 2 or 3?"
+
+---
+
 ## 13 Dec 2026: E07 designed thumbnail; re-scheduled with it
 
 **What I did**
