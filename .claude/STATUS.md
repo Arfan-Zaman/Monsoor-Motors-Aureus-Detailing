@@ -4,6 +4,17 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: E08 "Who's right?" roundabout reel finished
+
+**What I did**
+- Rendered the 680-frame Blender animation, checked every overlay against the real car paths, and rendered the final reel: 22.6 s, 1080 x 1920, -17 LUFS, peak -1 dB, 4.2 MB (upload as is). Wrote captions with the pinned answer comment.
+- Saved reel, cover and captions to the main folder `Monsoor Motors/Education Series/E08 Roundabout/`.
+
+**What's next**
+- Arfan reviews; if happy, make a designed thumbnail and schedule it (around Mon 21 or Tue 22 Dec), then save to Drive.
+
+---
+
 ## 13 Dec 2026: E08 "Who's right?" roundabout quiz, style frames for approval
 
 **What I did**
