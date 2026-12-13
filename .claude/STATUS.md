@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: E07 "Parallel parking in 3 steps" finished
+
+**What I did**
+- Rendered the 664-frame Blender animation, put the overlays over it, checked every step's markers against the real car path and rendered the final reel: 22.1 s, 1080 × 1920, −17 LUFS, peak −1 dB, 4.4 MB (small enough to upload as is).
+- Saved the reel, cover and captions to the main folder `Monsoor Motors/Education Series/E07 Parallel Parking/`.
+
+**Files changed**
+- `Monsoor Motors/Education Series/E07 Parallel Parking/` (video project; the mp4 stays local, not in git)
+
+**What's next**
+- Arfan reviews the reel. If he's happy: schedule it on Facebook and save it to Drive, like E06.
+
+---
+
 ## 13 Dec 2026: E07 overlays, sound and captions built; 3D animation rendering
 
 **What I did**
