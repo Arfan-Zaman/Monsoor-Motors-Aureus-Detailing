@@ -4,6 +4,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026 (flyer back: $850 on dearer cars)
+- **What I did:** The four cars over $15k (HiAce, Volvo S60, Outlander ES, MG ZS) now get $850 off; the other seven keep $650 off. Updated the header tag and the "How it works" tile. Re-made the print PNG and both PDFs, and updated the Flyer folder README.
+- **Files changed:** `Ready Posts/C-HR Arriving Soon/back/back.html`, `FINAL/Monsoor-Stock-List-BACK-*`, `FINAL/Monsoor-Flyer-2-SIDED-print.pdf`; the Flyer folder copies + README.
+- **Next:** Confirm the $15k cut-off with the boss and that all 11 cars are unsold, then print.
+
+---
+
 ## 13 Dec 2026 (flyer back: all 11 cars)
 - **What I did:** Rebuilt the flyer back with all 11 cars that have studio photos. That's the 4 website cars plus Volvo S60, MG ZS, both Outlanders, Mercedes ML300, Mazda 3 and Elantra, which were found in the Cars folders and on Facebook. Layout is a 4-across grid plus a "How it works" tile. Every price is $650 off. Plates blurred on the Mazda and Elantra. Re-made the 3x print, the back PDF and the 2-sided PDF.
 - **Files changed:** `Ready Posts/C-HR Arriving Soon/back/back.html`, `back/img/*.jpg` (11 crops), `FINAL/Monsoor-Stock-List-BACK-*`, `FINAL/Monsoor-Flyer-2-SIDED-print.pdf`; main checkout `Monsoor Motors/Flyer/2026-12-12 .../2026-12-13 *` files + README.
