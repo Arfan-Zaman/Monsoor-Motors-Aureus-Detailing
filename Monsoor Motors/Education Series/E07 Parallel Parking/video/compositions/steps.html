@@ -1,0 +1,172 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; color: #0F2747; }
+    #st-mark { position: absolute; left: 48px; top: 176px; width: 250px; opacity: 0.55; }
+
+    #st-card { position: absolute; left: 90px; top: 270px; width: 900px; height: 320px; border-radius: 44px;
+      background: rgba(247, 245, 242, 0.88); box-shadow: 0 14px 40px rgba(3, 11, 23, 0.35); }
+    .st-grp { position: absolute; inset: 0; }
+    .st-chip { position: absolute; left: 40px; top: 30px; padding: 9px 22px; border-radius: 30px; background: #FF5F15;
+      color: #0F2747; font-weight: 800; font-size: 28px; letter-spacing: 0.5px; white-space: nowrap; }
+    .st-chip.navy { background: #0F2747; color: #F7F5F2; }
+    .st-title { position: absolute; left: 40px; top: 98px; font-weight: 900; font-size: 76px; letter-spacing: -1px; white-space: nowrap; line-height: 1; }
+    .st-sub { position: absolute; left: 42px; right: 40px; top: 196px; font-weight: 600; font-size: 32px; line-height: 1.3; color: rgba(15, 39, 71, 0.85); }
+    .st-sub b { color: #0F2747; font-weight: 800; }
+    #st-h-title { top: 92px; font-size: 74px; line-height: 1.02; }
+    #st-h-title span { display: inline-block; }
+    #st-h-sub { top: 250px; font-size: 36px; font-weight: 700; color: #0F2747; }
+    #st-h-sub b { color: #FF5F15; font-weight: 900; }
+
+    #st-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .st-tag { position: absolute; padding: 8px 18px; border-radius: 22px; background: #F7F5F2; color: #0F2747;
+      font-weight: 800; font-size: 28px; box-shadow: 0 8px 18px rgba(3, 11, 23, 0.4); white-space: nowrap; }
+    #st-gap { left: 515px; top: 628px; }
+    #st-bump { left: 440px; top: 1046px; }
+    #st-45 { left: 772px; top: 1010px; font-size: 40px; padding: 8px 22px; border: 4px solid #FF5F15; }
+
+    #st-wheel { position: absolute; left: 785px; top: 620px; width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(15, 39, 71, 0.88); box-shadow: 0 10px 26px rgba(3, 11, 23, 0.45); }
+    #st-wheel svg { position: absolute; inset: 0; }
+    #st-wl { position: absolute; left: 735px; top: 836px; width: 300px; height: 56px; }
+    .st-wl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 28px;
+      background: #F7F5F2; color: #0F2747; font-weight: 800; font-size: 28px; box-shadow: 0 8px 18px rgba(3, 11, 23, 0.4); white-space: nowrap; }
+    .st-wl.hot { background: #FF5F15; color: #0F2747; }
+
+    #st-pill { position: absolute; left: 190px; top: 1420px; width: 700px; height: 84px; border-radius: 42px; background: rgba(15, 39, 71, 0.92);
+      color: #F7F5F2; font-weight: 800; font-size: 40px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 26px rgba(3, 11, 23, 0.4); }
+    #st-done { position: absolute; left: 598px; top: 1206px; padding: 14px 34px; border-radius: 44px; background: #FF5F15; color: #0F2747;
+      font-weight: 900; font-size: 60px; letter-spacing: 1px; box-shadow: 0 12px 30px rgba(3, 11, 23, 0.5); }
+    #st-kerb { position: absolute; left: 600px; top: 1316px; }
+  </style>
+  <div id="root" data-composition-id="steps" data-width="1080" data-height="1920">
+    <img id="st-mark" src="assets/logo-white.png" alt="Monsoor Motors" />
+
+    <svg id="st-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="st-sh" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#030B17" flood-opacity="0.5" />
+        </filter>
+      </defs>
+      <g filter="url(#st-sh)" fill="none" stroke-linecap="round">
+        <path id="st-gapline" d="M533 694 V746 M533 720 H606 M606 694 V746" stroke="#F7F5F2" stroke-width="7" />
+        <path id="st-bumpline" d="M396 1027 H768" stroke="#FF5F15" stroke-width="8" stroke-dasharray="20 14" />
+        <path id="st-ref" d="M654 1150 V990" stroke="#F7F5F2" stroke-width="6" stroke-dasharray="10 12" />
+        <path id="st-arc" d="M654 1010 A130 130 0 0 1 746 1048" stroke="#FF5F15" stroke-width="9" />
+        <rect id="st-box" x="392" y="1096" width="156" height="366" rx="34" stroke="#FF5F15" stroke-width="9" />
+      </g>
+    </svg>
+
+    <div id="st-gap" class="st-tag" data-layout-allow-safe-zone>1 m</div>
+    <div id="st-bump" class="st-tag" data-layout-allow-safe-zone>Rear bumpers level</div>
+    <div id="st-45" class="st-tag" data-layout-allow-safe-zone>45&#176;</div>
+
+    <div id="st-wheel" data-layout-allow-safe-zone>
+      <svg viewBox="0 0 200 200">
+        <g id="st-wg">
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#F7F5F2" stroke-width="15" />
+          <path d="M30 100 H82 M118 100 H170 M100 118 V170" stroke="#F7F5F2" stroke-width="13" stroke-linecap="round" />
+          <circle cx="100" cy="100" r="20" fill="#F7F5F2" />
+          <rect x="92" y="22" width="16" height="22" rx="4" fill="#FF5F15" />
+        </g>
+      </svg>
+    </div>
+    <div id="st-wl" data-layout-allow-safe-zone>
+      <div id="st-wl0" class="st-wl">INDICATE LEFT</div>
+      <div id="st-wl1" class="st-wl hot">FULL LEFT</div>
+      <div id="st-wl2" class="st-wl">STRAIGHTEN</div>
+      <div id="st-wl3" class="st-wl hot">FULL RIGHT</div>
+      <div id="st-wl4" class="st-wl">STRAIGHTEN</div>
+    </div>
+
+    <div id="st-card">
+      <div id="st-hook" class="st-grp">
+        <div class="st-chip navy">CAR SMARTS</div>
+        <div id="st-h-title" class="st-title"><span>HATE PARALLEL</span><br /><span>PARKING?</span></div>
+        <div id="st-h-sub" class="st-sub"><b>3 steps.</b> That's it.</div>
+      </div>
+      <div id="st-s1" class="st-grp">
+        <div class="st-chip">STEP 1 OF 3</div>
+        <div class="st-title">LINE UP</div>
+        <div class="st-sub" data-layout-allow-safe-zone>Stop <b>1 m out</b>, rear bumpers level.</div>
+      </div>
+      <div id="st-s2" class="st-grp">
+        <div class="st-chip">STEP 2 OF 3</div>
+        <div class="st-title">FULL LEFT LOCK</div>
+        <div class="st-sub" data-layout-allow-safe-zone>Back a little, turn <b>fully left</b>, reverse to <b>45&#176;</b>.</div>
+      </div>
+      <div id="st-s3" class="st-grp">
+        <div class="st-chip">STEP 3 OF 3</div>
+        <div class="st-title">FULL RIGHT LOCK</div>
+        <div class="st-sub" data-layout-allow-safe-zone>Front clear? Turn <b>fully right</b> and swing in.</div>
+      </div>
+    </div>
+
+    <div id="st-pill" data-layout-allow-safe-zone>Straighten. Back a little.</div>
+    <div id="st-done" data-layout-allow-safe-zone>PARKED!</div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  gsap.set(["#st-s1", "#st-s2", "#st-s3"], { opacity: 0 });
+  gsap.set(["#st-wl0", "#st-wl1", "#st-wl2", "#st-wl3", "#st-wl4"], { opacity: 0 });
+  gsap.set(["#st-gapline", "#st-bumpline", "#st-ref", "#st-arc", "#st-gap", "#st-bump", "#st-45", "#st-pill", "#st-done"], { opacity: 0 });
+  gsap.set("#st-box", { strokeDasharray: 1200, strokeDashoffset: 1200, opacity: 0 });
+  gsap.set(["#st-wheel", "#st-wl"], { scale: 0 });
+
+  // watermark and hook card
+  tl.fromTo("#st-mark", { opacity: 0 }, { opacity: 0.55, duration: 0.6, ease: "power2.out" }, 0.1);
+  tl.fromTo("#st-card", { y: -80, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 0.35);
+  tl.fromTo("#st-hook .st-chip", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 0.65);
+  tl.fromTo("#st-h-title span", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out", stagger: 0.22 }, 0.75);
+  tl.fromTo("#st-h-sub", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 1.55);
+
+  // card content swaps
+  const swap = (from, to, t) => {
+    tl.to(from, { opacity: 0, y: -18, duration: 0.25, ease: "power2.in" }, t);
+    tl.fromTo(to, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, t + 0.22);
+    tl.fromTo(to + " .st-chip", { scale: 0.6 }, { scale: 1, duration: 0.35, ease: "back.out(2.4)" }, t + 0.25);
+  };
+  swap("#st-hook", "#st-s1", 3.15);
+  swap("#st-s1", "#st-s2", 5.45);
+  swap("#st-s2", "#st-s3", 11.95);
+
+  // steering wheel widget
+  tl.to(["#st-wheel", "#st-wl"], { scale: 1, duration: 0.45, ease: "back.out(2)", stagger: 0.08 }, 3.4);
+  const labels = [["#st-wl0", 3.45], ["#st-wl1", 6.5], ["#st-wl2", 10.2], ["#st-wl3", 11.9], ["#st-wl4", 15.6]];
+  labels.forEach(([id, t], k) => {
+    if (k > 0) tl.to(labels[k - 1][0], { opacity: 0, duration: 0.1 }, t - 0.1);
+    tl.fromTo(id, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, t + 0.05);
+  });
+  // wheel turns: hand over hand, about 1.25 turns to full lock
+  tl.to("#st-wg", { rotation: -450, svgOrigin: "100 100", duration: 0.5, ease: "power2.inOut" }, 6.53);
+  tl.to("#st-wg", { rotation: 0, svgOrigin: "100 100", duration: 0.5, ease: "power2.inOut" }, 10.23);
+  tl.to("#st-wg", { rotation: 450, svgOrigin: "100 100", duration: 0.5, ease: "power2.inOut" }, 11.93);
+  tl.to("#st-wg", { rotation: 0, svgOrigin: "100 100", duration: 0.5, ease: "power2.inOut" }, 15.63);
+  tl.to(["#st-wheel", "#st-wl"], { scale: 0, duration: 0.3, ease: "power2.in" }, 16.9);
+
+  // step 1 marks: 1 m gap, rear bumpers level
+  tl.to("#st-gapline", { opacity: 1, duration: 0.3 }, 3.7);
+  tl.fromTo("#st-gap", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 3.8);
+  tl.to("#st-bumpline", { opacity: 1, duration: 0.3 }, 4.2);
+  tl.fromTo("#st-bump", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 4.3);
+  tl.to(["#st-gapline", "#st-gap", "#st-bumpline", "#st-bump"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 5.45);
+
+  // step 2: 45 degree marker
+  tl.to("#st-ref", { opacity: 1, duration: 0.25 }, 9.95);
+  tl.fromTo("#st-arc", { opacity: 0, strokeDasharray: 140, strokeDashoffset: 140 }, { opacity: 1, strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 10.0);
+  tl.fromTo("#st-45", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 10.15);
+  tl.to(["#st-ref", "#st-arc", "#st-45"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 11.7);
+  tl.fromTo("#st-pill", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, 10.7);
+  tl.to("#st-pill", { opacity: 0, y: 30, duration: 0.3, ease: "power2.in" }, 11.95);
+
+  // parked
+  tl.to("#st-box", { opacity: 1, duration: 0.1 }, 17.2);
+  tl.to("#st-box", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 17.2);
+  tl.fromTo("#st-done", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.6)" }, 17.3);
+
+  // clear before the end card
+  tl.to(["#st-card", "#st-done", "#st-box"], { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, 18.2);
+  tl.to("#st-mark", { opacity: 0, duration: 0.3 }, 18.3);
+  window.__timelines["steps"] = tl;
+  </script>
+</template>

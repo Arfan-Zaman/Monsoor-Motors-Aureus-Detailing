@@ -4,6 +4,22 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: E07 overlays, sound and captions built; 3D animation rendering
+
+**What I did**
+- Arfan approved the style frames. Started the full Blender animation render (664 frames, about 38 min).
+- Built the HyperFrames overlay project: hook card, step cards 1 to 3, a steering-wheel icon that turns with the car, the 1 m gap bracket, the rear-bumpers line, the 45° marker, "Straighten. Back a little.", the PARKED! box and the end card "Know a learner? Tag them." Check passes; reviewed over a stand-in background.
+- Built music (Good Vibe, CC0) and sound effects (indicator ticks, pops, wheel clicks, impact). Wrote the captions.
+
+**Files changed**
+- `Monsoor Motors/Education Series/E07 Parallel Parking/video/` (index.html, compositions/steps.html, compositions/endcard.html, build_audio.sh, audio credits)
+- `Monsoor Motors/Education Series/E07 Parallel Parking/E07-Captions.md`, `track.json`
+
+**What's next**
+- When the render finishes: encode it to street.mp4, review snapshots on the real animation, render the final reel, save it locally and send it to Arfan.
+
+---
+
 ## 13 Dec 2026: E07 "Parallel parking in 3 steps", style frames for approval
 
 **What I did**

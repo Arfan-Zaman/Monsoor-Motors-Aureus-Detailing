@@ -1,0 +1,5 @@
+.hyperframes/
+renders/
+audio/*.wav
+audio/*.mp3
+assets/*.mp4
