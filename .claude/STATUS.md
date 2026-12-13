@@ -4,6 +4,21 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: E08 "Who's right?" roundabout quiz, style frames for approval
+
+**What I did**
+- Confirmed the WA rule (Road Safety Commission, "Road rules explained"): turning right at a roundabout, indicate right from the right lane; indicate left after passing the exit before yours.
+- Built a two-lane Perth roundabout in Blender (E06/E07 look), with simulated paths for our car B (right lane, right turn, exits east) and a red car A (left lane, goes straight after the reveal). Minimum gap 1 m, realistic 29 km/h, indicators switch right to left.
+- Built the HyperFrames quiz overlay from the simulated paths (paths, A/B badges, countdown, "B IS RIGHT", "Two cars, one exit", indicator tags, end card) plus music/SFX. Check passes. Style frames: `Monsoor Motors/Education Series/E08 Roundabout/stills/E08-styleframes.jpg`.
+
+**Files changed**
+- `Monsoor Motors/Education Series/E08 Roundabout/` (E08-Plan.md, blender/scene.py, track.json, quiz.tpl.html, build_quiz.py, video/)
+
+**What's next**
+- Arfan approves the style frames; then render the full animation (680 frames), final reel, captions.
+
+---
+
 ## 13 Dec 2026: E07 re-scheduled once, with the designed thumbnail
 
 **What I did**
