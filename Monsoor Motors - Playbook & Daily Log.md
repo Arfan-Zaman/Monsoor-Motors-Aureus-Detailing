@@ -218,3 +218,4 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - To-do next:
 -->
 - 13 Dec 2026: Car Smarts E06 "Who goes first?" (20 s, AutoDad-style top-down 3D quiz, Blender EEVEE + HyperFrames, natural colours, our navy car with bonnet logo, CC0 music, no voiceover, no credits). Scheduled on Facebook for Fri 18 Dec 2026, 7:00 pm Perth; Drive folder "13.12.2026 - Car Smarts E06 Who Goes First". Files in `Monsoor Motors/Education Series/E06 Who Goes First/`. Research behind it: `Facebook/Research/`.
+- 13 Dec 2026: Car Smarts E07 "Parallel parking in 3 steps" (22.1 s, same Blender + HyperFrames look as E06; path simulated with a steering model; steering-wheel icon, 1 m bracket, 45° marker, PARKED box). Scheduled on Facebook for Thu 17 Dec 2026, 6:00 pm Perth; Drive folder "13.12.2026 - Car Smarts E07 Parallel Parking". Files in `Monsoor Motors/Education Series/E07 Parallel Parking/`.

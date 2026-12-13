@@ -4,6 +4,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: E07 scheduled on Facebook for Thu 17 Dec, 6:00 pm Perth; saved to Drive
+
+**What I did**
+- Scheduled the E07 reel in Meta Business Suite with caption and custom cover: Thu Dec 17, 8:30 pm Adelaide time (6:00 pm Perth). Verified in the Scheduled list. Thursday also has the E03 carousel (8:00 pm Perth) and a reel just after midnight Adelaide time (10:00 pm Wed Perth).
+- Drive: folder "13.12.2026 - Car Smarts E07 Parallel Parking" in "Monsoor motors content" with Reel.mp4, Cover.jpg, Captions.md.
+
+**Files changed**
+- `.claude/STATUS.md`, playbook daily log
+
+**What's next**
+- After it goes live, pin the first comment: "Which step trips you up most: 1, 2 or 3?"
+
+---
+
 ## 13 Dec 2026: E07 "Parallel parking in 3 steps" finished
 
 **What I did**
