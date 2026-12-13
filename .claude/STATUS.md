@@ -4,6 +4,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026 (flyer back: $850 cut-off moved to $12k)
+- **What I did:** Moved the cut-off to $12,000, as the owner chose. Yaris ($13,100) and Mazda 3 ($12,100) now also get $850 off, so 6 cars get $850 and 5 get $650. Print files, PDFs and README rebuilt.
+- **Files changed:** `back/back.html`, `FINAL/Monsoor-Stock-List-BACK-*`, `FINAL/Monsoor-Flyer-2-SIDED-print.pdf`; the Flyer folder copies + README.
+- **Next:** Confirm all 11 cars are unsold, then print double-sided.
+
+---
+
 ## 13 Dec 2026 (flyer back: $850 on dearer cars)
 - **What I did:** The four cars over $15k (HiAce, Volvo S60, Outlander ES, MG ZS) now get $850 off; the other seven keep $650 off. Updated the header tag and the "How it works" tile. Re-made the print PNG and both PDFs, and updated the Flyer folder README.
 - **Files changed:** `Ready Posts/C-HR Arriving Soon/back/back.html`, `FINAL/Monsoor-Stock-List-BACK-*`, `FINAL/Monsoor-Flyer-2-SIDED-print.pdf`; the Flyer folder copies + README.
