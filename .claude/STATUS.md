@@ -4,6 +4,19 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026: E07 designed thumbnail; re-scheduled with it
+
+**What I did**
+- Made a designed thumbnail (car lined up at step 1, dotted path into a dashed target space, "PARALLEL PARKING" card with a "3 STEPS" badge): `Monsoor Motors/Education Series/E07 Parallel Parking/cover/`.
+- Meta can't change the thumbnail of a scheduled reel, so I scheduled a new copy with the thumbnail (post ID 1886230109075193, Thu 17 Dec 6:00 pm Perth).
+- The old copy (post ID 1738868514243018, plain-frame cover) is STILL scheduled at the same time: "Move to trash" in Business Suite failed silently three times. Arfan needs to delete it, or both will post.
+- Thumbnail added to the E07 Drive folder.
+
+**What's next**
+- Delete old post 1738868514243018 before Thursday.
+
+---
+
 ## 13 Dec 2026: E07 scheduled on Facebook for Thu 17 Dec, 6:00 pm Perth; saved to Drive
 
 **What I did**
