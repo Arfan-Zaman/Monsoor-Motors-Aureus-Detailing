@@ -1,0 +1,39 @@
+# Monsoor Studio settings for this car (read by Tools/car_studio/make_brand_posts.py)
+car:
+  # From the website listing, stock no. 103 (read 30 Nov 2026):
+  # https://monsoormotors.com.au/buy/2018-mazda-mazda3-sp25-astina-bn-my18/jocVhJy4JCt1X8qm5DAn1g
+  make: Mazda
+  model: 3 SP25 Astina    # BN MY18 sedan
+  year: 2018
+  km: 222935
+  price: 12950           # excl. government charges (website also shows "or $62 per week*")
+  rego_until: 12/2026    # website: rego expiry 28/12/2026
+  transmission: Automatic
+  colour: Grey
+  engine: 2.5L petrol (2488cc)
+  warranty: 6 month parts and labour warranty with the advertised price
+  # Do not put "excellent" condition on the images (222,935 km).
+
+blur_plates: false     # sale listing: real plate 1GNA 050 shown, as on the Elantra
+
+# Real flaws, visible in the real photos AND kept in the generated images:
+condition_notes:
+  - Z-shaped split in the driver's seat-cushion leather; wear and grime on the driver's seat
+  - Steering-wheel rim leather worn
+
+# Branded v2 set (make_brand_posts.py), 30 Nov 2026. Source: owner's monsoor_final_all_images.zip
+# (Higgsfield studio clones made with .claude/skills/aureus-video-studio/assets/prompts/mazda3-1GNA050-studio-clone.md).
+# All 9 checked against the real photos: plate 1GNA 050, colour, wheels, sunroof, badges, sensors, flaws. None rejected.
+branded_set:
+  source: Generated
+  out: Final - Ready to Post
+  hero: 02_side.jpg
+  slides:
+    - {file: 03_front34.jpg, label: Front}
+    - {file: 01_front.jpg, label: Front view}
+    - {file: 04_rear.jpg, label: Rear}
+    - {file: 05_cabin.jpg, label: Cabin}
+    - {file: 06_dash.jpg, label: Dashboard}
+    - {file: 07_seat.jpg, label: Driver's seat}
+    - {file: 08_rearseat.jpg, label: Rear seats}
+    - {file: 09_sunroof.jpg, label: Sunroof}

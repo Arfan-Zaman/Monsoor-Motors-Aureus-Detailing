@@ -1,0 +1,16 @@
+MONSOOR MOTORS BILL BOARD: FINAL (5 Dec 2026)
+Orange background, deep navy circle with logo, BUY. SELL. IMPORT., phone, Finance / Warranty / Rent to own,
+website, address, MV Dealership Licence MD32748. Finished size 6020 x 2070 mm (602 x 207 cm).
+
+>> SEND THE PRINTER: Monsoor-Bill-Board-6020x2070mm-PRINTER-PACK.pdf
+   Page 1: print instructions (size, colours, anti-fade inks and UV laminate, colour proof, our contact details).
+   Page 2: the artwork at full size, print colours (CMYK FOGRA39), 100 dpi.
+
+Other files in this folder:
+- Monsoor-Bill-Board-6020x2070mm-ARTWORK-CMYK-100dpi.tif: same artwork as a picture file, if the printer asks.
+- Monsoor-Bill-Board-6020x2070mm-vector-RGB.pdf: vector version, only if the printer asks for vector.
+- Monsoor-Bill-Board-6020x2070mm-preview.png: small preview to look at or share.
+
+Still to agree with the printer: finishing (hems and eyelets, or frame mounting) and their fade warranty.
+Earlier versions were removed on 5 Dec 2026; the design sources stay in the project repo (Display Board/).
+Editor: https://claude.ai/artifact/BiqEoUT7LYb7w84UkciftZ

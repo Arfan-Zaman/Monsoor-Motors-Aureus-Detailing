@@ -1,0 +1,35 @@
+{
+  "car": {
+    "year": "2019",
+    "make": "Toyota",
+    "model": "Yaris",
+    "model_full": "Yaris Ascent",
+    "tagline": "Economical City Hatch",
+    "price": "$13,950",
+    "price_note": "",
+    "spec": "111,596 km<br>Rego to 27/06/2027",
+    "services": "BUY · SELL · IMPORT · FINANCE",
+    "ribbon": ["111,596 KM", "1.3L PETROL", "AUTOMATIC", "REVERSE CAMERA", "6 MONTH WARRANTY", "REGO TO 27/06/2027"],
+    "ribbon2": ["2019 YARIS ASCENT", "$13,950", "VICTORIA PARK"],
+    "punch": ["111,596 KM", "6 MONTH WARRANTY"],
+    "features": [
+      ["camera", "Reverse<br>Camera"],
+      ["bluetooth", "Bluetooth"],
+      ["cruise", "Cruise<br>Control"],
+      ["aircon", "Air<br>Conditioning"],
+      ["shield", "6 Month<br>Warranty"],
+      ["auto", "Automatic"]
+    ]
+  },
+  "source": "Generated",
+  "out": "Final - Ready to Post",
+  "cards": [
+    {"file": "01_front34.jpg", "out": "01_hero.jpg", "hero": true, "shift": -150, "cutout": "01_front34_cutout.png"},
+    {"file": "02_front.jpg", "out": "02_front.jpg", "label": "Front view", "zoom": 1.3, "origin": "50% 50%", "shift": -30, "info": "Honest condition|Bonnet dent shown"},
+    {"file": "03_side.jpg", "out": "03_side.jpg", "label": "Side view", "info": "Engine|1.3L Petrol Auto"},
+    {"file": "04_rear.jpg", "out": "04_rear.jpg", "label": "Rear view", "zoom": 1.3, "origin": "50% 50%", "shift": -30, "info": "Standard|Reverse Camera"},
+    {"file": "05_dashboard.jpg", "out": "05_dashboard.jpg", "label": "Dashboard", "info": "Comfort|Bluetooth + Cruise Control"},
+    {"file": "06_front_seats.jpg", "out": "06_front_seats.jpg", "label": "Driver's seat", "info": "Included in the price|6 Month Warranty"},
+    {"file": "07_odometer_real_photo.jpg", "out": "07_odometer.jpg", "label": "Odometer", "zoom": 1.25, "origin": "62% 62%", "pos": "62% 50%", "info": "Real photo|111,596 km"}
+  ]
+}
