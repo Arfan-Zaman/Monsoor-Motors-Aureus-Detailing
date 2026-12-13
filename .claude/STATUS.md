@@ -4,6 +4,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026 (flyer back: all 11 cars)
+- **What I did:** Rebuilt the flyer back with all 11 cars that have studio photos. That's the 4 website cars plus Volvo S60, MG ZS, both Outlanders, Mercedes ML300, Mazda 3 and Elantra, which were found in the Cars folders and on Facebook. Layout is a 4-across grid plus a "How it works" tile. Every price is $650 off. Plates blurred on the Mazda and Elantra. Re-made the 3x print, the back PDF and the 2-sided PDF.
+- **Files changed:** `Ready Posts/C-HR Arriving Soon/back/back.html`, `back/img/*.jpg` (11 crops), `FINAL/Monsoor-Stock-List-BACK-*`, `FINAL/Monsoor-Flyer-2-SIDED-print.pdf`; main checkout `Monsoor Motors/Flyer/2026-12-12 .../2026-12-13 *` files + README.
+- **Next:** Confirm all 11 are still unsold before printing. The 7 non-website cars should also be added to the website.
+
+---
+
 ## 13 Dec 2026 (flyer back: stock list)
 - **Did:** built the flyer back side "In stock now": the 4 website-stock cars that have our studio photos (HiAce, Yaris Ascent, Civic, Kluger), website price minus a flat $650 flyer discount (owner's call), km, engine, transmission, 4 features each; same palette and footer as the front. Made a 2-sided print PDF (front + back). Other 7 website cars have no studio photos yet, so they are not on it.
 - **Files:** `Ready Posts/C-HR Arriving Soon/back/` (back.html, img/); `FINAL/` (Monsoor-Stock-List-BACK-*, Monsoor-Flyer-2-SIDED-print.pdf); copies in `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/` (2026-12-13 names, README updated)

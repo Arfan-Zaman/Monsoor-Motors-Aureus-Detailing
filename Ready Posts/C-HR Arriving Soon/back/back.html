@@ -13,35 +13,37 @@ header{display:flex;align-items:center;justify-content:space-between;position:re
 .pill{background:var(--navy);color:var(--white);border-radius:999px;padding:12px 22px;font-weight:700;font-size:19px;text-align:center;line-height:1.3}
 .pill b{color:var(--orange);display:block}
 .title{display:flex;align-items:flex-end;justify-content:space-between;position:relative}
-h1{font-size:72px;font-weight:900;line-height:1;letter-spacing:-2.6px}
-.tag.big{font-size:24px;padding:11px 20px;margin-bottom:4px}
+h1{font-size:60px;white-space:nowrap;font-weight:900;line-height:1;letter-spacing:-2.6px}
+.tag.big{font-size:21px;padding:10px 18px;margin-bottom:4px;white-space:nowrap}
 .sub{display:flex;gap:10px;position:relative}
 .tag{background:var(--navy);color:var(--white);font-weight:800;font-size:22px;padding:9px 18px;border-radius:12px}
 .tag b{color:var(--soft)}
 .tag.o{background:var(--white);color:var(--navy);font-weight:700}
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;position:relative;margin-top:2px}
-.card{background:var(--white);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
-.ph{aspect-ratio:1.85;background:#cfcfcd center/cover no-repeat;position:relative;flex:none}
-.save{position:absolute;right:12px;top:12px;background:var(--orange);color:#fff;font-weight:900;font-size:15px;letter-spacing:.4px;border-radius:999px;padding:7px 13px;box-shadow:0 4px 10px rgba(15,39,71,.25)}
-.body{flex:1;padding:11px 18px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:0}
-.t{font-weight:900;font-size:23px;letter-spacing:-.4px;line-height:1.1}
-.s{font-weight:600;font-size:14.5px;color:var(--grey);margin-top:2px}
-.stats{display:flex;gap:6px}
-.st{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:5px 8px;font-weight:800;font-size:14px;white-space:nowrap;text-align:center}
-.feats{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
-.f{font-weight:700;font-size:14px;display:flex;align-items:center;gap:5px;white-space:nowrap}
-.f::before{content:"✓";color:var(--orange);font-weight:900;font-size:15px}
-.price{display:flex;align-items:center;justify-content:space-between;border-top:1.5px solid var(--line);padding-top:7px}
-.was{font-weight:700;font-size:15px;color:var(--grey)}
-.was s{text-decoration-thickness:2px;text-decoration-color:var(--orange)}
-.now{background:var(--navy);color:var(--white);border-radius:12px;padding:6px 14px;display:flex;align-items:baseline;gap:8px;line-height:1}
-.now small{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--soft)}
-.now b{font-size:25px;font-weight:900;letter-spacing:-.5px}
-.notice{position:relative;background:var(--white);border-radius:18px;padding:12px 18px;display:flex;align-items:center;gap:14px}
-.notice .nt{background:var(--orange);color:#fff;font-weight:900;font-size:15px;letter-spacing:.6px;text-transform:uppercase;border-radius:10px;padding:8px 12px;white-space:nowrap}
-.notice p{white-space:nowrap;font-size:15.8px;font-weight:700;line-height:1.3}
-.notice p em{font-style:normal;color:var(--orange)}
-footer{background:var(--navy);color:var(--white);margin:6px -44px 0;padding:18px 44px 20px;display:flex;flex-direction:column;gap:10px;position:relative}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:10px;position:relative}
+.card{background:var(--white);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.ph{aspect-ratio:1.6;background:#cfcfcd center/cover no-repeat;position:relative;flex:none}
+.save{position:absolute;right:8px;top:8px;background:var(--orange);color:#fff;font-weight:900;font-size:11.5px;letter-spacing:.4px;border-radius:999px;padding:5px 9px;box-shadow:0 3px 8px rgba(15,39,71,.25)}
+.body{flex:1;padding:9px 12px 11px;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.ey{font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--orange)}
+.t{font-weight:900;font-size:19px;letter-spacing:-.4px;line-height:1.1;white-space:nowrap}
+.s{font-weight:700;font-size:12.5px;color:var(--grey);line-height:1.35;margin-top:3px}
+.feats{display:flex;flex-direction:column;gap:2px;margin-top:5px}
+.f{font-weight:700;font-size:12.5px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.f::before{content:"✓";color:var(--orange);font-weight:900;font-size:13px}
+.price{display:flex;align-items:center;justify-content:space-between;border-top:1.5px solid var(--line);padding-top:7px;margin-top:6px}
+.was{font-weight:700;font-size:12px;color:var(--grey);line-height:1.15}
+.was s{text-decoration-thickness:2px;text-decoration-color:var(--orange);font-size:13.5px}
+.now{background:var(--navy);color:var(--white);border-radius:10px;padding:6px 10px;line-height:1}
+.now b{font-size:20px;font-weight:900;letter-spacing:-.4px}
+.howto{background:var(--navy);color:var(--white);border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.howto .k{display:inline-block;align-self:flex-start;background:var(--orange);color:#fff;font-weight:900;font-size:13px;letter-spacing:.8px;border-radius:8px;padding:6px 10px}
+.howto h3{font-size:27px;font-weight:900;line-height:1.05;letter-spacing:-.6px}
+.howto h3 em{font-style:normal;color:var(--orange)}
+.howto p{font-size:13.5px;font-weight:600;line-height:1.4;color:#D9DEE8}
+.howto ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.howto li{font-size:14px;font-weight:700;display:flex;gap:7px}
+.howto li::before{content:"✓";color:var(--orange);font-weight:900}
+footer{background:var(--navy);color:var(--white);margin:4px -44px 0;padding:15px 44px 17px;display:flex;flex-direction:column;gap:10px;position:relative}
 .cta{display:flex;align-items:center;justify-content:space-between}
 .cta .q{font-size:26px;font-weight:800;line-height:1.25}
 .cta .q span{display:block;font-size:19px;font-weight:600;color:var(--soft)}
@@ -53,48 +55,93 @@ footer{background:var(--navy);color:var(--white);margin:6px -44px 0;padding:18px
   <div class="logo"><img src="../../../Brand Kit/01 Logo/Monsoor-Logo-Horizontal-Navy.png" alt="Monsoor Motors"></div>
   <div class="pill">Victoria Park · Perth<b>Licensed dealer</b></div>
 </header>
-<div class="title"><h1>In stock now</h1><span class="tag big">Flyer special · <b>$650 off</b> every car</span></div>
+<div class="title"><h1>In stock now</h1><span class="tag big">11 cars · <b>$650 off</b> every one · all automatic</span></div>
 
 <section class="grid">
   <article class="card">
     <div class="ph" style="background-image:url('img/hiace.jpg')"><span class="save">SAVE $650</span></div>
-    <div class="body">
-      <div class="t">2014 Toyota HiAce Commuter</div>
-      <div class="stats"><span class="st">208,725 km</span><span class="st">3.0L turbo diesel</span><span class="st">Automatic</span></div>
-      <div class="feats"><span class="f">Wheelchair access</span><span class="f">Flexible seating</span><span class="f">Air conditioning</span><span class="f">6-month warranty</span></div>
-      <div class="price"><span class="was">Was <s>$36,990</s></span><span class="now"><small>Flyer price</small><b>$36,340</b></span></div>
+    <div class="body"><div><div class="ey">2014 Toyota</div><div class="t">HiAce Commuter</div><div class="s">208,725 km · 3.0L turbo diesel</div>
+      <div class="feats"><span class="f">Wheelchair access</span><span class="f">6-month warranty</span></div></div>
+      <div class="price"><span class="was">Was<br><s>$36,990</s></span><span class="now"><b>$36,340</b></span></div>
+    </div>
+  </article>
+  <article class="card">
+    <div class="ph" style="background-image:url('img/volvo.jpg')"><span class="save">SAVE $650</span></div>
+    <div class="body"><div><div class="ey">2019 Volvo</div><div class="t">S60 T5 R-Design</div><div class="s">108,572 km · 2.0L turbo petrol</div>
+      <div class="feats"><span class="f">Panoramic sunroof</span><span class="f">Leather sports seats</span></div></div>
+      <div class="price"><span class="was">Was<br><s>$19,999</s></span><span class="now"><b>$19,349</b></span></div>
+    </div>
+  </article>
+  <article class="card">
+    <div class="ph" style="background-image:url('img/out18.jpg')"><span class="save">SAVE $650</span></div>
+    <div class="body"><div><div class="ey">2018 Mitsubishi</div><div class="t">Outlander ES</div><div class="s">102,037 km · 2.4L petrol</div>
+      <div class="feats"><span class="f">7 seats · Apple CarPlay</span><span class="f">Reverse camera</span></div></div>
+      <div class="price"><span class="was">Was<br><s>$18,950</s></span><span class="now"><b>$18,300</b></span></div>
+    </div>
+  </article>
+  <article class="card">
+    <div class="ph" style="background-image:url('img/mg.jpg')"><span class="save">SAVE $650</span></div>
+    <div class="body"><div><div class="ey">2025 MG</div><div class="t">ZS Vibe</div><div class="s">54,421 km · 1.5L petrol</div>
+      <div class="feats"><span class="f">One owner</span><span class="f">360° camera</span></div></div>
+      <div class="price"><span class="was">Was<br><s>$18,450</s></span><span class="now"><b>$17,800</b></span></div>
     </div>
   </article>
   <article class="card">
     <div class="ph" style="background-image:url('img/yaris.jpg')"><span class="save">SAVE $650</span></div>
-    <div class="body">
-      <div class="t">2019 Toyota Yaris Ascent</div>
-      <div class="stats"><span class="st">111,596 km</span><span class="st">1.3L petrol</span><span class="st">Automatic</span></div>
-      <div class="feats"><span class="f">Reverse camera</span><span class="f">Bluetooth</span><span class="f">Cruise control</span><span class="f">Rego to 06/2027</span></div>
-      <div class="price"><span class="was">Was <s>$13,950</s></span><span class="now"><small>Flyer price</small><b>$13,300</b></span></div>
+    <div class="body"><div><div class="ey">2019 Toyota</div><div class="t">Yaris Ascent</div><div class="s">111,596 km · 1.3L petrol</div>
+      <div class="feats"><span class="f">Reverse camera</span><span class="f">Rego to 06/2027</span></div></div>
+      <div class="price"><span class="was">Was<br><s>$13,950</s></span><span class="now"><b>$13,300</b></span></div>
+    </div>
+  </article>
+  <article class="card">
+    <div class="ph" style="background-image:url('img/mazda.jpg')"><span class="save">SAVE $650</span></div>
+    <div class="body"><div><div class="ey">2018 Mazda</div><div class="t">3 SP25 Astina</div><div class="s">222,935 km · 2.5L petrol</div>
+      <div class="feats"><span class="f">Sunroof · Head-up display</span><span class="f">Heated leather seats</span></div></div>
+      <div class="price"><span class="was">Was<br><s>$12,950</s></span><span class="now"><b>$12,300</b></span></div>
+    </div>
+  </article>
+  <article class="card">
+    <div class="ph" style="background-image:url('img/merc.jpg')"><span class="save">SAVE $650</span></div>
+    <div class="body"><div><div class="ey">2009 Mercedes-Benz</div><div class="t">ML 300 CDI 4MATIC</div><div class="s">187,409 km · 3.0L V6 diesel</div>
+      <div class="feats"><span class="f">All-wheel drive</span><span class="f">Leather · Sunroof</span></div></div>
+      <div class="price"><span class="was">Was<br><s>$10,990</s></span><span class="now"><b>$10,340</b></span></div>
     </div>
   </article>
   <article class="card">
     <div class="ph" style="background-image:url('img/civic.jpg')"><span class="save">SAVE $650</span></div>
-    <div class="body">
-      <div class="t">2007 Honda Civic VTi-L</div>
-      <div class="stats"><span class="st">183,180 km</span><span class="st">4-cyl petrol</span><span class="st">Automatic</span></div>
-      <div class="feats"><span class="f">Full service history</span><span class="f">5 seats</span><span class="f">Cold air con</span><span class="f">Alloy wheels</span></div>
-      <div class="price"><span class="was">Was <s>$8,990</s></span><span class="now"><small>Flyer price</small><b>$8,340</b></span></div>
+    <div class="body"><div><div class="ey">2007 Honda</div><div class="t">Civic VTi-L</div><div class="s">183,180 km · 4-cyl petrol</div>
+      <div class="feats"><span class="f">Full service history</span><span class="f">Alloy wheels</span></div></div>
+      <div class="price"><span class="was">Was<br><s>$8,990</s></span><span class="now"><b>$8,340</b></span></div>
+    </div>
+  </article>
+  <article class="card">
+    <div class="ph" style="background-image:url('img/out15.jpg')"><span class="save">SAVE $650</span></div>
+    <div class="body"><div><div class="ey">2015 Mitsubishi</div><div class="t">Outlander LS</div><div class="s">256,085 km · petrol · 5 seats</div>
+      <div class="feats"><span class="f">Reverse camera</span><span class="f">Rego to 01/2027</span></div></div>
+      <div class="price"><span class="was">Was<br><s>$8,730</s></span><span class="now"><b>$8,080</b></span></div>
     </div>
   </article>
   <article class="card">
     <div class="ph" style="background-image:url('img/kluger.jpg')"><span class="save">SAVE $650</span></div>
-    <div class="body">
-      <div class="t">2009 Toyota Kluger Altitude</div>
-      <div class="stats"><span class="st">328,243 km</span><span class="st">3.5L V6 petrol</span><span class="st">Automatic</span></div>
-      <div class="feats"><span class="f">Cruise control</span><span class="f">Tow bar</span><span class="f">Nudge bar</span><span class="f">6-month warranty</span></div>
-      <div class="price"><span class="was">Was <s>$7,490</s></span><span class="now"><small>Flyer price</small><b>$6,840</b></span></div>
+    <div class="body"><div><div class="ey">2009 Toyota</div><div class="t">Kluger Altitude</div><div class="s">328,243 km · 3.5L V6 petrol</div>
+      <div class="feats"><span class="f">Tow bar · Nudge bar</span><span class="f">6-month warranty</span></div></div>
+      <div class="price"><span class="was">Was<br><s>$7,490</s></span><span class="now"><b>$6,840</b></span></div>
     </div>
   </article>
+  <article class="card">
+    <div class="ph" style="background-image:url('img/elantra.jpg')"><span class="save">SAVE $650</span></div>
+    <div class="body"><div><div class="ey">2007 Hyundai</div><div class="t">Elantra SX</div><div class="s">95,496 km · 2.0L petrol</div>
+      <div class="feats"><span class="f">Low kilometres</span><span class="f">Rego to 09/2027</span></div></div>
+      <div class="price"><span class="was">Was<br><s>$6,800</s></span><span class="now"><b>$6,150</b></span></div>
+    </div>
+  </article>
+  <article class="howto"><span class="k">HOW IT WORKS</span>
+    <h3>Show this flyer, save <em>$650</em></h3>
+    <p>Bring it to the yard or mention it when you call. $650 off any car on this page.</p>
+    <ul><li>Finance available</li><li>Warranty options</li><li>Rent to own</li></ul>
+    <p style="font-size:12.5px">Prices exclude government charges.</p>
+  </article>
 </section>
-
-<div class="notice"><span class="nt">How it works</span><p>Show this flyer for <em>$650 off any car</em> in stock · Finance available · Prices exclude govt charges</p></div>
 
 <footer>
   <div class="cta"><span class="q">Visit or call us today<span>Finance · Warranty · Rent to own</span></span><span class="call">0434 137 393</span></div>
