@@ -4,6 +4,21 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 14 Dec 2026: E08 Roundabout thumbnail made and reel scheduled for today
+
+**What I did**
+- Designed the E08 thumbnail: clean road frame, "CAR SMARTS · ROUNDABOUT QUIZ / WHO'S RIGHT?" card, orange "A or B?" badge, both dotted paths, A and B badges.
+- Scheduled the E08 reel on Facebook with the caption and thumbnail: Mon 14 Dec, 9:30 pm Adelaide = 7:00 pm Perth (90 min after the Volvo S60 reel). Checked: one copy in the Scheduled list.
+- Saved the reel, cover, thumbnail and captions to Drive: "14.12.2026 - Car Smarts E08 Roundabout".
+
+**Files**
+- `Monsoor Motors/Education Series/E08 Roundabout/cover/` (E08-Thumbnail.html, E08-Thumbnail.jpg, logo-white.png, .gitignore)
+
+**What's next**
+- After it goes live and people guess, pin the answer comment from E08-Captions.md.
+
+---
+
 ## 13 Dec 2026: E08 "Who's right?" roundabout reel finished
 
 **What I did**

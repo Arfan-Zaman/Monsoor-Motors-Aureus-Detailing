@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: M; src: url(Montserrat-Variable.ttf); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1920px; overflow: hidden; font-family: M, sans-serif; position: relative; background: #0F2747; }
+  #bg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #shade { position: absolute; left: 0; right: 0; top: 0; height: 820px; background: linear-gradient(#030B17B0, #030B1700); }
+  #mark { position: absolute; left: 48px; top: 176px; width: 250px; opacity: 0.6; }
+  svg { position: absolute; inset: 0; }
+  #card { position: absolute; left: 70px; top: 262px; width: 940px; height: 420px; border-radius: 48px;
+    background: rgba(247, 245, 242, 0.93); box-shadow: 0 18px 50px rgba(3, 11, 23, 0.45); }
+  #chip { position: absolute; left: 44px; top: 34px; padding: 10px 24px; border-radius: 30px; background: #0F2747; color: #F7F5F2;
+    font-weight: 800; font-size: 30px; letter-spacing: 1px; }
+  #t1, #t2 { position: absolute; left: 40px; font-weight: 900; color: #0F2747; letter-spacing: -3px; line-height: 1; font-size: 128px; }
+  #t1 { top: 106px; } #t2 { top: 240px; }
+  #ab { position: absolute; right: 40px; top: 150px; width: 210px; height: 210px; border-radius: 50%; background: #FF5F15;
+    color: #0F2747; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(8deg);
+    box-shadow: 0 10px 24px rgba(3, 11, 23, 0.35); text-align: center; }
+  #ab b { font-size: 64px; font-weight: 900; line-height: 0.95; letter-spacing: -1px; }
+  .badge { position: absolute; width: 124px; height: 124px; margin: -62px 0 0 -62px; border-radius: 50%; background: #F7F5F2;
+    box-shadow: 0 8px 18px rgba(3, 11, 23, 0.5); }
+  .badge div { position: absolute; inset: 8px; border-radius: 50%; font-weight: 900; font-size: 66px;
+    display: flex; align-items: center; justify-content: center; }
+  #bA { left: 226px; top: 1468px; } #bA div { background: #A31F24; color: #F7F5F2; }
+  #bB { left: 606px; top: 1500px; } #bB div { background: #FF5F15; color: #0F2747; }
+</style></head>
+<body>
+  <img id="bg" src="bg.png">
+  <div id="shade"></div>
+  <svg viewBox="0 0 1080 1920">
+    <defs><filter id="sh"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#030B17" flood-opacity="0.55"/></filter></defs>
+    <g filter="url(#sh)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M353 1463 L353 1451 L354 1440 L355 1430 L356 1420 L358 1411 L360 1402 L362 1395 L364 1387 L366 1380 L368 1374 L370 1368 L371 1363 L373 1358 L374 1353 L376 1348 L376 1343 L376 1339 L376 1335 L376 1331 L374 1326 L373 1322 L370 1318 L367 1314 L363 1309 L358 1304 L352 1299 L346 1294 L338 1289 L329 1283 L319 1276 L283 1251 L250 1222 L220 1190 L194 1155 L171 1117 L153 1077 L139 1035 L129 992 L124 948 L124 904 L128 860 L137 817 L150 776 L168 735 L190 697 L216 661 L245 628 L278 599 L313 573 L352 551 L392 533 L434 520 L477 511 L521 507 L565 507 L608 512 L651 521 L693 535 L733 554 L771 576 L806 602 L839 632 L868 665 L893 701 L914 740 L932 780 L937 794 L941 805 L945 814 L948 822 L951 828 L954 832 L957 834 L959 835 L961 835 L963 833 L966 831 L968 828 L970 823 L973 818 L976 813 L979 807 L982 800 L986 794 L991 787 L996 780 L1002 773 L1009 767 L1016 760" stroke="#F7F5F2" stroke-width="13" stroke-dasharray="2 24" />
+      <path d="M461 1494 L461 1478 L461 1463 L460 1449 L459 1434 L457 1420 L456 1406 L454 1392 L451 1379 L448 1365 L446 1352 L442 1339 L438 1326 L434 1314 L430 1301 L426 1289 L420 1277 L415 1265 L410 1253 L404 1241 L397 1229 L391 1217 L384 1205 L376 1194 L369 1182 L361 1170 L352 1158 L344 1147 L334 1135 L325 1123 L315 1112 L297 1087 L281 1060 L268 1032 L258 1003 L251 973 L247 942 L247 912 L250 881 L256 850 L265 821 L277 793 L292 766 L310 741 L331 717 L354 697 L378 678 L405 663 L433 650 L462 640 L493 634 L523 630 L554 630 L585 633 L615 639 L644 649 L673 661 L699 677 L724 695 L747 716 L758 726 L769 736 L780 746 L790 755 L800 763 L811 771 L821 778 L831 785 L842 792 L852 797 L862 803 L873 808 L883 813 L894 817 L905 821 L916 824 L927 828 L938 830 L949 833 L961 835 L973 837 L985 839 L998 840 L1011 841" stroke="#FF5F15" stroke-width="15" stroke-dasharray="2 24" />
+    </g>
+  </svg>
+  <img id="mark" src="logo-white.png">
+  <div id="card">
+    <div id="chip">CAR SMARTS · ROUNDABOUT QUIZ</div>
+    <div id="t1">WHO'S</div>
+    <div id="t2">RIGHT?</div>
+    <div id="ab"><b>A<br>or B?</b></div>
+  </div>
+  <div id="bA" class="badge"><div>A</div></div>
+  <div id="bB" class="badge"><div>B</div></div>
+</body></html>
