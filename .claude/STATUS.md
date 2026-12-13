@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 13 Dec 2026 (flyer back: stock list)
+- **Did:** built the flyer back side "In stock now": the 4 website-stock cars that have our studio photos (HiAce, Yaris Ascent, Civic, Kluger), website price minus a flat $650 flyer discount (owner's call), km, engine, transmission, 4 features each; same palette and footer as the front. Made a 2-sided print PDF (front + back). Other 7 website cars have no studio photos yet, so they are not on it.
+- **Files:** `Ready Posts/C-HR Arriving Soon/back/` (back.html, img/); `FINAL/` (Monsoor-Stock-List-BACK-*, Monsoor-Flyer-2-SIDED-print.pdf); copies in `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/` (2026-12-13 names, README updated)
+- **Next:** print double-sided. Note the saved post files had different HiAce/Kluger prices ($34,990 / $5,459); the website prices were used.
+
 ## 13 Dec 2026 (Bruno pill)
 - **Did:** Mode-Bruno card pill changed from "Japan-only" to "Modellista Aero" (duplicate kit tick removed). Print and phone files re-rendered; Monsoor Motors/Flyer copies replaced (same names, README notes the update); editor republished.
 - **Files:** `Ready Posts/C-HR Arriving Soon/FINAL/`; `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/`; `editor/index.html`, `render-print.html`
