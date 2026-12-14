@@ -179,12 +179,12 @@ def main():
     right._element.remove(right.paragraphs[0]._element)
     para(right, after=0)
 
-    para(doc, after=6)
+    para(doc, after=2)
 
     # Work lines
     t = doc.add_table(rows=1, cols=4)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
-    cols = [9.6, 2.0, 2.5, 2.9]
+    cols = [10.2, 1.6, 2.2, 3.0]
     head = ["Description of work", "Hours", "Rate", "Amount (AUD)"]
     for i, (c, h) in enumerate(zip(t.rows[0].cells, head)):
         shade(c, "0F2747")
@@ -193,7 +193,7 @@ def main():
     for n, ((w0, w1), h, work) in enumerate(zip(weeks, a.hours, a.work), 1):
         c = t.add_row().cells
         cell_text(c[0], f"Week {n}: {span(w0, w1)}", 10, True, NAVY)
-        para(c[0], work, 9, colour=GREY, after=4)
+        para(c[0], work, 8.5, colour=GREY, after=4)
         cell_text(c[1], hrs(h), 10, align=WD_ALIGN_PARAGRAPH.RIGHT)
         cell_text(c[2], f"{money(rate)}/hr", 10, align=WD_ALIGN_PARAGRAPH.RIGHT)
         cell_text(c[3], money(h * rate), 10, align=WD_ALIGN_PARAGRAPH.RIGHT)
@@ -221,7 +221,7 @@ def main():
     widths(tot, [5.6, 3.4])
     borders(tot)
 
-    para(doc, after=6)
+    para(doc, after=2)
     para(doc, "No GST has been charged. The supplier is not registered for GST.", 9, colour=GREY, after=8)
 
     # Payment
@@ -240,7 +240,7 @@ def main():
         cell_text(row.cells[0], k, 9.5, colour=GREY)
         cell_text(row.cells[1], v, 10, True)
     widths(pay, [3.6, 8.0])
-    para(doc, after=6)
+    para(doc, after=3)
     para(doc, f"Please pay by bank transfer by {d(due)}. Thank you.", 10)
 
     out = Path(a.out)

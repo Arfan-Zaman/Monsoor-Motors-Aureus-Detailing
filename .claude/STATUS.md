@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 14 Dec 2026 (INV-0002: lead gen, Aureus dashboard, 40+ content added)
+- **What I did:** Added the lead generation system (both weeks), the Aureus admin dashboard, the Aureus website redesign and bug fixes, and the 40+ pieces of content to INV-0002. Widened the description column, made the work text slightly smaller and tightened the spacing so the invoice stays on one page. Rebuilt the Word file and PDF.
+- **Files changed:** `Tools/make_contractor_invoice.py`, playbook, `.claude/STATUS.md`. Private: `HR/Invoices/Invoice-INV-0002-...`.
+- **What's next:** Email the PDF to the company.
+
 ## 14 Dec 2026 (INV-0002: more work added)
 - **What I did:** Added the website, estimator, Google Business Profile and Meta ads work to INV-0002's descriptions. Tightened the invoice page margins and spacing so the longer text still fits on one page. Rebuilt the Word file and PDF.
 - **Files changed:** `Tools/make_contractor_invoice.py`, playbook, `.claude/STATUS.md`. Private: `HR/Invoices/Invoice-INV-0002-...`.
