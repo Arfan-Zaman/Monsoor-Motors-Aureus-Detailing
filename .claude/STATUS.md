@@ -4,6 +4,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 14 Dec 2026 (market value of the work)
+- **What I did:** Priced all work from 11 Nov to 14 Dec at Australian market rates (sourced). Total A$64,600 (freelance) / A$120,700 (mid-size Perth agency) / A$202,000 (premium), ex GST; fair figure about A$90k–120k.
+- **Files changed:** `Monsoor Motors/Reports/2026-12-14 Market Value of Work.md`, `.claude/STATUS.md`.
+- **Next:** Owner confirms the website and dashboard items; optional Word/PDF version for the Director.
+
+---
+
 ## 13 Dec 2026 (flyer back: $850 cut-off moved to $12k)
 - **What I did:** Moved the cut-off to $12,000, as the owner chose. Yaris ($13,100) and Mazda 3 ($12,100) now also get $850 off, so 6 cars get $850 and 5 get $650. Print files, PDFs and README rebuilt.
 - **Files changed:** `back/back.html`, `FINAL/Monsoor-Stock-List-BACK-*`, `FINAL/Monsoor-Flyer-2-SIDED-print.pdf`; the Flyer folder copies + README.
