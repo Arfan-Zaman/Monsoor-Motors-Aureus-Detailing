@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR ad handover frame redone with the Monsoor owner
+- **Did:** Regenerated the key-handover frame on Nano Banana 3 (4K, high reasoning) with the owner character MA-Monsor-Owner-v2 (sheet fcbedc1b), documentary-real look. Checked hands, key, faces, sign spelling and the Nero kit. Shot 14 on the furnished storyboard is updated. 4 credits (plus 4 on two discarded Arfan takes).
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Meta Ad Furnished Storyboard/CHR-Handover-Monsoor-Owner.png` and the board; posed alternative in `frames/`.
+- **Next:** M A Monsor must agree before this is published (asset register rule); the [X] weeks timeframe.
+
+---
+
+
 ## 15 Dec 2026: C-HR x3 furnished Meta ad storyboard (generated frames only)
 - **Did:** Turned Arfan's 5-part ad idea (welcome, features, easy way to buy, import and handover, CTA) into a 30 s, 16-shot storyboard. No real photos; every frame is generated. 4 new GPT Image 2.6 frames: AI presenter in the Monsoor yard, the C-HRs at a Japan auction yard, a car carrier at a Perth port, a staged key handover. The rest reuse the earlier generated keyframes and the final studio photo. Per shot: timing, camera, on-screen text, voice-over, sound and Happy Wan cost. Video at Happy Wan 1080p: 37 s = 148 credits (about 185 with retakes); 720p 74.
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Meta Ad Furnished Storyboard/`. 28 credits.

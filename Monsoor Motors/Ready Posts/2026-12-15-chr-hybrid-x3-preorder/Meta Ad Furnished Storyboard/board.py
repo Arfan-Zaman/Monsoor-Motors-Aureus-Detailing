@@ -12,7 +12,7 @@ S=[
 ("3","EASY WAY TO BUY","12.0–16.0","Columns slide past to reveal the line-up; three steps count in, one per beat.","Lateral track","1 Pick your C-HR · 2 Deposit locks your price · 3 Finance available*","“Pick yours, put a deposit down, and your price is locked. Finance available.”","Three beat hits",4),
 ("4","IMPORT & HANDOVER","16.0–18.5","The three C-HRs in a Japanese auction yard at sunrise.","Slow push-in","Sourced in Japan","“We source them in Japan…”","Morning ambience",3),
 ("4","IMPORT & HANDOVER","18.5–20.5","Car carrier arriving at a Perth port.","Slow drift on the water","Japan → Perth · landed in [X] weeks","“…ship them to Perth…”","Ship horn, gulls",3),
-("4","IMPORT & HANDOVER","20.5–24.0","Keys handed over beside the bow-wrapped Nero at 530 Albany Hwy.","Push in to the key","Handed over at 530 Albany Hwy","“…and hand them over right here.”","Laughs, keys jingle",4),
+("4","IMPORT & HANDOVER","20.5–24.0","Monsoor's owner hands the keys to a couple beside the bow-wrapped Nero at 530 Albany Hwy.","Push in to the key","Handed over at 530 Albany Hwy","“…and hand them over right here.”","Laughs, keys jingle",4),
 ("5","CALL TO ACTION","24.0–26.0","Back to the three in the studio.","Slow push (reuse shot 2)","Price rises on arrival","“The price goes up when they land.”","Music lifts",0),
 ("5","CALL TO ACTION","26.0–30.0","End card: logo, contact. Meta button: Send message / Call now.","Hold","Which one's yours? Comment G · Bruno · Nero · 0434 137 393","“Which one's yours? Comment, or give us a call.”","Music out on a hit",0),
 ]
