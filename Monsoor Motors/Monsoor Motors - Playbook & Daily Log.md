@@ -62,6 +62,11 @@
 
 ## 4. Finished files (where everything is)
 
+### Facebook profile picture (15 Dec 2026)
+- `Brand Kit/02 Social Media/Profile Picture/Facebook-Profile-Billboard-2048.jpg` (and `.png`): roadside billboard with the FINAL 5 Dec artwork against bright sky, 2048×2048. Reads as Monsoor Motors at 170 px. Not uploaded yet.
+- `.../Profile Picture/Facebook-Profile-Billboard-Dramatic-Sky-2048.jpg` (and `.png`): same picture with a deeper, more dramatic sky (owner asked, 15 Dec). **This is the one to upload.**
+- `Mr Puncture/Backgrounds/Monsoor Billboard E - Final Artwork, Empty Ground 4K.png`: Billboard D with the final artwork. **Billboard C and D show the OLD banner (cars in circle, no licence line)**; use E instead.
+
 ### Facebook cover (FINAL)
 - `Facebook/Cover Photos/Cover Photo 1.png`: 3280×1440, upload this
 - `Facebook/Cover Photos/Cover Photo 1 - Description.txt`: chosen caption + Page setup (action button, contact fields, pinned post)
@@ -110,6 +115,8 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 | `Tools/car_sale_carousel_video.py` | Animated carousel (about 25 s, 1080×1350, silent MP4): opens on the animated hero card, then the other cards slide in from the right with varied hold times. Run after the cards and the animated card: `python -I Tools/car_sale_carousel_video.py "Cars/<car folder>"`. ffmpeg only, no credits. |
 | `Tools/car_sale_card_video_v2.py` | Animated hero card, design 2 (10 Dec 2026): same card layout, with an orange and a navy ribbon of bold facts running behind the car for the whole 8 s, big facts that punch in before the title, and a price that counts up. Needs `ribbon`, `ribbon2` and `punch` in `cards.json`. `car_sale_cards.py` also takes an optional `"info": "small line|BIG LINE"` per detail card for a bold fact chip. |
 | `Tools/car_sale_soundtrack.py` | Adds an original royalty-free soundtrack to a car carousel reel: 137 BPM slap house synthesised from scratch (no samples, no Content ID claims), timed to the slides, -14 LUFS. Run after the carousel: `python -I Tools/car_sale_soundtrack.py "Cars/<car folder>"`. Writes "<year> <make> <model> <rego> - Reel with music.mp4". |
+| `Tools/sky_drama.py` | Deepens the sky in a billboard photo (polariser gradient + cloud clarity) without touching the billboard; give the face corners and horizon line. |
+| `Tools/billboard_artwork_swap.py` | Puts flat billboard artwork onto a billboard photo by its four corners, keeping the photo's light falloff and grain; brand colours unchanged. Used for the 15 Dec profile picture. |
 | `Tools/car_sale_cards_v3.py` | Sale cards design v3 "bold block": giant model name tucked behind the car (uses the hero cut-out), stamped orange price block, number tiles (`car["stats"]` in cards.json), caption bar and card counter on slides. Same cards.json as v1. |
 | `Tools/car_sale_reel_v3.py` | Animation for v3 cards: shutters open, letters drop behind the car, price stamps and counts up, tiles flip; then cards push up with a slow drift. Optional second argument is a music file (trimmed, faded, levelled to -14 LUFS). `preview 1.2 3.0` writes stills. Do not run it with a `pkill -f headless` watchdog in the same shell line (it kills the shell). |
 | `Tools/car_sale_reel_v4.py` | Animation v4 "drop" for v3 cards: the car falls into the empty studio, squashes, kicks up dust and an orange floor ring, then the model name falls in behind it; slides use mixed transitions. Needs an empty-room plate (`"plate"` on the hero card in cards.json). Car options `name_style` and `name_cap` set the big name colour and size. `car_sale_reel_v4.py "Cars/<folder>" [music]`, or `preview 0.9 1.3` for check frames. |
@@ -285,3 +292,8 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Fonts for this template: Big Shoulders, Instrument Sans, Geist Mono (OFL) in `Brand Kit/00 Fonts/Display (OFL)/`. Owner asked for a better font, so this template does not use Montserrat. Colours stay navy, orange, warm white.
 - Mercedes set re-rendered in v8 (replaces the v7 tacho cards in `Final - Ready to Post/`; v7 versions are in git history). Not scheduled.
 - 13 Dec 2026: Mercedes ML 300 CDI reel published on Facebook at 12:50 am Sun 13 Dec Adelaide time with Facebook library music "Inappropriate" by Mark Rudin (same track as the HiAce 1JEL733 reel; owner asked for it). Upload a silent copy and add the track in the Business Suite reel composer (Edit step, Audio). Photo post scheduled Sun 13 Dec, 9:30 pm Adelaide (7:00 pm Perth). The Business Suite clock is Adelaide time: when the owner says "tomorrow" late at night, check the Perth date first.
+
+### 2026-12-15 (Tue): billboard check + Facebook profile picture
+- Found Billboard C and D (plain-sky backgrounds, 4 Dec) carry the old banner design, not the 5 Dec final (no cars, big stacked logo, licence MD32748).
+- Made the Facebook profile picture without credits: final vector artwork warped onto Billboard D's face, light matched, square crop. Also saved as Billboard E (4K). New tool `Tools/billboard_artwork_swap.py`.
+- Owner asked for a more dramatic sky: deeper blue at the top, crisper clouds, billboard unchanged. Saved as the Dramatic-Sky version; new tool `Tools/sky_drama.py`.

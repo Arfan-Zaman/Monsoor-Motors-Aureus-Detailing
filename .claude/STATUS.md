@@ -1,8 +1,63 @@
 # Status
 
+
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
 
 ---
+
+## 15 Dec 2026 – December ads: gentler blur, smooth cut-out
+- **Did:** Background blur reduced (light next to cars, slightly more further away), lighter haze; car edges feathered so the cut-out blends smoothly.
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/` (both PNGs; `src/depth_focus_cars.py`).
+- **Next:** price check with Mansoor, then post.
+
+
+## 15 Dec 2026 – December ads: cars in focus + glowing address
+- **Did:** Cut the cars out with the local BiRefNet model (no credits), blurred and calmed the background so the cars stand out; address now has a glowing glass pin icon and glowing text; feature row ends with 'Local Perth dealer'.
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/` (both PNGs; `src/` has ad.html, masks, depth_focus_cars.py).
+- **Next:** price check with Mansoor, then post.
+
+
+## 15 Dec 2026 – December ads: bigger brand names
+- **Did:** Make names (Mercedes-Benz, Mitsubishi, Lexus, Honda, Toyota) enlarged to bold orange 21px with a soft glow; 01-03 numerals moved down beside the model.
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/` (both PNGs + `src/ad.html`).
+- **Next:** price check with Mansoor, then post.
+
+
+## 15 Dec 2026 – December ads: new typography and spec strip
+- **Did:** Editorial headline (heavy 'SUVs/Cars' + thin 'under' + big orange price), glass spec strip with make/model/variant, year and km chips, thin 01-03 numerals, feature row (test drives, finance, we buy cars, Victoria Park), 'call or text' button. Variants from website listings.
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/` (both PNGs + `src/ad.html`).
+- **Next:** price check with Mansoor, then post.
+
+
+## 15 Dec 2026 – December ads: roof glow removed
+- **Did:** Took the orange glow off the car roofs; bubbles and light line stay.
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/` (both PNGs + `src/ad.html`).
+- **Next:** price check with Mansoor, then post.
+
+
+## 15 Dec 2026 – December ads: glass message-bubble badges
+- **Did:** Swapped round 1/2/3 badges for transparent glass message-bubble icons with glowing orange outline, light line down to a glow on each roof (CSS, no credits).
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/` (both PNGs + `src/ad.html`).
+- **Next:** price check with Mansoor, then post.
+
+
+## 15 Dec 2026 – December ads: 3D glowing number badges
+- **Did:** 1, 2, 3 badges restyled as glossy 3D notification bubbles with orange glow, pointing down to a lit spot on each car roof (CSS, no credits).
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/` (both PNGs + `src/ad.html`).
+- **Next:** price check with Mansoor, then post.
+
+
+## 15 Dec 2026 – Facebook profile picture (billboard)
+- **Did:** Checked the plain-sky billboard pictures: C and D show the old banner, not the final. Built a profile picture with the final artwork on a real-looking billboard against bright sky (no credits), checked at full size and as a small circle.
+- **Files:** `Monsoor Motors/Brand Kit/02 Social Media/Profile Picture/Facebook-Profile-Billboard-2048.jpg/.png`, `Monsoor Motors/Mr Puncture/Backgrounds/Monsoor Billboard E - Final Artwork, Empty Ground 4K.png`, `Tools/billboard_artwork_swap.py`, playbook.
+- **Then:** Made the sky more dramatic (deeper blue, crisper clouds, no change to the billboard): `Facebook-Profile-Billboard-Dramatic-Sky-2048.jpg/.png`, `Tools/sky_drama.py`.
+- **Next:** Arfan uploads the Dramatic-Sky version as the Page profile picture. Git in the main folder needs fixing before anything can be pushed. Mr Puncture prompts should reference Billboard E, not C.
+
+## 15 Dec 2026 – December Special static ads
+- **Did:** Two Facebook static ads (SUVs under $10k, cars under $5k). Higgsfield scenes (8 credits) built from real car photos, branded layout, numbered cars + "comment 1, 2 or 3".
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/`, `Captions.md`, generation log.
+- **Next:** Mansoor confirms December prices; update website listings (ML $10,990, Jazz $5,480, Accord $5,980, Corolla $6,450) before posting.
+
 
 ## 13 Dec 2026 (flyer back: $850 cut-off moved to $12k)
 - **What I did:** Moved the cut-off to $12,000, as the owner chose. Yaris ($13,100) and Mazda 3 ($12,100) now also get $850 off, so 6 cars get $850 and 5 get $650. Print files, PDFs and README rebuilt.
