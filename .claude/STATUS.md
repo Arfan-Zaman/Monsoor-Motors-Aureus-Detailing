@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026 – December ads: natural colour (no AI grade)
+- **Did:** White balance taken from the cars' neutral paint/glass/tyres (70% strength), oversaturated orange-pink sunset calmed in the background only, natural tone curve; lens blur re-run on the corrected scenes.
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/` (both PNGs); new `Tools/natural_wb.py`.
+- **Next:** list `car_mask_hi.py`, `lens_blur.py`, `natural_wb.py` in playbook section 5 (blocked from this worktree); price check with Mansoor, then post.
+
+
 ## 15 Dec 2026 – December ads: real lens blur + clean cut-out
 - **Did:** New high-detail car cut-out (BiRefNet per car, full resolution) and a true lens blur (disc aperture in linear light, round bokeh from lights, blur grows with depth, ground at the cars kept sharp with real shadows, area behind cars filled first so no halo).
 - **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/` (both PNGs); reusable `Tools/lens_blur.py`, `Tools/car_mask_hi.py`.
