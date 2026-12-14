@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR pre-booking static ad (navy / orange / charcoal)
+- **Did:** Arfan supplied a studio image of the three C-HRs and asked for a static ad via AdMakeAI with type and graphics at 60% navy, 30% orange, 10% charcoal gradient. AdMakeAI is not signed in on this Mac, so the ad was built locally (HTML, Montserrat): big orange-gradient C-HR on the navy wall, orange pre-order block, navy terms card and price tags, charcoal-gradient footer. No credits.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreBooking-STATIC-AD-navy-orange.png`, Facebook copy, `src-static-navy-orange/`.
+- **Open:** in the supplied image the Bruno has a brown lower lip (the real car's is white); AdMakeAI needs sign-in if Arfan wants its version.
+
+---
+
+
 ## 15 Dec 2026: C-HR Meta ad v2 "The ship" (24 s)
 - **Did:** Arfan found v1 boring (a feature list). Re-cut as a story with a stake: the ship lands in January, three C-HRs on board, a price tag rides through every shot with a draining line and locks on the start-button press ("A deposit locks it"), handover with the owner, orange flood "Wait for the ship and it costs more", end card. Dry one-liners per car. Varied type entrances (per-word blur, per-letter, mask rise), mixed shot lengths, cuts on action. New sound bed: ship horn, ticking that stops at the lock, warm chord after, key jingle. No credits. Checked on still frames only.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-META-AD-v2-The-Ship-24s-9x16.mp4` (local) and `Meta Ad v2 The Ship - source/`.
