@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026 – C-HR ad: natural cinematic grade + camera grain
+- **Did:** Replaced the vibrance grade with a cinematic one: -0.15 EV, filmic curve (soft shoulder keeps white paint detail, lifted toe), saturation 0.95, teal shadows / warm neutral highlights, faint halation, tiny lateral chromatic aberration, fine luminance film grain (strength 0.45).
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-AD.png`; new `Tools/cinematic_grade.py` (usage: `python -I cinematic_grade.py in.png out.png 0.45`).
+- **Next:** confirm the black Mode-Nero is still available; list new Tools in playbook section 5.
+
+
 ## 15 Dec 2026 – C-HR ad: real f/1.8 depth of field + light grade
 - **Did:** Replaced the flat blur with a physically based depth of field (depth from camera height + horizon, thin-lens circle of confusion, Sony FE 85mm F1.8 at f/1.8 look for the same framing, round bokeh, black car's shadow kept), then a light natural grade (vibrance, gentle contrast, warm light / cool shadows, clarity on cars).
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-AD.png`; new `Tools/depth_of_field_f18.py`, `Tools/natural_grade.py`.
