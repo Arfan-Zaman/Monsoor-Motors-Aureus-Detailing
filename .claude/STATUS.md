@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR dark ad reshot with Arfan's studio camera set-up
+- **Did:** Reshot the three C-HRs with GPT Image 2.6 (max, 4K) using the exact set-up: 50 mm, 1.2 m level, ~12 m, f/9, ISO 100, 1/125 strobe, 5600 K, polariser. The prompt gave the real C-HR dimensions and a real head-on studio photo as the ratio reference. The kept take measures 1.25:1 head-on (real 1.26:1). All kits checked: Nero mesh, fogs, lip and LEDs; Bruno clean headlights and two-layer nose with no badge; G cladding, visors and lip. Colours neutral.
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-DARK-AD.png` (replaced), Facebook copy, `src-dark/` (both takes kept). 24 credits.
+- **Next:** Arfan's OK, then post.
+
+---
+
+
 ## 15 Dec 2026: C-HR dark ad, car proportions corrected
 - **Did:** The cars looked stretched vertically. Measured against a real head-on 2019 C-HR studio photo: the real car is 1.26 wide (mirror to mirror) per 1 tall, ours was 1.07, so about 15% too tall. Compressed the cars' height to the real ratio (x0.85), anchored at the tyre line, so every fixed detail stays (Nero front, Bruno headlights). Plates now read as true 2:1 Japanese plates, which confirms the fix. Moved the C-HR headline down to follow the lower rooflines. No credits.
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-DARK-AD.png` (replaced), Facebook copy, `src-dark/`.
