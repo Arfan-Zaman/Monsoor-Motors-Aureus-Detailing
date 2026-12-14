@@ -14,3 +14,6 @@ Photos: `Photos 2026-12-11/` (WhatsApp copies, 640x480); flyer uses `C-HR-auctio
 
 ## Pre-order pricing (owner, 12 Dec 2026)
 From $25,990 + stamp duty. Pre-order only: deposit before the car lands in Perth; price goes up on arrival.
+
+## Availability (confirmed by Arfan, 15 Dec 2026)
+Available for pre-order. The 8 Dec "1 booked, 2 left" post is out of date; all three C-HRs are offered.

@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026 – C-HR availability confirmed
+- **Did:** Arfan confirmed all three C-HRs (incl. black Mode-Nero) are available for pre-order; noted in the black car's DETAILS.md (8 Dec 'booked' post is out of date).
+- **Files:** `Cars/Toyota C-HR Hybrid (black)/DETAILS.md`.
+- **Next:** post either C-HR ad (standard or luxury) with `Caption.md`.
+
+
 ## 15 Dec 2026 – C-HR luxury ad v2: verified parts + new typography
 - **Did:** Part-by-part check of all three C-HRs against the 11 Dec real photos (nose, emblem, lower kit, LED lips, roof, mirrors, cladding, visors, wheels). Fixed the last mismatch: Mode-Bruno wheels made gloss black like the real car (masked edit, patch only). New typography from design research: giant 'C-HR' behind the cars (cut-out layering), micro-label tracked caps, white display type, navy glass spec panel with light-navy secondary text, orange only for prices/numbers/CTA.
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-LUXURY-AD.png`; source `Facebook/2026-12 C-HR x3 Pre-Order Ad/src-luxury/lux2.html`.
