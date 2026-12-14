@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url("Montserrat-Variable.ttf");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+/* real grey studio photo · Monsoor navy panel + navy type on the wall · white type · Monsoor orange only where it must be noticed */
+:root{--w:#F7F5F2;--w2:rgba(247,245,242,.82);--w3:rgba(214,220,232,.66);--w4:rgba(214,220,232,.18);--navy:#0F2747;--navyD:#0B1D36;--or:#FF5F15}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--navyD);font-family:M,sans-serif;color:var(--w)}
+.w{position:relative;width:1080px;height:1350px;overflow:hidden}
+.layer{position:absolute;left:0;top:-40px;width:1080px;height:1341px}
+.scene{background:url(scene.png) center/cover}
+.cars{background:url(cars_rgba.png) center/cover}
+.shT{position:absolute;inset:0 0 auto 0;height:150px;background:linear-gradient(180deg,rgba(11,29,54,.88) 0,rgba(11,29,54,.45) 50%,rgba(11,29,54,0) 100%)}
+.shB{position:absolute;left:0;right:0;bottom:0;height:530px;background:linear-gradient(180deg,rgba(11,29,54,0) 0,rgba(11,29,54,.82) 16%,var(--navyD) 34%)}
+
+.top{position:absolute;left:56px;right:56px;top:40px;display:flex;justify-content:space-between;align-items:center}
+.top img{height:72px}
+.kick{font-size:11px;font-weight:600;letter-spacing:.5em;color:var(--w2);text-align:center}
+.kick b{display:inline-block;margin-top:8px;background:var(--or);color:#fff;font-weight:800;letter-spacing:.32em;padding:6px 10px 6px 14px;border-radius:3px}
+.lic{text-align:right;font-size:9.5px;font-weight:600;letter-spacing:.45em;color:var(--w3);line-height:2.1}
+.lic b{display:block;font-size:13px;font-weight:700;letter-spacing:.3em;color:var(--w)}
+
+/* navy type printed on the concrete wall, behind the cars */
+.hy{position:absolute;top:196px;left:0;right:0;text-align:center;font-size:14px;font-weight:700;letter-spacing:1.1em;padding-left:1.1em;color:var(--navy)}
+.big{position:absolute;top:214px;left:0;right:0;text-align:center;font-size:318px;font-weight:800;line-height:1;letter-spacing:-.06em;color:var(--navy);opacity:.93}
+
+/* per-car tags under each car */
+.tag{position:absolute;top:842px;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.tag .nm{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--w)}
+.tag .sp{font-size:10.5px;font-weight:600;letter-spacing:.22em;color:var(--w3);margin-top:3px;text-transform:uppercase}
+.tag .pr{display:inline-block;margin-top:8px;background:var(--or);color:#fff;font-size:18px;font-weight:800;letter-spacing:.01em;padding:5px 14px;border-radius:30px;box-shadow:0 8px 22px rgba(255,95,21,.28)}
+.tag .pr em{font-style:normal;font-size:11px;vertical-align:5px;margin-left:1px}
+
+.hero{position:absolute;top:948px;left:0;right:0;text-align:center}
+.hero .l{font-size:12px;font-weight:700;letter-spacing:.55em;color:var(--w)}
+.hero .blk{display:inline-flex;align-items:baseline;gap:14px;margin-top:10px;background:var(--or);padding:5px 24px 9px;border-radius:6px;box-shadow:0 14px 36px rgba(255,95,21,.3)}
+.hero .v{font-size:66px;font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+.hero .v sup{font-size:.4em;vertical-align:.9em;margin-right:4px;font-weight:700}
+.hero .sd{font-size:14px;font-weight:700;letter-spacing:.06em;color:#fff;opacity:.92}
+
+.info{position:absolute;top:1066px;left:56px;right:56px;display:flex;justify-content:center;gap:30px;font-size:13px;font-weight:600;color:var(--w)}
+.info span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--or);margin-right:10px;vertical-align:1px}
+
+.cta{position:absolute;left:56px;right:56px;top:1102px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--w4);padding-top:20px}
+.cta .h{font-size:28px;font-weight:300;letter-spacing:-.01em;color:var(--w);line-height:1.15}
+.cta .h b{font-weight:800;background:linear-gradient(180deg,transparent 62%,rgba(255,95,21,.85) 62%);padding:0 2px}
+.addr{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;font-weight:500;color:var(--w2)}
+.addr .ic{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--or)}
+.addr svg{width:13px;height:13px;fill:none;stroke:var(--w);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.addr b{font-weight:700;color:var(--w)}
+.btn{background:var(--or);border-radius:12px;padding:12px 26px;text-align:center;box-shadow:0 12px 30px rgba(255,95,21,.3)}
+.btn small{display:block;font-size:10px;font-weight:800;letter-spacing:.42em;color:rgba(255,255,255,.9)}
+.btn span{display:block;font-size:29px;font-weight:800;letter-spacing:.02em;color:#fff;margin-top:2px}
+.ask{position:absolute;top:1252px;left:0;right:0;text-align:center;font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--w)}
+.ask i{font-style:normal;color:var(--or)}
+.fine{position:absolute;left:56px;right:56px;bottom:14px;font-size:9px;line-height:1.45;color:rgba(214,220,232,.5);letter-spacing:.02em}
+</style></head>
+<body><div class="w">
+  <div class="layer scene"></div><div class="shT"></div>
+  <div class="hy">HYBRID</div>
+  <div class="big">C-HR</div>
+  <div class="layer cars"></div>
+  <div class="shB"></div>
+  <div class="top"><img src="logo.png" alt="">
+    <div class="kick">2019 TOYOTA · 3 ARRIVING<br><b>PRE-ORDER NOW</b></div>
+    <div class="lic">MV DEALER LICENCE<b>MD32748</b></div></div>
+  <div class="tag" style="left:262px"><div class="nm">C-HR G</div><div class="sp">Pearl white · 44,000 km</div><div class="pr">$28,990<em>*</em></div></div>
+  <div class="tag mid" style="left:545px"><div class="nm">Mode-Bruno</div><div class="sp">Brown roof · 106,000 km</div><div class="pr">$26,990<em>*</em></div></div>
+  <div class="tag" style="left:826px"><div class="nm">Mode-Nero</div><div class="sp">Black · 101,000 km</div><div class="pr">$25,990<em>*</em></div></div>
+  <div class="hero"><div class="l">PRE-ORDER FROM</div><div class="blk"><span class="v"><sup>$</sup>25,990</span><span class="sd">+ stamp duty*</span></div></div>
+  <div class="info"><span>Deposit locks your price</span><span>Price rises on arrival</span><span>Finance available*</span></div>
+  <div class="cta">
+    <div><div class="h">Lock yours in <b>before they land</b></div>
+      <div class="addr"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>530 Albany Highway, <b>Victoria Park</b> WA 6100</div></div>
+    <div class="btn"><small>CALL OR TEXT</small><span>0434 137 393</span></div>
+  </div>
+  <div class="ask">Which one is yours? <i>Comment the model</i></div>
+  <div class="fine">*Pre-order prices + stamp duty. A deposit locks the price before the car lands in Perth; the price goes up on arrival. Finance subject to lender approval. Studio scene digitally created from our real auction photos; cars are our real stock. · monsoormotors.com.au</div>
+</div></body></html>

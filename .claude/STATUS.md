@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR x3 pre-order ad, real grey concrete studio version
+- **Did:** rebuilt the scene with Arfan's studio set-up (grey concrete, 5600 K neutral, f/9, 50 mm, tripod), using the 3 auction photos plus detail boards from the auction and Japan-yard photos as references. Mode-Nero lower front now matches the real car (diamond mesh grille, round fog lamps at each end, wrap-around satin-black lip with an LED strip under each fog lamp). Colours untouched (no grade, no warmth); cars closer. Light fixtures painted out of the wall. Layout re-done: navy "C-HR" on the wall behind the cars, white type, Monsoor orange on prices and CTA.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-STUDIO-AD.png`, same in `Monsoor Motors/Facebook/2026-12 C-HR x3 Pre-Order Ad/` with `src-studio/`. GENERATION-LOG rows added. About 14 Higgsfield credits.
+- **Next:** Arfan's feedback; Bruno sits in the back row of a V (front partly hidden): a row layout can be tried if he wants all three fronts fully visible.
+
+---
+
+
 ## 15 Dec 2026 – C-HR luxury ad v6: 60/30/10 colour, Nero kit fixed
 - **Did:** Removed the 1-2-3 markers. Colour split 60% navy (photo + band), 30% white (all type), 10% Monsoor orange #FF5F15 (PRE-ORDER NOW tag, price tag under each car, solid hero price block, info dots, CTA button). Rebuilt Mode-Nero lower kit from the real photo (one-piece chin spoiler, LED strips under fog lamps). Caption now says 'comment the model'.
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-LUXURY-AD.png` + `Caption.md`; source `src-luxury-photo/lux7.html`.
