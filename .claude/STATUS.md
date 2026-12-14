@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026 – December ads: real lens blur + clean cut-out
+- **Did:** New high-detail car cut-out (BiRefNet per car, full resolution) and a true lens blur (disc aperture in linear light, round bokeh from lights, blur grows with depth, ground at the cars kept sharp with real shadows, area behind cars filled first so no halo).
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/` (both PNGs); reusable `Tools/lens_blur.py`, `Tools/car_mask_hi.py`.
+- **Next:** list the two new tools in playbook section 5; price check with Mansoor, then post.
+
+
 ## 15 Dec 2026 – December ads: gentler blur, smooth cut-out
 - **Did:** Background blur reduced (light next to cars, slightly more further away), lighter haze; car edges feathered so the cut-out blends smoothly.
 - **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/` (both PNGs; `src/depth_focus_cars.py`).
