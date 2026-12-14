@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026 – C-HR x3 LUXURY pre-order ad
+- **Did:** Higgsfield product-photoshoot workflow (Nano Banana Pro, luxury cinematic product hero): dark navy launch studio, overhead softbox lines, rim light, glossy floor. Fixed Bruno to match the real car (dark Brown Mica roof/mirrors/nose recoloured locally; brown lower-lip strip added by masked edit, patch only). Light cinematic grade + grain. New minimal luxury layout (thin type, hairline number markers, outlined phone button). ~16 credits.
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-LUXURY-AD.png`; source in `Facebook/2026-12 C-HR x3 Pre-Order Ad/src-luxury/`.
+- **Next:** confirm the black Mode-Nero is still available; pick standard or luxury version to post.
+
+
 ## 15 Dec 2026 – C-HR ad: natural cinematic grade + camera grain
 - **Did:** Replaced the vibrance grade with a cinematic one: -0.15 EV, filmic curve (soft shoulder keeps white paint detail, lifted toe), saturation 0.95, teal shadows / warm neutral highlights, faint halation, tiny lateral chromatic aberration, fine luminance film grain (strength 0.45).
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-AD.png`; new `Tools/cinematic_grade.py` (usage: `python -I cinematic_grade.py in.png out.png 0.45`).

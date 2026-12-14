@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url("Montserrat-Variable.ttf");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0F2747;--orange:#FF5F15;--white:#F7F5F2;--mute:#aeb8c6;--line:rgba(247,245,242,.16)}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0b1626;font-family:M,sans-serif;color:var(--white)}
+.w{position:relative;width:1080px;height:1350px;overflow:hidden}
+.scene{position:absolute;left:0;top:-118px;width:1080px;height:1341px;background:url(lux_scene.png) center/cover}
+.shT{position:absolute;inset:0 0 auto 0;height:520px;background:linear-gradient(180deg,rgba(9,19,34,.96) 0,rgba(9,19,34,.75) 45%,rgba(9,19,34,0) 100%)}
+.shB{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(180deg,rgba(9,19,34,0) 0,rgba(9,19,34,.9) 38%,#09131f 60%)}
+
+.top{position:absolute;left:56px;right:56px;top:46px;display:flex;justify-content:space-between;align-items:center}
+.top img{height:84px}
+.lic{text-align:right;font-size:10.5px;font-weight:500;letter-spacing:.42em;color:var(--mute);line-height:2}
+.lic b{display:block;font-size:15px;font-weight:600;letter-spacing:.3em;color:var(--white)}
+
+.kick{position:absolute;top:190px;left:0;right:0;text-align:center;font-size:12.5px;font-weight:500;letter-spacing:.62em;color:#d9dee6}
+.kick span{color:var(--orange)}
+.hl{position:absolute;top:220px;left:0;right:0;text-align:center}
+.hl .t{font-size:96px;line-height:1;letter-spacing:-.02em}
+.hl .t b{font-weight:800}
+.hl .t i{font-style:normal;font-weight:200}
+.rule{width:64px;height:1px;background:var(--orange);margin:22px auto 18px}
+.price{display:flex;align-items:baseline;justify-content:center;gap:14px}
+.price .lbl{font-size:13px;font-weight:500;letter-spacing:.42em;color:#d9dee6;text-transform:uppercase}
+.price .v{font-size:56px;font-weight:300;letter-spacing:-.01em;color:var(--white)}
+.price .v em{font-style:normal;font-size:.5em;vertical-align:.8em;margin-right:3px;color:var(--orange);font-weight:500}
+.price .sd{font-size:13px;font-weight:400;letter-spacing:.06em;color:var(--mute)}
+
+/* minimal markers */
+.mk{position:absolute;width:0;height:0}
+.mk .ring{position:absolute;left:-19px;top:-46px;width:38px;height:38px;border-radius:50%;border:1.2px solid rgba(255,95,21,.95);
+  background:rgba(9,19,34,.35);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--white);box-shadow:0 0 14px rgba(255,95,21,.35)}
+.mk .hair{position:absolute;left:-.5px;top:-8px;width:1px;height:var(--h);background:linear-gradient(180deg,rgba(255,95,21,.9),rgba(255,95,21,0))}
+
+.ask{position:absolute;top:972px;left:0;right:0;text-align:center;font-size:11px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:#d9dee6}
+.ask b{color:var(--orange);font-weight:700}
+.specs{position:absolute;left:56px;right:56px;top:1012px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.c{padding:18px 0 16px 0}
+.c+.c{padding-left:26px;border-left:1px solid var(--line)}
+.c .n{font-size:11px;font-weight:600;letter-spacing:.42em;color:var(--orange)}
+.c .md{font-size:25px;font-weight:700;letter-spacing:-.01em;margin-top:6px}
+.c .vr{font-size:12px;font-weight:400;color:var(--mute);margin-top:3px;letter-spacing:.03em}
+.c .row{display:flex;align-items:baseline;gap:12px;margin-top:12px}
+.c .p{font-size:24px;font-weight:300;letter-spacing:-.01em}
+.c .p em{font-style:normal;color:var(--orange);font-size:13px;vertical-align:6px;margin-left:1px}
+.c .km{font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--mute)}
+
+.feat{position:absolute;left:56px;right:56px;top:1160px;display:flex;justify-content:space-between;font-size:10.5px;font-weight:500;letter-spacing:.38em;color:#cfd5de;text-transform:uppercase}
+.feat span:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--orange);margin-right:12px;vertical-align:2px;box-shadow:0 0 8px rgba(255,95,21,.8)}
+
+.cta{position:absolute;left:56px;right:56px;top:1204px;display:flex;justify-content:space-between;align-items:center}
+.cta .v{font-size:24px;font-weight:200;letter-spacing:.01em}
+.cta .v b{font-weight:700}
+.addr{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;font-weight:500;letter-spacing:.03em}
+.addr .ic{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;border:1.2px solid rgba(255,140,80,.9);
+  background:rgba(255,95,21,.12);box-shadow:0 0 12px rgba(255,95,21,.5)}
+.addr svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(255,120,50,.9))}
+.addr b{font-weight:700;color:#ffd9c6}
+.btn{border:1.5px solid var(--orange);border-radius:40px;padding:12px 26px 12px 28px;text-align:center;background:rgba(255,95,21,.1);box-shadow:0 0 22px rgba(255,95,21,.25)}
+.btn small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.45em;color:#ffb48f}
+.btn span{display:block;font-size:24px;font-weight:600;letter-spacing:.06em;margin-top:2px}
+.fine{position:absolute;left:56px;right:56px;bottom:12px;font-size:9.5px;line-height:1.4;color:#76849a;letter-spacing:.02em}
+</style></head>
+<body><div class="w">
+  <div class="scene"></div><div class="shT"></div><div class="shB"></div>
+  <div class="top"><img src="logo.png" alt=""><div class="lic">MV DEALER LICENCE<b>MD32748</b></div></div>
+  <div class="kick">2019 TOYOTA <span>·</span> PRE-ORDER <span>·</span> 3 ARRIVING</div>
+  <div class="hl">
+    <div class="t"><b>C-HR</b> <i>Hybrid</i></div>
+    <div class="rule"></div>
+    <div class="price"><span class="lbl">from</span><span class="v"><em>$</em>25,990</span><span class="sd">+ stamp duty*</span></div>
+  </div>
+  <div id="mks"></div>
+  <div class="ask">Which one is yours? &nbsp;<b>Comment 1, 2 or 3</b>&nbsp; to reserve</div>
+  <div class="specs" id="specs"></div>
+  <div class="feat"><span>1.8 Hybrid</span><span>Radar cruise</span><span>Finance*</span><span>Local Perth dealer</span></div>
+  <div class="cta">
+    <div class="v">Reserve yours <b>before they land</b>
+      <div class="addr"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>530 Albany Highway, <b>Victoria Park</b> WA 6100</div></div>
+    <div class="btn"><small>CALL OR TEXT</small><span>0434 137 393</span></div>
+  </div>
+  <div class="fine">*Pre-order prices + stamp duty. A deposit locks the price before the car lands in Perth; the price goes up on arrival. Finance subject to lender approval. Scene digitally created; cars are our real stock. · monsoormotors.com.au</div>
+</div>
+<script>
+const OFF=-118, SH=1341;
+const cars=[['01','C-HR G','Modellista Aero · pearl white','$28,990','44,000 km'],['02','Mode-Bruno','Modellista Aero · brown roof','$26,990','106,000 km'],['03','Mode-Nero','Mode-Nero kit · black','$25,990','101,000 km']];
+const roofs=[[0.24,0.464],[0.51,0.471],[0.73,0.476]];
+roofs.forEach(([x,y],i)=>{const m=document.createElement('div');m.className='mk';const top=y*SH+OFF-40;m.style.left=(x*1080)+'px';m.style.top=top+'px';m.style.setProperty('--h','52px');
+  m.innerHTML=`<div class="hair"></div><div class="ring">${i+1}</div>`;mks.appendChild(m)});
+specs.innerHTML=cars.map(c=>`<div class="c"><div class="n">${c[0]}</div><div class="md">${c[1]}</div><div class="vr">${c[2]}</div><div class="row"><span class="p">${c[3]}<em>*</em></span><span class="km">${c[4]}</span></div></div>`).join('');
+</script></body></html>
