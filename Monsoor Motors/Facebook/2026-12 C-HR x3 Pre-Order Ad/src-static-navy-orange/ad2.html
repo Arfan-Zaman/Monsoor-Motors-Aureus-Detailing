@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url("Montserrat-Variable.ttf");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0F2747;--navyD:#0A1B33;--or:#FF5F15;--orD:#E24E0C;--orL:#FF8A3D;--ch1:#2C3038;--ch2:#15171B;--w:#F7F5F2;--w2:rgba(247,245,242,.74)}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--navyD);font-family:M,sans-serif;color:var(--w)}
+.w{position:relative;width:1080px;height:1350px;overflow:hidden}
+.ph{position:absolute;left:0;top:-118px;width:1080px;height:1341px;background:url(src.png) center top/cover}
+.wall{position:absolute;left:0;right:0;top:60px;height:420px;background:linear-gradient(180deg,rgba(10,27,51,.0) 0,rgba(10,27,51,.55) 30%,rgba(10,27,51,.55) 70%,rgba(10,27,51,0) 100%)}
+.fade{position:absolute;left:0;right:0;top:860px;height:230px;background:linear-gradient(180deg,rgba(10,27,51,0) 0,rgba(10,27,51,.9) 60%,var(--navyD) 100%)}
+.panel{position:absolute;left:0;right:0;top:1080px;bottom:0;background:linear-gradient(180deg,var(--navyD),var(--navy))}
+.M{position:absolute;left:108px;right:108px}
+
+.top{top:112px;display:flex;justify-content:space-between;align-items:center}
+.top img{height:66px}
+.pill{background:linear-gradient(135deg,var(--orL),var(--or) 50%,var(--orD));color:var(--navyD);font-size:15px;font-weight:800;letter-spacing:.3em;padding:12px 16px 12px 22px;border-radius:40px;box-shadow:0 12px 30px rgba(255,95,21,.35)}
+.pill:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--navyD);margin-right:12px;vertical-align:1px}
+
+/* ---------- option A: arrival-led ---------- */
+.a .k1{top:226px;font-size:17px;font-weight:600;letter-spacing:.62em;color:var(--w)}
+.a .h1{top:246px;left:100px;font-size:168px;font-weight:800;letter-spacing:-.045em;line-height:1;
+  background:linear-gradient(172deg,var(--orL),var(--or) 45%,var(--orD));-webkit-background-clip:text;background-clip:text;color:transparent}
+.a .s1{top:424px;font-size:30px;font-weight:300;letter-spacing:.01em;color:var(--w)}
+.a .s1 b{font-weight:800}
+.a .row{top:1098px;display:flex;justify-content:space-between;align-items:flex-end}
+.a .from{font-size:14px;font-weight:700;letter-spacing:.5em;color:var(--w2)}
+.a .price{font-size:118px;font-weight:800;letter-spacing:-.045em;line-height:.98;color:var(--w);margin-top:4px}
+.a .price sup{font-size:.42em;vertical-align:.98em;margin-right:4px;color:var(--or)}
+.a .bar{width:150px;height:6px;border-radius:3px;background:var(--or);margin-top:8px}
+.a .sd{font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--w2);margin-top:10px}
+.cta{background:linear-gradient(135deg,var(--orL),var(--or) 45%,var(--orD));border-radius:16px;padding:16px 26px 18px;text-align:center;box-shadow:0 16px 40px rgba(255,95,21,.32)}
+.cta small{display:block;font-size:12px;font-weight:800;letter-spacing:.4em;color:var(--navyD)}
+.cta span{display:block;font-size:34px;font-weight:800;letter-spacing:.01em;color:var(--navyD);margin-top:3px}
+
+/* ---------- option B: price-led ---------- */
+.b .k1{top:222px;font-size:17px;font-weight:600;letter-spacing:.62em;color:var(--w)}
+.b .h1{top:244px;left:102px;font-size:150px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--w)}
+.b .h1 i{font-style:normal;font-weight:200;letter-spacing:-.02em;margin-left:14px}
+.b .rib{position:absolute;left:108px;top:412px;display:inline-flex;align-items:center;gap:16px;font-size:26px;font-weight:300;color:var(--w)}
+.b .rib b{font-weight:800;color:var(--or)}
+.b .rib:before{content:"";width:64px;height:3px;background:var(--or)}
+.b .blk{position:absolute;left:108px;right:108px;top:1088px;height:176px;border-radius:20px;background:linear-gradient(135deg,var(--orL) 0,var(--or) 40%,var(--orD) 100%);box-shadow:0 20px 48px rgba(255,95,21,.34);display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 38px;color:var(--navyD)}
+.b .blk .from{font-size:13px;font-weight:800;letter-spacing:.46em}
+.b .blk .price{font-size:104px;font-weight:800;letter-spacing:-.045em;line-height:1;margin-top:2px}
+.b .blk .price sup{font-size:.42em;vertical-align:.98em;margin-right:4px}
+.b .blk .sd{font-size:14px;font-weight:700;letter-spacing:.1em;margin-top:4px}
+.b .call{text-align:right;border-left:2px solid rgba(10,27,51,.28);padding-left:30px}
+.b .call small{display:block;font-size:12px;font-weight:800;letter-spacing:.38em}
+.b .call span{display:block;font-size:32px;font-weight:800;margin-top:4px}
+
+.foot{position:absolute;left:0;right:0;bottom:0;height:62px;background:linear-gradient(180deg,var(--ch1),var(--ch2));border-top:2px solid var(--or);display:flex;align-items:center;justify-content:space-between;padding:0 108px;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--w2)}
+.foot b{color:var(--w);font-weight:700}
+.a .foot{height:62px}
+.a .hideA,.b .hideB{display:none}
+</style></head>
+<body class="VARIANT"><div class="w">
+  <div class="ph"></div><div class="wall"></div><div class="fade"></div><div class="panel"></div>
+  <div class="M top"><img src="logo.png" alt=""><div class="pill">PRE-BOOKING OPEN</div></div>
+
+  <!-- A -->
+  <div class="M k1 hideB">ARRIVING</div>
+  <div class="M h1 hideB">January</div>
+  <div class="M s1 hideB"><b>Three</b> Toyota C-HR <b>Hybrids</b></div>
+  <div class="M row hideB">
+    <div><div class="from">PRE-BOOK FROM</div><div class="price"><sup>$</sup>25,990</div><div class="bar"></div><div class="sd">+ STAMP DUTY*</div></div>
+    <div class="cta"><small>CALL OR TEXT</small><span>0434 137 393</span></div>
+  </div>
+
+  <!-- B -->
+  <div class="M k1 hideA">TOYOTA · THREE ON THE WAY</div>
+  <div class="M h1 hideA">C-HR<i>Hybrid</i></div>
+  <div class="rib hideA">Arriving <b>January</b></div>
+  <div class="blk hideA">
+    <div><div class="from">PRE-BOOK FROM</div><div class="price"><sup>$</sup>25,990</div><div class="sd">+ STAMP DUTY*</div></div>
+    <div class="call"><small>CALL OR TEXT</small><span>0434 137 393</span></div>
+  </div>
+
+  <div class="foot"><span><b>530 Albany Hwy, Victoria Park</b> · MD32748</span><span>*Plus stamp duty. Scene digitally created; cars are our real stock.</span></div>
+</div></body></html>

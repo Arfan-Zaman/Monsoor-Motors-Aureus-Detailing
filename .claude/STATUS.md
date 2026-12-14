@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR pre-booking static ad v2, two simplified options
+- **Did:** Stripped the static ad to three messages: pre-booking open, arriving January, from $25,990 + stamp duty. Removed the per-car tags, terms card and comment prompt. Option A leads with "January" in orange and a large white price; option B leads with "C-HR Hybrid" and puts the price in one orange block. Montserrat with strong weight contrast; navy text on orange for contrast. No credits.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-PreBooking-STATIC-AD-v2-A-January.png` and `...-v2-B-Price.png`, Facebook copies, source `ad2.html`.
+- **Next:** Arfan picks A or B, then post.
+
+---
+
+
 ## 15 Dec 2026: C-HR static ad, Bruno lower lip corrected to white
 - **Did:** Masked edit on the supplied image: the Bruno's brown lower lip repainted pearl white like the real car; only the mask patch pasted back. Ad re-rendered. About 4 credits.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreBooking-STATIC-AD-navy-orange.png` (replaced), Facebook copy, `src-static-navy-orange/` (original kept as `src_original_brown_lip.png`).
