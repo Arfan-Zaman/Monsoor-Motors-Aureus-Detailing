@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: M A Monsor consent recorded for the C-HR ad
+- **Did:** Arfan confirmed M A Monsor agreed to appear in the C-HR x3 pre-order Meta ad (handover shot). Logged in the asset register.
+- **Files:** `.claude/skills/aureus-video-studio/assets/ASSET-REGISTER.md`.
+- **Next:** the [X] weeks Japan to handover time, then render on Happy Wan.
+
+---
+
+
 ## 15 Dec 2026: C-HR ad handover frame redone with the Monsoor owner
 - **Did:** Regenerated the key-handover frame on Nano Banana 3 (4K, high reasoning) with the owner character MA-Monsor-Owner-v2 (sheet fcbedc1b), documentary-real look. Checked hands, key, faces, sign spelling and the Nero kit. Shot 14 on the furnished storyboard is updated. 4 credits (plus 4 on two discarded Arfan takes).
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Meta Ad Furnished Storyboard/CHR-Handover-Monsoor-Owner.png` and the board; posed alternative in `frames/`.
