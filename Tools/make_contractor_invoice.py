@@ -140,7 +140,7 @@ def main():
     s = doc.sections[0]
     s.page_width, s.page_height = Cm(21), Cm(29.7)
     s.left_margin = s.right_margin = Cm(2)
-    s.top_margin, s.bottom_margin = Cm(1.8), Cm(1.8)
+    s.top_margin, s.bottom_margin = Cm(1.2), Cm(1.2)
     doc.styles["Normal"].font.name = FONT
     doc.styles["Normal"].font.size = Pt(10)
 
@@ -156,7 +156,7 @@ def main():
     cell_text(right, "INVOICE", 24, True, NAVY, WD_ALIGN_PARAGRAPH.RIGHT)
     para(right, inv, 11, True, GREY, WD_ALIGN_PARAGRAPH.RIGHT)
 
-    para(doc, after=8)
+    para(doc, after=4)
 
     # Bill to + invoice facts
     mid = doc.add_table(rows=1, cols=2)
@@ -179,7 +179,7 @@ def main():
     right._element.remove(right.paragraphs[0]._element)
     para(right, after=0)
 
-    para(doc, after=10)
+    para(doc, after=6)
 
     # Work lines
     t = doc.add_table(rows=1, cols=4)
@@ -222,7 +222,7 @@ def main():
     borders(tot)
 
     para(doc, after=6)
-    para(doc, "No GST has been charged. The supplier is not registered for GST.", 9, colour=GREY, after=12)
+    para(doc, "No GST has been charged. The supplier is not registered for GST.", 9, colour=GREY, after=8)
 
     # Payment
     para(doc, "HOW TO PAY", 8.5, True, GREY, after=4)

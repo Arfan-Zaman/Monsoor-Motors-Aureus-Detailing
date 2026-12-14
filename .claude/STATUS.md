@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 14 Dec 2026 (INV-0002: more work added)
+- **What I did:** Added the website, estimator, Google Business Profile and Meta ads work to INV-0002's descriptions. Tightened the invoice page margins and spacing so the longer text still fits on one page. Rebuilt the Word file and PDF.
+- **Files changed:** `Tools/make_contractor_invoice.py`, playbook, `.claude/STATUS.md`. Private: `HR/Invoices/Invoice-INV-0002-...`.
+- **What's next:** Email the PDF to the company.
+
 ## 14 Dec 2026 (contractor invoice INV-0002)
 - **What I did:** Built the second fortnightly contractor invoice, INV-0002, for 30 Nov to 13 Dec 2026 (8 + 8 hours), with the same script and layout as INV-0001. Exported the PDF through Word and checked it: one page.
 - **Files changed:** `Tools/make_contractor_invoice.py`, `Tools/docx_to_pdf.sh`, playbook, `.claude/STATUS.md`. Private, not in git: `HR/Invoices/Invoice-INV-0002-...` (Word and PDF).

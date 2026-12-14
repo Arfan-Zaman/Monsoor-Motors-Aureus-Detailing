@@ -232,6 +232,6 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - To-do next: confirm all 11 are unsold before printing; check the MG (1.5L) and Elantra (2.0L) engine sizes; add the 7 non-website cars to the website.
 
 ### 14 Dec 2026: Contractor invoice INV-0002
-- What we made / changed: second fortnightly contractor invoice (INV-0002) for 30 Nov to 13 Dec 2026, 8 hours a week, same layout and terms as INV-0001. Week 1: Car Smarts E01 to E02, C-HR pre-order reel, display board and banner, Facebook blog and SEO. Week 2: yard reel, Aureus posts and cover, 28-day report, C-HR flyer, Car Smarts E05. Word and PDF.
+- What we made / changed: second fortnightly contractor invoice (INV-0002) for 30 Nov to 13 Dec 2026, 8 hours a week, same layout and terms as INV-0001. Week 1: Monsoor website development and Aureus website completion, Car Smarts E01 to E02, C-HR pre-order reel, display board and banner, Facebook blog and SEO. Week 2: building the Monsoor car estimator, Google Business Profile fixed, Meta ads prepared to grow followers and messages, social posts and reels, 28-day report, C-HR flyer, Car Smarts E05. Word and PDF.
 - Files: `HR/Invoices/` (private, local only, not in git). `Tools/make_contractor_invoice.py` and `Tools/docx_to_pdf.sh` brought onto this branch (they were missing from it).
 - To-do next: email the PDF to the company. Next invoice: INV-0003 for 14 to 27 Dec 2026.
