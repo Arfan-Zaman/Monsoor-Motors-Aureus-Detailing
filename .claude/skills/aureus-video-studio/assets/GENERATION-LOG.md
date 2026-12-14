@@ -106,3 +106,4 @@ One line per Higgsfield generation. Reuse the prompt, seed and references of kee
 | 2026-12-15 | Monsoor – C-HR luxury re-run | nano_banana_pro 4:5 2k x2, Bruno details spelled out | same refs | 4 cr | 9db610a3, 6ed6b8a5 (reject: white car cropped) | Bruno correct but framing cut |
 | 2026-12-15 | Monsoor – outpaint 6ed6b8a5 | outpaint 4:5 | – | 2 cr | 1b2c1250 (reject: still cropped, invented "TOYOTA C-HR" floor plaque) | |
 | 2026-12-15 | Monsoor – Bruno lower-lip strip | nano_banana_2 inpaint 2k x2 on 155c8971 (roof/mirror/nose recoloured locally to real Brown Mica first) | img e78a0d1c, mask a80f3b3c | 6 cr | e3161ad5 (KEEP, patch only), 9d4623d1 | |
+| 2026-12-15 | Monsoor – C-HR luxury: Bruno wheels black (real car) | nano_banana_2 inpaint 2k x2, ref CHR-Bruno-01.jpg | img ea8ff679, mask 5afd19c0 | 6 cr | 202fabcd (KEEP, patch only), a424096c | Part-by-part check vs Photos 2026-12-11: only the Bruno wheels were still wrong |

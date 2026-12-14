@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026 – C-HR luxury ad v2: verified parts + new typography
+- **Did:** Part-by-part check of all three C-HRs against the 11 Dec real photos (nose, emblem, lower kit, LED lips, roof, mirrors, cladding, visors, wheels). Fixed the last mismatch: Mode-Bruno wheels made gloss black like the real car (masked edit, patch only). New typography from design research: giant 'C-HR' behind the cars (cut-out layering), micro-label tracked caps, white display type, navy glass spec panel with light-navy secondary text, orange only for prices/numbers/CTA.
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-LUXURY-AD.png`; source `Facebook/2026-12 C-HR x3 Pre-Order Ad/src-luxury/lux2.html`.
+- **Next:** confirm the black Mode-Nero is still available, then post.
+
+
 ## 15 Dec 2026 – C-HR x3 LUXURY pre-order ad
 - **Did:** Higgsfield product-photoshoot workflow (Nano Banana Pro, luxury cinematic product hero): dark navy launch studio, overhead softbox lines, rim light, glossy floor. Fixed Bruno to match the real car (dark Brown Mica roof/mirrors/nose recoloured locally; brown lower-lip strip added by masked edit, patch only). Light cinematic grade + grain. New minimal luxury layout (thin type, hairline number markers, outlined phone button). ~16 credits.
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-LUXURY-AD.png`; source in `Facebook/2026-12 C-HR x3 Pre-Order Ad/src-luxury/`.
