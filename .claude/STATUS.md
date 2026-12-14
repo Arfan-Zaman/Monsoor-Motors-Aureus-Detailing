@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 14 Dec 2026 (contractor invoice INV-0002)
+- **What I did:** Built the second fortnightly contractor invoice, INV-0002, for 30 Nov to 13 Dec 2026 (8 + 8 hours), with the same script and layout as INV-0001. Exported the PDF through Word and checked it: one page.
+- **Files changed:** `Tools/make_contractor_invoice.py`, `Tools/docx_to_pdf.sh`, playbook, `.claude/STATUS.md`. Private, not in git: `HR/Invoices/Invoice-INV-0002-...` (Word and PDF).
+- **What's next:** Email the PDF to the company. INV-0003 covers 14 to 27 Dec 2026.
+
 ## 13 Dec 2026 (flyer back: $850 cut-off moved to $12k)
 - **What I did:** Moved the cut-off to $12,000, as the owner chose. Yaris ($13,100) and Mazda 3 ($12,100) now also get $850 off, so 6 cars get $850 and 5 get $650. Print files, PDFs and README rebuilt.
 - **Files changed:** `back/back.html`, `FINAL/Monsoor-Stock-List-BACK-*`, `FINAL/Monsoor-Flyer-2-SIDED-print.pdf`; the Flyer folder copies + README.

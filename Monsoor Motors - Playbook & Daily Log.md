@@ -99,6 +99,7 @@ Run with: `/opt/miniconda3/bin/python -I "Tools/<script>.py"`
 | `make_facebook_cover.py` | Builds the Facebook cover at 3280×1440 from `Source Images/Showroom-C-HR-source.webp`: softened cars, bottom fade, services, contacts, watermark, Perth badge, licence line. Outputs to `Ready Posts/Facebook Cover/`; copy the PNG to `Facebook/Cover Photos/` when final. |
 | `showroom_cover_v2.py` | Helper used by the cover script (car softening + shared settings). Keep it next to the others. |
 | `docx_to_pdf.sh` | Exports a Word document to PDF through Microsoft Word (keeps Montserrat and the exact layout). Usage: `Tools/docx_to_pdf.sh "path/file.docx"`; the PDF is saved next to it. |
+| `make_contractor_invoice.py` | Builds the fortnightly contractor invoice as a Word file (then export with `docx_to_pdf.sh`). Give it the invoice number, first day of the fortnight, and the hours and work summary for each week. Name, ABN, address, rate and bank details are read from the private file `HR/Invoices/contractor-details.json` (not in git). Usage is at the top of the script. |
 
 Cutting a car out of its background: macOS built-in subject detection (Vision) via a small Swift tool. Ask Claude to set it up again if needed.
 
@@ -229,3 +230,8 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Files: `Ready Posts/C-HR Arriving Soon/back/back.html` (+ `img/` crops), `FINAL/Monsoor-Stock-List-BACK-*`, `FINAL/Monsoor-Flyer-2-SIDED-print.pdf`. Copies are in `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/` with 2026-12-13 names; README lists every price. Printer file: `2026-12-13 Monsoor-Flyer-2-SIDED-Front-CHR-Back-Stock-PRINT-A4.pdf`.
 - Decisions / feedback: use website prices where listed; otherwise use the sale-post price. Flyer discount (owner's call): $850 off cars over $12,000 (HiAce $36,140, Volvo $19,149, Outlander ES $18,100, MG $17,600, Yaris $13,100, Mazda $12,100) and $650 off the rest (Mercedes $10,340, Civic $8,340, Outlander LS $8,080, Kluger $6,840, Elantra $6,150). All prices exclude government charges. The stock list must include every car we have photos for, not only the website ones.
 - To-do next: confirm all 11 are unsold before printing; check the MG (1.5L) and Elantra (2.0L) engine sizes; add the 7 non-website cars to the website.
+
+### 14 Dec 2026: Contractor invoice INV-0002
+- What we made / changed: second fortnightly contractor invoice (INV-0002) for 30 Nov to 13 Dec 2026, 8 hours a week, same layout and terms as INV-0001. Week 1: Car Smarts E01 to E02, C-HR pre-order reel, display board and banner, Facebook blog and SEO. Week 2: yard reel, Aureus posts and cover, 28-day report, C-HR flyer, Car Smarts E05. Word and PDF.
+- Files: `HR/Invoices/` (private, local only, not in git). `Tools/make_contractor_invoice.py` and `Tools/docx_to_pdf.sh` brought onto this branch (they were missing from it).
+- To-do next: email the PDF to the company. Next invoice: INV-0003 for 14 to 27 Dec 2026.
