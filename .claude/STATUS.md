@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR dark ad, black Mode-Nero front fixed
+- **Did:** The black car's head-on front was too tall and boxy with oversized headlights. I rebuilt it with a Nano Banana Pro edit, using a real head-on C-HR photo (CHR-Pearl-03) for the proportions and the Nero refs for the kit. I removed the purple cast the edit added and lifted only the black car's shadows so its panels read.
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-DARK-AD.png` (replaced), Facebook copy, `src-dark/` updated. 8 credits.
+- **Next:** Arfan's OK, then post.
+
+---
+
+
 ## 15 Dec 2026: C-HR x3 dark brand-shoot ad (GPT Image 2.6)
 - **Did:** GPT Image 2.6 at max quality, 4K, with 8 references. Black Mode-Nero centre and head-on, G left and Bruno right angled in, all fronts fully visible, low-key dark studio with neutral colour. Each car checked part by part against the auction and yard photos. Layout: white C-HR behind the cars, tags beside each car, Monsoor orange on prices and CTA.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-DARK-AD.png`, same in the Facebook folder with `src-dark/`. 24 credits.
