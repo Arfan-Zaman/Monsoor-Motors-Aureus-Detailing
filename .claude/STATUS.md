@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR Meta ad, all 14 clips rendered
+- **Did:** Rendered the 14 storyboard clips on Happy Wan 1080p (9:16, audio off), 37 s, 148 credits, all first takes. Checked start, middle and end frames of each: car kits, wheels, sign spelling, faces and hands hold; no morphing found. Shot 14 pushes in tight near the end, so use its first 3 s.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Meta Ad Furnished Storyboard/clips/` (mp4s stay local, not in git; Higgsfield job ids in GENERATION-LOG).
+- **Next:** voice-over (female presenter voice, to be chosen), music, on-screen text and the 30 s edit.
+
+---
+
+
 ## 15 Dec 2026: C-HR ad, arrival set to January
 - **Did:** Arfan confirmed the three C-HRs arrive in January. Shot 13 now reads "Japan → Perth · arriving January" (replaces the [X] weeks placeholder); storyboard re-rendered; arrival noted in each car's DETAILS.md.
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Meta Ad Furnished Storyboard/`, three `Cars/Toyota C-HR Hybrid*/DETAILS.md`.
