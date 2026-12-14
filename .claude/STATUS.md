@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026 – C-HR luxury ad v5: photoreal generated studio shot, every part verified
+- **Did:** Wrote a part-by-part prompt from the real auction photos and rechecked it before generating (Nano Banana Pro, real photos as refs, anti-render wording). Picked the real-photo take; fixed Bruno nose (two-layer brown V, no badge), Bruno lower (black frame, white lip) and Nero mirrors (black) with masked edits, patches only. Rebuilt the ad on it; kicker moved into the logo row.
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-LUXURY-AD.png`; prompt + source in `Facebook/2026-12 C-HR x3 Pre-Order Ad/src-luxury-photo/`. ~20 credits.
+- **Next:** post.
+
+
 ## 15 Dec 2026 – C-HR luxury ad v4: real cars (auction photos) in the studio
 - **Did:** Replaced the AI-rendered cars (looked painted/cartoon) with cut-outs of the real auction photos (pearl_auction_awb_4k, bruno_auction_front34_left_4k_clean, black_auction_awb_4k), composited in a navy studio: same depth/row (matches the high auction camera), top-light relight, rim light, contact shadows traced from each car's tyre line, faint satin reflections, light pool. Layout tightened.
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-LUXURY-AD.png`; source `src-luxury-real/`; new `Tools/real_car_studio_composite.py`.
