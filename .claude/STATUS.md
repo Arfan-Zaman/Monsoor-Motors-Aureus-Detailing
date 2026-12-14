@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR x3 Meta ad storyboard
+- **Did:** 30 s Meta (Reels/Stories 9:16) storyboard, 14 shots, no ad template on the frames. Idea "The real ones": each car gets a studio overview, then its real Japan-yard photo dropping in, then an inside or detail shot with price. Offer by 3 s; deposit and price lock; CTA to comment G, Bruno or Nero or call. Frames cut from the approved reshoot photo plus the yard photos. No credits.
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Meta Ad Storyboard/` (board PNG, HTML, frames).
+- **Next:** Arfan's OK on the story, then quote video credits for the 6 studio shots and record the new voice lines.
+
+---
+
+
 ## 15 Dec 2026: C-HR dark ad reshot with Arfan's studio camera set-up
 - **Did:** Reshot the three C-HRs with GPT Image 2.6 (max, 4K) using the exact set-up: 50 mm, 1.2 m level, ~12 m, f/9, ISO 100, 1/125 strobe, 5600 K, polariser. The prompt gave the real C-HR dimensions and a real head-on studio photo as the ratio reference. The kept take measures 1.25:1 head-on (real 1.26:1). All kits checked: Nero mesh, fogs, lip and LEDs; Bruno clean headlights and two-layer nose with no badge; G cladding, visors and lip. Colours neutral.
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-DARK-AD.png` (replaced), Facebook copy, `src-dark/` (both takes kept). 24 credits.
