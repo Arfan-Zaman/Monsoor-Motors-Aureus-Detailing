@@ -1,0 +1,42 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;color:#F7F5F2;font-family:'Montserrat',sans-serif}
+.clip{position:absolute}
+.m{display:block;overflow:hidden;padding:0.06em 0.04em 0.16em}
+.i{display:block;white-space:nowrap}
+.serif{font-family:'Playfair Display',serif;font-weight:400;line-height:1.04;letter-spacing:-0.012em}
+.it{font-style:italic}
+.caps{font-weight:600;text-transform:uppercase;letter-spacing:0.34em;font-size:28px;line-height:1.3}
+.or{color:#FF5F15}.nv{color:#0F2747}
+.ch,.wd{display:inline-block;white-space:pre}
+.ln{height:2px;background:#F7F5F2;transform-origin:0 50%}
+.ln.o{background:#FF5F15}
+.c{text-align:center;left:0;width:1080px}
+</style>
+  <div id="root" data-composition-id="lock" data-width="1080" data-height="1920">
+        <div id="lock-a" class="clip" data-layout-allow-overflow data-start="0.12" data-duration="1.84" data-track-index="1" style="top:1230px;left:96px;"><span id="lock-a-i" class="i serif" style="font-size:138px"><span class="wd">A </span><span class="wd">deposit </span></span></div>
+    <div id="lock-b" class="clip" data-layout-allow-overflow data-start="0.78" data-duration="1.18" data-track-index="1" style="top:1380px;left:96px;"><span id="lock-b-i" class="i serif it or" style="font-size:138px"><span class="ch">l</span><span class="ch">o</span><span class="ch">c</span><span class="ch">k</span><span class="ch">s</span><span class="ch"> </span><span class="ch">i</span><span class="ch">t</span><span class="ch">.</span></span></div>
+    <div id="lock-hk" class="clip" data-layout-allow-overflow data-start="2.2" data-duration="2.8" data-track-index="1" style="top:1176px;left:96px;"><span class="m"><span id="lock-hk-i" class="i caps">January · Victoria Park</span></span></div>
+    <div id="lock-ha" class="clip" data-layout-allow-overflow data-start="2.3" data-duration="2.7" data-track-index="1" style="top:1214px;left:96px;"><span id="lock-ha-i" class="i serif" style="font-size:132px"><span class="wd">Then </span><span class="wd">it's </span><span class="wd">yours. </span></span></div>
+    <div id="lock-hl" class="clip" data-start="2.6" data-duration="2.4" data-track-index="2" style="left:96px;top:1374px;width:300px"><div id="lock-hl-i" class="ln o"></div></div>
+    <div id="lock-hb" class="clip" data-layout-allow-overflow data-start="2.7" data-duration="2.3" data-track-index="1" style="top:1398px;left:96px;"><span class="m"><span id="lock-hb-i" class="i caps">530 Albany Hwy</span></span></div>
+  </div>
+  <script>
+    (function(){
+      const tl = gsap.timeline({ paused: true });
+            tl.fromTo("#lock-a-i .wd",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power3.out",stagger:0.075},0.12);
+      tl.fromTo("#lock-a-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},1.74);
+      tl.fromTo("#lock-b-i .ch",{opacity:0,filter:"blur(12px)",yPercent:28},{opacity:1,filter:"blur(0px)",yPercent:0,duration:0.5,ease:"power4.out",stagger:0.034},0.78);
+      tl.fromTo("#lock-b-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},1.74);
+      tl.fromTo("#lock-hk-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},2.2);
+      tl.fromTo("#lock-hk-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},4.78);
+      tl.fromTo("#lock-ha-i .wd",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power3.out",stagger:0.1},2.3);
+      tl.fromTo("#lock-ha-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},4.78);
+      tl.fromTo("#lock-hl-i",{scaleX:0},{scaleX:1,duration:0.8,ease:"expo.inOut"},2.6);
+      tl.fromTo("#lock-hl-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},4.78);
+      tl.fromTo("#lock-hb-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},2.7);
+      tl.fromTo("#lock-hb-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},4.78);
+      window.__timelines["lock"] = tl;
+    })();
+  </script>
+</template>

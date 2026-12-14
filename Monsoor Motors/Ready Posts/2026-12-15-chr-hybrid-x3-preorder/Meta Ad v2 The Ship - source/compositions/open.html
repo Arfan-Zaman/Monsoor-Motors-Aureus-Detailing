@@ -1,0 +1,45 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;color:#F7F5F2;font-family:'Montserrat',sans-serif}
+.clip{position:absolute}
+.m{display:block;overflow:hidden;padding:0.06em 0.04em 0.16em}
+.i{display:block;white-space:nowrap}
+.serif{font-family:'Playfair Display',serif;font-weight:400;line-height:1.04;letter-spacing:-0.012em}
+.it{font-style:italic}
+.caps{font-weight:600;text-transform:uppercase;letter-spacing:0.34em;font-size:28px;line-height:1.3}
+.or{color:#FF5F15}.nv{color:#0F2747}
+.ch,.wd{display:inline-block;white-space:pre}
+.ln{height:2px;background:#F7F5F2;transform-origin:0 50%}
+.ln.o{background:#FF5F15}
+.c{text-align:center;left:0;width:1080px}
+</style>
+  <div id="root" data-composition-id="open" data-width="1080" data-height="1920">
+        <div id="open-k" class="clip" data-layout-allow-overflow data-start="0.25" data-duration="1.95" data-track-index="1" style="top:1196px;left:96px;"><span class="m"><span id="open-k-i" class="i caps">Somewhere off the coast</span></span></div>
+    <div id="open-a" class="clip" data-layout-allow-overflow data-start="0.4" data-duration="1.8" data-track-index="1" style="top:1244px;left:96px;"><span id="open-a-i" class="i serif" style="font-size:124px"><span class="wd">This </span><span class="wd">ship </span><span class="wd">lands </span></span></div>
+    <div id="open-b" class="clip" data-layout-allow-overflow data-start="0.95" data-duration="1.25" data-track-index="1" style="top:1380px;left:96px;"><span id="open-b-i" class="i serif it or" style="font-size:124px"><span class="ch">i</span><span class="ch">n</span><span class="ch"> </span><span class="ch">J</span><span class="ch">a</span><span class="ch">n</span><span class="ch">u</span><span class="ch">a</span><span class="ch">r</span><span class="ch">y</span><span class="ch">.</span></span></div>
+    <div id="open-k2" class="clip" data-layout-allow-overflow data-start="2.3" data-duration="1.3" data-track-index="1" style="top:470px;left:96px;"><span class="m"><span id="open-k2-i" class="i caps">On board</span></span></div>
+    <div id="open-c" class="clip" data-layout-allow-overflow data-start="2.36" data-duration="1.24" data-track-index="1" style="top:516px;left:96px;"><span id="open-c-i" class="i serif" style="font-size:92px"><span class="wd">Three </span><span class="wd">C&#8209;HR </span><span class="wd">Hybrids. </span></span></div>
+    <div id="open-l" class="clip" data-start="2.5" data-duration="1.1" data-track-index="2" style="left:96px;top:650px;width:888px"><div id="open-l-i" class="ln"></div></div>
+    <div id="open-p" class="clip" data-layout-allow-overflow data-start="2.6" data-duration="1.0" data-track-index="1" style="top:676px;left:96px;"><span class="m"><span id="open-p-i" class="i caps">From &nbsp;<span class='or'>$25,990</span>&nbsp; + stamp duty*</span></span></div>
+  </div>
+  <script>
+    (function(){
+      const tl = gsap.timeline({ paused: true });
+            tl.fromTo("#open-k-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},0.25);
+      tl.fromTo("#open-k-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},1.98);
+      tl.fromTo("#open-a-i .wd",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power3.out",stagger:0.11},0.4);
+      tl.fromTo("#open-a-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},1.98);
+      tl.fromTo("#open-b-i .ch",{opacity:0,filter:"blur(12px)",yPercent:28},{opacity:1,filter:"blur(0px)",yPercent:0,duration:0.5,ease:"power4.out",stagger:0.034},0.95);
+      tl.fromTo("#open-b-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},1.98);
+      tl.fromTo("#open-k2-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},2.3);
+      tl.fromTo("#open-k2-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},3.38);
+      tl.fromTo("#open-c-i .wd",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power3.out",stagger:0.09},2.36);
+      tl.fromTo("#open-c-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},3.38);
+      tl.fromTo("#open-l-i",{scaleX:0},{scaleX:1,duration:0.8,ease:"expo.inOut"},2.5);
+      tl.fromTo("#open-l-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},3.38);
+      tl.fromTo("#open-p-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},2.6);
+      tl.fromTo("#open-p-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},3.38);
+      window.__timelines["open"] = tl;
+    })();
+  </script>
+</template>

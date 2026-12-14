@@ -1,0 +1,46 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;color:#F7F5F2;font-family:'Montserrat',sans-serif}
+.clip{position:absolute}
+.m{display:block;overflow:hidden;padding:0.06em 0.04em 0.16em}
+.i{display:block;white-space:nowrap}
+.serif{font-family:'Playfair Display',serif;font-weight:400;line-height:1.04;letter-spacing:-0.012em}
+.it{font-style:italic}
+.caps{font-weight:600;text-transform:uppercase;letter-spacing:0.34em;font-size:28px;line-height:1.3}
+.or{color:#FF5F15}.nv{color:#0F2747}
+.ch,.wd{display:inline-block;white-space:pre}
+.ln{height:2px;background:#F7F5F2;transform-origin:0 50%}
+.ln.o{background:#FF5F15}
+.c{text-align:center;left:0;width:1080px}
+</style>
+  <div id="root" data-composition-id="tag" data-width="1080" data-height="1920">
+        <div id="tag-box" class="clip" data-start="0" data-duration="14" data-track-index="1" data-layout-allow-overflow style="left:96px;top:270px;width:470px;height:196px"><div id="tag-box-i" style="position:absolute;inset:0;border:1.5px solid rgba(247,245,242,.55);background:rgba(9,22,42,.55)"></div><div id="tag-box-o" style="position:absolute;inset:0;border:3px solid #FF5F15;background:rgba(255,95,21,.14);opacity:0"></div></div>
+    <div id="tag-la" class="clip" data-layout-allow-overflow data-start="0.15" data-duration="9.65" data-track-index="1" style="top:288px;left:124px;"><span class="m"><span id="tag-la-i" class="i caps">Until it docks</span></span></div>
+    <div id="tag-lb" class="clip" data-layout-allow-overflow data-start="9.8" data-duration="4.2" data-track-index="1" style="top:288px;left:124px;"><span class="m"><span id="tag-lb-i" class="i caps or">Price locked</span></span></div>
+    <div id="tag-p1" class="clip" data-layout-allow-overflow data-start="0.2" data-duration="2.4" data-track-index="1" style="top:330px;left:124px;"><span class="m"><span id="tag-p1-i" class="i serif" style="font-size:78px">$25,990<span style='font-size:.36em;letter-spacing:.12em;font-family:Montserrat;font-weight:600;vertical-align:.9em'>&nbsp;+ DUTY*</span></span></span></div>
+    <div id="tag-p2" class="clip" data-layout-allow-overflow data-start="2.6" data-duration="2.6" data-track-index="1" style="top:330px;left:124px;"><span class="m"><span id="tag-p2-i" class="i serif" style="font-size:78px">$28,990<span style='font-size:.36em;letter-spacing:.12em;font-family:Montserrat;font-weight:600;vertical-align:.9em'>&nbsp;+ DUTY*</span></span></span></div>
+    <div id="tag-p3" class="clip" data-layout-allow-overflow data-start="5.2" data-duration="2.6" data-track-index="1" style="top:330px;left:124px;"><span class="m"><span id="tag-p3-i" class="i serif" style="font-size:78px">$26,990<span style='font-size:.36em;letter-spacing:.12em;font-family:Montserrat;font-weight:600;vertical-align:.9em'>&nbsp;+ DUTY*</span></span></span></div>
+    <div id="tag-p4" class="clip" data-layout-allow-overflow data-start="7.8" data-duration="6.2" data-track-index="1" style="top:330px;left:124px;"><span class="m"><span id="tag-p4-i" class="i serif" style="font-size:78px">$25,990<span style='font-size:.36em;letter-spacing:.12em;font-family:Montserrat;font-weight:600;vertical-align:.9em'>&nbsp;+ DUTY*</span></span></span></div>
+    <div id="tag-dr" class="clip" data-start="0.2" data-duration="13.8" data-track-index="3" style="left:124px;top:438px;width:414px"><div id="tag-dr-i" class="ln o" style="height:3px"></div></div>
+  </div>
+  <script>
+    (function(){
+      const tl = gsap.timeline({ paused: true });
+            tl.fromTo("#tag-box-i",{opacity:0,scaleX:0.7},{opacity:1,scaleX:1,duration:0.5,ease:"expo.out",transformOrigin:"0 50%"},0);tl.fromTo("#tag-box-o",{opacity:0,scale:1.18},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},9.8);tl.to("#tag-box-i,#tag-box-o",{opacity:0,duration:0.2},13.76);
+      tl.fromTo("#tag-la-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},0.15);
+      tl.fromTo("#tag-la-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},9.58);
+      tl.fromTo("#tag-lb-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},9.8);
+      tl.fromTo("#tag-lb-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},13.78);
+      tl.fromTo("#tag-p1-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},0.2);
+      tl.fromTo("#tag-p1-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},2.38);
+      tl.fromTo("#tag-p2-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},2.6);
+      tl.fromTo("#tag-p2-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},4.98);
+      tl.fromTo("#tag-p3-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},5.2);
+      tl.fromTo("#tag-p3-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},7.58);
+      tl.fromTo("#tag-p4-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},7.8);
+      tl.fromTo("#tag-p4-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},13.78);
+      tl.fromTo("#tag-dr-i",{scaleX:1},{scaleX:0.12,duration:9.600000000000001,ease:"none"},0.2);tl.to("#tag-dr-i",{opacity:0,duration:0.2},13.76);
+      window.__timelines["tag"] = tl;
+    })();
+  </script>
+</template>

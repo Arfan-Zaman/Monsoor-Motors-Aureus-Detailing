@@ -1,0 +1,53 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;color:#F7F5F2;font-family:'Montserrat',sans-serif}
+.clip{position:absolute}
+.m{display:block;overflow:hidden;padding:0.06em 0.04em 0.16em}
+.i{display:block;white-space:nowrap}
+.serif{font-family:'Playfair Display',serif;font-weight:400;line-height:1.04;letter-spacing:-0.012em}
+.it{font-style:italic}
+.caps{font-weight:600;text-transform:uppercase;letter-spacing:0.34em;font-size:28px;line-height:1.3}
+.or{color:#FF5F15}.nv{color:#0F2747}
+.ch,.wd{display:inline-block;white-space:pre}
+.ln{height:2px;background:#F7F5F2;transform-origin:0 50%}
+.ln.o{background:#FF5F15}
+.c{text-align:center;left:0;width:1080px}
+</style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+        <div id="end-or" class="clip" data-start="0" data-duration="1.9" data-track-index="1" data-layout-ignore style="left:0;top:0;width:1080px;height:1920px"><div id="end-or-i" style="width:1080px;height:1920px;background:#FF5F15;transform-origin:50% 100%"></div></div>
+    <div id="end-w1" class="clip c" data-layout-allow-overflow data-start="0.3" data-duration="1.5" data-track-index="1" style="top:700px;"><span id="end-w1-i" class="i serif nv" style="font-size:112px"><span class="wd">Wait </span><span class="wd">for </span><span class="wd">the </span><span class="wd">ship </span></span></div>
+    <div id="end-w2" class="clip c" data-layout-allow-overflow data-start="0.7" data-duration="1.1" data-track-index="1" style="top:836px;"><span id="end-w2-i" class="i serif it nv" style="font-size:112px"><span class="wd">and </span><span class="wd">it </span><span class="wd">costs </span><span class="wd">more. </span></span></div>
+    <div id="end-w3" class="clip c" data-layout-allow-overflow data-start="0.95" data-duration="0.85" data-track-index="1" style="top:1010px;"><span class="m"><span id="end-w3-i" class="i caps nv">The price rises on arrival</span></span></div>
+    <div id="end-nv" class="clip" data-start="1.8" data-duration="4.6" data-track-index="2" data-layout-ignore style="left:0;top:0;width:1080px;height:1920px"><div id="end-nv-i" style="width:1080px;height:1920px;background:radial-gradient(120% 80% at 50% 38%,#16335C 0%,#0F2747 45%,#091A31 100%);transform-origin:50% 100%"></div></div>
+    <div id="end-ring" class="clip" data-start="2.0" data-duration="4.4" data-track-index="3" data-layout-ignore style="left:270px;top:295px;width:540px;height:540px"><div id="end-ring-i" style="width:540px;height:540px;border-radius:50%;border:1.5px solid rgba(255,95,21,.55)"></div></div>
+    <div id="end-logo" class="clip" data-start="2.0" data-duration="4.4" data-track-index="4" style="left:340px;top:420px;width:400px;height:310px"><img id="end-logo-i" src="assets/logo.png" style="width:400px;display:block"></div>
+    <div id="end-q" class="clip c" data-layout-allow-overflow data-start="2.3" data-duration="4.1" data-track-index="1" style="top:800px;"><span id="end-q-i" class="i serif" style="font-size:100px"><span class="wd">Which </span><span class="wd">one's </span><span class="wd it or">yours? </span></span></div>
+    <div id="end-l" class="clip" data-start="2.6" data-duration="3.8" data-track-index="2" style="left:440px;top:954px;width:200px"><div id="end-l-i" class="ln o"></div></div>
+    <div id="end-c" class="clip c" data-layout-allow-overflow data-start="2.7" data-duration="3.7" data-track-index="1" style="top:990px;"><span class="m"><span id="end-c-i" class="i caps">Comment &nbsp;G · Bruno · Nero</span></span></div>
+    <div id="end-ph" class="clip c" data-layout-allow-overflow data-start="2.85" data-duration="3.55" data-track-index="1" style="top:1066px;"><span id="end-ph-i" class="i serif" style="font-size:124px"><span class="ch">0</span><span class="ch">4</span><span class="ch">3</span><span class="ch">4</span><span class="ch"> </span><span class="ch">1</span><span class="ch">3</span><span class="ch">7</span><span class="ch"> </span><span class="ch">3</span><span class="ch">9</span><span class="ch">3</span></span></div>
+    <div id="end-ad" class="clip c" data-layout-allow-overflow data-start="3.2" data-duration="3.2" data-track-index="1" style="top:1236px;"><span class="m"><span id="end-ad-i" class="i caps">530 Albany Hwy · Victoria Park</span></span></div>
+    <div id="end-fine" class="clip" data-start="3.3" data-duration="3.1" data-track-index="5" style="left:120px;top:1340px;width:840px;text-align:center"><div id="end-fine-i" style="font-size:28px;line-height:1.45;font-weight:500;color:rgba(247,245,242,.72)">*Prices + stamp duty. Finance subject to lender approval. Scenes digitally created; cars are our real stock. MD32748</div></div>
+  </div>
+  <script>
+    (function(){
+      const tl = gsap.timeline({ paused: true });
+            tl.fromTo("#end-or-i",{scaleY:0},{scaleY:1,duration:0.42,ease:"power3.inOut"},0);
+      tl.fromTo("#end-w1-i .wd",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power3.out",stagger:0.09},0.3);
+      tl.fromTo("#end-w1-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},1.58);
+      tl.fromTo("#end-w2-i .wd",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power3.out",stagger:0.09},0.7);
+      tl.fromTo("#end-w2-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},1.58);
+      tl.fromTo("#end-w3-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},0.95);
+      tl.fromTo("#end-w3-i",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.18,ease:"power2.in",immediateRender:false},1.58);
+      tl.fromTo("#end-nv-i",{scaleY:0},{scaleY:1,duration:0.42,ease:"power3.inOut"},1.8);
+      tl.fromTo("#end-ring-i",{opacity:0,scale:0.72},{opacity:1,scale:1,duration:1.2,ease:"expo.out"},2.0);
+      tl.fromTo("#end-logo-i",{opacity:0,scale:0.92},{opacity:1,scale:1,duration:0.8,ease:"expo.out"},2.05);
+      tl.fromTo("#end-q-i .wd",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power3.out",stagger:0.1},2.3);
+      tl.fromTo("#end-l-i",{scaleX:0},{scaleX:1,duration:0.8,ease:"expo.inOut"},2.6);
+      tl.fromTo("#end-c-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},2.7);
+      tl.fromTo("#end-ph-i .ch",{opacity:0,filter:"blur(12px)",yPercent:28},{opacity:1,filter:"blur(0px)",yPercent:0,duration:0.5,ease:"power4.out",stagger:0.034},2.85);
+      tl.fromTo("#end-ad-i",{yPercent:112},{yPercent:0,duration:0.7,ease:"expo.out"},3.2);
+      tl.fromTo("#end-fine-i",{opacity:0},{opacity:1,duration:0.5},3.3);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

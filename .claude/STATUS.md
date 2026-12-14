@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR Meta ad v2 "The ship" (24 s)
+- **Did:** Arfan found v1 boring (a feature list). Re-cut as a story with a stake: the ship lands in January, three C-HRs on board, a price tag rides through every shot with a draining line and locks on the start-button press ("A deposit locks it"), handover with the owner, orange flood "Wait for the ship and it costs more", end card. Dry one-liners per car. Varied type entrances (per-word blur, per-letter, mask rise), mixed shot lengths, cuts on action. New sound bed: ship horn, ticking that stops at the lock, warm chord after, key jingle. No credits. Checked on still frames only.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-META-AD-v2-The-Ship-24s-9x16.mp4` (local) and `Meta Ad v2 The Ship - source/`.
+- **Next:** Arfan's review; AI label on Meta; optional voice-over; 4:5 feed crop.
+
+---
+
+
 ## 15 Dec 2026: C-HR x3 pre-order Meta ad, 30 s cut made
 - **Did:** Cut the 30 s 9:16 ad from the 14 Happy Wan clips with HyperFrames (HTML to video). Luxury type system: Playfair Display serif with italics for names, numbers and lines; Montserrat tracked caps for labels; navy scrims, warm-white type, Monsoor orange on numerals, italics and hairlines. Masked line reveals, drawing hairlines, cuts on a 0.6 s beat grid. Original synthesised music bed (no copied music). No voice-over. No credits.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-META-AD-30s-9x16.mp4` (local, not in git) and `Meta Ad 30s - source/`.
