@@ -11,7 +11,7 @@ S=[
 ("2","FEATURES","11.0–12.0","Tan quilted half-leather seat.","Slide across stitching","Radar cruise · Half-leather","“…radar cruise and half-leather.”","Leather creak",2),
 ("3","EASY WAY TO BUY","12.0–16.0","Columns slide past to reveal the line-up; three steps count in, one per beat.","Lateral track","1 Pick your C-HR · 2 Deposit locks your price · 3 Finance available*","“Pick yours, put a deposit down, and your price is locked. Finance available.”","Three beat hits",4),
 ("4","IMPORT & HANDOVER","16.0–18.5","The three C-HRs in a Japanese auction yard at sunrise.","Slow push-in","Sourced in Japan","“We source them in Japan…”","Morning ambience",3),
-("4","IMPORT & HANDOVER","18.5–20.5","Car carrier arriving at a Perth port.","Slow drift on the water","Japan → Perth · landed in [X] weeks","“…ship them to Perth…”","Ship horn, gulls",3),
+("4","IMPORT & HANDOVER","18.5–20.5","Car carrier arriving at a Perth port.","Slow drift on the water","Japan → Perth · arriving January","“…ship them to Perth…”","Ship horn, gulls",3),
 ("4","IMPORT & HANDOVER","20.5–24.0","Monsoor's owner hands the keys to a couple beside the bow-wrapped Nero at 530 Albany Hwy.","Push in to the key","Handed over at 530 Albany Hwy","“…and hand them over right here.”","Laughs, keys jingle",4),
 ("5","CALL TO ACTION","24.0–26.0","Back to the three in the studio.","Slow push (reuse shot 2)","Price rises on arrival","“The price goes up when they land.”","Music lifts",0),
 ("5","CALL TO ACTION","26.0–30.0","End card: logo, contact. Meta button: Send message / Call now.","Hold","Which one's yours? Comment G · Bruno · Nero · 0434 137 393","“Which one's yours? Comment, or give us a call.”","Music out on a hit",0),
@@ -43,12 +43,12 @@ h1{{font-size:42px;font-weight:800}} h1 i{{font-style:normal;color:#FF5F15}}
 </style></head><body>
 <h1>C-HR Hybrid ×3 · Meta pre-order ad · <i>furnished storyboard</i></h1>
 <div class="sub">30 s · 9:16 Reels & Stories (4:5 feed crop) · every frame generated · voice-over + burned-in subtitles for sound-off viewing</div>
-<div class="arc"><div>1 · WELCOME<span>0–3.5 s · offer by 3 s</span></div><div>2 · FEATURES<span>3.5–12 s · 2 shots per car + shared features</span></div><div>3 · EASY WAY TO BUY<span>12–16 s · three steps</span></div><div>4 · IMPORT & HANDOVER<span>16–24 s · Japan → Perth → keys</span></div><div class="o">5 · CALL TO ACTION<span>24–30 s · price rises · comment or call</span></div></div>
+<div class="arc"><div>1 · WELCOME<span>0–3.5 s · offer by 3 s</span></div><div>2 · FEATURES<span>3.5–12 s · 2 shots per car + shared features</span></div><div>3 · EASY WAY TO BUY<span>12–16 s · three steps</span></div><div>4 · IMPORT & HANDOVER<span>16–24 s · Japan → Perth (January) → keys</span></div><div class="o">5 · CALL TO ACTION<span>24–30 s · price rises · comment or call</span></div></div>
 <div class="grid">{cards}</div>
 <div class="foot">
 <div class="box"><h3>Video cost · Happy Wan 1080p</h3><p>4 credits per second, sound off (music and voice added in the edit). 14 clips, {tot} s generated in total = <b>{tot*4} credits</b>; about {round(tot*4*1.25)} with a 25% retake buffer. 720p would be {tot*2} credits. Shots 15–16 are made in the editor for free.</p></div>
 <div class="box"><h3>Voice and music</h3><ul><li>Female presenter voice-over, warm Australian, friendly; one voice for the whole ad</li><li>Music about 13 dB under the voice; room tone under everything</li><li>Subtitles burned in (most Reels play muted)</li></ul></div>
-<div class="box"><h3>Must confirm before render</h3><ul><li><b>[X] weeks</b>: the real Japan → handover time</li><li>Presenter: AI presenter (label as AI on Meta) or a staff member with consent</li><li>Handover is a staged scene, not a real customer; no testimonial wording</li></ul></div>
+<div class="box"><h3>Must confirm before render</h3><ul><li>Arrival: January (confirmed by Arfan, 15 Dec 2026)</li><li>Presenter: AI presenter (label as AI on Meta) or a staff member with consent</li><li>Handover is a staged scene, not a real customer; no testimonial wording</li></ul></div>
 <div class="box"><h3>Meta set-up</h3><p>Objective: leads or messages. Button: Send message (or Call now). Caption: Three C-HR Hybrids on their way: G, Bruno, Mode-Nero. Pre-order from $25,990 + stamp duty; a deposit locks your price before they land. Comment G, Bruno or Nero, or call or text 0434 137 393. *Finance subject to lender approval.</p></div>
 </div></body></html>'''
 open('storyboard.html','w').write(page); print(tot, tot*4)

@@ -17,3 +17,6 @@ From $25,990 + stamp duty. Pre-order only: deposit before the car lands in Perth
 
 ## Availability (confirmed by Arfan, 15 Dec 2026)
 Available for pre-order. The 8 Dec "1 booked, 2 left" post is out of date; all three C-HRs are offered.
+
+## Arrival (confirmed by Arfan, 15 Dec 2026)
+The three C-HRs arrive in Perth in January 2027.

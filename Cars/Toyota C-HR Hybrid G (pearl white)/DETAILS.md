@@ -15,3 +15,6 @@ Photos: `Photos 2026-12-11/` (WhatsApp copies); flyer uses `CHR-PearlWhite-front
 
 ## Pre-order pricing (owner, 12 Dec 2026)
 From $28,990 + stamp duty. Pre-order only: deposit before the car lands in Perth; price goes up on arrival.
+
+## Arrival (confirmed by Arfan, 15 Dec 2026)
+The three C-HRs arrive in Perth in January 2027.

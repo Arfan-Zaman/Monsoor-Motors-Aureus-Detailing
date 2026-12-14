@@ -12,7 +12,7 @@ F=[
 ("kf08.png","RADAR CRUISE · HALF-LEATHER","…radar cruise and half-leather."),
 ("kf10.png","<o>1</o> PICK YOUR C-HR<br><o>2</o> DEPOSIT LOCKS YOUR PRICE<br><o>3</o> FINANCE AVAILABLE*","Pick yours, put a deposit down, and your price is locked."),
 ("n_japan.png","SOURCED IN JAPAN","We source them in Japan…"),
-("n_ship.png","JAPAN → PERTH<br>LANDED IN <o>[X] WEEKS</o>","…ship them to Perth…"),
+("n_ship.png","JAPAN → PERTH<br><o>ARRIVING JANUARY</o>","…ship them to Perth…"),
 ("n_handover.png","HANDED OVER AT<br>530 ALBANY HWY","…and hand them over right here."),
 ("base_tight.jpg","PRICE RISES<br><o>ON ARRIVAL</o>","The price goes up when they land."),
 ("END","",""),

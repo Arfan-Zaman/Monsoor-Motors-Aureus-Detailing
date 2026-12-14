@@ -19,3 +19,6 @@ Factory facts (Toyota release 3 Dec 2018): Brown Mica Metallic x White Pearl Cry
 
 ## Pre-order pricing (owner, 12 Dec 2026)
 From $26,990 + stamp duty. Pre-order only: deposit before the car lands in Perth; price goes up on arrival.
+
+## Arrival (confirmed by Arfan, 15 Dec 2026)
+The three C-HRs arrive in Perth in January 2027.

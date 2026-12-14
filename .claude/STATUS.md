@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR ad, arrival set to January
+- **Did:** Arfan confirmed the three C-HRs arrive in January. Shot 13 now reads "Japan → Perth · arriving January" (replaces the [X] weeks placeholder); storyboard re-rendered; arrival noted in each car's DETAILS.md.
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Meta Ad Furnished Storyboard/`, three `Cars/Toyota C-HR Hybrid*/DETAILS.md`.
+- **Next:** Arfan's go-ahead to render the 14 clips on Happy Wan (148 credits at 1080p).
+
+---
+
+
 ## 15 Dec 2026: M A Monsor consent recorded for the C-HR ad
 - **Did:** Arfan confirmed M A Monsor agreed to appear in the C-HR x3 pre-order Meta ad (handover shot). Logged in the asset register.
 - **Files:** `.claude/skills/aureus-video-studio/assets/ASSET-REGISTER.md`.
