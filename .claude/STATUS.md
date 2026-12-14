@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026 – C-HR Hybrid x3 pre-order static ad
+- **Did:** Photoreal yard scene with Nano Banana Pro from the real auction photos (8 cr); removed the wrong Toyota badge from the Mode-Bruno nose with a masked edit (6 cr, only the patch used); cut-out + lens blur + light natural WB; December template with per-car pre-order prices ($28,990 / $26,990 / $25,990 + stamp duty).
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/`, `Facebook/2026-12 C-HR x3 Pre-Order Ad/`.
+- **Next:** confirm the black Mode-Nero is still available (an 8 Dec post said it was pre-booked); then post.
+
+
 ## 15 Dec 2026 – December ads: natural colour (no AI grade)
 - **Did:** White balance taken from the cars' neutral paint/glass/tyres (70% strength), oversaturated orange-pink sunset calmed in the background only, natural tone curve; lens blur re-run on the corrected scenes.
 - **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/` (both PNGs); new `Tools/natural_wb.py`.
