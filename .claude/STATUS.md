@@ -4,6 +4,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 14 Dec 2026 (OutsourcedIn job application pack)
+- **What I did:** Wrote an application and prep pack for the OutsourcedIn Social Media Manager / Content Creator role: fit check, portfolio picks (Car Smarts E05 video, C-HR carousel v2), cover note, CV changes, 7-day prep plan, interview answers.
+- **Files:** `Career/OutsourcedIn - Content Creator Application Pack.md`
+- **Next:** Confirm with OutsourcedIn the role is open to Australia-based applicants and the pay; learn Premiere and re-cut one reel; pull real post insights.
+
+---
+
 ## 13 Dec 2026 (flyer back: $850 cut-off moved to $12k)
 - **What I did:** Moved the cut-off to $12,000, as the owner chose. Yaris ($13,100) and Mazda 3 ($12,100) now also get $850 off, so 6 cars get $850 and 5 get $650. Print files, PDFs and README rebuilt.
 - **Files changed:** `back/back.html`, `FINAL/Monsoor-Stock-List-BACK-*`, `FINAL/Monsoor-Flyer-2-SIDED-print.pdf`; the Flyer folder copies + README.
