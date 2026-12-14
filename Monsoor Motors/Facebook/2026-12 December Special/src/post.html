@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url("Montserrat-Variable.ttf");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0F2747;--orange:#FF5F15;--white:#F7F5F2;--slate:#5B6675}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--navy);font-family:M,sans-serif;color:var(--white)}
+.wrap{position:relative;width:1080px;height:1350px;
+  background:radial-gradient(120% 70% at 50% 46%,#1a3a63 0%,#0F2747 55%,#0b1d36 100%)}
+.top{position:absolute;left:56px;right:56px;top:48px;display:flex;justify-content:space-between;align-items:flex-start}
+.top img{height:118px}
+.lic{text-align:right;font-size:17px;font-weight:600;letter-spacing:.06em;color:#c9d1dc;line-height:1.5;padding-top:14px}
+.lic b{display:block;color:var(--white);font-size:22px;letter-spacing:.04em}
+.tag{position:absolute;top:226px;left:0;right:0;text-align:center}
+.tag span{display:inline-block;font-weight:700;font-size:22px;letter-spacing:.32em;padding:11px 26px 11px 32px;
+  border:1.5px solid rgba(247,245,242,.35);border-radius:40px;background:rgba(247,245,242,.06);backdrop-filter:blur(6px)}
+.tag span i{font-style:normal;color:var(--orange)}
+h1{position:absolute;top:296px;left:0;right:0;text-align:center;font-weight:800;font-size:86px;line-height:1;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--orange)}
+.sub{position:absolute;top:402px;left:0;right:0;text-align:center;font-size:24px;font-weight:500;color:#c9d1dc;letter-spacing:.02em}
+.band{position:absolute;top:470px;left:0;width:1080px}
+.band img{width:1080px;display:block;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 82%,transparent 100%)}
+.pin{position:absolute;width:54px;height:54px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:28px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);border:3px solid var(--white)}
+.specs{position:absolute;top:var(--specTop);left:40px;right:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:rgba(247,245,242,.07);border:1px solid rgba(247,245,242,.16);border-radius:20px;padding:24px 20px 24px;text-align:center;backdrop-filter:blur(8px)}
+.card .make{font-size:17px;font-weight:600;letter-spacing:.14em;color:#c9d1dc;text-transform:uppercase}
+.card .model{font-size:36px;font-weight:800;margin-top:2px}
+.card .meta{margin-top:10px;font-size:19px;font-weight:500;color:#dfe4ea}
+.card .meta i{font-style:normal;color:var(--orange);padding:0 8px}
+.ask{position:absolute;top:var(--askTop);left:0;right:0;text-align:center;font-size:25px;font-weight:600}
+.ask b{color:var(--orange)}
+.note{position:absolute;top:var(--noteTop);left:0;right:0;text-align:center;font-size:15px;color:#8794a6}
+.foot{position:absolute;left:0;right:0;bottom:0;height:206px;background:linear-gradient(180deg,rgba(9,24,45,0) 0,#09182d 26%)}
+.cta{position:absolute;left:56px;right:56px;bottom:116px;display:flex;align-items:center;justify-content:space-between}
+.cta .visit{font-weight:800;font-size:34px;line-height:1.1}
+.cta .visit small{display:block;font-weight:500;font-size:20px;color:#c9d1dc;margin-top:6px}
+.btn{background:var(--orange);color:#fff;font-weight:700;font-size:30px;padding:18px 32px;border-radius:16px;letter-spacing:.01em;white-space:nowrap}
+.line{position:absolute;left:56px;right:56px;bottom:40px;display:flex;justify-content:space-between;font-size:17px;color:#9fabbb;font-weight:500;
+  border-top:1px solid rgba(247,245,242,.14);padding-top:18px}
+</style></head>
+<body><div class="wrap" id="w">
+  <div class="top"><img src="logo.png" alt=""><div class="lic">MV DEALER LICENCE<b>MD32748</b></div></div>
+  <div class="tag"><span><i>★</i>&nbsp; DECEMBER SPECIAL &nbsp;<i>★</i></span></div>
+  <h1 id="h1"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="band"><img id="band" src=""></div>
+  <div id="pins"></div>
+  <div class="specs" id="specs"></div>
+  <div class="ask" id="ask">Which one's yours? <b>Comment 1, 2 or 3</b> and we'll hold it for a viewing</div>
+  <div class="note">*Finance subject to eligibility and lender approval. Subject to availability.</div>
+  <div class="foot"></div>
+  <div class="cta">
+    <div class="visit">Visit us to secure the best deal<small>530 Albany Highway, Victoria Park WA 6100</small></div>
+    <div class="btn">0434 137 393</div>
+  </div>
+  <div class="line"><span>Your local Perth car dealer</span><span>monsoormotors.com.au</span><span>Test drives · Finance available*</span></div>
+</div>
+<script>
+const P=new URLSearchParams(location.search), D={
+ suv:{h1:'SUVs under <em>$10,000</em>',sub:'Three family SUVs, ready to drive away in Perth',band:'suv_band.png',bandH:324,
+  pins:[[245,0.28],[540,0.30],[838,0.28]],
+  cars:[['Mercedes-Benz','ML','2009','187,000 km'],['Mitsubishi','Outlander','2014','206,000 km'],['Lexus','RX350','2008','273,000 km']]},
+ car:{h1:'Cars under <em>$5,000</em>',sub:'Reliable first cars and runabouts, ready to go',band:'car_band.png',bandH:278,
+  pins:[[205,0.30],[540,0.28],[870,0.30]],
+  cars:[['Honda','Jazz','2006','208,000 km'],['Honda','Accord','2009','287,000 km'],['Toyota','Corolla','2007','207,500 km']]}
+}[P.get('v')||'suv'];
+h1.innerHTML=D.h1; sub.textContent=D.sub; band.src=D.band;
+const bandTop=470, bandBot=bandTop+D.bandH;
+D.pins.forEach(([x,f],i)=>{const p=document.createElement('div');p.className='pin';p.textContent=i+1;
+  p.style.left=(x-27)+'px';p.style.top=(bandTop+D.bandH*f-27)+'px';pins.appendChild(p)});
+specs.innerHTML=D.cars.map((c,i)=>`<div class="card"><div class="make">${i+1} · ${c[0]}</div><div class="model">${c[1]}</div><div class="meta">${c[2]}<i>•</i>${c[3]}</div></div>`).join('');
+document.documentElement.style.setProperty('--specTop',(bandBot+10)+'px');
+document.documentElement.style.setProperty('--noteTop',(bandBot+262)+'px');
+document.documentElement.style.setProperty('--askTop',(bandBot+214)+'px');
+</script></body></html>
