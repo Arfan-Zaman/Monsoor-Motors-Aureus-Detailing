@@ -8,7 +8,7 @@
 
 1.8 hybrid · radar cruise · half-leather · push start
 
-Which one's yours? Comment 1, 2 or 3 to lock in your price.
+Which one's yours? Comment the model (G, Bruno or Nero) to lock in your price.
 
 Pre-book yours before they land 👇
 📍 530 Albany Highway, Victoria Park WA 6100

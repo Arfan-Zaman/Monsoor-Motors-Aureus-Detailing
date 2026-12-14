@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026 – C-HR luxury ad v6: 60/30/10 colour, Nero kit fixed
+- **Did:** Removed the 1-2-3 markers. Colour split 60% navy (photo + band), 30% white (all type), 10% Monsoor orange #FF5F15 (PRE-ORDER NOW tag, price tag under each car, solid hero price block, info dots, CTA button). Rebuilt Mode-Nero lower kit from the real photo (one-piece chin spoiler, LED strips under fog lamps). Caption now says 'comment the model'.
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-LUXURY-AD.png` + `Caption.md`; source `src-luxury-photo/lux7.html`.
+- **Next:** post.
+
+
 ## 15 Dec 2026 – C-HR luxury ad v5: photoreal generated studio shot, every part verified
 - **Did:** Wrote a part-by-part prompt from the real auction photos and rechecked it before generating (Nano Banana Pro, real photos as refs, anti-render wording). Picked the real-photo take; fixed Bruno nose (two-layer brown V, no badge), Bruno lower (black frame, white lip) and Nero mirrors (black) with masked edits, patches only. Rebuilt the ad on it; kicker moved into the logo row.
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-LUXURY-AD.png`; prompt + source in `Facebook/2026-12 C-HR x3 Pre-Order Ad/src-luxury-photo/`. ~20 credits.
