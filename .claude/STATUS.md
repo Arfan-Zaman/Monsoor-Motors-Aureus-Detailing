@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026 – Studio camera setup brief for Higgsfield car shoots
+- **Did:** Wrote a full, paste-ready brief for Claude + Higgsfield connector: grey concrete studio, camera settings (f/8, ISO 100, 5600 K, polariser, level, straight verticals), 10-angle shot list with lens/height/distance, lighting plan, real-condition rules, realism lines, hero prompt template, video moves, check list.
+- **Files:** `Cars/STUDIO CAMERA SETUP - Higgsfield prompt.md`.
+- **Next:** use it on the next stock car; hero first for Arfan's OK.
+
+
 ## 15 Dec 2026 – C-HR luxury ad v6: 60/30/10 colour, Nero kit fixed
 - **Did:** Removed the 1-2-3 markers. Colour split 60% navy (photo + band), 30% white (all type), 10% Monsoor orange #FF5F15 (PRE-ORDER NOW tag, price tag under each car, solid hero price block, info dots, CTA button). Rebuilt Mode-Nero lower kit from the real photo (one-piece chin spoiler, LED strips under fog lamps). Caption now says 'comment the model'.
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-LUXURY-AD.png` + `Caption.md`; source `src-luxury-photo/lux7.html`.
