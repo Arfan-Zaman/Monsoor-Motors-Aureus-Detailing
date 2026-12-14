@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR dark ad, Bruno headlights fixed
+- **Did:** Removed the fake dark border around the Bruno's headlights. A masked edit on just the two headlights, with the real auction photo (bruno-auction-03) as reference, gave a clear lens with a chrome and smoked inner sitting straight on the white body. Only the mask patch was pasted back.
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-DARK-AD.png` (replaced), Facebook copy, `src-dark/`. About 4 credits.
+- **Next:** Arfan's OK, then post.
+
+---
+
+
 ## 15 Dec 2026: C-HR dark ad, black Mode-Nero front fixed
 - **Did:** The black car's head-on front was too tall and boxy with oversized headlights. I rebuilt it with a Nano Banana Pro edit, using a real head-on C-HR photo (CHR-Pearl-03) for the proportions and the Nero refs for the kit. I removed the purple cast the edit added and lifted only the black car's shadows so its panels read.
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-DARK-AD.png` (replaced), Facebook copy, `src-dark/` updated. 8 credits.
