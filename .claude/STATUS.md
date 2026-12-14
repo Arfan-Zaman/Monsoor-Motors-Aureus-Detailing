@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR x3 Meta reel storyboard in a premium-brand reel style
+- **Did:** Downloaded Arfan's Instagram reference (a 13.6 s premium SUV reel) and adapted its style, not its content: 12 one-second cuts, extreme close-ups, low gliding camera, black light columns wiping the lens, tiny caps text, music-led. Made 9 keyframes with GPT Image 2.6 (max, 2K, 9:16) from our final studio photo plus real yard and auction refs. Every kit was checked. Wide, offer and end frames were made free from the final photo.
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Meta Reel Storyboard (reference style)/` (board PNG, HTML, keyframes/). 63 credits. The reference video stays in scratch only (not saved to the project or shared).
+- **Next:** Arfan's OK, then quote image-to-video for the 9 keyframes and edit the 15 s reel.
+
+---
+
+
 ## 15 Dec 2026: C-HR x3 Meta ad storyboard
 - **Did:** 30 s Meta (Reels/Stories 9:16) storyboard, 14 shots, no ad template on the frames. Idea "The real ones": each car gets a studio overview, then its real Japan-yard photo dropping in, then an inside or detail shot with price. Offer by 3 s; deposit and price lock; CTA to comment G, Bruno or Nero or call. Frames cut from the approved reshoot photo plus the yard photos. No credits.
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Meta Ad Storyboard/` (board PNG, HTML, frames).
