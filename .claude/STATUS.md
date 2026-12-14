@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR static ad, Bruno lower lip corrected to white
+- **Did:** Masked edit on the supplied image: the Bruno's brown lower lip repainted pearl white like the real car; only the mask patch pasted back. Ad re-rendered. About 4 credits.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreBooking-STATIC-AD-navy-orange.png` (replaced), Facebook copy, `src-static-navy-orange/` (original kept as `src_original_brown_lip.png`).
+- **Next:** Arfan's OK, then post.
+
+---
+
+
 ## 15 Dec 2026: C-HR pre-booking static ad (navy / orange / charcoal)
 - **Did:** Arfan supplied a studio image of the three C-HRs and asked for a static ad via AdMakeAI with type and graphics at 60% navy, 30% orange, 10% charcoal gradient. AdMakeAI is not signed in on this Mac, so the ad was built locally (HTML, Montserrat): big orange-gradient C-HR on the navy wall, orange pre-order block, navy terms card and price tags, charcoal-gradient footer. No credits.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreBooking-STATIC-AD-navy-orange.png`, Facebook copy, `src-static-navy-orange/`.
