@@ -4,6 +4,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 14 Dec 2026 (INV-0002: closing "please pay by" line removed)
+- **What I did:** Removed the "Please pay by bank transfer by [date]. Thank you." line at the bottom of the invoice, as Arfan asked. The due date stays in the "Payment due" row at the top. Rebuilt INV-0002 as Word and PDF (one page).
+- **Files changed:** `Tools/make_contractor_invoice.py` (future invoices also leave the line out), `.claude/STATUS.md`. Private: `HR/Invoices/Invoice-INV-0002-...`.
+- **What's next:** Email the PDF to the company.
+
 ## 14 Dec 2026 (INV-0002: lead gen, Aureus dashboard, 40+ content added)
 - **What I did:** Added the lead generation system (both weeks), the Aureus admin dashboard, the Aureus website redesign and bug fixes, and the 40+ pieces of content to INV-0002. Widened the description column, made the work text slightly smaller and tightened the spacing so the invoice stays on one page. Rebuilt the Word file and PDF.
 - **Files changed:** `Tools/make_contractor_invoice.py`, playbook, `.claude/STATUS.md`. Private: `HR/Invoices/Invoice-INV-0002-...`.

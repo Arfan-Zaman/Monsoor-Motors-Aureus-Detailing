@@ -240,8 +240,6 @@ def main():
         cell_text(row.cells[0], k, 9.5, colour=GREY)
         cell_text(row.cells[1], v, 10, True)
     widths(pay, [3.6, 8.0])
-    para(doc, after=3)
-    para(doc, f"Please pay by bank transfer by {d(due)}. Thank you.", 10)
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
