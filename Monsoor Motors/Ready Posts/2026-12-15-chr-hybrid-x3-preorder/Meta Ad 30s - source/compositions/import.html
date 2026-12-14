@@ -1,0 +1,50 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;color:#F7F5F2;font-family:'Montserrat',sans-serif}
+.clip{position:absolute}
+.m{display:block;overflow:hidden;padding:0.06em 0.04em 0.14em}
+.i{display:block;will-change:transform}
+.serif{font-family:'Playfair Display',serif;font-weight:400;line-height:1.02;letter-spacing:-0.01em}
+.it{font-style:italic}
+.caps{font-weight:600;text-transform:uppercase;letter-spacing:0.34em;font-size:28px;line-height:1.3}
+.or{color:#FF5F15}
+.ln{height:2px;background:#F7F5F2;transform-origin:0 50%}
+.ln.o{background:#FF5F15}
+.c{text-align:center;left:0;width:1080px}
+</style>
+  <div id="root" data-composition-id="import" data-width="1080" data-height="1920">
+    <div id="import-jk" class="clip c" data-layout-allow-overflow data-start="0.15" data-duration="2.25" data-track-index="1" style="top:470px;"><span class="m"><span id="import-jk-i" class="i caps" style="">Sourced in</span></span></div>
+    <div id="import-ja" class="clip c" data-layout-allow-overflow data-start="0.22" data-duration="2.18" data-track-index="1" style="top:512px;"><span class="m"><span id="import-ja-i" class="i serif it" style="font-size:230px;">Japan</span></span></div>
+    <div id="import-sk" class="clip c" data-layout-allow-overflow data-start="2.55" data-duration="2.25" data-track-index="1" style="top:1180px;"><span class="m"><span id="import-sk-i" class="i caps" style="">Japan &nbsp;—&nbsp; Perth</span></span></div>
+    <div id="import-sa" class="clip c" data-layout-allow-overflow data-start="2.62" data-duration="2.18" data-track-index="1" style="top:1222px;"><span class="m"><span id="import-sa-i" class="i serif" style="font-size:120px;">Arriving</span></span></div>
+    <div id="import-sb" class="clip c" data-layout-allow-overflow data-start="2.76" data-duration="2.04" data-track-index="1" style="top:1340px;"><span class="m"><span id="import-sb-i" class="i serif it or" style="font-size:150px;">January</span></span></div>
+    <div id="import-hk" class="clip" data-layout-allow-overflow data-start="4.95" data-duration="2.25" data-track-index="1" style="top:1196px;left:96px;"><span class="m"><span id="import-hk-i" class="i caps" style="">Handed over at</span></span></div>
+    <div id="import-ha" class="clip" data-layout-allow-overflow data-start="5.02" data-duration="2.18" data-track-index="1" style="top:1240px;left:96px;"><span class="m"><span id="import-ha-i" class="i serif" style="font-size:108px;">530 Albany Hwy</span></span></div>
+    <div id="import-hl" class="clip" data-start="5.15" data-duration="2.05" data-track-index="2" style="left:96px;top:1384px;width:300px"><div id="import-hl-i" class="ln o"></div></div>
+    <div id="import-hb" class="clip" data-layout-allow-overflow data-start="5.22" data-duration="1.98" data-track-index="1" style="top:1408px;left:96px;"><span class="m"><span id="import-hb-i" class="i caps" style="">Victoria Park</span></span></div>
+  </div>
+  <script>
+    (function(){
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#import-jk-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},0.15);
+      tl.fromTo("#import-jk-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},2.08);
+      tl.fromTo("#import-ja-i",{yPercent:110},{yPercent:0,duration:1.0,ease:"expo.out"},0.22);
+      tl.fromTo("#import-ja-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},2.08);
+      tl.fromTo("#import-sk-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},2.55);
+      tl.fromTo("#import-sk-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},4.48);
+      tl.fromTo("#import-sa-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},2.62);
+      tl.fromTo("#import-sa-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},4.48);
+      tl.fromTo("#import-sb-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},2.76);
+      tl.fromTo("#import-sb-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},4.48);
+      tl.fromTo("#import-hk-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},4.95);
+      tl.fromTo("#import-hk-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},6.88);
+      tl.fromTo("#import-ha-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},5.02);
+      tl.fromTo("#import-ha-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},6.88);
+      tl.fromTo("#import-hl-i",{scaleX:0},{scaleX:1,duration:0.9,ease:"expo.inOut"},5.15);
+      tl.fromTo("#import-hl-i",{opacity:1},{opacity:0,duration:0.24},6.88);
+      tl.fromTo("#import-hb-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},5.22);
+      tl.fromTo("#import-hb-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},6.88);
+      window.__timelines["import"] = tl;
+    })();
+  </script>
+</template>

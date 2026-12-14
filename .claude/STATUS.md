@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR x3 pre-order Meta ad, 30 s cut made
+- **Did:** Cut the 30 s 9:16 ad from the 14 Happy Wan clips with HyperFrames (HTML to video). Luxury type system: Playfair Display serif with italics for names, numbers and lines; Montserrat tracked caps for labels; navy scrims, warm-white type, Monsoor orange on numerals, italics and hairlines. Masked line reveals, drawing hairlines, cuts on a 0.6 s beat grid. Original synthesised music bed (no copied music). No voice-over. No credits.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-META-AD-30s-9x16.mp4` (local, not in git) and `Meta Ad 30s - source/`.
+- **Next:** Arfan's review; optional female voice-over; AI label when uploading to Meta; 4:5 feed version if wanted.
+
+---
+
+
 ## 15 Dec 2026: C-HR Meta ad, all 14 clips rendered
 - **Did:** Rendered the 14 storyboard clips on Happy Wan 1080p (9:16, audio off), 37 s, 148 credits, all first takes. Checked start, middle and end frames of each: car kits, wheels, sign spelling, faces and hands hold; no morphing found. Shot 14 pushes in tight near the end, so use its first 3 s.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Meta Ad Furnished Storyboard/clips/` (mp4s stay local, not in git; Higgsfield job ids in GENERATION-LOG).

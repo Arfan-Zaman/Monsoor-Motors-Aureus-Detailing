@@ -1,0 +1,56 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;color:#F7F5F2;font-family:'Montserrat',sans-serif}
+.clip{position:absolute}
+.m{display:block;overflow:hidden;padding:0.06em 0.04em 0.14em}
+.i{display:block;will-change:transform}
+.serif{font-family:'Playfair Display',serif;font-weight:400;line-height:1.02;letter-spacing:-0.01em}
+.it{font-style:italic}
+.caps{font-weight:600;text-transform:uppercase;letter-spacing:0.34em;font-size:28px;line-height:1.3}
+.or{color:#FF5F15}
+.ln{height:2px;background:#F7F5F2;transform-origin:0 50%}
+.ln.o{background:#FF5F15}
+.c{text-align:center;left:0;width:1080px}
+</style>
+  <div id="root" data-composition-id="open" data-width="1080" data-height="1920">
+    <div id="open-k" class="clip" data-layout-allow-overflow data-start="0.35" data-duration="2.05" data-track-index="1" style="top:1190px;left:96px;"><span class="m"><span id="open-k-i" class="i caps" style="">Victoria Park · Western Australia</span></span></div>
+    <div id="open-l" class="clip" data-start="0.45" data-duration="1.95" data-track-index="2" style="left:96px;top:1250px;width:300px"><div id="open-l-i" class="ln o"></div></div>
+    <div id="open-a" class="clip" data-layout-allow-overflow data-start="0.5" data-duration="1.9" data-track-index="1" style="top:1272px;left:96px;"><span class="m"><span id="open-a-i" class="i serif" style="font-size:116px;">Three are</span></span></div>
+    <div id="open-b" class="clip" data-layout-allow-overflow data-start="0.66" data-duration="1.74" data-track-index="1" style="top:1392px;left:96px;"><span class="m"><span id="open-b-i" class="i serif it" style="font-size:116px;">on their way.</span></span></div>
+    <div id="open-t" class="clip c" data-layout-allow-overflow data-start="2.5" data-duration="2.3" data-track-index="1" style="top:452px;"><span class="m"><span id="open-t-i" class="i caps" style="">Toyota</span></span></div>
+    <div id="open-c" class="clip c" data-layout-allow-overflow data-start="2.55" data-duration="2.25" data-track-index="1" style="top:486px;"><span class="m"><span id="open-c-i" class="i serif" style="font-size:300px;">C&#8209;HR</span></span></div>
+    <div id="open-h" class="clip c" data-layout-allow-overflow data-start="2.85" data-duration="1.95" data-track-index="1" style="top:800px;"><span class="m"><span id="open-h-i" class="i serif it or" style="font-size:92px;">Hybrid</span></span></div>
+    <div id="open-p" class="clip c" data-layout-allow-overflow data-start="3.0" data-duration="1.8" data-track-index="1" style="top:940px;"><span class="m"><span id="open-p-i" class="i caps" style="">Pre-order from</span></span></div>
+    <div id="open-n" class="clip c" data-layout-allow-overflow data-start="3.1" data-duration="1.7" data-track-index="1" style="top:972px;"><span class="m"><span id="open-n-i" class="i serif" style="font-size:122px;">$25,990</span></span></div>
+    <div id="open-pl" class="clip" data-start="3.2" data-duration="1.6" data-track-index="2" style="left:440px;top:1122px;width:200px"><div id="open-pl-i" class="ln o"></div></div>
+    <div id="open-d" class="clip c" data-layout-allow-overflow data-start="3.3" data-duration="1.5" data-track-index="1" style="top:1134px;"><span class="m"><span id="open-d-i" class="i caps" style="">+ stamp duty*</span></span></div>
+  </div>
+  <script>
+    (function(){
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#open-k-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},0.35);
+      tl.fromTo("#open-k-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},2.08);
+      tl.fromTo("#open-l-i",{scaleX:0},{scaleX:1,duration:0.9,ease:"expo.inOut"},0.45);
+      tl.fromTo("#open-l-i",{opacity:1},{opacity:0,duration:0.24},2.08);
+      tl.fromTo("#open-a-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},0.5);
+      tl.fromTo("#open-a-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},2.08);
+      tl.fromTo("#open-b-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},0.66);
+      tl.fromTo("#open-b-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},2.08);
+      tl.fromTo("#open-t-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},2.5);
+      tl.fromTo("#open-t-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},4.48);
+      tl.fromTo("#open-c-i",{yPercent:110},{yPercent:0,duration:1.0,ease:"expo.out"},2.55);
+      tl.fromTo("#open-c-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},4.48);
+      tl.fromTo("#open-h-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},2.85);
+      tl.fromTo("#open-h-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},4.48);
+      tl.fromTo("#open-p-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},3.0);
+      tl.fromTo("#open-p-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},4.48);
+      tl.fromTo("#open-n-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},3.1);
+      tl.fromTo("#open-n-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},4.48);
+      tl.fromTo("#open-pl-i",{scaleX:0},{scaleX:1,duration:0.9,ease:"expo.inOut"},3.2);
+      tl.fromTo("#open-pl-i",{opacity:1},{opacity:0,duration:0.24},4.48);
+      tl.fromTo("#open-d-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},3.3);
+      tl.fromTo("#open-d-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},4.48);
+      window.__timelines["open"] = tl;
+    })();
+  </script>
+</template>

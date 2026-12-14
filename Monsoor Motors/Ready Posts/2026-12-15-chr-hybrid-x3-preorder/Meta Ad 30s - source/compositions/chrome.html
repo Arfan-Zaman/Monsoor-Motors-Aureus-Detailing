@@ -1,0 +1,32 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;color:#F7F5F2;font-family:'Montserrat',sans-serif}
+.clip{position:absolute}
+.m{display:block;overflow:hidden;padding:0.06em 0.04em 0.14em}
+.i{display:block;will-change:transform}
+.serif{font-family:'Playfair Display',serif;font-weight:400;line-height:1.02;letter-spacing:-0.01em}
+.it{font-style:italic}
+.caps{font-weight:600;text-transform:uppercase;letter-spacing:0.34em;font-size:28px;line-height:1.3}
+.or{color:#FF5F15}
+.ln{height:2px;background:#F7F5F2;transform-origin:0 50%}
+.ln.o{background:#FF5F15}
+.c{text-align:center;left:0;width:1080px}
+.ln{background:rgba(247,245,242,.35);height:1px}</style>
+  <div id="root" data-composition-id="chrome" data-width="1080" data-height="1920">
+    <div id="chrome-top" class="clip" data-start="0" data-duration="27" data-track-index="1" data-layout-ignore style="left:0;top:0;width:1080px;height:760px;background:linear-gradient(180deg,rgba(9,22,42,.78) 0%,rgba(9,22,42,.42) 45%,rgba(9,22,42,0) 100%)"></div>
+    <div id="chrome-bot" class="clip" data-start="0" data-duration="27" data-track-index="2" data-layout-ignore style="left:0;top:980px;width:1080px;height:940px;background:linear-gradient(180deg,rgba(9,22,42,0) 0%,rgba(9,22,42,.62) 38%,rgba(9,22,42,.92) 100%)"></div>
+    <div id="chrome-logo" class="clip" data-start="0.2" data-duration="26.8" data-track-index="3" style="left:96px;top:262px;width:150px;height:116px"><img id="chrome-logo-i" src="assets/logo.png" style="width:150px;display:block;opacity:.6"></div>
+    <div id="chrome-tag" class="clip" data-start="0.4" data-duration="26.6" data-track-index="4" data-layout-allow-overflow style="left:500px;top:296px;width:484px;text-align:right"><span class="m"><span id="chrome-tag-i" class="i caps" style="font-size:28px;letter-spacing:.2em">Pre-order · Jan 2027</span></span></div>
+    <div id="chrome-rule" class="clip" data-start="0.3" data-duration="26.7" data-track-index="2" style="left:96px;top:400px;width:888px"><div id="chrome-rule-i" class="ln"></div></div>
+  </div>
+  <script>
+    (function(){
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#chrome-logo-i",{opacity:0},{opacity:.6,duration:0.8},0.2);tl.to("#chrome-logo-i",{opacity:0,duration:0.3},26.6);
+      tl.fromTo("#chrome-tag-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},0.4);tl.to("#chrome-tag-i",{opacity:0,duration:0.3},26.6);
+      tl.fromTo("#chrome-rule-i",{scaleX:0},{scaleX:1,duration:0.9,ease:"expo.inOut"},0.3);
+      tl.fromTo("#chrome-rule-i",{opacity:1},{opacity:0,duration:0.24},26.68);
+      window.__timelines["chrome"] = tl;
+    })();
+  </script>
+</template>

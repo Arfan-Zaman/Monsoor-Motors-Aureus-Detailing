@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #091A31; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+      <video id="v01" class="clip" src="assets/clips/s01.mp4" muted playsinline data-start="0.0" data-duration="2.4" data-media-start="0.9" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v02" class="clip" src="assets/clips/s02.mp4" muted playsinline data-start="2.4" data-duration="2.4" data-media-start="0.0" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v03" class="clip" src="assets/clips/s03.mp4" muted playsinline data-start="4.8" data-duration="1.2" data-media-start="0.3" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v04" class="clip" src="assets/clips/s04.mp4" muted playsinline data-start="6.0" data-duration="1.2" data-media-start="0.4" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v05" class="clip" src="assets/clips/s05.mp4" muted playsinline data-start="7.2" data-duration="1.2" data-media-start="0.4" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v06" class="clip" src="assets/clips/s06.mp4" muted playsinline data-start="8.4" data-duration="1.2" data-media-start="0.4" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v07" class="clip" src="assets/clips/s07.mp4" muted playsinline data-start="9.6" data-duration="1.2" data-media-start="0.4" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v08" class="clip" src="assets/clips/s08.mp4" muted playsinline data-start="10.8" data-duration="1.2" data-media-start="0.4" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v09" class="clip" src="assets/clips/s09.mp4" muted playsinline data-start="12.0" data-duration="1.2" data-media-start="0.2" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v10" class="clip" src="assets/clips/s10.mp4" muted playsinline data-start="13.2" data-duration="1.2" data-media-start="0.4" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v11" class="clip" src="assets/clips/s11.mp4" muted playsinline data-start="14.4" data-duration="3.6" data-media-start="0.3" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v12" class="clip" src="assets/clips/s12.mp4" muted playsinline data-start="18.0" data-duration="2.4" data-media-start="0.4" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v13" class="clip" src="assets/clips/s13.mp4" muted playsinline data-start="20.4" data-duration="2.4" data-media-start="0.4" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v14" class="clip" src="assets/clips/s14.mp4" muted playsinline data-start="22.8" data-duration="2.4" data-media-start="0.2" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <video id="v15" class="clip" src="assets/clips/s02.mp4" muted playsinline data-start="25.2" data-duration="1.8" data-media-start="1.2" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>
+      <div id="chrome" data-composition-id="chrome" data-composition-src="compositions/chrome.html" data-start="0" data-duration="27" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="open" data-composition-id="open" data-composition-src="compositions/open.html" data-start="0" data-duration="4.8" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:11"></div>
+      <div id="cars" data-composition-id="cars" data-composition-src="compositions/cars.html" data-start="4.8" data-duration="9.6" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:12"></div>
+      <div id="buy" data-composition-id="buy" data-composition-src="compositions/buy.html" data-start="14.4" data-duration="3.6" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:13"></div>
+      <div id="import" data-composition-id="import" data-composition-src="compositions/import.html" data-start="18" data-duration="7.2" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:14"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="25.2" data-duration="4.8" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:15"></div>
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="30" data-track-index="3" data-volume="0.9"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

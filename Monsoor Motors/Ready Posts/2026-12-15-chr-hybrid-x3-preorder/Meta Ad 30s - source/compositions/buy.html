@@ -1,0 +1,47 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;color:#F7F5F2;font-family:'Montserrat',sans-serif}
+.clip{position:absolute}
+.m{display:block;overflow:hidden;padding:0.06em 0.04em 0.14em}
+.i{display:block;will-change:transform}
+.serif{font-family:'Playfair Display',serif;font-weight:400;line-height:1.02;letter-spacing:-0.01em}
+.it{font-style:italic}
+.caps{font-weight:600;text-transform:uppercase;letter-spacing:0.34em;font-size:28px;line-height:1.3}
+.or{color:#FF5F15}
+.ln{height:2px;background:#F7F5F2;transform-origin:0 50%}
+.ln.o{background:#FF5F15}
+.c{text-align:center;left:0;width:1080px}
+</style>
+  <div id="root" data-composition-id="buy" data-width="1080" data-height="1920">
+    <div id="buy-k" class="clip" data-layout-allow-overflow data-start="0.15" data-duration="3.45" data-track-index="1" style="top:470px;left:96px;"><span class="m"><span id="buy-k-i" class="i caps" style="">Yours in three steps</span></span></div>
+    <div id="buy-l" class="clip" data-start="0.25" data-duration="3.35" data-track-index="2" style="left:96px;top:526px;width:888px"><div id="buy-l-i" class="ln"></div></div>
+    <div id="buy-r0" class="clip" data-layout-allow-overflow data-start="0.4" data-duration="3.2" data-track-index="1" style="top:560px;left:96px;"><span class="m"><span id="buy-r0-i" class="i serif it or" style="font-size:60px;">I</span></span></div>
+    <div id="buy-t0" class="clip" data-layout-allow-overflow data-start="0.46" data-duration="3.14" data-track-index="1" style="top:560px;left:226px;"><span class="m"><span id="buy-t0-i" class="i serif" style="font-size:60px;">Choose your C&#8209;HR</span></span></div>
+    <div id="buy-r1" class="clip" data-layout-allow-overflow data-start="1.2" data-duration="2.4" data-track-index="1" style="top:672px;left:96px;"><span class="m"><span id="buy-r1-i" class="i serif it or" style="font-size:60px;">II</span></span></div>
+    <div id="buy-t1" class="clip" data-layout-allow-overflow data-start="1.26" data-duration="2.34" data-track-index="1" style="top:672px;left:226px;"><span class="m"><span id="buy-t1-i" class="i serif" style="font-size:60px;">A deposit locks your price</span></span></div>
+    <div id="buy-r2" class="clip" data-layout-allow-overflow data-start="2.0" data-duration="1.6" data-track-index="1" style="top:784px;left:96px;"><span class="m"><span id="buy-r2-i" class="i serif it or" style="font-size:60px;">III</span></span></div>
+    <div id="buy-t2" class="clip" data-layout-allow-overflow data-start="2.06" data-duration="1.54" data-track-index="1" style="top:784px;left:226px;"><span class="m"><span id="buy-t2-i" class="i serif" style="font-size:60px;">Finance available*</span></span></div>
+  </div>
+  <script>
+    (function(){
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#buy-k-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},0.15);
+      tl.fromTo("#buy-k-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},3.28);
+      tl.fromTo("#buy-l-i",{scaleX:0},{scaleX:1,duration:0.9,ease:"expo.inOut"},0.25);
+      tl.fromTo("#buy-l-i",{opacity:1},{opacity:0,duration:0.24},3.28);
+      tl.fromTo("#buy-r0-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},0.4);
+      tl.fromTo("#buy-r0-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},3.28);
+      tl.fromTo("#buy-t0-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},0.46);
+      tl.fromTo("#buy-t0-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},3.28);
+      tl.fromTo("#buy-r1-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},1.2);
+      tl.fromTo("#buy-r1-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},3.28);
+      tl.fromTo("#buy-t1-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},1.26);
+      tl.fromTo("#buy-t1-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},3.28);
+      tl.fromTo("#buy-r2-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},2.0);
+      tl.fromTo("#buy-r2-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},3.28);
+      tl.fromTo("#buy-t2-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},2.06);
+      tl.fromTo("#buy-t2-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},3.28);
+      window.__timelines["buy"] = tl;
+    })();
+  </script>
+</template>

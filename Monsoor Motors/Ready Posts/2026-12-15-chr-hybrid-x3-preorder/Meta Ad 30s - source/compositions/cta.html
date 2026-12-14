@@ -1,0 +1,50 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;color:#F7F5F2;font-family:'Montserrat',sans-serif}
+.clip{position:absolute}
+.m{display:block;overflow:hidden;padding:0.06em 0.04em 0.14em}
+.i{display:block;will-change:transform}
+.serif{font-family:'Playfair Display',serif;font-weight:400;line-height:1.02;letter-spacing:-0.01em}
+.it{font-style:italic}
+.caps{font-weight:600;text-transform:uppercase;letter-spacing:0.34em;font-size:28px;line-height:1.3}
+.or{color:#FF5F15}
+.ln{height:2px;background:#F7F5F2;transform-origin:0 50%}
+.ln.o{background:#FF5F15}
+.c{text-align:center;left:0;width:1080px}
+.ln{margin:0}</style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="cta-a" class="clip c" data-layout-allow-overflow data-start="0.12" data-duration="1.68" data-track-index="1" style="top:470px;"><span class="m"><span id="cta-a-i" class="i serif" style="font-size:112px;">The price rises</span></span></div>
+    <div id="cta-b" class="clip c" data-layout-allow-overflow data-start="0.26" data-duration="1.54" data-track-index="1" style="top:600px;"><span class="m"><span id="cta-b-i" class="i serif it or" style="font-size:112px;">on arrival.</span></span></div>
+    <div id="cta-bg" class="clip" data-start="1.8" data-duration="3" data-track-index="3" data-layout-ignore style="left:0;top:0;width:1080px;height:1920px"><div id="cta-bg-i" style="width:1080px;height:1920px;background:radial-gradient(120% 80% at 50% 38%,#16335C 0%,#0F2747 45%,#091A31 100%)"></div></div>
+    <div id="cta-logo" class="clip" data-start="1.9" data-duration="2.9" data-track-index="4" style="left:340px;top:420px;width:400px;height:310px"><img id="cta-logo-i" src="assets/logo.png" style="width:400px;display:block"></div>
+    <div id="cta-q" class="clip c" data-layout-allow-overflow data-start="2.1" data-duration="2.7" data-track-index="1" style="top:800px;"><span class="m"><span id="cta-q-i" class="i serif" style="font-size:96px;">Which one is <span class='it or'>yours?</span></span></span></div>
+    <div id="cta-l" class="clip" data-start="2.25" data-duration="2.55" data-track-index="2" style="left:440px;top:950px;width:200px"><div id="cta-l-i" class="ln o"></div></div>
+    <div id="cta-c" class="clip c" data-layout-allow-overflow data-start="2.35" data-duration="2.45" data-track-index="1" style="top:986px;"><span class="m"><span id="cta-c-i" class="i caps" style="">Comment &nbsp;G · Bruno · Nero</span></span></div>
+    <div id="cta-ph" class="clip c" data-layout-allow-overflow data-start="2.5" data-duration="2.3" data-track-index="1" style="top:1066px;"><span class="m"><span id="cta-ph-i" class="i serif" style="font-size:124px;">0434 137 393</span></span></div>
+    <div id="cta-ad" class="clip c" data-layout-allow-overflow data-start="2.65" data-duration="2.15" data-track-index="1" style="top:1236px;"><span class="m"><span id="cta-ad-i" class="i caps" style="">530 Albany Hwy · Victoria Park</span></span></div>
+    <div id="cta-fine" class="clip" data-start="2.8" data-duration="2" data-track-index="5" style="left:120px;top:1340px;width:840px;text-align:center"><div id="cta-fine-i" style="font-size:28px;line-height:1.45;font-weight:500;color:rgba(247,245,242,.72)">*Prices + stamp duty. Finance subject to lender approval. Scenes digitally created; cars are our real stock. MD32748</div></div>
+  </div>
+  <script>
+    (function(){
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cta-a-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},0.12);
+      tl.fromTo("#cta-a-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},1.48);
+      tl.fromTo("#cta-b-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},0.26);
+      tl.fromTo("#cta-b-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},1.48);
+      tl.fromTo("#cta-bg-i",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},1.8);
+      tl.fromTo("#cta-logo-i",{opacity:0,scale:0.94},{opacity:1,scale:1,duration:0.9,ease:"expo.out"},1.9);
+      tl.fromTo("#cta-q-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},2.1);
+      tl.fromTo("#cta-q-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},5.8);
+      tl.fromTo("#cta-l-i",{scaleX:0},{scaleX:1,duration:0.9,ease:"expo.inOut"},2.25);
+      tl.fromTo("#cta-l-i",{opacity:1},{opacity:0,duration:0.24},4.48);
+      tl.fromTo("#cta-c-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},2.35);
+      tl.fromTo("#cta-c-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},5.8);
+      tl.fromTo("#cta-ph-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},2.5);
+      tl.fromTo("#cta-ph-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},5.8);
+      tl.fromTo("#cta-ad-i",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},2.65);
+      tl.fromTo("#cta-ad-i",{opacity:1},{opacity:0,duration:0.24,ease:"power2.in"},5.8);
+      tl.fromTo("#cta-fine-i",{opacity:0},{opacity:1,duration:0.6},2.8);
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>
