@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026 – C-HR luxury ad v3: Bruno front from auction photos + restrained palette
+- **Did:** Rebuilt the Mode-Bruno front fascia from bruno-auction-03/08 (full-width two-layer brown nose V, black lower frame round grille and fog lamps, white Modellista lip); withdrew the brown-lip and black-wheel patches (auction photos show white lip and silver machined wheels). New restrained palette: warm white in opacity steps, navy only as tone, orange under 5% (hairlines, dots, underlines); light-weight large type.
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-LUXURY-AD.png`; source `src-luxury/lux3.html`.
+- **Next:** post.
+
+
 ## 15 Dec 2026 – C-HR availability confirmed
 - **Did:** Arfan confirmed all three C-HRs (incl. black Mode-Nero) are available for pre-order; noted in the black car's DETAILS.md (8 Dec 'booked' post is out of date).
 - **Files:** `Cars/Toyota C-HR Hybrid (black)/DETAILS.md`.
