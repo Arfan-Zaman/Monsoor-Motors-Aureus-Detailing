@@ -9,13 +9,13 @@ Work counted from `Reports/2026-12-10 Progress Report/Content-List-Both-Business
 
 | Service | Market rate | Source |
 |---|---|---|
-| Fractional CMO / head of marketing | A$5,000–12,000 a month typical (A$1,200–2,500 a day) | z10consulting.com.au, Fractional CMO cost Australia (Jul 2026) |
-| Social media management | A$500–5,000 a month | queenofswordsmedia.com, social media management cost AU/NZ (Nov 2025) |
-| Short-form video (reels, TikToks) | US$500–3,000 a video from agencies; produced short-form averages US$1,000–3,000 | dmakproductions.com, social media video pricing 2026 |
-| SEO | A$1,500–3,000 a month for small business (content included) | pathfindermarketing.com.au, SEO cost Australia 2026 |
-| Small business website | A$3,000–10,000 (small agency A$2,000–10,000; mid-size A$10,000–25,000) | wpcreative.com.au 2026; 10amdigital.com.au 2025 |
-| Logo / brand identity | Logo alone US$100–3,000; startup branding agency US$25,000–50,000 | theepa.studio, brand identity cost 2026 |
-| Graphic design (print, statics) | A$60–150 an hour freelance | thegraphicdesignschool.com, graphic designer salary Australia 2026 |
+| Fractional CMO / head of marketing | A$5,000–12,000 a month typical (A$1,200–2,500 a day) | [Z10 Consulting, Jul 2026](https://z10consulting.com.au/blog/fractional-cmo-cost-australia/) |
+| Social media management | A$500–5,000 a month | [Queen of Swords Media, Nov 2025](https://queenofswordsmedia.com/2025/11/24/how-much-does-social-media-management-cost/) |
+| Short-form video (reels, TikToks) | US$500–3,000 a video from agencies; produced short-form averages US$1,000–3,000 | [DMAK Productions, 2026](https://dmakproductions.com/blog/social-media-video-pricing/) |
+| SEO | A$1,500–3,000 a month for small business (content included) | [Pathfinder Marketing, 2026](https://www.pathfindermarketing.com.au/how-much-does-seo-cost-in-australia/) |
+| Small business website | A$3,000–10,000 (small agency A$2,000–10,000; mid-size A$10,000–25,000) | [WP Creative, 2026](https://wpcreative.com.au/how-much-does-a-website-cost-in-australia/); [10am Digital, 2025](https://10amdigital.com.au/website-development-cost/) |
+| Logo / brand identity | Logo alone US$100–3,000; startup branding agency US$25,000–50,000 | [EPA Studio, 2026](https://theepa.studio/blog/brand-identity-cost/) |
+| Graphic design (print, statics) | A$60–150 an hour freelance | [The Graphic Design School, 2026](https://www.thegraphicdesignschool.com/blog/career/graphic-designer-salary-australia/) |
 
 ## Valuation
 
