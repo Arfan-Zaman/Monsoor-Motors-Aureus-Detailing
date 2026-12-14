@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR x3 furnished Meta ad storyboard (generated frames only)
+- **Did:** Turned Arfan's 5-part ad idea (welcome, features, easy way to buy, import and handover, CTA) into a 30 s, 16-shot storyboard. No real photos; every frame is generated. 4 new GPT Image 2.6 frames: AI presenter in the Monsoor yard, the C-HRs at a Japan auction yard, a car carrier at a Perth port, a staged key handover. The rest reuse the earlier generated keyframes and the final studio photo. Per shot: timing, camera, on-screen text, voice-over, sound and Happy Wan cost. Video at Happy Wan 1080p: 37 s = 148 credits (about 185 with retakes); 720p 74.
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Meta Ad Furnished Storyboard/`. 28 credits.
+- **Open:** the real "[X] weeks" Japan to handover time; presenter AI (label) or real staff with consent; handover is staged, not a testimonial.
+
+---
+
+
 ## 15 Dec 2026: C-HR x3 Meta reel storyboard in a premium-brand reel style
 - **Did:** Downloaded Arfan's Instagram reference (a 13.6 s premium SUV reel) and adapted its style, not its content: 12 one-second cuts, extreme close-ups, low gliding camera, black light columns wiping the lens, tiny caps text, music-led. Made 9 keyframes with GPT Image 2.6 (max, 2K, 9:16) from our final studio photo plus real yard and auction refs. Every kit was checked. Wide, offer and end frames were made free from the final photo.
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Meta Reel Storyboard (reference style)/` (board PNG, HTML, keyframes/). 63 credits. The reference video stays in scratch only (not saved to the project or shared).
