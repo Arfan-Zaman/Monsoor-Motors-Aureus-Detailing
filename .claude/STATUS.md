@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR x3 dark brand-shoot ad (GPT Image 2.6)
+- **Did:** GPT Image 2.6 at max quality, 4K, with 8 references. Black Mode-Nero centre and head-on, G left and Bruno right angled in, all fronts fully visible, low-key dark studio with neutral colour. Each car checked part by part against the auction and yard photos. Layout: white C-HR behind the cars, tags beside each car, Monsoor orange on prices and CTA.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-DARK-AD.png`, same in the Facebook folder with `src-dark/`. 24 credits.
+- **Next:** Arfan picks STUDIO or DARK version; then caption and post.
+
+---
+
+
 ## 15 Dec 2026: C-HR x3 pre-order ad, real grey concrete studio version
 - **Did:** rebuilt the scene with Arfan's studio set-up (grey concrete, 5600 K neutral, f/9, 50 mm, tripod), using the 3 auction photos plus detail boards from the auction and Japan-yard photos as references. Mode-Nero lower front now matches the real car (diamond mesh grille, round fog lamps at each end, wrap-around satin-black lip with an LED strip under each fog lamp). Colours untouched (no grade, no warmth); cars closer. Light fixtures painted out of the wall. Layout re-done: navy "C-HR" on the wall behind the cars, white type, Monsoor orange on prices and CTA.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-STUDIO-AD.png`, same in `Monsoor Motors/Facebook/2026-12 C-HR x3 Pre-Order Ad/` with `src-studio/`. GENERATION-LOG rows added. About 14 Higgsfield credits.
