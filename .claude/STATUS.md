@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026 – C-HR ad: real f/1.8 depth of field + light grade
+- **Did:** Replaced the flat blur with a physically based depth of field (depth from camera height + horizon, thin-lens circle of confusion, Sony FE 85mm F1.8 at f/1.8 look for the same framing, round bokeh, black car's shadow kept), then a light natural grade (vibrance, gentle contrast, warm light / cool shadows, clarity on cars).
+- **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/CHR-Hybrid-x3-PreOrder-AD.png`; new `Tools/depth_of_field_f18.py`, `Tools/natural_grade.py`.
+- **Next:** confirm the black Mode-Nero is still available; list new Tools in playbook section 5.
+
+
 ## 15 Dec 2026 – C-HR Hybrid x3 pre-order static ad
 - **Did:** Photoreal yard scene with Nano Banana Pro from the real auction photos (8 cr); removed the wrong Toyota badge from the Mode-Bruno nose with a masked edit (6 cr, only the patch used); cut-out + lens blur + light natural WB; December template with per-car pre-order prices ($28,990 / $26,990 / $25,990 + stamp duty).
 - **Files:** `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/`, `Facebook/2026-12 C-HR x3 Pre-Order Ad/`.
