@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Jeep carousel: clipped last letter fixed
+- **Did:** The last "0" of $8,980 on the end card was clipped (tight tracking makes the last glyph overhang its box, and the gradient fill stops at the box). Gave every big word extra paint room (padding + matching negative margin, so nothing moves). Re-rendered all 7 and checked the last letter of every big word.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/carousel/` (01-07 PNGs, 00-Overview.jpg, src/carousel.py).
+- **Next:** Ready to post with Meta's AI info label on.
+
+---
+
 ## 16 Dec 2026: Jeep carousel: price wording
 - **Did:** Arfan confirmed the price is plus stamp duty. Added "+ STAMP DUTY" under $8,980 on the cover and the end card, "Price plus stamp duty" in the end-card fine print, and "$8,980 + stamp duty" in the caption. Re-rendered.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/carousel/` (01-Cover.png, 07-Call.png, Caption.md, src/carousel.py).

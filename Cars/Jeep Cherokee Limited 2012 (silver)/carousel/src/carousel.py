@@ -28,7 +28,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:var(--w);font-fa
 .gw{background:linear-gradient(178deg,#FFFFFF 0%,#F7F5F2 45%,#C8CED8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sh{filter:drop-shadow(0 8px 18px rgba(8,21,40,.45))}
 .shl{filter:drop-shadow(0 3px 8px rgba(8,21,40,.55))}
-.mega{font-weight:900;letter-spacing:-.07em;line-height:.84}
+.mega{font-weight:900;letter-spacing:-.07em;line-height:.84;padding-right:.14em;margin-right:-.14em}
+/* tight tracking makes the last glyph overhang its box; the padding keeps the gradient fill painting it */
 .kick{font-size:22px;font-weight:800;letter-spacing:.42em}
 .line{font-size:23px;font-weight:800;letter-spacing:.2em}
 .line i{font-style:normal;color:var(--or);margin:0 12px}
@@ -54,7 +55,7 @@ SLIDES.append(("01-Cover", f"""
 <div class="L" style="background-image:url(img/a.jpg)"></div>
 {logo('White')}
 <div class="a kick gw shl" style="left:66px;top:208px">2012 · JEEP · LIMITED 4X4</div>
-<div class="a mega gn" style="left:0;right:0;top:262px;text-align:center;font-size:190px;padding-right:.07em">CHEROKEE</div>
+<div class="a mega gn" style="left:0;right:0;top:262px;text-align:center;font-size:190px;padding-right:.07em;padding-left:.07em">CHEROKEE</div>
 <div class="L" style="background-image:url(img/a-car.png)"></div>
 {sp(1, -60, 1030, 900, 320, -4)}
 <div class="a mega gn" style="left:52px;top:1096px;font-size:176px">{DOLLAR}{PRICE}</div>
