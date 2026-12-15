@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Jeep carousel reel: plan
+- **Did:** Planned a 9:16 reel (about 19 s, HyperFrames, local render) from the 7 carousel slides. Music shortlist with open licences: Kevin MacLeod "Exhilarate" (rock, 170 bpm, CC BY 4.0, 5.8 MB) or "Hitman" (dark, driving, CC BY 4.0, 8.0 MB). Sound effects to be made locally (clay crack, boom, splats, whooshes, stamp thuds, hitch clank). Nothing downloaded yet.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/reel/reel-plan.md`.
+- **Next:** Arfan's OK to download the music, then build and render.
+
+---
+
 ## 16 Dec 2026: Jeep files copied to the main folder
 - **Did:** Copied everything into the main Monsoor folder using the usual car-listing layout: `Monsoor Motors/Cars/Jeep Cherokee Limited 1GLC003/` with Original (22 WhatsApp photos), Final - Ready to Post (7 carousel slides + overview), Post Caption.md, and Generated (studio Breakout 4K finals, drafts, carousel source, prompts; frame E under Not used). Slides and caption checked byte-identical. This worktree branch still holds the working copies.
 - **Files:** `Monsoor Motors/Cars/Jeep Cherokee Limited 1GLC003/` (main checkout).
