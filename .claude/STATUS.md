@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR 3D concept reel "Price locked" (no credits)
+- **Did:** Built a 15 s 9:16 animated 3D ad in Blender (local, EEVEE): hook = orange light leaking from a giant closed container; doors swing open, light floods through haze, three C-HR silhouettes; key light reveals the real cars (card from the final photo); 3D C-H-R letters drop in with a settle; "Hybrid" draws on; an orange padlock with $25,990 drops, swings and clicks onto the R; "Arriving January"; end card in the top navy area (comment G/Bruno/Nero, price, phone). Offer on screen from 1 s. Synthesised sound synced per frame. Checked on stills only.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/3D Concept Reel - Price Locked (15s)/` (mp4 local only, frame sheet, end frame, src/ with Blender scripts).
+- **Next:** Arfan's review; AI label on Meta.
+
+---
+
+
 ## 15 Dec 2026: C-HR carousel v3, slide 5 retitled "Auction photos"
 - **Did:** Arfan corrected the wording: the slide is "Auction photos", not "The real cars". Headline, top line and the navy tile reworded. No credits.
 - **Files:** `Carousel v3 - Clean Design (10 slides)/05-Auction-Photos.png` (replaces 05-Real-Cars.png), overview and src updated.
