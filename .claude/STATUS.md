@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: December Special ads, "more cars under budget" line
+- **Did:** On both December Special ads (Cars under $5,000, SUVs under $10,000), in both 4:5 and square 1:1, replaced "Visit us to secure the best deal" with "We have more cars under $5,000 / more SUVs under $10,000" plus "Call or message us for the details". Button label now "Call or message". Address kept.
+- **Files:** the four `December-Special-*-AD*.png` in `Facebook/2026-12 December Special/Static Ads/` and `Ready Posts/2026-12-15-december-special/` (replaced); `Static Ads/src/ad.html`, `ad_square.html`.
+- **Next:** The already-published post keeps the old image; use the new files for ads and new posts.
+
+---
+
+
 ## 15 Dec 2026: December Special flyers, square 1:1 versions
 - **Did:** Facebook desktop shows 4:5 posts with navy side panels (it caps the height). Made 1080x1080 versions of both December Special ads (Cars under $5,000 and SUVs under $10,000): same design, tighter layout, so they fill the full width on desktop and mobile. Source `Static Ads/src/ad_square.html` (needs logo.png and Montserrat-Variable.ttf beside it to render).
 - **Files:** `December-Special-*-AD-SQUARE-1x1.png` in `Facebook/2026-12 December Special/Static Ads/` and `Ready Posts/2026-12-15-december-special/`.
