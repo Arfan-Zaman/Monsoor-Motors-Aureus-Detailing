@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR animated carousel reel (25 s, 9:16)
+- **Did:** Animated the clean carousel as a reel in HyperFrames: 10 slides swipe in like a carousel on every bar at 100 BPM; per slide the kicker rises, headline letters blur in, the orange rule draws, the photo wipes in with a slow push, tiles pop in, and the price counts up and settles. Progress dots, end slide with logo and fine print. Original music bed with swipe whooshes and a tick as each price settles. No credits. Checked on stills only.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel Reel - Animated (25s)/` (mp4 local only, frame sheet, Caption.md, src/).
+- **Next:** Arfan's review; AI label on Meta.
+
+---
+
+
 ## 15 Dec 2026: C-HR 3D concept reel "Price locked" (no credits)
 - **Did:** Built a 15 s 9:16 animated 3D ad in Blender (local, EEVEE): hook = orange light leaking from a giant closed container; doors swing open, light floods through haze, three C-HR silhouettes; key light reveals the real cars (card from the final photo); 3D C-H-R letters drop in with a settle; "Hybrid" draws on; an orange padlock with $25,990 drops, swings and clicks onto the R; "Arriving January"; end card in the top navy area (comment G/Bruno/Nero, price, phone). Offer on screen from 1 s. Synthesised sound synced per frame. Checked on stills only.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/3D Concept Reel - Price Locked (15s)/` (mp4 local only, frame sheet, end frame, src/ with Blender scripts).

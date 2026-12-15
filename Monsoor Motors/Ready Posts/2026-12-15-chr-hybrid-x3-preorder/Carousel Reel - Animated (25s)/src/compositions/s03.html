@@ -1,0 +1,68 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;font-family:'Montserrat',sans-serif;color:#F7F5F2}
+.clip{position:absolute}
+.wrap{position:absolute;inset:0;background:radial-gradient(110% 70% at 50% 30%,#16335C 0%,#0F2747 48%,#0A1B33 100%);overflow:hidden}
+.glow{position:absolute;left:180px;top:620px;width:720px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,95,21,.22),rgba(255,95,21,0) 70%)}
+.logo{position:absolute;left:96px;top:270px;height:78px}
+.pill{position:absolute;right:96px;top:284px;background:linear-gradient(135deg,#FF8A3D,#FF5F15 50%,#E24E0C);color:#0A1B33;font-size:18px;font-weight:800;letter-spacing:.3em;padding:13px 18px 13px 24px;border-radius:40px;box-shadow:0 12px 30px rgba(255,95,21,.35)}
+.k{position:absolute;left:96px;top:410px;font-size:20px;font-weight:600;letter-spacing:.58em;white-space:nowrap}
+.m{display:block;overflow:hidden;padding:0 0 .08em}
+.h{position:absolute;left:90px;top:440px;font-weight:800;letter-spacing:-.05em;line-height:1.02;white-space:nowrap}
+.h .ch{display:inline-block}
+.h i{font-style:normal;font-weight:200;letter-spacing:-.02em;margin-left:16px;display:inline-block}
+.rib{position:absolute;left:96px;top:628px;display:flex;align-items:center;gap:18px;font-size:30px;font-weight:300;white-space:nowrap}
+.rib b{font-weight:800;color:#FF5F15}
+.rl{width:72px;height:4px;background:#FF5F15;transform-origin:0 50%}
+.card{position:absolute;left:96px;top:700px;width:888px;height:600px;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.card .im{position:absolute;inset:0;background-size:cover;background-position:center}
+.tiles{position:absolute;left:96px;top:700px;width:888px;height:600px;display:grid;gap:16px}
+.tile{position:relative;border-radius:18px;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.tile span{position:absolute;left:12px;top:12px;font-size:14px;font-weight:800;letter-spacing:.24em;background:rgba(10,27,51,.85);padding:7px 11px 7px 13px;border-radius:7px;white-space:nowrap}
+.blk{position:absolute;left:96px;top:1336px;width:888px;height:186px;border-radius:22px;background:linear-gradient(135deg,#FF8A3D 0,#FF5F15 40%,#E24E0C 100%);box-shadow:0 20px 48px rgba(255,95,21,.34);display:flex;align-items:center;justify-content:space-between;padding:0 36px 0 40px;color:#0A1B33}
+.blk .f{font-size:14px;font-weight:800;letter-spacing:.44em}
+.blk .v{font-size:104px;font-weight:800;letter-spacing:-.045em;line-height:1;margin-top:2px;white-space:nowrap}
+.blk .v.t{font-size:70px;letter-spacing:-.03em;margin:8px 0 4px}
+.blk .v sup{font-size:.42em;vertical-align:.98em;margin-right:4px}
+.blk .s{font-size:15px;font-weight:700;letter-spacing:.1em;margin-top:4px}
+.blk .r{text-align:right;border-left:2px solid rgba(10,27,51,.28);padding-left:30px}
+.blk .r small{display:block;font-size:13px;font-weight:800;letter-spacing:.36em}
+.blk .r b{display:block;font-size:34px;font-weight:800;margin-top:4px;white-space:nowrap}
+.dots{position:absolute;left:0;right:0;top:1562px;display:flex;justify-content:center;gap:9px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(247,245,242,.3)}
+.dots i.on{background:#FF5F15;width:30px;border-radius:5px}
+.steps{position:absolute;left:96px;top:700px;width:888px}
+.steps div{display:flex;align-items:baseline;gap:22px;padding:13px 0;border-top:1px solid rgba(247,245,242,.22);font-size:32px;font-weight:300}
+.steps div b{font-size:36px;font-weight:800;color:#FF5F15;width:46px}
+</style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+    <div class="wrap" id="s03-wrap" data-layout-allow-overflow data-layout-allow-overlap>
+      <div class="glow" id="s03-glow"></div>
+      <img class="logo" src="assets/logo.png" id="s03-logo"><div class="pill" id="s03-pill">● PRE-BOOKING OPEN</div>
+      <div class="k"><span class="m"><span class="i" id="s03-k" style="display:block">N° 02 OF 03 · PEARL WHITE</span></span></div>
+      <div class="h" id="s03-h" style="font-size:150px"><span class="ch">T</span><span class="ch">h</span><span class="ch">e</span><span class="ch">&nbsp;</span><span class="ch">G</span><i id="s03-l">Pearl</i></div>
+      <div class="rib"><div class="rl" id="s03-rl"></div><span class="m"><span id="s03-rt" style="display:block"><b>44,000 km</b> · lowest of the three</span></span></div>
+      <div class="card" id="s03-card"><div class="im" id="s03-im" style="background-image:url(assets/img/g.jpg)"></div></div>
+      <div class="blk" id="s03-blk"><div><div class="f">PRE-BOOK PRICE</div><div class="v"><sup>$</sup><span id="s03-num">28,990</span></div><div class="s">+ STAMP DUTY*</div></div><div class="r"><small>COMMENT</small><b>“G”</b></div></div>
+      <div class="dots" id="s03-dots"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const tl = gsap.timeline({ paused: true });
+            tl.fromTo("#s03-wrap",{xPercent:100},{xPercent:0,duration:0.62,ease:"expo.inOut"},0);
+      tl.to("#s03-wrap",{xPercent:-32,opacity:0.35,duration:0.62,ease:"expo.inOut"},2.4);
+      tl.fromTo("#s03-k",{yPercent:110},{yPercent:0,duration:0.6,ease:"expo.out"},0.32);
+      tl.fromTo("#s03-h .ch",{opacity:0,yPercent:40,filter:"blur(14px)"},{opacity:1,yPercent:0,filter:"blur(0px)",duration:0.5,ease:"power4.out",stagger:0.045},0.38);
+      tl.fromTo("#s03-l",{opacity:0,xPercent:-6,filter:"blur(10px)"},{opacity:1,xPercent:0,filter:"blur(0px)",duration:0.6,ease:"power3.out"},0.62);
+      tl.fromTo("#s03-rl",{scaleX:0},{scaleX:1,duration:0.6,ease:"expo.inOut"},0.7);
+      tl.fromTo("#s03-rt",{yPercent:110},{yPercent:0,duration:0.6,ease:"expo.out"},0.82);
+      tl.fromTo("#s03-card",{clipPath:"inset(0% 100% 0% 0% round 22px)"},{clipPath:"inset(0% 0% 0% 0% round 22px)",duration:0.8,ease:"expo.inOut"},0.45);
+      tl.fromTo("#s03-im",{scale:1.16},{scale:1.0,duration:2.95,ease:"power1.out"},0.45);
+      tl.fromTo("#s03-blk",{opacity:0,y:70},{opacity:1,y:0,duration:0.7,ease:"expo.out"},0.62);
+      (function(){const o={v:17394};const el=document.querySelector("#s03-num");tl.fromTo(o,{v:17394},{v:28990,duration:0.85,ease:"expo.out",onUpdate:()=>{el.textContent=Math.round(o.v/10)*10>=28990?"28,990":Math.round(o.v).toLocaleString("en-AU")}},0.72);})();
+      
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>
