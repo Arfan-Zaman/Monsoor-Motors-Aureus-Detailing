@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: Jeep "Breakout" mud shoot plan
+- **Did:** Arfan picked the red-earth studio draft. Wrote the full concept (the Jeep breaks out of a wet red WA clay monolith in a white studio: impact, push, grip, then the Jeep-shaped hole), the set and light, the camera set-up per shot (Phase One IQ4; 35/50/100 macro/24 mm), and the model plan (gpt_image_2_6 drafts at 1 cr, finals at 4K max for 12 cr). Plan only; nothing generated.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/src/mud-breakout-shoot-plan.md`.
+- **Next:** Arfan's yes, then 4 drafts (4 cr).
+
+---
+
 ## 15 Dec 2026: Jeep Cherokee conceptual shoot: 4 low-cost drafts
 - **Did:** Uploaded 6 real dealer photos to Higgsfield (Monsoor Motors → Cars) as references. Ran 4 drafts with gpt_image_2_6 at medium quality, 1K (1 cr each, 4 cr in total): salt-lake mirror, Pilbara rock, Kalbarri cliff, red-earth studio. The car matches the real one in all 4 (grille, hazed headlamps, roof bars, wheels, right-hand drive, blank plate). Logged.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/drafts/` (4 drafts + overview), `src/conceptual-shoot-prompts.md`, GENERATION-LOG.md.
