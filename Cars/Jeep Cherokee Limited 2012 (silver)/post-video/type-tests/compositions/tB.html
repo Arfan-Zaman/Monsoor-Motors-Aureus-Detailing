@@ -1,0 +1,65 @@
+<template>
+<style>@font-face{font-family:M;src:url("assets/fonts/Montserrat-Variable.ttf");font-weight:100 900}
+#root{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:M,sans-serif;background:transparent}
+.wrap{position:absolute;inset:0;overflow:hidden;background:#F7F5F2}
+.plate{position:absolute;inset:0;background-size:cover;background-position:center}
+.a{position:absolute;white-space:nowrap}
+.sp{position:absolute}
+.gn{background:linear-gradient(178deg,#3A6AAE 0%,#1B3D6E 38%,#0F2747 62%,#081528 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.go{background:linear-gradient(178deg,#FFB27A 0%,#FF8A3D 26%,#FF5F15 58%,#D9480A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gw{background:linear-gradient(178deg,#FFFFFF 0%,#F7F5F2 45%,#C8CED8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shl{filter:drop-shadow(0 3px 8px rgba(8,21,40,.6))}
+.mega{font-weight:900;letter-spacing:-.07em;line-height:.84;padding-right:.14em;margin-right:-.14em}
+.kick{font-size:26px;font-weight:800;letter-spacing:.3em}
+.line{font-size:28px;font-weight:800;letter-spacing:.13em}
+.line i{font-style:normal;color:#FF5F15;margin:0 12px}
+.nd i{color:#0F2747}
+.fine{font-size:24px;font-weight:600;letter-spacing:.01em}
+
+.hero{font-weight:900;letter-spacing:-.045em;line-height:.84;white-space:nowrap;padding:0 .14em 0 .07em;margin-right:-.14em}
+.cs{filter:drop-shadow(0 12px 22px rgba(8,21,40,.30))}
+.mask{display:inline-block;overflow:hidden;padding:.08em .22em .14em .04em;margin:-.08em -.22em -.14em -.04em;vertical-align:top}
+.mask>*{display:inline-block}
+.tn{font-variant-numeric:tabular-nums}
+.lab{font-size:22px;font-weight:800;letter-spacing:.18em;color:#0F2747}
+</style>
+<div id="root" data-composition-id="tB" data-width="1080" data-height="1350">
+  <div class="wrap" id="Bw" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="plate" id="Bpl" style="background-image:url(assets/img/plate-b.jpg)"></div>
+
+<div class="a" style="left:20px;right:20px;top:44px;text-align:center"><div id="Bh" class="cs" style="position:relative;display:inline-block;font-size:228px">
+<span class="hero gn" id="Bht" style="display:block;clip-path:polygon(-5.0% -30.0%,105.0% -30.0%,105.0% 54.0%,95.8% 56.7%,86.7% 50.4%,77.5% 58.5%,68.3% 52.2%,59.2% 57.6%,50.0% 48.6%,40.8% 55.8%,31.7% 50.4%,22.5% 59.4%,13.3% 51.3%,4.2% 58.5%,-5.0% 54.0%)">LIMITED</span>
+<span class="hero gn" id="Bhb" style="position:absolute;left:0;top:0;display:block;clip-path:polygon(-5.0% 54.0%,4.2% 58.5%,13.3% 51.3%,22.5% 59.4%,31.7% 50.4%,40.8% 55.8%,50.0% 48.6%,59.2% 57.6%,68.3% 52.2%,77.5% 58.5%,86.7% 50.4%,95.8% 56.7%,105.0% 54.0%,105.0% 130.0%,-5.0% 130.0%)">LIMITED</span></div></div>
+
+<img class="sp" id="Bsp" src="assets/img/splash2.png" style="left:250px;top:1052px;width:900px;height:260px;opacity:0">
+<div class="a cs" style="right:60px;top:1078px;text-align:right"><span class="mask"><span id="Bkm" class="hero gn tn" style="font-size:112px">141,900<span style="font-size:.5em;letter-spacing:-.02em"> KM</span></span></span></div>
+<div class="a" style="right:64px;top:1198px;text-align:right"><span class="mask"><span id="Bln" class="line gn nd">AUTOMATIC<i>·</i>PETROL<i>·</i>4X4</span></span></div>
+<div class="a fine gn" style="left:64px;top:1288px">Concept image of the actual car</div>
+
+    <div class="a lab" style="left:64px;top:1238px">B · CRACK AND SNAP</div>
+  </div>
+  <script>
+    (function(){
+      const tl = gsap.timeline({ paused: true });
+      const T1 = 1.02;
+      tl.fromTo("#Bpl",{scale:1.0},{scale:1.035,duration:3.2,ease:"power1.inOut"},0);
+
+// the word arrives broken along a crack, the halves slam together on the beat and keep a hairline offset
+tl.fromTo("#Bht",{x:-320},{x:-4,duration:0.3,ease:"expo.in"},0.34);
+tl.fromTo("#Bhb",{x:320},{x:4,duration:0.3,ease:"expo.in"},0.34);
+tl.fromTo(["#Bht","#Bhb"],{opacity:0},{opacity:1,duration:0.12,ease:"power1.out"},0.34);
+tl.fromTo("#Bh",{scale:1.05},{scale:1,duration:0.45,ease:"expo.out"},0.64);
+[[0.64,-8,4],[0.68,7,-4],[0.72,-4,2],[0.77,2,-1],[0.83,0,0]].forEach(([t,x,y],i,a)=>tl.to("#Bw",{x:x,y:y,duration:(i? t-a[i-1][0]:0.03),ease:"none"},i? a[i-1][0]:0.61));
+
+
+tl.fromTo("#Bsp",{opacity:0,scale:0.25,rotation:-10},{opacity:1,scale:1,rotation:3,duration:0.22,ease:"back.out(2.2)"},T1);
+tl.fromTo("#Bkm",{yPercent:108},{yPercent:0,duration:0.5,ease:"expo.out"},T1+0.04);
+(function(){const o={v:0};const el=document.querySelector("#Bkm").firstChild;
+ tl.fromTo(o,{v:0},{v:141900,duration:0.7,ease:"expo.out",onUpdate:()=>{const n=Math.round(o.v/100)*100;el.textContent=(n>=141900?141900:n).toLocaleString("en-AU");}},T1+0.04);})();
+tl.fromTo("#Bln",{yPercent:115},{yPercent:0,duration:0.45,ease:"expo.out"},T1+0.26);
+
+      window.__timelines["tB"] = tl;
+    })();
+  </script>
+</div>
+</template>

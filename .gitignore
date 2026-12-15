@@ -37,3 +37,12 @@ Cars/**/reel/assets/**/*.mp3
 Cars/**/reel/.media/
 Cars/**/reel/.hyperframes/
 Cars/**/reel/renders/
+# Jeep feed-post video (4:5): audio copies, media cache, renders
+Cars/**/post-video/assets/*.mp3
+Cars/**/post-video/assets/**/*.wav
+Cars/**/post-video/.media/
+Cars/**/post-video/.hyperframes/
+Cars/**/post-video/renders/
+Cars/**/type-tests/.hyperframes/
+Cars/**/type-tests/.media/
+Cars/**/type-tests/renders/

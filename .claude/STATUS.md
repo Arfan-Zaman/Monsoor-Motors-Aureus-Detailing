@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Jeep post video (4:5): new type concept, rules and motion tests
+- **Did:** Built the 4:5 feed version (1080x1350) in HyperFrames on the carousel layouts, same cut, music and sound as the reel; check passes. Before the final render Arfan asked for better type styling, type animation and design rules, so the render was stopped. Audited v1 (one zoom-blur move on every word, mixed alignment, three focal points on the cover, jittering counter, touching letters) and wrote a concept: the words break the mould like the car (cast, pour, break out). Rendered three motion options on the LIMITED slide: A Mould-pour-punch, B Crack-and-snap, C Thrown. Found that GSAP clip-path tweens jump to their end state inside HyperFrames scenes; fixed with a seek-safe proxy. Recommended A on every slide plus B once on the end-card price.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/post-video/` (gen_post.py, compositions, DESIGN-RULES.md), `post-video/type-tests/` (gen_tests.py, options-strip.jpg; test mp4 local only).
+- **Next:** Arfan picks A, B or C (or the A + B mix); then rebuild all 7 slides to DESIGN-RULES.md, render, set loudness, copy to Final - Ready to Post, and offer the same update for the 9:16 reel.
+
+---
+
 ## 16 Dec 2026: Jeep carousel reel (20.5 s, 9:16)
 - **Did:** Built the reel in HyperFrames from the 7 carousel slides, re-laid for 9:16 with the type inside the Reels safe zone and the studio wall/floor carried on above and below. Slides push like a carousel on the beat of "Exhilarate" (Kevin MacLeod, CC BY 4.0, 170 bpm, downloaded with Arfan's OK). Sound effects from Freesound via Openverse (CC0/CC BY): clay boom and debris, mud splats, whooshes, slams, stamps, a metal clank. Every hit placed one frame after its picture and balanced 3-10 dB over the music; final mix -14.8 LUFS, -1.6 dBTP, no clipping. HyperFrames check passes (only fine-print size notes). No credits.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/reel/` (gen.py, index.html, compositions, plates, Caption.md with music/SFX credits, frame-sheet.jpg; mp4 and audio local only). Copied to main: `Monsoor Motors/Cars/Jeep Cherokee Limited 1GLC003/Final - Ready to Post/08-Reel-20s.mp4`, `Post Caption - Reel.md`, `Generated/Reel source/`.
