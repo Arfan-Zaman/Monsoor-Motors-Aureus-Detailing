@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: Jeep Breakout side and back frames (drafts)
+- **Did:** Uploaded the real side-strip and towbar photos. Drafted 4 frames for 4 cr (balance 84.4): F side profile mid-breakout, G CHEROKEE door strip macro (spelled right), H rear three-quarter with brake lamps and clay tracks, I towbar macro with the real surface rust kept. Fix list: H LIMITED badge position to confirm (need a real closed-tailgate photo), I tailgate must be closed, less clay on paint in G and I.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/drafts/breakout/` (F, G, H, I + side-back overview), GENERATION-LOG.md.
+- **Next:** Arfan picks frames for the 4K finals; a photo of the closed tailgate would lock the rear details.
+
+---
+
 ## 15 Dec 2026: Jeep Breakout drafts (5 frames)
 - **Did:** Drafted all 5 "They broke the mould" frames for 6.5 cr (balance 88.4). A Impact, B Push and C Grip on gpt_image_2_6 (1 cr each) with A as the set reference. D Inside is the real interior photo with only the windows edited (nano_banana_2 inpaint), mirror and cabin pasted back from the original. E The Hole needed one retry; v2 shows a clear Jeep-shaped hole. Fix list for the finals: mud drip on A's roof edge, C's wheel centre cap, D's mask edge at the left pillar, depth inside E's tunnel.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/drafts/breakout/` (5 drafts + overview), GENERATION-LOG.md.
