@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: Jeep Cherokee conceptual product shoot: plan
+- **Did:** Studied the Kia EV6 reference reel ("never settles for one look": silver car on an overcast coast, wide shots then macro details, minimal text). Planned 4 conceptual WA-landscape statics with the real Cherokee plus real-photo details. Quoted: gpt_image_2_6 max 4k = 12 cr per image, nano_banana_pro 4k = 4 cr. Balance 98.9 cr. Nothing generated.
+- **Files:** none.
+- **Next:** Arfan's yes on concepts and the price wording, then one 12 cr hero test.
+
+---
+
 ## 15 Dec 2026: 2012 Jeep Cherokee Limited static ad: plan
 - **Did:** Reviewed the 22 WhatsApp photos (silver Cherokee Limited, 141,900 km on the odometer) and wrote the ad design plan. Nothing built yet; waiting for Arfan's yes on the plan and the price wording.
 - **Files:** none yet (photos still in the download zip).
