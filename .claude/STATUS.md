@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: 2012 Jeep Cherokee Limited static ad: plan
+- **Did:** Reviewed the 22 WhatsApp photos (silver Cherokee Limited, 141,900 km on the odometer) and wrote the ad design plan. Nothing built yet; waiting for Arfan's yes on the plan and the price wording.
+- **Files:** none yet (photos still in the download zip).
+- **Next:** On approval: cut-out hero on a studio backdrop, plate blurred, 4:5 feed ad + 9:16 story, caption; save to `Cars/Jeep Cherokee Limited 2012 (silver)/`.
+
+---
+
 ## 15 Dec 2026: C-HR animated carousel reel (25 s, 9:16)
 - **Did:** Animated the clean carousel as a reel in HyperFrames: 10 slides swipe in like a carousel on every bar at 100 BPM; per slide the kicker rises, headline letters blur in, the orange rule draws, the photo wipes in with a slow push, tiles pop in, and the price counts up and settles. Progress dots, end slide with logo and fine print. Original music bed with swipe whooshes and a tick as each price settles. No credits. Checked on stills only.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel Reel - Animated (25s)/` (mp4 local only, frame sheet, Caption.md, src/).
