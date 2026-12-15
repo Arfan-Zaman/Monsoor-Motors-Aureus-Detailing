@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR carousel v3, follows the approved clean static design
+- **Did:** Arfan sent the option B static ad and said to follow it (street style not wanted). Rebuilt the carousel on that exact layout: logo and Pre-booking open pill, spaced caps line, bold + light headline, orange rule line, one clean photo, orange price block, charcoal footer. 10 slides: cover (the approved ad itself), Mode-Nero, The G, Mode-Bruno, details grid, inside, three steps, Japan to Perth, handover, which one's yours. No credits.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel v3 - Clean Design (10 slides)/`. v1 and the street-style v2 kept alongside.
+- **Next:** Arfan's OK; AI label on Meta; post.
+
+---
+
+
 ## 15 Dec 2026: C-HR carousel v2, street / Gen Z style
 - **Did:** Rebuilt the 9-slide carousel with heavy italic 3D-look type (stacked-shadow extrusion, orange and white gradients) sitting behind the cars via cut-outs, outline words, tilted stickers and polaroid insets. Same content and prices; brand colours and Montserrat only. No credits.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel v2 - Street Style (9 slides)/` (9 PNGs, overview, Caption.md, src/). v1 kept alongside.
