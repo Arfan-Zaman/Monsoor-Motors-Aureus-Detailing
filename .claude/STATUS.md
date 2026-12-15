@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: Jeep Breakout 4K finals (7 of 9)
+- **Did:** Made 4K finals (2560x3200) of A Impact, B Push, C Grip, E The Hole, F Side and H Rear on gpt_image_2_6 max (72 cr), plus D Inside (real interior photo, windows only, nano_banana_2). Fixed with patch-only inpaints (10 cr): E headlamps on, F CHEROKEE spelling, D clay right up to the pillars. E's hole is now the real head-on silhouette of this Jeep (cut from the dealer photo), with tunnel depth, and the edges broken unevenly as Arfan asked. All checked at full size. Balance 1.41 cr.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/finals/` (7 JPGs + 00-FINALS-overview.jpg), GENERATION-LOG.md.
+- **Next:** Top-up (about 25 cr) for G (CHEROKEE strip) and I (towbar) finals; price wording (drive-away or plus ORC) for the text strip and caption.
+
+---
+
 ## 15 Dec 2026: Jeep Breakout: all 9 drafts on one sheet
 - **Did:** Put all 9 drafts on one contact sheet for Arfan (front A B C E, inside D, side F G, back H v2 I). No credits used.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/drafts/breakout/00-ALL-DRAFTS.jpg`.
