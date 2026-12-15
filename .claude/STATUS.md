@@ -4,6 +4,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: C-HR ad set 3A set to Arfan's schedule and budget (draft)
+- **Did:** In the Ads Manager draft, ad set "3A Prospecting – 22 postcodes – Instant form": daily budget **US$6** (account bills in USD), start **16 Dec 11:00 Perth** (entered as 15 Dec 7:00 PM PST, the account's time zone), end **31 Dec 23:59 Perth** (31 Dec 7:59 AM PST), 22 postcodes matched (0 errors) replacing "Australia", minimum age 21, unknown-age WhatsApp users off, financial-services box left unticked, Advantage+ placements. Nothing published.
+- **Blocked:** Page hasn't accepted Meta's Lead Ads Terms, so the form and ads can't be finished.
+- **Next:** owner accepts the Lead Ads Terms (Page) → build the Instant form, the reel ad and the carousel ad; the plan's $260/$60 split and 31 Jan end are replaced by $6/day to 31 Dec.
+
+---
+
 ## 16 Dec 2026: C-HR campaign draft (reel + carousel) started in Ads Manager
 - **Did:** Wrote the full campaign draft (one Leads campaign; reel 9:16 and 8-card carousel as two ads in the same ad sets; 3A prospecting $260, 3B retargeting $60; form, copy, card headlines, checks). In Ads Manager (account 329182567) created the draft campaign "C-HR Hybrid Pre-Booking – Leads – Dec26/Jan27": Leads, ad set budgets, 20% budget sharing off, no special category; ad set renamed "3A Prospecting – 22 postcodes – Instant form". Nothing published.
 - **Blocked:** the Page hasn't accepted Meta's Lead Ads Terms, so Meta hides the ad set's budget, audience and form settings. The account currency shows **USD**, not AUD.
