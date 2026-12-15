@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR carousel v2, street / Gen Z style
+- **Did:** Rebuilt the 9-slide carousel with heavy italic 3D-look type (stacked-shadow extrusion, orange and white gradients) sitting behind the cars via cut-outs, outline words, tilted stickers and polaroid insets. Same content and prices; brand colours and Montserrat only. No credits.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel v2 - Street Style (9 slides)/` (9 PNGs, overview, Caption.md, src/). v1 kept alongside.
+- **Next:** Arfan picks v1 or v2; AI label on Meta; post.
+
+---
+
+
 ## 15 Dec 2026: C-HR pre-booking carousel, 9 slides
 - **Did:** Arfan picked static option B. Built a 9-slide 4:5 carousel in that style from 14 of the 15 Higgsfield photos (presenter not used): cover, Mode-Nero, The G, Mode-Bruno, inside, three steps, Japan to Perth, handover with the owner, end card. Each car slide has its km, pre-book price and a comment keyword. No credits.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel - Pre-Booking (9 slides)/` (9 PNGs, overview, Caption.md, src/).
