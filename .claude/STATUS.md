@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: Jeep Breakout drafts (5 frames)
+- **Did:** Drafted all 5 "They broke the mould" frames for 6.5 cr (balance 88.4). A Impact, B Push and C Grip on gpt_image_2_6 (1 cr each) with A as the set reference. D Inside is the real interior photo with only the windows edited (nano_banana_2 inpaint), mirror and cabin pasted back from the original. E The Hole needed one retry; v2 shows a clear Jeep-shaped hole. Fix list for the finals: mud drip on A's roof edge, C's wheel centre cap, D's mask edge at the left pillar, depth inside E's tunnel.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/drafts/breakout/` (5 drafts + overview), GENERATION-LOG.md.
+- **Next:** Arfan's pick, then 4K finals (about 51 cr) and fixes.
+
+---
+
 ## 15 Dec 2026: Jeep Breakout v2: "They broke the mould"
 - **Did:** Tied the mud concept to this exact car. The 2012 KK is the last square-shouldered Cherokee (KL with a new curved look from 2014, checked), so the mud block becomes a cast and the hole left behind is the boxy shape Jeep never made again. Each frame now carries one real fact: shape, seven-slot grille and real lamps, 4x4 wheel, real interior with CarPlay (real photo, only the windows edited), the square hole. Real proof slides follow (odometer 141,900 km, service book, towbar, badge). Estimate about 65 cr in total. Plan only.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/src/mud-breakout-shoot-plan.md` (section 1b).
