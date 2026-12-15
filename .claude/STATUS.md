@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: December Special ads, Finance back
+- **Did:** Added "Finance available*" (orange) after "Call or message us for the details" on all four ads, and put "*Finance subject to lender approval." back in the fine print. Layout otherwise unchanged.
+- **Files:** the four `December-Special-*-AD*.png` (replaced) in `Facebook/2026-12 December Special/Static Ads/` and `Ready Posts/2026-12-15-december-special/`; `src/ad.html`, `ad_square.html`.
+- **Next:** Arfan's OK, then use for ads and new posts.
+
+---
+
+
 ## 16 Dec 2026: December Special ads, less crowded bottom
 - **Did:** Arfan found the lower part crowded. Removed the feature row (Test drives / Finance / We buy cars / Local Perth dealer), made the "We have more ... under $X / Call or message us for the details" line bigger next to the button, put the address and website on their own row under a thin line, and shortened the fine print (finance mention removed with the Finance item). All four (4:5 and square, cars and SUVs).
 - **Files:** the four `December-Special-*-AD*.png` (replaced) in `Facebook/2026-12 December Special/Static Ads/` and `Ready Posts/2026-12-15-december-special/`; `src/ad.html`, `ad_square.html`.
