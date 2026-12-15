@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: December Special ads, less crowded bottom
+- **Did:** Arfan found the lower part crowded. Removed the feature row (Test drives / Finance / We buy cars / Local Perth dealer), made the "We have more ... under $X / Call or message us for the details" line bigger next to the button, put the address and website on their own row under a thin line, and shortened the fine print (finance mention removed with the Finance item). All four (4:5 and square, cars and SUVs).
+- **Files:** the four `December-Special-*-AD*.png` (replaced) in `Facebook/2026-12 December Special/Static Ads/` and `Ready Posts/2026-12-15-december-special/`; `src/ad.html`, `ad_square.html`.
+- **Next:** Arfan's OK.
+
+---
+
+
 ## 16 Dec 2026: December Special ads, "more cars under budget" line
 - **Did:** On both December Special ads (Cars under $5,000, SUVs under $10,000), in both 4:5 and square 1:1, replaced "Visit us to secure the best deal" with "We have more cars under $5,000 / more SUVs under $10,000" plus "Call or message us for the details". Button label now "Call or message". Address kept.
 - **Files:** the four `December-Special-*-AD*.png` in `Facebook/2026-12 December Special/Static Ads/` and `Ready Posts/2026-12-15-december-special/` (replaced); `Static Ads/src/ad.html`, `ad_square.html`.

@@ -82,6 +82,9 @@ html,body{width:1080px;height:1080px;overflow:hidden;background:var(--navy);font
 .addr .at{font-size:18px;font-weight:600;letter-spacing:.02em;color:#fff;text-shadow:0 0 12px rgba(255,95,21,.55)}
 .addr .at b{font-weight:800;color:#ffd9c6}
 .fine{position:absolute;left:52px;right:52px;bottom:10px;display:flex;justify-content:space-between;font-size:11px;color:#8291a5;font-weight:500;letter-spacing:.02em}
+.specs{top:748px}.cta{top:920px;padding-top:0;border-top:none}.cta .v{font-size:28px}.more{font-size:18px;margin-top:7px}
+.addrrow{position:absolute;left:52px;right:52px;top:1000px;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid rgba(247,245,242,.14)}
+.addrrow .addr{margin-top:0}.web{font-size:14px;font-weight:600;color:#9aa7b8;letter-spacing:.04em}.fine{bottom:10px;justify-content:center}
 </style></head>
 <body><div class="w">
   <div class="scene" id="scene"></div>
@@ -92,14 +95,9 @@ html,body{width:1080px;height:1080px;overflow:hidden;background:var(--navy);font
   <div class="ask">Which one's yours? <b>Comment 1, 2 or 3</b></div>
   <div id="pins"></div>
   <div class="specs" id="specs"></div>
-  <div class="feat">
-    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M4.5 15.5l5.3-2.3M19.5 15.5l-5.3-2.3"/></svg>Test drives</div>
-    <div><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14.5h4"/></svg>Finance*</div>
-    <div><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>We buy cars</div>
-    <div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>Local Perth dealer</div>
-  </div>
-  <div class="cta"><div class="v">We have <b>more <span id="whatl"></span> under <span id="pricel"></span></b><div class="more">Call or message us for the details</div><div class="addr"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="at">530 Albany Highway, <b>Victoria Park</b> WA 6100</span></div></div><div class="btn"><small>CALL OR MESSAGE</small>0434 137 393</div></div>
-  <div class="fine"><span>*Finance subject to lender approval. Subject to availability. Scene digitally created; cars are our real stock.</span><span>monsoormotors.com.au</span></div>
+    <div class="cta"><div class="v">We have <b>more <span id="whatl"></span> under <span id="pricel"></span></b><div class="more">Call or message us for the details</div></div><div class="btn"><small>CALL OR MESSAGE</small>0434 137 393</div></div>
+  <div class="addrrow"><div class="addr"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="at">530 Albany Highway, <b>Victoria Park</b> WA 6100</span></div><span class="web">monsoormotors.com.au</span></div>
+  <div class="fine"><span>*Subject to availability. Scene digitally created; cars are our real stock.</span></div>
 </div>
 <script>
 const D={
