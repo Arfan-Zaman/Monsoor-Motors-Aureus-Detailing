@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: December Special flyers, square 1:1 versions
+- **Did:** Facebook desktop shows 4:5 posts with navy side panels (it caps the height). Made 1080x1080 versions of both December Special ads (Cars under $5,000 and SUVs under $10,000): same design, tighter layout, so they fill the full width on desktop and mobile. Source `Static Ads/src/ad_square.html` (needs logo.png and Montserrat-Variable.ttf beside it to render).
+- **Files:** `December-Special-*-AD-SQUARE-1x1.png` in `Facebook/2026-12 December Special/Static Ads/` and `Ready Posts/2026-12-15-december-special/`.
+- **Next:** Use 1:1 for desktop-heavy posts; in Ads Manager add both 4:5 and 1:1.
+
+---
+
+
 ## 15 Dec 2026: C-HR carousel v4 "Booking for January" (8 slides)
 - **Did:** Arfan didn't like the animated reel. Rebuilt the carousel with plainer wording ("Booking for January", "2019 Toyota C-HR Hybrid") and each car's own facts from its DETAILS.md as feature chips: The G (44,000 km, Modellista, 9-inch nav, reversing camera, blind-spot monitor…), Mode-Bruno (106,000 km, brown mica roof, 18-inch alloys…), Mode-Nero (101,000 km, Mode-Nero kit…). Added a side-by-side comparison slide and a how-booking-works slide. Removed the "real stock" line. No credits.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel v4 - Booking for January (8 slides)/` (8 PNGs, overview, Caption.md, src/gen.py).
