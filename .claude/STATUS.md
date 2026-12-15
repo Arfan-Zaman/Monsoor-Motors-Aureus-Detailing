@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Jeep files copied to the main folder
+- **Did:** Copied everything into the main Monsoor folder using the usual car-listing layout: `Monsoor Motors/Cars/Jeep Cherokee Limited 1GLC003/` with Original (22 WhatsApp photos), Final - Ready to Post (7 carousel slides + overview), Post Caption.md, and Generated (studio Breakout 4K finals, drafts, carousel source, prompts; frame E under Not used). Slides and caption checked byte-identical. This worktree branch still holds the working copies.
+- **Files:** `Monsoor Motors/Cars/Jeep Cherokee Limited 1GLC003/` (main checkout).
+- **Next:** Post the carousel with Meta's AI info label on.
+
+---
+
 ## 16 Dec 2026: Jeep carousel: clipped last letter fixed
 - **Did:** The last "0" of $8,980 on the end card was clipped (tight tracking makes the last glyph overhang its box, and the gradient fill stops at the box). Gave every big word extra paint room (padding + matching negative margin, so nothing moves). Re-rendered all 7 and checked the last letter of every big word.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/carousel/` (01-07 PNGs, 00-Overview.jpg, src/carousel.py).
