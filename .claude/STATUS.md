@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Jeep carousel, typography style (7 slides)
+- **Did:** Per Arfan: type only, no boxes and no gradient panels, gradient-filled monster type (Montserrat 900, navy/orange/white gradients) and orange paint splashes. Wrote a procedural splash generator (thrown-paint shapes in the Monsoor orange range, no credits). Built 7 slides at 1080x1350 (2x): Cover CHEROKEE behind the car + price, LIMITED/141,900 km, 4X4, CARPLAY (real interior), SERVICE HISTORY, TOWBAR, end card with price and phone. Splashes sit only behind type and never on the car. Caption draft written.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/carousel/` (01-07 PNGs, 00-Overview.jpg, Caption.md), `carousel/src/` (carousel.py, splash.py, splashes, cutout).
+- **Next:** Arfan's review; confirm the price wording (drive away or + stamp duty) for the caption.
+
+---
+
 ## 15 Dec 2026: Jeep carousel: two cover options
 - **Did:** Arfan dropped frame E and asked for a carousel from the finals (A, B, C, D, F, H) with big, bold type. Rendered two cover options at 1080x1350 (2x) in headless Chrome, Montserrat Black, Monsoor colours only: Option 1 puts a giant navy CHEROKEE behind the car (BiRefNet cutout of frame A); Option 2 has a navy panel with stacked white JEEP / orange CHEROKEE and an orange price stamp. No credits used.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/carousel/options/` (2 PNGs + side-by-side), `carousel/src/options.py`.
