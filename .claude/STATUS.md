@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Jeep carousel reel (20.5 s, 9:16)
+- **Did:** Built the reel in HyperFrames from the 7 carousel slides, re-laid for 9:16 with the type inside the Reels safe zone and the studio wall/floor carried on above and below. Slides push like a carousel on the beat of "Exhilarate" (Kevin MacLeod, CC BY 4.0, 170 bpm, downloaded with Arfan's OK). Sound effects from Freesound via Openverse (CC0/CC BY): clay boom and debris, mud splats, whooshes, slams, stamps, a metal clank. Every hit placed one frame after its picture and balanced 3-10 dB over the music; final mix -14.8 LUFS, -1.6 dBTP, no clipping. HyperFrames check passes (only fine-print size notes). No credits.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/reel/` (gen.py, index.html, compositions, plates, Caption.md with music/SFX credits, frame-sheet.jpg; mp4 and audio local only). Copied to main: `Monsoor Motors/Cars/Jeep Cherokee Limited 1GLC003/Final - Ready to Post/08-Reel-20s.mp4`, `Post Caption - Reel.md`, `Generated/Reel source/`.
+- **Next:** Post with Meta's AI info label on; keep the music and SFX credits in the caption.
+
+---
+
 ## 16 Dec 2026: Jeep carousel reel: plan
 - **Did:** Planned a 9:16 reel (about 19 s, HyperFrames, local render) from the 7 carousel slides. Music shortlist with open licences: Kevin MacLeod "Exhilarate" (rock, 170 bpm, CC BY 4.0, 5.8 MB) or "Hitman" (dark, driving, CC BY 4.0, 8.0 MB). Sound effects to be made locally (clay crack, boom, splats, whooshes, stamp thuds, hitch clank). Nothing downloaded yet.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/reel/reel-plan.md`.

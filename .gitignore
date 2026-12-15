@@ -28,3 +28,12 @@ HR/
 *.webm
 *.mkv
 Car wash/Reference/breakdown/stems/
+
+# Reel audio (music and sound effects) stays on this Mac only
+Cars/**/reel/assets/*.mp3
+Cars/**/reel/assets/*.wav
+Cars/**/reel/assets/**/*.wav
+Cars/**/reel/assets/**/*.mp3
+Cars/**/reel/.media/
+Cars/**/reel/.hyperframes/
+Cars/**/reel/renders/

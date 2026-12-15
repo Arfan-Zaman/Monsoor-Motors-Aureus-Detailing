@@ -1,0 +1,45 @@
+<template>
+<style>@font-face{font-family:M;src:url("assets/fonts/Montserrat-Variable.ttf");font-weight:100 900}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;background:transparent}
+.wrap{position:absolute;inset:0;overflow:hidden;background:#F7F5F2}
+.plate{position:absolute;inset:0;background-size:cover;background-position:center}
+.a{position:absolute;white-space:nowrap}
+.sp{position:absolute}
+.gn{background:linear-gradient(178deg,#3A6AAE 0%,#1B3D6E 38%,#0F2747 62%,#081528 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.go{background:linear-gradient(178deg,#FFB27A 0%,#FF8A3D 26%,#FF5F15 58%,#D9480A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gw{background:linear-gradient(178deg,#FFFFFF 0%,#F7F5F2 45%,#C8CED8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sh{filter:drop-shadow(0 6px 14px rgba(8,21,40,.5))}
+.mega{font-weight:900;letter-spacing:-.07em;line-height:.84;padding-right:.14em;margin-right:-.14em}
+.kick{font-size:26px;font-weight:800;letter-spacing:.3em}
+.line{font-size:28px;font-weight:800;letter-spacing:.14em}
+.line i{font-style:normal;color:#FF5F15;margin:0 12px}
+.gn i{color:#0F2747}
+.fine{font-size:26px;font-weight:600;letter-spacing:.01em}
+.m{display:block;overflow:hidden;padding:.06em .18em .1em 0;margin:-.06em -.18em -.1em 0}
+</style>
+<div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+  <div class="wrap" id="s3-w" data-layout-allow-overflow data-layout-allow-overlap>
+
+<div class="plate" id="s3-pl" style="background-image:url(assets/img/plate-c.jpg)"></div>
+<img class="sp" id="s3-sp" src="assets/img/splash4.png" style="left:290px;top:890px;width:840px;height:380px;opacity:0">
+<div class="a mega gn" id="s3-big" style="right:72px;top:906px;font-size:270px;opacity:0">4X4</div>
+<div class="a line gn" id="s3-ln" style="right:76px;top:1166px;text-align:right;opacity:0">FOUR-WHEEL DRIVE<i>·</i>AUTOMATIC</div>
+<div class="a fine gn" style="left:72px;top:1206px">Concept image of the actual car</div>
+
+  </div>
+  <script>
+    (function(){
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s3-w",{xPercent:100},{xPercent:0,duration:0.42,ease:"expo.inOut"},0);
+
+tl.fromTo("#s3-pl",{scale:1.0},{scale:1.04,duration:2.8,ease:"power1.inOut"},0);
+tl.fromTo("#s3-sp",{opacity:0,scale:0.2,rotation:-16},{opacity:1,scale:1,rotation:-3,duration:0.24,ease:"back.out(2.4)"},0.564);
+tl.fromTo("#s3-big",{opacity:0,scale:1.6,rotation:-5,filter:"blur(14px)"},{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.26,ease:"power4.out",transformOrigin:"70% 60%"},0.917);
+tl.fromTo("#s3-ln",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power3.out"},1.117);
+
+      tl.to("#s3-w",{xPercent:-100,duration:0.42,ease:"expo.inOut"},2.475);
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</div>
+</template>
