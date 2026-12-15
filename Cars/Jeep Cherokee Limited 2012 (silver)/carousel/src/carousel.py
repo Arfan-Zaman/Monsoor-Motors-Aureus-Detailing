@@ -58,6 +58,7 @@ SLIDES.append(("01-Cover", f"""
 <div class="L" style="background-image:url(img/a-car.png)"></div>
 {sp(1, -60, 1030, 900, 320, -4)}
 <div class="a mega gn" style="left:52px;top:1096px;font-size:176px">{DOLLAR}{PRICE}</div>
+<div class="a kick gn" style="left:66px;top:1252px;font-size:18px">+ STAMP DUTY</div>
 <div class="a mega gn" style="right:62px;top:1112px;text-align:right;font-size:50px;letter-spacing:-.02em">{PHONE}</div>
 <div class="a line gn" style="right:64px;top:1186px;text-align:right;font-size:19px;line-height:1.7">AUTOMATIC<i>·</i>PETROL<br>141,900 KM</div>
 <div class="a fine" style="right:64px;bottom:22px;color:var(--navy)"><b>530 Albany Hwy, Victoria Park</b> · MD32748 · Concept image of the actual car</div>
@@ -115,10 +116,11 @@ SLIDES.append(("07-Call", f"""
 <div class="a kick gn" style="left:66px;top:214px">2012 · JEEP CHEROKEE · LIMITED 4X4</div>
 {sp(3, -70, 420, 1220, 380, -3)}
 <div class="a mega gn" style="left:44px;top:470px;font-size:296px">{DOLLAR}{PRICE}</div>
+<div class="a kick gn" style="left:70px;top:770px;font-size:24px">+ STAMP DUTY</div>
 <div class="a line gn" style="left:66px;top:842px;font-size:21px">AUTOMATIC<i>·</i>PETROL<i>·</i>141,900 KM<i>·</i>FULL SERVICE HISTORY</div>
 <div class="a kick gn" style="left:66px;top:1000px">CALL OR TEXT</div>
 <div class="a mega go" style="left:58px;top:1040px;font-size:118px;letter-spacing:-.04em">{PHONE}</div>
-<div class="a fine" style="left:66px;top:1214px;color:var(--navy);line-height:1.6"><b style="font-weight:800">Monsoor Motors · 530 Albany Hwy, Victoria Park WA 6100</b> · Dealer licence MD32748<br>Studio scenes are concept images of the actual vehicle; the interior is a real photo.</div>
+<div class="a fine" style="left:66px;top:1214px;color:var(--navy);line-height:1.6"><b style="font-weight:800">Monsoor Motors · 530 Albany Hwy, Victoria Park WA 6100</b> · Dealer licence MD32748 · Price plus stamp duty<br>Studio scenes are concept images of the actual vehicle; the interior is a real photo.</div>
 """))
 
 

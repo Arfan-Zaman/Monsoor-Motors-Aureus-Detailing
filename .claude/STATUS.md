@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Jeep carousel: price wording
+- **Did:** Arfan confirmed the price is plus stamp duty. Added "+ STAMP DUTY" under $8,980 on the cover and the end card, "Price plus stamp duty" in the end-card fine print, and "$8,980 + stamp duty" in the caption. Re-rendered.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/carousel/` (01-Cover.png, 07-Call.png, Caption.md, src/carousel.py).
+- **Next:** Post with Meta's AI info label on. Optional: G and I 4K finals after a top-up.
+
+---
+
 ## 16 Dec 2026: Jeep carousel, typography style (7 slides)
 - **Did:** Per Arfan: type only, no boxes and no gradient panels, gradient-filled monster type (Montserrat 900, navy/orange/white gradients) and orange paint splashes. Wrote a procedural splash generator (thrown-paint shapes in the Monsoor orange range, no credits). Built 7 slides at 1080x1350 (2x): Cover CHEROKEE behind the car + price, LIMITED/141,900 km, 4X4, CARPLAY (real interior), SERVICE HISTORY, TOWBAR, end card with price and phone. Splashes sit only behind type and never on the car. Caption draft written.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/carousel/` (01-07 PNGs, 00-Overview.jpg, Caption.md), `carousel/src/` (carousel.py, splash.py, splashes, cutout).

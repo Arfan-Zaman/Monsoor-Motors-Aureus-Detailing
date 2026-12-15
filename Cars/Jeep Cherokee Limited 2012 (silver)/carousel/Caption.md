@@ -9,7 +9,7 @@ They broke the mould after this one.
 - Apple CarPlay and Android Auto · Reverse camera · Bluetooth
 - Electric leather seats · Towbar
 
-$8,980 [CONFIRM: drive away, or plus stamp duty]
+$8,980 + stamp duty
 
 Call or text 0434 137 393
 530 Albany Hwy, Victoria Park WA 6100
