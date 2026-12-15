@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR carousel v3, slide 5 retitled "Auction photos"
+- **Did:** Arfan corrected the wording: the slide is "Auction photos", not "The real cars". Headline, top line and the navy tile reworded. No credits.
+- **Files:** `Carousel v3 - Clean Design (10 slides)/05-Auction-Photos.png` (replaces 05-Real-Cars.png), overview and src updated.
+- **Next:** Arfan's OK; AI label on Meta; post.
+
+---
+
+
 ## 15 Dec 2026: C-HR carousel v3, slide 5 now uses the upscaled auction photos
 - **Did:** Replaced the "details" grid (AI close-ups) with "The real cars": the three upscaled Japan auction photos (Nero, G, Bruno, plates already blurred), each labelled with name and km, plus a navy tile "3 real cars, photographed at the Japan auction". Photo labels moved to the top of each tile so they don't cover the bumpers. No credits.
 - **Files:** `Carousel v3 - Clean Design (10 slides)/05-Real-Cars.png` (replaces 05-Details.png), overview and src updated.
