@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: Jeep Breakout: all 9 drafts on one sheet
+- **Did:** Put all 9 drafts on one contact sheet for Arfan (front A B C E, inside D, side F G, back H v2 I). No credits used.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/drafts/breakout/00-ALL-DRAFTS.jpg`.
+- **Next:** Arfan picks frames for the 4K finals.
+
+---
+
 ## 15 Dec 2026: Jeep Breakout rear frame fixed (H v2)
 - **Did:** Arfan has no closed-tailgate photo, so I confirmed the rear from his LIMITED badge photo (badge beside the LEFT tail lamp) and a public dealer walkaround of a 2012 KK Cherokee Limited (chrome bar with Jeep across the tailgate, recessed plate, high brake light, tall lamps). Re-drafted H for 1 cr; it now matches. Balance 83.4 cr.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/drafts/breakout/H-rear-3q-draft-v2.png`, GENERATION-LOG.md.
