@@ -49,3 +49,30 @@ All six are under the SIL Open Font License 1.1: free for commercial use and fin
 1. Download the chosen font file from Google Fonts' GitHub (OFL) into `post-video/assets/fonts/`. This needs Arfan's OK, since it's a download.
 2. Run a short motion test of the chosen face on the LIMITED slide, as before.
 3. Rebuild all seven slides, add sound, render, and set loudness.
+
+## Round 2: monster type (Arfan, 16 Dec 2026)
+
+Arfan's answer to the six faces was "monster type": the words themselves must be monstrous. Sheets: `monster-options.jpg` (six of the fattest open-licence faces at monster scale) and `monster-shortlist.jpg` (the best four, larger). Script: `monster.py`.
+
+**What makes type "monster"** (tested, not assumed):
+- **Height, not just weight.** Wide faces (Mona Sans, Unbounded, Anybody) reach the frame edges before they get tall, so they stay short, around 120 px. A tall condensed Black face fills 300–470 px and dominates the frame.
+- **The car in front of the word.** On the cover and on LIMITED, the car cut-out sits over the lower part of the word, so the car looks as if it's driving out through it. That is the "broke the mould" idea done with type, and it adds depth no font can give on its own.
+- **Bleed for words, never for numbers.** Hero words can run slightly off the frame edge and still read (CHEROKEE, LIMITED). The bleed test cut the "$" and "0" off the end-card price and ran it into the kicker line, so prices and the phone number always sit fully inside the frame.
+
+| # | Face | Verdict |
+|---|---|---|
+| M1 | Mona Sans Expanded Black | Wide and premium, but short at full width: not monster |
+| M2 | Unbounded Black | Same problem; rounded and techy |
+| M3 | Dela Gothic One | Chunky and readable, but squat |
+| M4 | Climate Crisis | The fattest, but too fat to read: its counters close up and the phone number becomes a blob. Rejected |
+| **M5** | **Big Shoulders Black** | **Monster.** Tall condensed Black, 300–470 px high, reads over the clay, and its numbers are clear. **Recommended** |
+| M6 | Anybody Black, width 115 | Solid, but short at full width |
+
+**Recommendation: Big Shoulders Black at monster scale** (SIL OFL 1.1). Rules:
+- One hero word per slide, as tall as the zone allows. The car cut-out sits in front of it wherever the photo has the car below the word: cover, LIMITED, the side view and the rear view.
+- Words may bleed up to 4 % past the frame edges; numbers never bleed.
+- Montserrat stays for the kickers, lines and fine print.
+
+**Animation that suits it:** the word rises from behind the car. Because the car is in front, the letters appear to climb up out of the clay behind the roofline, staggered letter by letter, and land with weight on the beat with a small camera jolt. The motion is transform only. The price slams in last, using the one crack-and-snap on the end card.
+
+**To build it:** download the Big Shoulders font file (variable weight, SIL OFL) from the official Google Fonts repository on GitHub. This needs Arfan's OK. Cut the car out of the remaining plates with the house BiRefNet tool (local, free). Run a motion test on LIMITED, then rebuild the seven slides.

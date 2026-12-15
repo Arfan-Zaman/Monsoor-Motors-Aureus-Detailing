@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Jeep post video: monster type study
+- **Did:** Arfan asked for "monster type". Set the cover, LIMITED and end card in six of the fattest open-licence faces at monster scale (Mona Sans Expanded, Unbounded, Dela Gothic One, Climate Crisis, Big Shoulders Black, Anybody), cut the car out of the LIMITED plate so the word sits behind it, and tested a bleed version. Finding: wide faces stay short at full width; tall condensed Big Shoulders Black reaches 300-470 px and reads over the clay. Bleed works for words but cut the price, so numbers never bleed. Recommended Big Shoulders Black, the car in front of every hero word, and words rising from behind the car on the beat.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/post-video/font-research/` (monster-options.jpg, monster-shortlist.jpg, monster.py, FONT-RESEARCH.md round 2).
+- **Next:** Arfan's OK on Big Shoulders Black and on downloading the font file (OFL, Google Fonts GitHub); then motion test and rebuild.
+
+---
+
 ## 16 Dec 2026: Jeep post video: display font research
 - **Did:** Researched display type for the ad. Findings: rugged 4x4 brands use custom wide, engineered faces (the INEOS Grenadier's "Formula 4X4" is drawn from machined, round-edged details; Defender lettering is custom), and 2026 trends favour storytelling type, variable fonts and kinetic type. Set the cover, LIMITED and end-card slides in six open-licence faces: Montserrat (now), Boldonse, Archivo Expanded, Big Shoulders Stencil, Anybody and Saira Expanded. Recommended Anybody with a "squeeze and burst" width animation (the word jammed in the mould at width 50 bursts out to wide on the beat); runner-up Saira Expanded (square, machined badge look). Montserrat stays for the small text.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/post-video/font-research/` (FONT-RESEARCH.md, font-options.jpg, hero-closeups.jpg, anybody-width-axis.jpg, specimens.py).
