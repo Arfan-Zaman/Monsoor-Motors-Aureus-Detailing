@@ -38,7 +38,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:var(--navyD);fon
 .dots i.on{background:var(--or);width:22px;border-radius:4px}
 .grid{position:absolute;left:108px;right:108px;top:486px;height:560px;display:grid;gap:16px}
 .grid div{border-radius:16px;background-size:cover;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45)}
-.grid span{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:800;letter-spacing:.3em;color:var(--w);text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.grid span{position:absolute;left:12px;top:12px;font-size:12px;font-weight:800;letter-spacing:.26em;color:var(--w);background:rgba(10,27,51,.82);padding:6px 10px 6px 12px;border-radius:6px}
 .steps{position:absolute;left:108px;right:108px;top:468px}
 .steps div{display:flex;align-items:baseline;gap:22px;padding:8px 0;border-top:1px solid rgba(247,245,242,.22);font-size:25px;font-weight:300}
 .steps div b{font-size:28px;font-weight:800;color:var(--or);width:40px}
@@ -88,9 +88,14 @@ slide(3, "g", "N° 02 OF 03 · PEARL WHITE", "The G", "Pearl", "<b>44,000 km</b>
       pre='<div style="position:absolute;left:0;top:0;bottom:0;width:200px;background:linear-gradient(90deg,#060b16 0,#060b16 42%,rgba(6,11,22,0) 100%)"></div><div style="position:absolute;right:0;top:0;bottom:0;width:200px;background:linear-gradient(270deg,#060b16 0,#060b16 42%,rgba(6,11,22,0) 100%)"></div>')
 slide(4, "bruno", "N° 03 OF 03 · BROWN ROOF", "Mode", "Bruno", "<b>106,000 km</b>",
       ("PRE-BOOK PRICE", P("26,990"), "+ STAMP DUTY*", "COMMENT", "“BRUNO”", False), hsize=132)
-slide(5, None, "UP CLOSE", "The", "details", "Three cars, <b>three looks</b>", FROM,
-      mid=grid([("nlip", "50% 72%", "NERO · LED LIP"), ("nwheel", "50% 62%", "NERO · BLACK WHEELS"),
-                ("bhead", "50% 42%", "BRUNO · BROWN NOSE"), ("gwheel", "50% 58%", "G · TWO-TONE WHEELS")], 2, 2))
+slide(5, None, "REAL PHOTOS · JAPAN AUCTION", "The", "real cars", "As photographed <b>at auction</b>", FROM, hsize=132,
+      mid='<div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">'
+          '<div style="background-image:url(img/a_nero.jpg);background-position:50% 62%"><span>MODE-NERO · 101,000 KM</span></div>'
+          '<div style="background-image:url(img/a_g.jpg);background-position:50% 62%"><span>THE G · 44,000 KM</span></div>'
+          '<div style="background-image:url(img/a_bruno.jpg);background-position:50% 62%"><span>MODE-BRUNO · 106,000 KM</span></div>'
+          '<div style="background:linear-gradient(135deg,#17355F,#0F2747);border:1px solid rgba(247,245,242,.16);display:flex;flex-direction:column;justify-content:center;padding:0 30px">'
+          '<p style="font-size:92px;font-weight:800;letter-spacing:-.05em;line-height:.95;color:#FF5F15">3</p>'
+          '<p style="font-size:25px;font-weight:300;line-height:1.25;margin-top:6px">real cars, photographed at the <b style="font-weight:800">Japan auction</b></p></div></div>')
 slide(6, None, "INSIDE · ALL THREE", "1.8", "Hybrid", "Push start · <b>half-leather</b> · radar cruise", FROM,
       mid=grid([("seat", "50% 70%", "HALF-LEATHER"), ("start", "60% 48%", "PUSH START")], 2, 1))
 slide(7, "dark", "HOW PRE-BOOKING WORKS", "Three", "steps", "Lock it in <b>before they land</b>", FROM,

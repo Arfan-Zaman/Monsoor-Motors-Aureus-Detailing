@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: C-HR carousel v3, slide 5 now uses the upscaled auction photos
+- **Did:** Replaced the "details" grid (AI close-ups) with "The real cars": the three upscaled Japan auction photos (Nero, G, Bruno, plates already blurred), each labelled with name and km, plus a navy tile "3 real cars, photographed at the Japan auction". Photo labels moved to the top of each tile so they don't cover the bumpers. No credits.
+- **Files:** `Carousel v3 - Clean Design (10 slides)/05-Real-Cars.png` (replaces 05-Details.png), overview and src updated.
+- **Next:** Arfan's OK; AI label on Meta; post.
+
+---
+
+
 ## 15 Dec 2026: C-HR carousel v3, follows the approved clean static design
 - **Did:** Arfan sent the option B static ad and said to follow it (street style not wanted). Rebuilt the carousel on that exact layout: logo and Pre-booking open pill, spaced caps line, bold + light headline, orange rule line, one clean photo, orange price block, charcoal footer. 10 slides: cover (the approved ad itself), Mode-Nero, The G, Mode-Bruno, details grid, inside, three steps, Japan to Perth, handover, which one's yours. No credits.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel v3 - Clean Design (10 slides)/`. v1 and the street-style v2 kept alongside.
