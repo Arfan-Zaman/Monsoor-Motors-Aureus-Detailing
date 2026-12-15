@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Jeep post video: display font research
+- **Did:** Researched display type for the ad. Findings: rugged 4x4 brands use custom wide, engineered faces (the INEOS Grenadier's "Formula 4X4" is drawn from machined, round-edged details; Defender lettering is custom), and 2026 trends favour storytelling type, variable fonts and kinetic type. Set the cover, LIMITED and end-card slides in six open-licence faces: Montserrat (now), Boldonse, Archivo Expanded, Big Shoulders Stencil, Anybody and Saira Expanded. Recommended Anybody with a "squeeze and burst" width animation (the word jammed in the mould at width 50 bursts out to wide on the beat); runner-up Saira Expanded (square, machined badge look). Montserrat stays for the small text.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/post-video/font-research/` (FONT-RESEARCH.md, font-options.jpg, hero-closeups.jpg, anybody-width-axis.jpg, specimens.py).
+- **Next:** Arfan picks a face; with his OK, download it (OFL, Google Fonts GitHub), run a motion test, then rebuild the 7 slides and render.
+
+---
+
 ## 16 Dec 2026: Jeep post video (4:5): new type concept, rules and motion tests
 - **Did:** Built the 4:5 feed version (1080x1350) in HyperFrames on the carousel layouts, same cut, music and sound as the reel; check passes. Before the final render Arfan asked for better type styling, type animation and design rules, so the render was stopped. Audited v1 (one zoom-blur move on every word, mixed alignment, three focal points on the cover, jittering counter, touching letters) and wrote a concept: the words break the mould like the car (cast, pour, break out). Rendered three motion options on the LIMITED slide: A Mould-pour-punch, B Crack-and-snap, C Thrown. Found that GSAP clip-path tweens jump to their end state inside HyperFrames scenes; fixed with a seek-safe proxy. Recommended A on every slide plus B once on the end-card price.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/post-video/` (gen_post.py, compositions, DESIGN-RULES.md), `post-video/type-tests/` (gen_tests.py, options-strip.jpg; test mp4 local only).
