@@ -1,0 +1,48 @@
+<template>
+<style>@font-face{font-family:M;src:url("assets/fonts/Montserrat-Variable.ttf");font-weight:100 900}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;background:transparent}
+.wrap{position:absolute;inset:0;overflow:hidden;background:#F7F5F2}
+.plate{position:absolute;inset:0;background-size:cover;background-position:center}
+.a{position:absolute;white-space:nowrap}
+.sp{position:absolute}
+.gn{background:linear-gradient(178deg,#3A6AAE 0%,#1B3D6E 38%,#0F2747 62%,#081528 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.go{background:linear-gradient(178deg,#FFB27A 0%,#FF8A3D 26%,#FF5F15 58%,#D9480A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gw{background:linear-gradient(178deg,#FFFFFF 0%,#F7F5F2 45%,#C8CED8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sh{filter:drop-shadow(0 6px 14px rgba(8,21,40,.5))}
+.mega{font-weight:900;letter-spacing:-.07em;line-height:.84;padding-right:.14em;margin-right:-.14em}
+.kick{font-size:26px;font-weight:800;letter-spacing:.3em}
+.line{font-size:28px;font-weight:800;letter-spacing:.14em}
+.line i{font-style:normal;color:#FF5F15;margin:0 12px}
+.gn i{color:#0F2747}
+.fine{font-size:26px;font-weight:600;letter-spacing:.01em}
+.m{display:block;overflow:hidden;padding:.06em .18em .1em 0;margin:-.06em -.18em -.1em 0}
+</style>
+<div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+  <div class="wrap" id="s2-w" data-layout-allow-overflow data-layout-allow-overlap>
+
+<div class="plate" id="s2-pl" style="background-image:url(assets/img/plate-b.jpg)"></div>
+<div class="a" style="left:72px;right:72px;top:318px;text-align:center"><span class="mega gn" id="s2-big" style="display:inline-block;font-size:204px;padding-left:.07em;opacity:0">LIMITED</span></div>
+<img class="sp" id="s2-sp" src="assets/img/splash2.png" style="left:290px;top:470px;width:840px;height:290px;opacity:0">
+<div class="a mega gn" id="s2-km" style="right:72px;top:516px;font-size:100px;text-align:right;opacity:0"><span id="s2-n">141,900</span><span style="font-size:.5em;letter-spacing:-.02em"> KM</span></div>
+<div class="a line gn" id="s2-ln" style="right:76px;top:626px;text-align:right;opacity:0">AUTOMATIC<i>·</i>PETROL<i>·</i>4X4</div>
+<div class="a fine gn" style="right:76px;top:668px">Concept image of the actual car</div>
+
+  </div>
+  <script>
+    (function(){
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s2-w",{xPercent:100},{xPercent:0,duration:0.42,ease:"expo.inOut"},0);
+
+tl.fromTo("#s2-pl",{scale:1.0},{scale:1.035,duration:2.8,ease:"power1.inOut"},0);
+tl.fromTo("#s2-big",{opacity:0,scale:1.35,filter:"blur(12px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.24,ease:"power4.out"},0.564);
+tl.fromTo("#s2-sp",{opacity:0,scale:0.25,rotation:-10},{opacity:1,scale:1,rotation:3,duration:0.22,ease:"back.out(2.2)"},0.917);
+tl.fromTo("#s2-km",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0.957);
+(function(){const o={v:0};const el=document.querySelector("#s2-n");tl.fromTo(o,{v:0},{v:141900,duration:0.62,ease:"expo.out",onUpdate:()=>{el.textContent=Math.round(o.v/100)*100>=141900?"141,900":(Math.round(o.v/100)*100).toLocaleString("en-AU");}},0.957);})();
+tl.fromTo("#s2-ln",{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:"power3.out"},1.167);
+
+      tl.to("#s2-w",{xPercent:-100,duration:0.42,ease:"expo.inOut"},2.475);
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</div>
+</template>
