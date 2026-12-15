@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: Jeep Cherokee conceptual shoot: 4 low-cost drafts
+- **Did:** Uploaded 6 real dealer photos to Higgsfield (Monsoor Motors → Cars) as references. Ran 4 drafts with gpt_image_2_6 at medium quality, 1K (1 cr each, 4 cr in total): salt-lake mirror, Pilbara rock, Kalbarri cliff, red-earth studio. The car matches the real one in all 4 (grille, hazed headlamps, roof bars, wheels, right-hand drive, blank plate). Logged.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/drafts/` (4 drafts + overview), `src/conceptual-shoot-prompts.md`, GENERATION-LOG.md.
+- **Next:** Arfan picks the drafts to finalise at 4K max (12 cr each), then the text strip and caption.
+
+---
+
 ## 15 Dec 2026: Jeep Cherokee conceptual product shoot: plan
 - **Did:** Studied the Kia EV6 reference reel ("never settles for one look": silver car on an overcast coast, wide shots then macro details, minimal text). Planned 4 conceptual WA-landscape statics with the real Cherokee plus real-photo details. Quoted: gpt_image_2_6 max 4k = 12 cr per image, nano_banana_pro 4k = 4 cr. Balance 98.9 cr. Nothing generated.
 - **Files:** none.
