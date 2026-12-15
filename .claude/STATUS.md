@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 15 Dec 2026: Jeep Breakout rear frame fixed (H v2)
+- **Did:** Arfan has no closed-tailgate photo, so I confirmed the rear from his LIMITED badge photo (badge beside the LEFT tail lamp) and a public dealer walkaround of a 2012 KK Cherokee Limited (chrome bar with Jeep across the tailgate, recessed plate, high brake light, tall lamps). Re-drafted H for 1 cr; it now matches. Balance 83.4 cr.
+- **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/drafts/breakout/H-rear-3q-draft-v2.png`, GENERATION-LOG.md.
+- **Next:** Arfan picks frames for the 4K finals (12 cr each; all 9 is about 99 cr, more than the balance).
+
+---
+
 ## 15 Dec 2026: Jeep Breakout side and back frames (drafts)
 - **Did:** Uploaded the real side-strip and towbar photos. Drafted 4 frames for 4 cr (balance 84.4): F side profile mid-breakout, G CHEROKEE door strip macro (spelled right), H rear three-quarter with brake lamps and clay tracks, I towbar macro with the real surface rust kept. Fix list: H LIMITED badge position to confirm (need a real closed-tailgate photo), I tailgate must be closed, less clay on paint in G and I.
 - **Files:** `Cars/Jeep Cherokee Limited 2012 (silver)/drafts/breakout/` (F, G, H, I + side-back overview), GENERATION-LOG.md.
