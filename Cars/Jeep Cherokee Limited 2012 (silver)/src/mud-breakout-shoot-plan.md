@@ -14,6 +14,32 @@ The series reads like one real event shot on one set, in order: **impact, push, 
 - The car stays exactly as it is: no lift, no extra lights, no snorkel, blank plate.
 - Every image is labelled as an AI-made concept on Meta.
 
+## 1b. Meaning tied to this exact car (v2, Arfan asked for more meaning)
+**Core idea: "They broke the mould."**
+The 2012 Cherokee Limited (KK) is the last of the square-shouldered, upright Cherokees. In 2014 Jeep replaced it with the KL Cherokee and a completely different, curved look (checked: KL 2014–2023, widely called the most controversial Jeep design). So the mud block is not just dirt: it's a **cast, a mould** with smooth poured outer faces. The Jeep breaks out of it, and the hole it leaves is the boxy silhouette Jeep never made again. The picture says "they broke the mould after this one" without a word on it.
+
+Every frame shows one real fact about this car, so the concept sells the car and doesn't just decorate it:
+
+| Frame | Real fact it carries | How the shot shows it |
+|---|---|---|
+| A. Impact (cover) | The boxy, upright KK shape | The square front and flat bonnet punch out of a smooth-faced cast; the broken edge of the mould traces the car's square shoulders |
+| B. Push | The seven-slot grille (Jeep's signature) and the real round headlamps, hazed as they are | Dead-centre head-on: cracks spread out from the grille; headlamps on, a warm halogen glow through the hazed lenses |
+| C. Grip | 4x4 and the real 5-spoke Limited alloys | 100 mm macro: the real wheel and tyre biting through a slab of clay |
+| D. Inside (new frame, real photo) | Electric leather seats, CarPlay/Android Auto screen with reverse camera: modern tech inside an old-school body | **Your real interior photo** (cabin looking forward). Only the windscreen and windows are edited: outside, the mud is cracking open and light pours in. The cabin, seats and glowing screen stay 100% real |
+| E. The Hole (end card) | The square silhouette, "they broke the mould" | The Jeep stands clean in front; behind it the cast shows a sharp-edged, square Jeep-shaped hole. A short mud track runs to muddy tyres. Text strip here |
+
+**Real proof slides after the concept (no AI, your photos cleaned and cropped only):** odometer 141,900 km (honest km, shown up front), the service book (full service history), the towbar, the LIMITED badge.
+
+**Caption lines this unlocks (all true):**
+- "They broke the mould after this one. The 2012 Cherokee was the last of the square-shouldered Cherokees; in 2014 Jeep changed the shape for good."
+- "141,900 km: about three and a half trips around the planet (Earth is about 40,075 km around), with full service history to prove how it was looked after."
+- "Old-school body, new tech inside: CarPlay, Android Auto, reverse camera, electric leather seats."
+- Plain on-image headline stays "2012 Jeep Cherokee Limited 4x4" + price (brand-first rule: no clever line on the image unless Arfan asks for it).
+
+**Model for frame D:** nano_banana_2 inpaint (mask on the windows only) on the real interior photo: draft 1k about 1.5 cr, final 4k about 3 cr. Frames A, B, C and E stay on gpt_image_2_6.
+
+**Updated cost:** drafts about 5.5 cr; finals 4 x 12 + 3 = 51 cr; fixes about 8 cr. **Total about 65 cr** of 94.9.
+
 ## 2. Set and light (described to the model as a real studio shoot)
 - **Studio:** 20 m white infinity cove, matte white floor, slight warm white (5600 K), no visible lights, rigs or people.
 - **Mud wall:** wet red-brown WA clay with a drier, cracked skin on the outside and a glossy wet core where it breaks, plus small stones and spinifex roots in it for real texture.
