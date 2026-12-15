@@ -4,6 +4,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: C-HR campaign draft (reel + carousel) started in Ads Manager
+- **Did:** Wrote the full campaign draft (one Leads campaign; reel 9:16 and 8-card carousel as two ads in the same ad sets; 3A prospecting $260, 3B retargeting $60; form, copy, card headlines, checks). In Ads Manager (account 329182567) created the draft campaign "C-HR Hybrid Pre-Booking – Leads – Dec26/Jan27": Leads, ad set budgets, 20% budget sharing off, no special category; ad set renamed "3A Prospecting – 22 postcodes – Instant form". Nothing published.
+- **Blocked:** the Page hasn't accepted Meta's Lead Ads Terms, so Meta hides the ad set's budget, audience and form settings. The account currency shows **USD**, not AUD.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-16 C-HR Pre-Booking - Campaign Draft (Reel + Carousel)/CAMPAIGN DRAFT - Reel + Carousel.md`
+- **Next:** owner accepts the Lead Ads Terms and confirms the USD budget, then finish ad sets, form, reel ad and carousel ad as a draft.
+
+---
+
 ## 13 Dec 2026 (flyer back: $850 cut-off moved to $12k)
 - **What I did:** Moved the cut-off to $12,000, as the owner chose. Yaris ($13,100) and Mazda 3 ($12,100) now also get $850 off, so 6 cars get $850 and 5 get $650. Print files, PDFs and README rebuilt.
 - **Files changed:** `back/back.html`, `FINAL/Monsoor-Stock-List-BACK-*`, `FINAL/Monsoor-Flyer-2-SIDED-print.pdf`; the Flyer folder copies + README.

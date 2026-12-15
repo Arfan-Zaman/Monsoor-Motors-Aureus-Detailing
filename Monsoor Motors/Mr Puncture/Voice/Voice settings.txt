@@ -1,6 +1,0 @@
-Mr Puncture voice
-
-Voice: Higgsfield seed_audio, preset voice "Reid" (id 66469f5a-10db-586a-bab1-72f6ee66ba69).
-In every script write Monsoor as "Mon-SOOR" (plain "Monsoor" comes out as "Mansoor").
-Keep lines short: Reid speaks slowly. Pause before the punchline with "...".
-Signature sound: a long "Psssssssst..." tyre-leak hiss; sign-off "Don't get punctured."
