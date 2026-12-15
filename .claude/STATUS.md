@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: C-HR pre-booking brief for the ad expert
+- **Did:** Wrote a 4-page campaign brief on the Monsoor letterhead (Word + PDF) for the outside ads specialist: offer and per-car facts, objective, dates, $320 C-HR share of the $500 budget, audience, the 22 census-picked postcodes with suburbs, ad set structure, Instant form questions, draft copy, creative list with status, ACL/Meta rules, reporting. Taken from the 16 Dec Meta ads plan (which sits in the bangladesh-gadget worktree).
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-16 C-HR Pre-Booking - Brief for Ad Expert/CHR-PreBooking-Campaign-Brief.docx` + `.pdf`, `src/make_brief.py`.
+- **Next:** Owner to confirm deposit amount/terms and privacy URL; share the creative folder with the expert.
+
+---
+
+
 ## 16 Dec 2026: December Special ads, Finance back
 - **Did:** Added "Finance available*" (orange) after "Call or message us for the details" on all four ads, and put "*Finance subject to lender approval." back in the fine print. Layout otherwise unchanged.
 - **Files:** the four `December-Special-*-AD*.png` (replaced) in `Facebook/2026-12 December Special/Static Ads/` and `Ready Posts/2026-12-15-december-special/`; `src/ad.html`, `ad_square.html`.
