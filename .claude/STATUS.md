@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Aureus A5 flyer v3 (car wash, foam to shine)
+- **Did:** The 13 Dec A5 flyer (Outlander in a studio) didn't look like a car wash flyer. Built v3 on navy: big centred stacked chrome logo, "by Monsoor Motors Pty Ltd", headline "CAR WASH & DETAILING", and the website Macan split down the middle (snow foam on the left, clean on the right, aqua squeegee seam). Also a pink 10% OFF badge (first 100 customers), Before and After frosted labels, the three packages in one panel (same prices), and a contact band with a QR code. Same offer, prices and terms as before, plus "Photo is an illustration". The old v2 files stay in `11 Flyer/`.
+- **Files:** `Aureus Detailing/11 Flyer/v3 Car Wash/` (flyer.html, render.sh, Aureus-Flyer-A5-Car-Wash-v3-PRINT-3mm-bleed.pdf, preview JPG, assets/macan-foam-to-clean.jpg)
+- **Next:** Arfan to review. If approved, send the PRINT PDF to the printer (A5, 3 mm bleed). The photo is about 356 dpi in print, which is OK but not razor sharp. A real foam photo from one of our jobs would be better.
+
 ## 16 Dec 2026: C-HR pre-booking brief for the ad expert
 - **Did:** Wrote a 4-page campaign brief on the Monsoor letterhead (Word + PDF) for the outside ads specialist: offer and per-car facts, objective, dates, $320 C-HR share of the $500 budget, audience, the 22 census-picked postcodes with suburbs, ad set structure, Instant form questions, draft copy, creative list with status, ACL/Meta rules, reporting. Taken from the 16 Dec Meta ads plan (which sits in the bangladesh-gadget worktree).
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-16 C-HR Pre-Booking - Brief for Ad Expert/CHR-PreBooking-Campaign-Brief.docx` + `.pdf`, `src/make_brief.py`.
