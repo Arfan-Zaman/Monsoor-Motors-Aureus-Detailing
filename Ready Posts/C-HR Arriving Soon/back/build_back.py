@@ -57,7 +57,7 @@ CSS = """
 :root{--navy:#0F2747;--orange:#FF5F15;--white:#F7F5F2;--grey:#5E6778;--line:#E6E1DA;--soft:#FFB08A}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1350px;font-family:M,sans-serif;color:var(--navy)}
-body{background:var(--orange);padding:22px 40px 0;display:flex;flex-direction:column;gap:10px;overflow:hidden;position:relative}
+body{background:var(--orange);padding:18px 40px 0;display:flex;flex-direction:column;gap:8px;overflow:hidden;position:relative}
 body::before{content:"";position:absolute;right:-220px;top:-260px;width:620px;height:620px;border-radius:50%;background:rgba(255,255,255,.10)}
 header{display:flex;align-items:center;gap:22px;position:relative}
 .logo{background:var(--white);border-radius:18px;padding:10px 18px;flex:none}
@@ -86,7 +86,7 @@ h1{font-size:50px;white-space:nowrap;font-weight:900;line-height:1;letter-spacin
 .was s{text-decoration-thickness:2px;text-decoration-color:var(--orange);font-size:12.5px}
 .now{background:var(--navy);color:var(--white);border-radius:9px;padding:6px 9px;line-height:1}
 .now b{font-size:18px;font-weight:900;letter-spacing:-.4px}
-footer{background:var(--navy);color:var(--white);margin:0 -40px;padding:14px 40px 14px;display:flex;flex-direction:column;gap:10px;position:relative}
+footer{background:var(--navy);color:var(--white);margin:0 -40px;padding:12px 40px 28px;display:flex;flex-direction:column;gap:10px;position:relative}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .cta .k{display:inline-block;background:var(--orange);color:#fff;font-weight:900;font-size:12px;letter-spacing:.8px;border-radius:7px;padding:4px 8px;margin-bottom:5px}
 .cta h3{font-size:25px;font-weight:900;line-height:1.1;letter-spacing:-.5px}
@@ -140,6 +140,31 @@ def pdf(images, out):
     ims[0].save(out, "PDF", resolution=3240 / (210 / 25.4), save_all=True, append_images=ims[1:], quality=92)
 
 
+def print_ready(front_png, back_png, out_pdf, bleed_mm=3):
+    """Final 2-sided print file: trim 210 x 262.5 mm, 3 mm bleed (edge pixels extended),
+    TrimBox/BleedBox set. Page 1 front, page 2 back. ~392 dpi."""
+    import numpy as np
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import RectangleObject
+    pxmm = 3240 / 210
+    b = round(bleed_mm * pxmm)
+    pages = []
+    for f in (front_png, back_png):
+        a = np.array(Image.open(f).convert("RGB"))
+        pages.append(Image.fromarray(np.pad(a, ((b, b), (b, b), (0, 0)), mode="edge")))
+    tmp = out_pdf.with_suffix(".tmp.pdf")
+    pages[0].save(tmp, "PDF", resolution=pxmm * 25.4, save_all=True, append_images=pages[1:], quality=95)
+    pt = 72 / (pxmm * 25.4)            # points per pixel
+    r = PdfReader(str(tmp)); w = PdfWriter(clone_from=r)
+    for pg in w.pages:
+        W_, H_ = float(pg.mediabox.width), float(pg.mediabox.height)
+        pg.trimbox = RectangleObject([b * pt, b * pt, W_ - b * pt, H_ - b * pt])
+        pg.bleedbox = RectangleObject([0, 0, W_, H_])
+    w.add_metadata({"/Title": "Monsoor Motors flyer: C-HR pre-order (front) + in stock now (back)",
+                    "/Author": "Monsoor Motors Pty Ltd"})
+    w.write(str(out_pdf)); tmp.unlink()
+
+
 def main():
     html = HERE / "back.html"
     html.write_text(build_html(), encoding="utf-8")
@@ -151,11 +176,15 @@ def main():
     Image.open(png1).convert("RGB").save(FINAL / "Monsoor-Stock-List-BACK-1080x1350.jpg", quality=92)
     pdf([png3], FINAL / "Monsoor-Stock-List-BACK-print.pdf")
     pdf([FINAL / "Monsoor-CHR-Hybrid-Preorder-FINAL-PRINT-3240x4050.png", png3], FINAL / "Monsoor-Flyer-2-SIDED-print.pdf")
-    for src, name in [(FINAL / "Monsoor-Flyer-2-SIDED-print.pdf", "Monsoor-Flyer-2-SIDED-Front-CHR-Back-Stock-PRINT-A4.pdf"),
-                      (FINAL / "Monsoor-Stock-List-BACK-print.pdf", "Monsoor-Flyer-BACK-Stock-List-PRINT-A4.pdf"),
+    for src, name in [(FINAL / "Monsoor-Stock-List-BACK-print.pdf", "Monsoor-Flyer-BACK-Stock-List-PRINT-A4.pdf"),
                       (png3, "Monsoor-Flyer-BACK-Stock-List-PRINT-3240x4050.png"),
                       (FINAL / "Monsoor-Stock-List-BACK-1080x1350.jpg", "Monsoor-Flyer-BACK-Stock-List-WhatsApp-Facebook-1080x1350.jpg")]:
         shutil.copy(src, FLYER / f"{DATE} {name}")
+    front3 = FINAL / "Monsoor-CHR-Hybrid-Preorder-FINAL-PRINT-3240x4050.png"
+    print_ready(front3, png3, FLYER / f"{DATE} Monsoor-Flyer-FINAL-2-SIDED-PRINT-210x262.5mm-3mm-bleed.pdf")
+    for src, name in [(front3, "FRONT"), (png3, "BACK")]:
+        Image.open(src).convert("RGB").resize((2160, 2700), Image.LANCZOS).save(
+            FLYER / f"{DATE} Monsoor-Flyer-FINAL-{name}-HD-2160x2700.jpg", quality=92)
     print("done")
 
 

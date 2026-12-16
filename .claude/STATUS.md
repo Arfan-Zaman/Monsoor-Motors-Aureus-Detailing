@@ -1,3 +1,9 @@
+## 17 Dec 2026 – C-HR flyer FINAL print file (front + back) and sent on WhatsApp
+- **Did:** Merged front (C-HR pre-order) and back (in stock now, 20 cars) into one print-ready PDF: trim 210 × 262.5 mm (4:5 design), 3 mm bleed all round (edges extended), TrimBox/BleedBox set, 392 dpi. Back footer moved up so all text is ≥5.8 mm inside the trim. HD JPGs (2160×2700) of both sides. Saved in the Flyer folder (worktree + main folder). Sent the PDF (as a document) and both JPGs (HD photos) to the WhatsApp group "Monsoor Motors digital & social contents" and to Monsoor Mama, ~5:23–5:25 am.
+- **Note:** the first image send to the group went out as 2 stickers by mistake (wrong file input); correct HD photos were sent right after. Stickers not deleted (needs owner OK).
+- **Files:** `Ready Posts/C-HR Arriving Soon/back/build_back.py` (`print_ready()`), `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/2026-12-17 Monsoor-Flyer-FINAL-*` + README (old non-bleed 2-sided A4 file removed).
+- **Next:** printer: trim 210 × 262.5 mm, double-sided, flip on long edge; ask for a printed proof.
+
 ## 17 Dec 2026 – Flyer back: real photos with backgrounds, best angles
 - **Did:** Owner didn't want backgrounds removed. Back to the real photos (studio shots for the 8 kept cars, website lot photos for the rest), each car framed whole inside its own photo. Reviewed all 63 listing photos and picked front three-quarter wherever the car is whole; ASX uses rear three-quarter (every front shot is cropped tight). Accord/Outlander 2014/Yaris YR/Lexus switched to their best whole-car shots. Photo frames taller (1.7:1, were 1.9:1); How-it-works text merged into the navy footer (no text lost). Plates blurred.
 - **Files:** `Tools/car_frame.py` (new: frames a car whole in its photo using the Vision mask for its box), `back/img/*.jpg`, `back/build_back.py`, `back/back.html`, `FINAL/*`, Flyer folder `2026-12-17 *`.

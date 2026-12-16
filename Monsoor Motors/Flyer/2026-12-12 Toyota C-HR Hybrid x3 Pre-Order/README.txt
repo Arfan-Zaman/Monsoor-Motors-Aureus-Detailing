@@ -37,9 +37,8 @@ Photos: our studio shots where we have them (8 kept cars + Lexus), otherwise the
 - 2009 Honda Accord VTi 287,919 km: website $5,980, flyer price $5,330 ($650 off)
 - 2006 Honda Jazz GLi 245,616 km: website $5,480, flyer price $4,830 ($650 off)
 
-Files:
-- 2026-12-17 ...2-SIDED-Front-CHR-Back-Stock-PRINT-A4.pdf   Send this to the printer for double-sided printing (page 1 front, page 2 back).
-- 2026-12-17 ...BACK-Stock-List-PRINT-A4.pdf                Back side alone.
-- 2026-12-17 ...BACK-Stock-List-PRINT-3240x4050.png         Back side as a high-res image.
-- 2026-12-17 ...BACK-Stock-List-WhatsApp-Facebook-1080x1350.jpg  Back side for phones and posts.
+Files (FINAL, 17 Dec 2026):
+- 2026-12-17 Monsoor-Flyer-FINAL-2-SIDED-PRINT-210x262.5mm-3mm-bleed.pdf   SEND THIS TO THE PRINTER. Page 1 front (C-HR pre-order), page 2 back (in stock now). Trim 210 x 262.5 mm, 3 mm bleed all round, TrimBox/BleedBox set, 392 dpi. Print double-sided, flip on long edge.
+- 2026-12-17 Monsoor-Flyer-FINAL-FRONT-HD-2160x2700.jpg / -BACK-HD-2160x2700.jpg   Sharp images for WhatsApp and social.
+- 2026-12-17 ...BACK-Stock-List-PRINT-A4.pdf / -PRINT-3240x4050.png / -WhatsApp-Facebook-1080x1350.jpg   Back side alone.
 Source: Ready Posts/C-HR Arriving Soon/back/build_back.py (car list + prices at the top; re-run it to rebuild everything).
