@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Aureus flyer v3, typography from the Naspro reference
+- **Did:** Restyled the v3 headline after Arfan's Instagram reference (Naspro "Premium CAR WASH" post): a thin "Premium" script (Snell Roundhand, built into the Mac and embedded in the PDF), heavy Montserrat Black "CAR" in warm white, and a giant aqua "WASH" that the car sits in front of. The car cut-out was made with the Mac's built-in subject lifting (Vision), so no credits were spent. The 10% OFF badge moved to the top right, and the before and after labels were replaced by the line "Plus full detailing. We come to you…". Prices and terms are unchanged.
+- **Files:** `Aureus Detailing/11 Flyer/v3 Car Wash/` (flyer.html, PRINT PDF, preview JPG, new assets/macan-car-cutout.png)
+- **Next:** Arfan to review. If approved, print the PRINT PDF (A5, 3 mm bleed).
+
 ## 16 Dec 2026: Aureus A5 flyer v3 (car wash, foam to shine)
 - **Did:** The 13 Dec A5 flyer (Outlander in a studio) didn't look like a car wash flyer. Built v3 on navy: big centred stacked chrome logo, "by Monsoor Motors Pty Ltd", headline "CAR WASH & DETAILING", and the website Macan split down the middle (snow foam on the left, clean on the right, aqua squeegee seam). Also a pink 10% OFF badge (first 100 customers), Before and After frosted labels, the three packages in one panel (same prices), and a contact band with a QR code. Same offer, prices and terms as before, plus "Photo is an illustration". The old v2 files stay in `11 Flyer/`.
 - **Files:** `Aureus Detailing/11 Flyer/v3 Car Wash/` (flyer.html, render.sh, Aureus-Flyer-A5-Car-Wash-v3-PRINT-3mm-bleed.pdf, preview JPG, assets/macan-foam-to-clean.jpg)

@@ -17,22 +17,28 @@
   .abs { position: absolute; }
 
   /* ---------- photo: same car, foam on the left, clean on the right ---------- */
-  .photo { left: 0; top: 58mm; width: 154mm; height: 100mm; }
+  .photo { left: 0; top: 62mm; width: 154mm; height: 100mm; }
   .photo img { width: 100%; height: 100%; display: block; }
   .photo::after { content: ""; position: absolute; inset: 0;
     background: linear-gradient(to bottom, #071A33 0%, rgba(7,26,51,.55) 12%, rgba(7,26,51,0) 26%, rgba(7,26,51,0) 78%, rgba(7,26,51,.75) 92%, #071A33 100%); }
   /* the squeegee line sits exactly on the foam/clean seam (image px 1315,0 to 948,1403) */
-  .seam { left: 0; top: 58mm; width: 154mm; height: 100mm; }
+  .cutout { left: 0; top: 62mm; width: 154mm; height: 100mm; }
+  .seam { left: 0; top: 62mm; width: 154mm; height: 100mm; }
 
   /* ---------- brand + headline ---------- */
-  .logo { left: 56mm; top: 7.5mm; width: 42mm; }
-  .byline { left: 0; width: 154mm; top: 41.2mm; text-align: center; font-size: 2.35mm; font-weight: 600; letter-spacing: .12mm; color: rgba(245,248,252,.78); }
-  .head { left: 0; width: 154mm; top: 45.6mm; text-align: center; font-family: "Anton", sans-serif; font-size: 12.6mm; line-height: 1; letter-spacing: .3mm; text-transform: uppercase; color: #F5F8FC; }
-  .head span { color: #00A8A8; }
-  .sub { left: 0; width: 154mm; top: 59.4mm; text-align: center; font-size: 3mm; font-weight: 700; color: #F5F8FC; }
+  .logo { left: 62mm; top: 6.5mm; width: 30mm; }
+  .byline { left: 0; width: 154mm; top: 30.8mm; text-align: center; font-size: 2.2mm; font-weight: 600; letter-spacing: .12mm; color: rgba(245,248,252,.78); }
+  /* headline after the reference: thin script word, heavy CAR, giant WASH that the car drives in front of */
+  .script { left: 0; width: 154mm; top: 35.4mm; text-align: center; font-family: "Snell Roundhand", cursive; font-weight: 700; font-size: 11mm; line-height: 1;
+            color: #F5F8FC; transform: translateX(-17mm) rotate(-7deg); z-index: 3; }
+  .car { left: 0; width: 154mm; top: 43.2mm; text-align: center; font-weight: 900; font-size: 25mm; line-height: 1; letter-spacing: -.6mm; color: #F5F8FC; }
+  .wash { left: 0; width: 154mm; top: 59.6mm; text-align: center; font-weight: 900; font-size: 40mm; line-height: 1; letter-spacing: -1mm;
+          background: linear-gradient(to bottom, #00C2C2 0%, #00A8A8 55%, #007E86 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { left: 0; width: 154mm; top: 148.6mm; text-align: center; font-size: 3mm; font-weight: 700; color: #F5F8FC; }
+  .sub b { color: #00A8A8; font-weight: 900; }
 
   /* ---------- offer badge ---------- */
-  .badge { left: 110mm; top: 68mm; width: 34mm; height: 34mm; border-radius: 50%; background: #FF4D8D; color: #071A33; text-align: center;
+  .badge { left: 113mm; top: 8mm; width: 34mm; height: 34mm; border-radius: 50%; background: #FF4D8D; color: #071A33; text-align: center;
            transform: rotate(8deg); box-shadow: 0 1.2mm 3.5mm rgba(0,0,0,.45); }
   .badge::after { content: ""; position: absolute; inset: 1.1mm; border-radius: 50%; border: .3mm dashed rgba(7,26,51,.5); }
   .badge .b1 { margin-top: 5.2mm; font-size: 2mm; font-weight: 800; letter-spacing: .3mm; text-transform: uppercase; }
@@ -87,12 +93,19 @@
 <body>
 <div class="sheet">
   <div class="abs photo"><img src="assets/macan-foam-to-clean.jpg" alt="The same car, half in snow foam and half washed clean"></div>
+
+  <img class="abs logo" src="assets/aureus-stacked-3d-chrome.svg" alt="Aureus Detailing">
+  <div class="abs byline">by Monsoor Motors Pty Ltd</div>
+  <div class="abs script">Premium</div>
+  <div class="abs car">CAR</div>
+  <div class="abs wash">WASH</div>
+  <img class="abs cutout" src="assets/macan-car-cutout.png" alt="">
   <svg class="abs seam" viewBox="0 0 2160 1403" preserveAspectRatio="none">
     <defs>
       <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#00A8A8" stop-opacity="0"/>
-        <stop offset=".14" stop-color="#00A8A8" stop-opacity="0"/>
-        <stop offset=".3" stop-color="#00A8A8" stop-opacity="1"/>
+        <stop offset=".26" stop-color="#00A8A8" stop-opacity="0"/>
+        <stop offset=".4" stop-color="#00A8A8" stop-opacity="1"/>
         <stop offset=".7" stop-color="#00A8A8" stop-opacity="1"/>
         <stop offset=".86" stop-color="#00A8A8" stop-opacity="0"/>
         <stop offset="1" stop-color="#00A8A8" stop-opacity="0"/>
@@ -102,11 +115,7 @@
     <line x1="1315" y1="0" x2="948" y2="1403" stroke="url(#fade)" stroke-width="26" opacity=".55" filter="url(#glow)"/>
     <line x1="1315" y1="0" x2="948" y2="1403" stroke="url(#fade)" stroke-width="5"/>
   </svg>
-
-  <img class="abs logo" src="assets/aureus-stacked-3d-chrome.svg" alt="Aureus Detailing">
-  <div class="abs byline">by Monsoor Motors Pty Ltd</div>
-  <div class="abs head">Car wash <span>&amp;</span> detailing</div>
-  <div class="abs sub">We come to you, home or work. Or drop in at Victoria Park.</div>
+  <div class="abs sub"><b>Plus full detailing.</b> We come to you at home or work, or drop in at Victoria Park.</div>
 
   <div class="abs badge">
     <div class="b1">Opening offer</div>
@@ -115,8 +124,6 @@
     <div class="b3">First 100 customers</div>
   </div>
 
-  <div class="abs tag l"><b>Before</b>Snow foam</div>
-  <div class="abs tag r"><b>After</b>Hand-washed shine</div>
 
   <div class="abs ticks">
     <div class="tick"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#00A8A8"/><path d="M6.8 12.4 L10.5 16 L17.4 8.6" fill="none" stroke="#071A33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>$0 deposit</div>
