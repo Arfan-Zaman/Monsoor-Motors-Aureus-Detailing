@@ -4,7 +4,8 @@ Builds one self-contained HTML per brand (10 designs, front + back), renders eve
 card face to PNG with headless Chrome (90 x 55 mm at 2x = 1800 x 1100 px) and makes
 contact sheets for review.
 
-Run:  /opt/miniconda3/bin/python -I Tools/business_cards.py
+Run:  /opt/miniconda3/bin/python -I Tools/business_cards.py        (all 20 options)
+      /opt/miniconda3/bin/python -I Tools/business_cards.py --m3   (M3 refined only)
 """
 import base64, io, subprocess, pathlib, sys
 import qrcode, qrcode.image.svg
@@ -100,8 +101,57 @@ LIC = "Dealer Licence MD32748"
 SERV = ["Buy", "Sell", "Import", "Finance"]
 
 
+def m3_refined(L, QRN):
+    """M3 Split Panel, refined (16 Dec 2026, owner's pick). 10 px = 1 mm.
+    Print-size type (contacts >= 6.5 pt, fine print >= 5 pt), phone as the primary line,
+    top-aligned icons, footer anchored by a hairline, licence with a trust icon,
+    monochrome watermark and a QR tile on the back."""
+    X, R = 410, 60                      # right column start, right margin
+
+    def line(icon, text, size=23, weight=500, color=N):
+        return (f'<div style="display:flex;align-items:flex-start;gap:16px;color:{color};font-size:{size}px;'
+                f'font-weight:{weight};line-height:1.25">'
+                f'<span style="height:{size*1.25:.0f}px;display:flex;align-items:center">{ic(icon, DO, 23, 2.1)}</span>'
+                f'<span>{text}</span></div>')
+
+    f = (f'<div class="abs" style="inset:0;background:{W}"></div>'
+         f'<div class="abs" style="left:0;top:0;bottom:0;width:340px;background:{N}"></div>'
+         f'<div class="abs" style="left:340px;top:0;bottom:0;width:8px;background:{O}"></div>'
+         f'<img class="abs" src="{L["Logo-White"]}" style="left:40px;top:162px;width:260px">'
+         # name block
+         f'<div class="abs" style="left:{X}px;top:62px;right:{R}px">'
+         f'<div style="font-size:40px;font-weight:700;color:{N};letter-spacing:-.6px;line-height:1.1;white-space:nowrap">{M_NAME}</div>'
+         f'<div style="margin-top:10px;font-size:18px;font-weight:600;letter-spacing:4px;color:{DO}">{M_TITLE.upper()}</div></div>'
+         # contacts: phone is the primary line
+         f'<div class="abs" style="left:{X}px;top:198px;display:flex;flex-direction:column;gap:15px">'
+         + line("phone", PHONE, 27, 700)
+         + line("mail", EMAIL)
+         + line("globe", WEB)
+         + line("pin", ADDR1 + "<br>" + ADDR2) +
+         '</div>'
+         # footer
+         f'<div class="abs" style="left:{X}px;right:{R}px;top:448px;height:2px;background:{N};opacity:.14"></div>'
+         f'<div class="abs" style="left:{X}px;top:468px;display:flex;align-items:center;gap:10px;'
+         f'font-size:17px;font-weight:600;letter-spacing:2.5px;color:{SL}">{ic("shield", SL, 20, 2.2)}<span>{LIC.upper()}</span></div>')
+
+    mono = "filter:brightness(0) invert(1)"
+    b = (f'<div class="abs" style="inset:0;background:{N}"></div>'
+         f'<img class="abs" src="{L["Icon-White"]}" style="right:-70px;bottom:-12px;width:520px;opacity:.045;{mono}">'
+         f'<div class="abs" style="left:70px;top:120px;font-size:50px;font-weight:800;color:#fff;line-height:1.12;'
+         f'letter-spacing:-.8px;text-wrap:balance">Built on trust.<br>Driven by <span style="color:{O}">community!</span></div>'
+         f'<div class="abs" style="left:70px;top:270px;width:72px;height:5px;background:{O}"></div>'
+         f'<div class="abs" style="left:70px;top:296px;font-weight:700;font-size:19px;letter-spacing:5px;color:#c9d1dc">BUY · SELL · IMPORT · FINANCE</div>'
+         # footer: web address bottom left; QR tile top right
+         f'<div class="abs" style="left:70px;bottom:62px;display:flex;align-items:center;gap:12px;color:#fff;font-size:21px;font-weight:600">'
+         f'{ic("globe", O, 22, 2.1)}<span>{WEB}</span></div>'
+         f'<div class="abs" style="right:60px;top:60px;width:132px;height:132px;background:{W};border-radius:14px;'
+         f'display:flex;align-items:center;justify-content:center"><img src="{QRN}" style="width:104px;height:104px"></div>'
+         f'<div class="abs" style="right:36px;top:206px;width:180px;text-align:center;font-size:14px;font-weight:700;letter-spacing:2px;line-height:1.35;color:#c9d1dc">SCAN TO<br>BROWSE CARS</div>')
+    return ("M3R", "Split Panel · Refined", f, b, False)
+
+
 def monsoor():
-    L = {k: uri(MLOGO / f"Monsoor-{k}.svg") for k in
+    L ={k: uri(MLOGO / f"Monsoor-{k}.svg") for k in
          ["Logo-White", "Logo-Navy", "Logo-Horizontal-White", "Logo-Horizontal-Navy", "Icon-White", "Icon-Navy"]}
     QRN = qr("https://monsoormotors.com.au", N)
     ALL4 = [("phone", PHONE), ("mail", EMAIL), ("globe", WEB), ("pin", ADDR)]
@@ -452,6 +502,20 @@ def sheet(designs, png_dir, out_path, title):
     img.save(out_path, optimize=True)
 
 
+def main_m3():
+    """Render only M3 and its refined version, plus a before/after sheet."""
+    designs = [x for x in monsoor() if x[0] == "M3"]
+    L = {k: uri(MLOGO / f"Monsoor-{k}.svg") for k in ["Logo-White", "Icon-White"]}
+    designs.append(m3_refined(L, qr("https://monsoormotors.com.au", N)))
+    out_dir = OUT_M / "M3 Refined"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    html = out_dir / "Monsoor-M3-Refined.html"
+    html.write_text(page("Monsoor Motors · M3 refined", designs), encoding="utf-8")
+    png_dir = render(html, designs, out_dir)
+    sheet(designs, png_dir, out_dir / "M3-Before-After.png", "Monsoor Motors · M3 before (top) and refined (bottom)")
+    print("M3 refined ->", out_dir)
+
+
 def main():
     for brand, designs, out_dir, title in [("Monsoor", monsoor(), OUT_M, "Monsoor Motors · business card options (front | back)"),
                                            ("Aureus", aureus(), OUT_A, "Aureus Detailing · business card options (front | back)")]:
@@ -465,4 +529,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main_m3() if "--m3" in sys.argv else main()

@@ -1,3 +1,8 @@
+## 16 Dec 2026 – M3 business card refined (Monsoor, owner's pick)
+- **Did:** Refined design M3 Split Panel. Type sized for print (contacts about 6.5 pt, licence 5 pt, was 4 pt), phone number bold as the main line, icons aligned to first line, hairline footer with shield + dealer licence, logo optically centred. Back: monochrome watermark car parked on the bottom edge, QR tile "Scan to browse cars" (links to monsoormotors.com.au), web address footer. Original M3 kept for comparison.
+- **Files:** `Tools/business_cards.py` (`m3_refined()`, run with `--m3`); `Monsoor Motors/Brand Kit/04 Print/Business Card Options Dec 2026/M3 Refined/` (HTML, PNGs, `M3-Before-After.png`). Local copy in `Demo Cards/Monsoor Motors/M3 Refined/` (not in git).
+- **Next:** owner approves → print-ready 90×55 mm PDF with 3 mm bleed. Open: name spelling (Mohammod Monsor), whether to add "Rent to Own" to the services line.
+
 ## 16 Dec 2026 – Business card options (both brands)
 - **Did:** 10 business card designs each for Monsoor Motors and Aureus Detailing (front + back), based on the old Illustrator card. Brand colours only, real logo files, Aureus subline "by Monsoor Motors Pty Ltd".
 - **Files:** `Tools/business_cards.py` (generator); `Monsoor Motors/Brand Kit/04 Print/Business Card Options Dec 2026/` and `Aureus Detailing/10 Print/Business Card Options Dec 2026/` (HTML source, PNG per face, contact sheets).
