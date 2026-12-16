@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 17 Dec 2026: C-HR v2 videos cleaned in place
+- **Did:** Found the reel (and its 16:9 version) still showed deposit / price-lock / finance / "Comment" wording. Rebuilt both clean (gen2.py patched, 16:9 frame rebuilt) and replaced them inside the existing v2 ads (no copies). Ad 2 carousel re-checked on all placements. Ad set still off; 10 am Perth rule turns it on.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel Reel - Square Slides (9x16)/gen2.py`, `.../src-16x9/frame_v2.html`, C-HR ad pack README.
+- **Next:** after 10 am Perth confirm delivery and delete the turn-on rule.
+
+---
+
 ## 17 Dec 2026: C-HR ad relaunched without deposit/finance wording
 - **Did:** C-HR ad set had 0 impressions for ~21 h after approval; Meta had flagged Australian financial-services verification. Duplicated it as "3A v2", removed deposit/price-lock/finance wording from copy, form (new v2 form), carousel images (8 new ad-safe cards) and Messenger follow-up, added a Page-engager custom audience suggestion, checked all placements, published, switched the old ad set off.
 - **Files:** `Monsoor Motors/Facebook/2026-12 C-HR x3 Pre-Order Ad/Final Ad Pack/README - Ad Copy and Lead Form.md`, `.../Carousel v4 - Booking for January (8 slides)/Square 1x1 for ads - AD SAFE v2 (17 Dec)/`, `.../src/gen_square_adsafe.py`

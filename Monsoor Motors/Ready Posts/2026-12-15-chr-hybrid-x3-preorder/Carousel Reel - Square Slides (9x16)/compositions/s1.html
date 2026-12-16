@@ -1,0 +1,52 @@
+<template id="s1-template">
+<style>@font-face{font-family:M;src:url("assets/fonts/Montserrat-Variable.ttf");font-weight:100 900}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#F7F5F2}
+.sc{position:absolute;inset:0;overflow:hidden;background:#0A1B33}
+.ph{position:absolute;background-repeat:no-repeat}
+.phw{position:absolute;inset:0}
+.topfade{position:absolute;left:0;right:0;top:0;height:780px;background:linear-gradient(180deg,rgba(10,27,51,.92) 0,rgba(10,27,51,.78) 45%,rgba(10,27,51,.35) 78%,rgba(10,27,51,0) 100%)}
+.botfade{position:absolute;left:0;right:0;top:1110px;bottom:0;background:linear-gradient(180deg,rgba(10,27,51,0) 0,rgba(10,27,51,.88) 30%,#0A1B33 43%)}
+.k{position:absolute;left:120px;top:300px;font-size:22px;font-weight:700;letter-spacing:.4em;color:#FF8A3D;white-space:nowrap}
+.tt{position:absolute;left:114px;top:330px;height:136px;overflow:hidden;white-space:nowrap;font-size:112px;line-height:1.08;letter-spacing:-.045em}
+.tt span{display:inline-block}
+.tt .b{font-weight:800}.tt .l{font-weight:200;margin-left:20px;letter-spacing:-.02em}
+.row{position:absolute;left:120px;right:120px;top:470px;display:flex;align-items:center;gap:26px}
+.pill{background:linear-gradient(135deg,#FF8A3D,#FF5F15 45%,#E24E0C);color:#0A1B33;border-radius:18px;padding:10px 22px 12px;box-shadow:0 14px 36px rgba(255,95,21,.38);white-space:nowrap}
+.pill small{display:block;font-size:14px;font-weight:800;letter-spacing:.34em}
+.pill b{display:block;font-size:50px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.pill b sup{font-size:.45em;vertical-align:.9em;margin-right:2px}
+.pill i{font-style:normal;font-size:16px;font-weight:800;letter-spacing:.06em}
+.kmt{font-size:26px;font-weight:300;line-height:1.3;text-shadow:0 2px 12px rgba(10,27,51,.9)}
+.kmt b{font-weight:800;color:#FF5F15}
+.chips{position:absolute;left:120px;right:170px;top:566px;display:flex;flex-wrap:wrap;gap:10px}
+.chips span{font-size:19px;font-weight:600;padding:7px 14px;border-radius:26px;background:rgba(10,27,51,.8);border:1.5px solid rgba(247,245,242,.3);white-space:nowrap}
+.chips span.o{border-color:#FF5F15;background:rgba(255,95,21,.2)}
+.line{position:absolute;left:120px;top:466px;display:flex;align-items:center;gap:16px;font-size:30px;font-weight:300;white-space:nowrap}
+.line:before{content:"";width:60px;height:3px;background:#FF5F15}
+.line b{font-weight:800;color:#FF5F15}
+#s1-b{font-size:120px}#s1-sc .tt{height:150px}#s1-sc .row{top:494px}#s1-sc .chips{top:592px}</style>
+<div id="root" data-composition-id="s1" data-width="1080" data-height="1920" data-duration="4.25">
+<div class="sc" id="s1-sc">
+  <div class="phw" id="s1-phw"><div class="ph" id="s1-ph" style="left:-140px;top:-76px;width:1360px;height:1700px;background:url(assets/img/p_cover.jpg) 0 0/1360px 1700px"></div></div>
+  <div class="topfade"></div><div class="botfade"></div>
+  <div class="k" id="s1-k">ONLY 3 COMING · ARRIVING</div>
+  <div class="tt" data-layout-allow-overflow><span class="b" id="s1-b"><span style='color:#FF5F15'>January</span></span><span class="l" id="s1-l"></span></div>
+  <div class="row"><div class="pill" id="s1-pill"><small>BOOK FROM</small><b><sup>$</sup>25,990</b><i>+ STAMP DUTY*</i></div><div class="kmt" id="s1-km">2019 Toyota C-HR Hybrid<br><b>3 cars</b> · pre-book today<br><span style="font-size:21px;font-weight:500;color:rgba(247,245,242,.8)">Japan auction import · Landing in January</span></div></div>
+  <div class="chips" id="s1-chips" style="display:none"><span class="o">1.8 Hybrid</span><span class="">Japan auction import</span><span class="">Landing in January</span></div>
+</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const D = 4.25, A = 0.0, T = 0.45;
+tl.fromTo("#s1-ph", { scale: 1.08 }, { scale: 1.0, duration: 1.0, ease: "power3.out" }, A);
+tl.to("#s1-ph", { scale: 1.045, duration: D - A - 1.0, ease: "none" }, A + 1.0);
+tl.fromTo("#s1-k", { opacity: 1 }, { x: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, A + 0.05);
+tl.fromTo("#s1-b", { yPercent: 0 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, A + 0.1);
+tl.fromTo("#s1-l", { yPercent: 0 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, A + 0.22);
+tl.fromTo("#s1-pill", { opacity: 1 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.2)" }, A + 0.5);
+tl.fromTo("#s1-km", { opacity: 1 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, A + 0.65);
+
+tl.to("#s1-sc", { x: -1080, duration: T, ease: "power3.in" }, D - T);
+window.__timelines["s1"] = tl;
+</script>
+</template>

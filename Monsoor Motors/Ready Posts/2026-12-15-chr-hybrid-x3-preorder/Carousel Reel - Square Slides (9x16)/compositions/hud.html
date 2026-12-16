@@ -1,0 +1,51 @@
+<template id="hud-template">
+<style>@font-face{font-family:M;src:url("assets/fonts/Montserrat-Variable.ttf");font-weight:100 900}
+#root{position:relative;width:1080px;height:1920px;font-family:M,sans-serif;color:#F7F5F2}
+.prog{position:absolute;left:120px;right:120px;top:238px;display:flex;gap:8px}
+.prog i{flex:1;height:6px;border-radius:3px;background:rgba(247,245,242,.22);overflow:hidden}
+.prog b{display:block;height:100%;width:100%;background:#FF5F15;transform-origin:left center;transform:scaleX(0)}
+.lg{position:absolute;left:96px;top:120px;height:84px}
+.lic{position:absolute;right:96px;top:140px;text-align:right;font-size:14px;font-weight:600;letter-spacing:.3em;color:rgba(247,245,242,.7)}
+.lic b{display:block;font-size:22px;font-weight:800;letter-spacing:.12em;color:#F7F5F2}
+.bk{position:absolute;left:0;right:0;top:1350px;display:flex;justify-content:center}
+.bk div{display:flex;align-items:center;gap:22px;padding:20px 44px 22px;border-radius:60px;background:linear-gradient(135deg,#FF8A3D,#FF5F15 45%,#E24E0C);color:#0A1B33;box-shadow:0 20px 50px rgba(255,95,21,.45)}
+.bk b{font-size:44px;font-weight:800;letter-spacing:.02em}
+.bk span{font-size:24px;font-weight:700;border-left:2px solid rgba(10,27,51,.35);padding-left:22px;line-height:1.15}
+.bk i{font-style:normal;font-size:40px;font-weight:800}
+.fine{position:absolute;left:120px;right:120px;top:1262px;font-size:17px;line-height:1.4;color:rgba(247,245,242,.62);text-align:center}
+</style>
+<div id="root" data-composition-id="hud" data-width="1080" data-height="1920" data-duration="25.42">
+<img class="lg" src="assets/img/logo.png" alt="">
+<div class="prog"><i id="p0"><b></b></i><i id="p1"><b></b></i><i id="p2"><b></b></i><i id="p3"><b></b></i><i id="p4"><b></b></i><i id="p5"><b></b></i><i id="p6"><b></b></i><i id="p7"><b></b></i></div>
+<div class="bk clip" id="bk" data-start="0" data-duration="22.590" data-track-index="1"><div id="bkin"><b>BOOK NOW</b><span>Call or text<br>0434 137 393</span><i>›</i></div></div>
+<div class="fine">*Plus stamp duty. Studio scenes digitally created; cars are real stock. MV Dealer Licence MD32748.</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#p0 b", { scaleX: 0 }, { scaleX: 1, duration: 4.250, ease: "none" }, 0.000);
+tl.fromTo("#p1 b", { scaleX: 0 }, { scaleX: 1, duration: 2.820, ease: "none" }, 4.250);
+tl.fromTo("#p2 b", { scaleX: 0 }, { scaleX: 1, duration: 2.820, ease: "none" }, 7.070);
+tl.fromTo("#p3 b", { scaleX: 0 }, { scaleX: 1, duration: 2.840, ease: "none" }, 9.890);
+tl.fromTo("#p4 b", { scaleX: 0 }, { scaleX: 1, duration: 2.810, ease: "none" }, 12.730);
+tl.fromTo("#p5 b", { scaleX: 0 }, { scaleX: 1, duration: 2.820, ease: "none" }, 15.540);
+tl.fromTo("#p6 b", { scaleX: 0 }, { scaleX: 1, duration: 2.820, ease: "none" }, 18.360);
+tl.fromTo("#p7 b", { scaleX: 0 }, { scaleX: 1, duration: 1.410, ease: "none" }, 21.180);
+tl.fromTo("#bkin", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 0.55);
+tl.fromTo("#bkin", { scale: 1 }, { scale: 1.07, duration: 0.14, ease: "power2.out" }, 4.250);
+tl.to("#bkin", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 4.390);
+tl.fromTo("#bkin", { scale: 1 }, { scale: 1.07, duration: 0.14, ease: "power2.out" }, 7.070);
+tl.to("#bkin", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 7.210);
+tl.fromTo("#bkin", { scale: 1 }, { scale: 1.07, duration: 0.14, ease: "power2.out" }, 9.890);
+tl.to("#bkin", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 10.030);
+tl.fromTo("#bkin", { scale: 1 }, { scale: 1.07, duration: 0.14, ease: "power2.out" }, 12.730);
+tl.to("#bkin", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 12.870);
+tl.fromTo("#bkin", { scale: 1 }, { scale: 1.07, duration: 0.14, ease: "power2.out" }, 15.540);
+tl.to("#bkin", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 15.680);
+tl.fromTo("#bkin", { scale: 1 }, { scale: 1.07, duration: 0.14, ease: "power2.out" }, 18.360);
+tl.to("#bkin", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 18.500);
+tl.fromTo("#bkin", { scale: 1 }, { scale: 1.07, duration: 0.14, ease: "power2.out" }, 21.180);
+tl.to("#bkin", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 21.320);
+tl.to("#bkin", { opacity: 0, y: 40, duration: 0.25, ease: "power2.in" }, 22.290);
+window.__timelines["hud"] = tl;
+</script>
+</template>

@@ -1,0 +1,57 @@
+<template id="s5-template">
+<style>@font-face{font-family:M;src:url("assets/fonts/Montserrat-Variable.ttf");font-weight:100 900}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#F7F5F2}
+.sc{position:absolute;inset:0;overflow:hidden;background:#0A1B33}
+.ph{position:absolute;background-repeat:no-repeat}
+.phw{position:absolute;inset:0}
+.topfade{position:absolute;left:0;right:0;top:0;height:780px;background:linear-gradient(180deg,rgba(10,27,51,.92) 0,rgba(10,27,51,.78) 45%,rgba(10,27,51,.35) 78%,rgba(10,27,51,0) 100%)}
+.botfade{position:absolute;left:0;right:0;top:1110px;bottom:0;background:linear-gradient(180deg,rgba(10,27,51,0) 0,rgba(10,27,51,.88) 30%,#0A1B33 43%)}
+.k{position:absolute;left:120px;top:300px;font-size:22px;font-weight:700;letter-spacing:.4em;color:#FF8A3D;white-space:nowrap}
+.tt{position:absolute;left:114px;top:330px;height:136px;overflow:hidden;white-space:nowrap;font-size:112px;line-height:1.08;letter-spacing:-.045em}
+.tt span{display:inline-block}
+.tt .b{font-weight:800}.tt .l{font-weight:200;margin-left:20px;letter-spacing:-.02em}
+.row{position:absolute;left:120px;right:120px;top:470px;display:flex;align-items:center;gap:26px}
+.pill{background:linear-gradient(135deg,#FF8A3D,#FF5F15 45%,#E24E0C);color:#0A1B33;border-radius:18px;padding:10px 22px 12px;box-shadow:0 14px 36px rgba(255,95,21,.38);white-space:nowrap}
+.pill small{display:block;font-size:14px;font-weight:800;letter-spacing:.34em}
+.pill b{display:block;font-size:50px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.pill b sup{font-size:.45em;vertical-align:.9em;margin-right:2px}
+.pill i{font-style:normal;font-size:16px;font-weight:800;letter-spacing:.06em}
+.kmt{font-size:26px;font-weight:300;line-height:1.3;text-shadow:0 2px 12px rgba(10,27,51,.9)}
+.kmt b{font-weight:800;color:#FF5F15}
+.chips{position:absolute;left:120px;right:170px;top:566px;display:flex;flex-wrap:wrap;gap:10px}
+.chips span{font-size:19px;font-weight:600;padding:7px 14px;border-radius:26px;background:rgba(10,27,51,.8);border:1.5px solid rgba(247,245,242,.3);white-space:nowrap}
+.chips span.o{border-color:#FF5F15;background:rgba(255,95,21,.2)}
+.line{position:absolute;left:120px;top:466px;display:flex;align-items:center;gap:16px;font-size:30px;font-weight:300;white-space:nowrap}
+.line:before{content:"";width:60px;height:3px;background:#FF5F15}
+.line b{font-weight:800;color:#FF5F15}
+.bgp{position:absolute;inset:-60px;background:url(assets/img/p_a_g.jpg) center/cover;opacity:.18}
+.pol{position:absolute;width:520px;background:#F7F5F2;border-radius:14px;padding:12px 12px 0;box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.pol .im{width:496px;height:372px;border-radius:8px;background-size:cover;background-position:center}
+.pol p{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;color:#0A1B33;font-size:24px;font-weight:800}
+.pol p span{font-size:20px;font-weight:600;color:#5a6474}</style>
+<div id="root" data-composition-id="s5" data-width="1080" data-height="1920" data-duration="3.26">
+<div class="sc" id="s5-sc"><div class="phw"><div class="bgp"></div></div><div class="topfade" style="height:600px"></div>
+  <div class="k" id="s5-k">STRAIGHT FROM THE JAPAN AUCTION</div>
+  <div class="tt" data-layout-allow-overflow><span class="b" id="s5-b">Auction</span><span class="l" id="s5-l">photos</span></div>
+  <div class="line" id="s5-line">The three cars <b>before shipping</b></div>
+  <div class="line" id="s5-line2" style="top:520px;font-size:26px">Landing in Perth in <b>&nbsp;January</b></div><div class="pol" id="s5-p0" style="left:112px;top:600px"><div class="im" style="background-image:url(assets/img/p_a_g.jpg)"></div><p>The G<span>44,000 km</span></p></div><div class="pol" id="s5-p1" style="left:448px;top:640px"><div class="im" style="background-image:url(assets/img/p_a_bruno.jpg)"></div><p>Mode-Bruno<span>106,000 km</span></p></div><div class="pol" id="s5-p2" style="left:280px;top:780px"><div class="im" style="background-image:url(assets/img/p_a_nero.jpg)"></div><p>Mode-Nero<span>101,000 km</span></p></div>
+</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const D = 3.26, A = 0.45, T = 0.45;
+tl.fromTo("#s5-sc", { x: 1080 }, { x: 0, duration: T, ease: "power3.out" }, 0);
+tl.fromTo("#s5-sc .phw", { x: 260 }, { x: 0, duration: T + 0.2, ease: "power3.out" }, 0);
+tl.fromTo("#s5-k", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, A + 0.05);
+tl.fromTo("#s5-b", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, A + 0.1);
+tl.fromTo("#s5-l", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, A + 0.22);
+tl.fromTo("#s5-line", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, A + 0.4);
+tl.fromTo("#s5-line2", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, A + 0.5);
+tl.fromTo("#s5-p0", { x: -900, rotation: -20, scale: 1.1 }, { x: 0, rotation: -5, scale: 1, duration: 0.55, ease: "power3.out" }, A + 0.35);
+tl.fromTo("#s5-p1", { x: 900, rotation: 20, scale: 1.1 }, { x: 0, rotation: 5, scale: 1, duration: 0.55, ease: "power3.out" }, A + 0.63);
+tl.fromTo("#s5-p2", { x: -900, rotation: -8, scale: 1.1 }, { x: 0, rotation: -2, scale: 1, duration: 0.55, ease: "power3.out" }, A + 0.91);
+tl.to("#s5-sc .bgp", { scale: 1.06, duration: D, ease: "none" }, 0);
+tl.to("#s5-sc", { x: -1080, duration: T, ease: "power3.in" }, D - T);
+window.__timelines["s5"] = tl;
+</script>
+</template>
