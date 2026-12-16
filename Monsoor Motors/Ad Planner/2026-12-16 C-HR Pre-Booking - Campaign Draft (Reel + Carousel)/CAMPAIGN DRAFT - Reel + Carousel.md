@@ -99,3 +99,14 @@ Card order is the story; **"Show the best performing cards first" off**. End car
 - [ ] Account spending limit raised from $150 to $500
 - [ ] Publish **only this campaign** (other campaigns in the account have unpublished edits)
 - [ ] Preview each ad in each placement before Publish
+
+---
+
+## 9. What is built in Ads Manager (draft, 16 Dec 2026, account 329182567) — overrides sections 3–4 where different
+- **Campaign:** C-HR Hybrid Pre-Booking – Leads – Dec26/Jan27 · Leads · ad set budgets, 20% budget sharing off · no special category.
+- **Ad set 3A:** **US$6/day** (account bills in USD) · **16 Dec 11:00 → 31 Dec 23:59 Perth** (shown as 15 Dec 7:00 PM / 31 Dec 7:59 AM PST) · 22 postcodes (0 errors) · age 21+ (unknown-age WhatsApp off) · audience suggestions from research (AADA/AutoGrab May 2026: used-hybrid demand strong on fuel and cost of living): Toyota, Toyota Prius, Hybrids, Uber, Used car, Vehicle Sales Websites · Advantage+ placements. 3B retargeting not built (budget ends 31 Dec).
+- **Instant form "C-HR pre-booking Dec 2026":** Higher intent + SMS-verified phone · intro with all 3 prices + stamp duty · Q1 which C-HR · Q2 deposit timing · Q3 finance · name + phone (email optional) · privacy https://monsoormotors.com.au/privacy-policy (owner to check the page) · end: Call now 0434 137 393 · Messenger + Instagram follow-up chat with C-HR FAQs (deposit, auction sheet, arrival).
+- **Ad 1 – Reel:** 9:16 reel for Reels/Stories/feeds; **new 16:9 version** (`Reel 16x9/CHR-PreBooking-Reel-16x9.mp4`) for landscape placements · 2 headlines (pre-book for January / from $25,990 + stamp duty) · Book now.
+- **Ad 2 – Carousel:** 8 cards in story order with per-card km/price headlines · Book now.
+- **Turned off on both:** all AI text/headline variations (one said "in Perth Now" — false), AI images, touch-ups, music, stickers, translations (17 languages), card reordering, multi-advertiser ads.
+- **Owner before Publish:** accept nothing else is needed from Meta; tick AI info label if Meta asks; set up Lead notifications (form "Set up" → Lead notifications) so every lead reaches a phone; confirm deposit terms; raise $150 spending limit if total spend will pass it.

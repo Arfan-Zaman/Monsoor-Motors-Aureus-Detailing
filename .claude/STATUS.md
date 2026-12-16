@@ -4,6 +4,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: C-HR Leads campaign fully drafted in Ads Manager (reel + carousel)
+- **Did:** Accepted Lead Ads Terms for the Page (owner said yes). Built form, Ad 1 reel (9:16 + new 16:9), Ad 2 carousel (8 cards), audience suggestions from research, C-HR Messenger FAQs; switched off every AI rewrite/translation. US$6/day, 16 Dec 11:00 – 31 Dec Perth. Nothing published.
+- **Files:** campaign draft doc section 9; `Reel 16x9/CHR-PreBooking-Reel-16x9.mp4` + src (mp4 not in git).
+- **Next:** owner previews both ads and presses Publish (this campaign only); set up lead notifications.
+
+---
+
 ## 16 Dec 2026: C-HR ad set 3A set to Arfan's schedule and budget (draft)
 - **Did:** In the Ads Manager draft, ad set "3A Prospecting – 22 postcodes – Instant form": daily budget **US$6** (account bills in USD), start **16 Dec 11:00 Perth** (entered as 15 Dec 7:00 PM PST, the account's time zone), end **31 Dec 23:59 Perth** (31 Dec 7:59 AM PST), 22 postcodes matched (0 errors) replacing "Australia", minimum age 21, unknown-age WhatsApp users off, financial-services box left unticked, Advantage+ placements. Nothing published.
 - **Blocked:** Page hasn't accepted Meta's Lead Ads Terms, so the form and ads can't be finished.
