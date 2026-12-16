@@ -5,6 +5,18 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Flyer v3 print preflight and fixes (print ready)
+- **Did:** Preflighted the print PDF and fixed what it found:
+  - Montserrat was embedded as 78 Type 3 fonts. It now uses static weight files (500 to 900, made from the variable font).
+  - The PDF had no TrimBox or BleedBox. They're now set: A5 trim, 3 mm bleed.
+  - The page was 0.1 mm short. It's now drawn 0.5 mm larger.
+  - The logo, badge and fine print were outside the safe area. All ink is now at least 5 mm inside the trim.
+  - The fine print was 4.5 pt. It's now 5.7 pt, and the text is shortened to 3 lines.
+  - Checked: the QR code decodes to https://aureusdetailing.com.au (the site loads), the car is 713 ppi, and all fonts are embedded.
+  - Colour is still RGB (sRGB). Ghostscript isn't installed, so there's no CMYK version.
+- **Files:** `Aureus Detailing/11 Flyer/v3 Car Wash/` (flyer.html, render.sh now sets the boxes, assets/fonts/, PRINT PDF, preview)
+- **Next:** Send the PRINT PDF to the printer as A5 with 3 mm bleed. If the printer asks for CMYK, install Ghostscript (needs OK) and convert.
+
 ## 16 Dec 2026: Flyer v3, new phone number + free 2x car upscale
 - **Did:** Flyer phone number changed to 0433 205 162. Downloaded Real-ESRGAN x4plus (free, 64 MB, in `~/Models/realesrgan/`). Upscaled the foam and clean Macan to 4320×2806 (a 50/50 blend with Lanczos so it doesn't look painted), rebuilt the split and the Vision cut-out, and rendered the PDF again. The car is now about 710 dpi in print (was about 356).
 - **Files:** `Aureus Detailing/11 Flyer/v3 Car Wash/` (flyer.html, PRINT PDF, preview, assets), `Tools/upscale_esrgan.py`, `Tools/subject_mask.swift`, playbook sections 5 and 8
