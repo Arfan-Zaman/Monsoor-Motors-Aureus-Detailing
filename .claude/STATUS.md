@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 17 Dec 2026: Flyer v3 phone number back to 0434 137 393
+- **Did:** Arfan asked for the previous number. The flyer now shows the official shop number 0434 137 393 instead of 0433 205 162. Re-rendered the print PDF; preflight still passes (A5 trim, 3 mm bleed, 0 Type 3 fonts).
+- **Files:** `Aureus Detailing/11 Flyer/v3 Car Wash/flyer.html`, the PRINT PDF and preview JPG, playbook daily log.
+- **Next:** send the PRINT PDF to the printer.
+
 ## 16 Dec 2026: Flyer v3 print preflight and fixes (print ready)
 - **Did:** Preflighted the print PDF and fixed what it found:
   - Montserrat was embedded as 78 Type 3 fonts. It now uses static weight files (500 to 900, made from the variable font).

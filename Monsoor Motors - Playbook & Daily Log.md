@@ -241,3 +241,4 @@ Cutting a car out of its background: `Tools/subject_mask.swift` (above).
 - Reusable: Mac Vision subject lifting (Swift `VNGenerateForegroundInstanceMaskRequest`) gives a free car cut-out for type-behind-car layouts. Snell Roundhand is built into macOS and works for script accents; Chrome embeds it in the PDF.
 - Lessons: the v2 studio-car flyer read as a car sale. A car wash flyer needs foam or water in the hero image. Arfan's typography reference was the Naspro "Premium CAR WASH" Instagram post.
 - Later the same day: the flyer phone number changed to 0433 205 162 (Arfan's request; the playbook business number is still 0434 137 393). The car image was upscaled 2x for free with `Tools/upscale_esrgan.py` (blended 50/50 with Lanczos), about 710 dpi in print. The cut-out was redone at 4320 px.
+- 17 Dec 2026: at Arfan's request the flyer number went back to the official 0434 137 393; PDF re-rendered.
