@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Aureus flyer v3 approved for print
+- **Did:** Arfan approved v3. Logged it as FINAL in playbook section 4 and the daily log.
+- **Files:** `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
+- **Next:** Send `Aureus Detailing/11 Flyer/v3 Car Wash/Aureus-Flyer-A5-Car-Wash-v3-PRINT-3mm-bleed.pdf` to the printer. Merge this branch into main.
+
 ## 16 Dec 2026: Aureus flyer v3, typography from the Naspro reference
 - **Did:** Restyled the v3 headline after Arfan's Instagram reference (Naspro "Premium CAR WASH" post): a thin "Premium" script (Snell Roundhand, built into the Mac and embedded in the PDF), heavy Montserrat Black "CAR" in warm white, and a giant aqua "WASH" that the car sits in front of. The car cut-out was made with the Mac's built-in subject lifting (Vision), so no credits were spent. The 10% OFF badge moved to the top right, and the before and after labels were replaced by the line "Plus full detailing. We come to you…". Prices and terms are unchanged.
 - **Files:** `Aureus Detailing/11 Flyer/v3 Car Wash/` (flyer.html, PRINT PDF, preview JPG, new assets/macan-car-cutout.png)

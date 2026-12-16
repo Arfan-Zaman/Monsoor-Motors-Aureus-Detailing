@@ -83,6 +83,10 @@
 - `Social Media Calendar/Weekly-Social-Calendar.html`: day-by-day count of static posts and videos (posting 4 days: Mon, Wed, Fri, Sat, all between 5 and 8:30 pm Perth; each business 2 videos + 4–6 statics a week: Monsoor 5 static, videos Wed/Sat; Aureus 4 static, videos Mon/Fri) only (owner asked to keep just the "what to post each day" table; the dated 4-week plan was removed, still in git history). Published (private) at https://claude.ai/artifact/MMmN4vcyPAr3dKavoG2JsT
 - `Social Media Calendar/Weekly-Social-Calendar.pdf`: one-page A4 landscape PDF of the same table (printed with headless Chrome; Montserrat installed locally)
 
+### Aureus A5 car wash flyer (FINAL, approved for print 16 Dec 2026)
+- `Aureus Detailing/11 Flyer/v3 Car Wash/Aureus-Flyer-A5-Car-Wash-v3-PRINT-3mm-bleed.pdf`: printer file (A5, 3 mm bleed); preview JPG next to it; source `flyer.html`, rebuild with `render.sh`
+- Opening offer 10% off for the first 100 customers: Silver from $134.10, Gold from $179.10, Aureus from $269.10. Replaces the 13 Dec v2 flyer (Outlander) in `11 Flyer/`, which is kept for reference
+
 ### Working / older versions
 - `Ready Posts/Facebook Cover/`: earlier cover drafts (plain navy, studio, showroom versions) + `_safe-zone-check.jpg`
 
@@ -229,3 +233,8 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Files: `Ready Posts/C-HR Arriving Soon/back/back.html` (+ `img/` crops), `FINAL/Monsoor-Stock-List-BACK-*`, `FINAL/Monsoor-Flyer-2-SIDED-print.pdf`. Copies are in `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/` with 2026-12-13 names; README lists every price. Printer file: `2026-12-13 Monsoor-Flyer-2-SIDED-Front-CHR-Back-Stock-PRINT-A4.pdf`.
 - Decisions / feedback: use website prices where listed; otherwise use the sale-post price. Flyer discount (owner's call): $850 off cars over $12,000 (HiAce $36,140, Volvo $19,149, Outlander ES $18,100, MG $17,600, Yaris $13,100, Mazda $12,100) and $650 off the rest (Mercedes $10,340, Civic $8,340, Outlander LS $8,080, Kluger $6,840, Elantra $6,150). All prices exclude government charges. The stock list must include every car we have photos for, not only the website ones.
 - To-do next: confirm all 11 are unsold before printing; check the MG (1.5L) and Elantra (2.0L) engine sizes; add the 7 non-website cars to the website.
+
+### 16 Dec 2026: Aureus A5 car wash flyer v3 (approved for print)
+- What we made: new A5 flyer so it reads as a car wash at first glance. Navy background, centred chrome logo plus "by Monsoor Motors Pty Ltd", the headline "Premium CAR WASH" (script, Montserrat Black white CAR, giant aqua WASH with the car in front), and the website Macan split into snow foam and clean with an aqua seam. Also a pink 10% OFF badge, three packages, and a contact strip with a QR code. Arfan approved it for print.
+- Reusable: Mac Vision subject lifting (Swift `VNGenerateForegroundInstanceMaskRequest`) gives a free car cut-out for type-behind-car layouts. Snell Roundhand is built into macOS and works for script accents; Chrome embeds it in the PDF.
+- Lessons: the v2 studio-car flyer read as a car sale. A car wash flyer needs foam or water in the hero image. Arfan's typography reference was the Naspro "Premium CAR WASH" Instagram post.
