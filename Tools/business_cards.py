@@ -576,22 +576,42 @@ def main_a9():
     print("A9 refined ->", out_dir)
 
 
-def print_pdf(front, back, out_pdf, bleed_mm=3):
+def print_pdf(front, back, out_pdf, bleed_mm=3, title="Business card"):
     """Two-page print PDF: trim 90 x 55 mm + bleed each side. Card faces are built in
-    900 x 550 design px (10 px = 1 mm) and scaled to real millimetres."""
+    900 x 550 design px (10 px = 1 mm) and scaled to real millimetres.
+    Print preflight (same fixes as the v3 flyer): static Montserrat weights from Tools/fonts
+    so fonts embed as real TrueType (not Type 3), page drawn 0.5 mm oversize so Chrome's
+    rounding never makes it short, and TrimBox / BleedBox set for the printer."""
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import RectangleObject
     B = bleed_mm * 10
-    W_, H_ = 900 + 2 * B, 550 + 2 * B
+    W_, H_ = 900 + 2 * B + 5, 550 + 2 * B + 5          # +0.5 mm spare on right/bottom (outside BleedBox)
+    fonts = "".join(
+        f"@font-face{{font-family:MontserratPrint;font-weight:{w};src:url(data:font/ttf;base64,"
+        f"{base64.b64encode((ROOT / 'Tools/fonts' / f'Montserrat-{w}.ttf').read_bytes()).decode()}) format('truetype')}}"
+        for w in (500, 600, 700, 800, 900))
     pg = lambda inner: (f'<div class="sheet"><div class="card" style="left:{B}px;top:{B}px">{inner}</div></div>')
-    css = BASE_CSS + (f"@page{{size:{W_/10}mm {H_/10}mm;margin:0}}"
+    css = fonts + BASE_CSS + (f"@page{{size:{W_/10}mm {H_/10}mm;margin:0}}"
                       "html,body{background:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}"
                       f".sheet{{width:{W_}px;height:{H_}px;position:relative;overflow:hidden;zoom:{3.7795275591/10};break-after:page}}"
-                      ".sheet .card{position:absolute;overflow:visible}")
+                      ".sheet .card{position:absolute;overflow:visible;font-family:MontserratPrint,sans-serif}")
     html = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{out_pdf.stem}</title>'
             f'<style>{css}</style></head><body>{pg(front)}{pg(back)}</body></html>')
     src = out_pdf.with_suffix(".html")
     src.write_text(html, encoding="utf-8")
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=5000",
                     f"--print-to-pdf={out_pdf}", src.as_uri()], check=True, capture_output=True)
+    mm = 72 / 25.4
+    r = PdfReader(str(out_pdf)); w = PdfWriter(clone_from=r)
+    for pg_ in w.pages:
+        H = float(pg_.mediabox.height)
+        trim = [bleed_mm * mm, H - bleed_mm * mm - 55 * mm, bleed_mm * mm + 90 * mm, H - bleed_mm * mm]
+        assert float(pg_.mediabox.width) >= trim[2] + bleed_mm * mm - .01 and trim[1] >= bleed_mm * mm - .01
+        pg_.trimbox = RectangleObject(trim)
+        pg_.bleedbox = RectangleObject([trim[0] - bleed_mm * mm, trim[1] - bleed_mm * mm,
+                                        trim[2] + bleed_mm * mm, trim[3] + bleed_mm * mm])
+    w.add_metadata({"/Title": title, "/Author": "Monsoor Motors Pty Ltd"})
+    w.write(str(out_pdf))
     return src
 
 
@@ -601,7 +621,7 @@ def main_a9_final():
     out_dir = OUT_A.parent / "Business Card Final - A9 Aqua Band"
     out_dir.mkdir(parents=True, exist_ok=True)
     _, _, f, b, _ = a9_refined(L, B=30)
-    print_pdf(f, b, out_dir / "Aureus-Business-Card-90x55-3mm-bleed.pdf")
+    print_pdf(f, b, out_dir / "Aureus-Business-Card-90x55-3mm-bleed.pdf", title="Aureus Detailing business card (print, 90 x 55 mm + 3 mm bleed)")
     proof = [("A9R", "Aqua Band · Final", *a9_refined(L)[2:])]
     html = out_dir / "Aureus-Business-Card-proof.html"
     html.write_text(page("Aureus Detailing · business card final proof", proof), encoding="utf-8")
@@ -619,7 +639,7 @@ def main_m3_final():
     out_dir = OUT_M.parent / "Business Card Final - M3 Split Panel"
     out_dir.mkdir(parents=True, exist_ok=True)
     _, _, f, b, _ = m3_refined(L, QRN, B=30)
-    print_pdf(f, b, out_dir / "Monsoor-Business-Card-90x55-3mm-bleed.pdf")
+    print_pdf(f, b, out_dir / "Monsoor-Business-Card-90x55-3mm-bleed.pdf", title="Monsoor Motors business card (print, 90 x 55 mm + 3 mm bleed)")
     proof = [("M3R", "Split Panel · Final", *m3_refined(L, QRN)[2:])]
     html = out_dir / "Monsoor-Business-Card-proof.html"
     html.write_text(page("Monsoor Motors · business card final proof", proof), encoding="utf-8")

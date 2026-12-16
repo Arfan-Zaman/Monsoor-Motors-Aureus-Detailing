@@ -1,3 +1,8 @@
+## 17 Dec 2026 – Business card PDFs preflighted (print quality)
+- **Did:** Checked every detail on both final cards against the playbook (shop phone, MD32748, address, director name, info@ for Monsoor, aureusdetailingperth@gmail.com for Aureus). Fixed the print PDFs: Montserrat now embeds as real TrueType from static weights (was Type 3), TrimBox/BleedBox set (90×55 trim, 3 mm bleed), page drawn 0.5 mm oversize so it's never short, title/author metadata. QR re-tested from the PDF.
+- **Files:** `Tools/business_cards.py` (`print_pdf()`), `Tools/fonts/Montserrat-500…900.ttf` (static weights, OFL); both final PDFs + proofs re-exported; Demo Cards copies updated.
+- **Next:** send both PDFs to Monsoor mama on WhatsApp (in progress), then to the printer with a request for a printed proof.
+
 ## 17 Dec 2026 – Monsoor business card FINAL (M3 Split Panel)
 - **Did:** Finalised M3 Split Panel refined as a print file: 2-page PDF (front, back), 90×55 mm trim + 3 mm bleed (96×61 mm page), Montserrat embedded, all text inside the 3 mm safe zone, QR code tested from the PDF (opens https://monsoormotors.com.au). Also re-ran the full option set, so the 10 Aureus option sheets now show aureusdetailingperth@gmail.com.
 - **Files:** `Tools/business_cards.py` (`m3_refined(..., B)`, `main_m3_final()`, run with `--m3-final`); `Monsoor Motors/Brand Kit/04 Print/Business Card Final - M3 Split Panel/Monsoor-Business-Card-90x55-3mm-bleed.pdf` + proofs; refreshed `Aureus Detailing/10 Print/Business Card Options Dec 2026/`. Local copies in `Demo Cards/`.
