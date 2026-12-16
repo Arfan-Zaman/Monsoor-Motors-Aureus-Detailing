@@ -1,3 +1,8 @@
+## 17 Dec 2026 – Aureus business card FINAL (A9 Aqua Band)
+- **Did:** Finalised A9 Aqua Band refined as a print file: 2-page PDF (front, back), 90×55 mm trim + 3 mm bleed (96×61 mm page), Montserrat embedded, all text inside the 3 mm safe zone. Widened the back's aqua stripe from 2.2 mm to 4 mm so trimming drift can't make it look uneven. Trim-size proof PNGs alongside.
+- **Files:** `Tools/business_cards.py` (`print_pdf()`, `main_a9_final()`, run with `--a9-final`); `Aureus Detailing/10 Print/Business Card Final - A9 Aqua Band/Aureus-Business-Card-90x55-3mm-bleed.pdf` + proofs. Local copy in `Demo Cards/Aureus Detailing/FINAL - A9 Aqua Band/`.
+- **Next:** send PDF to printer (RGB file; ask for a printed proof, aqua and pink can shift in CMYK). Monsoor M3 refined still awaiting approval for its PDF.
+
 ## 17 Dec 2026 – A9 business card refined (Aureus, owner's pick) + new Aureus email
 - **Did:** Refined A9 Aqua Band. Aureus email is now aureusdetailingperth@gmail.com (set as `A_EMAIL`, used on all Aureus cards). Front: logo group centred in a soft navy glow, subline larger (17 px), pink accent between logo and subline, pink cap on the aqua band. Back: phone bold as the main line, smaller aqua icon discs, A symbol centred beside the contacts, hairline footer with "Mobile & Workshop Car Detailing", matching pink cap on the band.
 - **Files:** `Tools/business_cards.py` (`a9_refined()`, run with `--a9`); `Aureus Detailing/10 Print/Business Card Options Dec 2026/A9 Refined/` (HTML, PNGs, `A9-Before-After.png`). Local copy in `Demo Cards/Aureus Detailing/A9 Refined/`.

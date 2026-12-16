@@ -7,6 +7,7 @@ contact sheets for review.
 Run:  /opt/miniconda3/bin/python -I Tools/business_cards.py        (all 20 options)
       /opt/miniconda3/bin/python -I Tools/business_cards.py --m3   (M3 refined only)
       /opt/miniconda3/bin/python -I Tools/business_cards.py --a9   (A9 refined only)
+      /opt/miniconda3/bin/python -I Tools/business_cards.py --a9-final   (A9 print PDF, 3 mm bleed)
 """
 import base64, io, subprocess, pathlib, sys
 import qrcode, qrcode.image.svg
@@ -322,17 +323,19 @@ SUB = "by Monsoor Motors Pty Ltd"
 A_EMAIL = "aureusdetailingperth@gmail.com"   # Aureus email (owner, 17 Dec 2026)
 
 
-def a9_refined(L):
+def a9_refined(L, B=0):
     """A9 Aqua Band, refined (17 Dec 2026, owner's pick). 10 px = 1 mm.
     Front: logo group optically centred in the navy field, legible subline, pink accent
     between logo and subline. Back: phone as the primary line, lighter icon discs,
     symbol centred in the open right field, footer hairline with the service line,
-    pink cap on the aqua band (pink stays under 10%)."""
+    pink cap on the aqua band (pink stays under 10%).
+    B = bleed in px (30 = 3 mm): full-bleed shapes extend B past the trim edge."""
+    bl = f"top:-{B}px;bottom:-{B}px"
     SLATE = "#4b5d75"
-    f = (f'<div class="abs" style="inset:0;background:{AN}"></div>'
-         f'<div class="abs" style="inset:0;left:110px;background:radial-gradient(ellipse 55% 65% at 50% 42%, #10294d 0%, {AN} 72%)"></div>'
-         f'<div class="abs" style="left:0;top:0;bottom:0;width:110px;background:{AQ}"></div>'
-         f'<div class="abs" style="left:0;bottom:0;width:110px;height:64px;background:{PK}"></div>'
+    f = (f'<div class="abs" style="inset:-{B}px;background:{AN}"></div>'
+         f'<div class="abs" style="top:0;bottom:0;right:0;left:110px;background:radial-gradient(ellipse 55% 65% at 50% 42%, #10294d 0%, {AN} 72%)"></div>'
+         f'<div class="abs" style="left:-{B}px;{bl};width:{110+B}px;background:{AQ}"></div>'
+         f'<div class="abs" style="left:-{B}px;bottom:-{B}px;width:{110+B}px;height:{64+B}px;background:{PK}"></div>'
          f'<div class="abs" style="left:55px;top:243px;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;'
          f'font-weight:800;font-size:22px;letter-spacing:8px;color:{AN}">MOBILE DETAILING</div>'
          f'<img class="abs" src="{L["stacked-3d-chrome"]}" style="left:325px;top:70px;width:360px">'
@@ -347,16 +350,16 @@ def a9_refined(L):
                 f'font-weight:{weight};line-height:1.25"><span style="height:{max(34, size*1.25):.0f}px;display:flex;align-items:center">{disc}</span>'
                 f'<span style="padding-top:{max(0,(34-size*1.25)/2):.0f}px">{text}</span></div>')
 
-    b = (f'<div class="abs" style="inset:0;background:{IW}"></div>'
-         f'<div class="abs" style="right:0;top:0;bottom:0;width:22px;background:{AQ}"></div>'
-         f'<div class="abs" style="right:0;bottom:0;width:22px;height:64px;background:{PK}"></div>'
+    b = (f'<div class="abs" style="inset:-{B}px;background:{IW}"></div>'
+         f'<div class="abs" style="right:-{B}px;{bl};width:{40+B}px;background:{AQ}"></div>'
+         f'<div class="abs" style="right:-{B}px;bottom:-{B}px;width:{40+B}px;height:{64+B}px;background:{PK}"></div>'
          f'<div class="abs" style="left:60px;top:60px"><div style="font-size:40px;font-weight:700;color:{AN};letter-spacing:-.6px;line-height:1.1;white-space:nowrap">{A_NAME}</div>'
          f'<div style="margin-top:10px;font-size:17px;font-weight:600;letter-spacing:4px;color:{SLATE}">{A_TITLE.upper()} · AUREUS DETAILING</div></div>'
          f'<div class="abs" style="left:60px;top:186px;display:flex;flex-direction:column;gap:13px">'
          + line("phone", PHONE, 27, 700) + line("insta", HANDLE) + line("mail", A_EMAIL)
          + line("pin", ADDR1 + "<br>" + ADDR2) + '</div>'
          f'<img class="abs" src="{L["symbol-3d-navy"]}" style="left:630px;top:178px;width:190px">'
-         f'<div class="abs" style="left:60px;right:82px;top:452px;height:2px;background:{AN};opacity:.12"></div>'
+         f'<div class="abs" style="left:60px;right:100px;top:452px;height:2px;background:{AN};opacity:.12"></div>'
          f'<div class="abs" style="left:60px;top:472px;font-size:16px;font-weight:700;letter-spacing:3px;color:{SLATE}">'
          f'{A_SERV.upper()}</div>')
     return ("A9R", "Aqua Band · Refined", f, b, False)
@@ -572,6 +575,42 @@ def main_a9():
     print("A9 refined ->", out_dir)
 
 
+def print_pdf(front, back, out_pdf, bleed_mm=3):
+    """Two-page print PDF: trim 90 x 55 mm + bleed each side. Card faces are built in
+    900 x 550 design px (10 px = 1 mm) and scaled to real millimetres."""
+    B = bleed_mm * 10
+    W_, H_ = 900 + 2 * B, 550 + 2 * B
+    pg = lambda inner: (f'<div class="sheet"><div class="card" style="left:{B}px;top:{B}px">{inner}</div></div>')
+    css = BASE_CSS + (f"@page{{size:{W_/10}mm {H_/10}mm;margin:0}}"
+                      "html,body{background:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}"
+                      f".sheet{{width:{W_}px;height:{H_}px;position:relative;overflow:hidden;zoom:{3.7795275591/10};break-after:page}}"
+                      ".sheet .card{position:absolute;overflow:visible}")
+    html = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{out_pdf.stem}</title>'
+            f'<style>{css}</style></head><body>{pg(front)}{pg(back)}</body></html>')
+    src = out_pdf.with_suffix(".html")
+    src.write_text(html, encoding="utf-8")
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=5000",
+                    f"--print-to-pdf={out_pdf}", src.as_uri()], check=True, capture_output=True)
+    return src
+
+
+def main_a9_final():
+    """Finalised A9 Aqua Band: print PDF with 3 mm bleed + trim-size proof PNGs."""
+    L = {k: uri(ALOGO / f"aureus-{k}.svg") for k in ["stacked-3d-chrome", "symbol-3d-navy"]}
+    out_dir = OUT_A.parent / "Business Card Final - A9 Aqua Band"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    _, _, f, b, _ = a9_refined(L, B=30)
+    print_pdf(f, b, out_dir / "Aureus-Business-Card-90x55-3mm-bleed.pdf")
+    proof = [("A9R", "Aqua Band · Final", *a9_refined(L)[2:])]
+    html = out_dir / "Aureus-Business-Card-proof.html"
+    html.write_text(page("Aureus Detailing · business card final proof", proof), encoding="utf-8")
+    png_dir = render(html, proof, out_dir)
+    for side in ("front", "back"):
+        (png_dir / f"A9R-{side}.png").rename(out_dir / f"Aureus-Business-Card-{side}-proof.png")
+    png_dir.rmdir()
+    print("A9 final ->", out_dir)
+
+
 def main():
     for brand, designs, out_dir, title in [("Monsoor", monsoor(), OUT_M, "Monsoor Motors · business card options (front | back)"),
                                            ("Aureus", aureus(), OUT_A, "Aureus Detailing · business card options (front | back)")]:
@@ -585,4 +624,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main_m3() if "--m3" in sys.argv else main_a9() if "--a9" in sys.argv else main()
+    main_m3() if "--m3" in sys.argv else main_a9() if "--a9" in sys.argv else main_a9_final() if "--a9-final" in sys.argv else main()
