@@ -8,6 +8,7 @@ Run:  /opt/miniconda3/bin/python -I Tools/business_cards.py        (all 20 optio
       /opt/miniconda3/bin/python -I Tools/business_cards.py --m3   (M3 refined only)
       /opt/miniconda3/bin/python -I Tools/business_cards.py --a9   (A9 refined only)
       /opt/miniconda3/bin/python -I Tools/business_cards.py --a9-final   (A9 print PDF, 3 mm bleed)
+      /opt/miniconda3/bin/python -I Tools/business_cards.py --m3-final   (M3 print PDF, 3 mm bleed)
 """
 import base64, io, subprocess, pathlib, sys
 import qrcode, qrcode.image.svg
@@ -103,7 +104,7 @@ LIC = "Dealer Licence MD32748"
 SERV = ["Buy", "Sell", "Import", "Finance"]
 
 
-def m3_refined(L, QRN):
+def m3_refined(L, QRN, B=0):
     """M3 Split Panel, refined (16 Dec 2026, owner's pick). 10 px = 1 mm.
     Print-size type (contacts >= 6.5 pt, fine print >= 5 pt), phone as the primary line,
     top-aligned icons, footer anchored by a hairline, licence with a trust icon,
@@ -116,9 +117,9 @@ def m3_refined(L, QRN):
                 f'<span style="height:{size*1.25:.0f}px;display:flex;align-items:center">{ic(icon, DO, 23, 2.1)}</span>'
                 f'<span>{text}</span></div>')
 
-    f = (f'<div class="abs" style="inset:0;background:{W}"></div>'
-         f'<div class="abs" style="left:0;top:0;bottom:0;width:340px;background:{N}"></div>'
-         f'<div class="abs" style="left:340px;top:0;bottom:0;width:8px;background:{O}"></div>'
+    f = (f'<div class="abs" style="inset:-{B}px;background:{W}"></div>'
+         f'<div class="abs" style="left:-{B}px;top:-{B}px;bottom:-{B}px;width:{340+B}px;background:{N}"></div>'
+         f'<div class="abs" style="left:340px;top:-{B}px;bottom:-{B}px;width:8px;background:{O}"></div>'
          f'<img class="abs" src="{L["Logo-White"]}" style="left:40px;top:162px;width:260px">'
          # name block
          f'<div class="abs" style="left:{X}px;top:62px;right:{R}px">'
@@ -137,7 +138,7 @@ def m3_refined(L, QRN):
          f'font-size:17px;font-weight:600;letter-spacing:2.5px;color:{SL}">{ic("shield", SL, 20, 2.2)}<span>{LIC.upper()}</span></div>')
 
     mono = "filter:brightness(0) invert(1)"
-    b = (f'<div class="abs" style="inset:0;background:{N}"></div>'
+    b = (f'<div class="abs" style="inset:-{B}px;background:{N}"></div>'
          f'<img class="abs" src="{L["Icon-White"]}" style="right:-70px;bottom:-12px;width:520px;opacity:.045;{mono}">'
          f'<div class="abs" style="left:70px;top:120px;font-size:50px;font-weight:800;color:#fff;line-height:1.12;'
          f'letter-spacing:-.8px;text-wrap:balance">Built on trust.<br>Driven by <span style="color:{O}">community!</span></div>'
@@ -611,6 +612,24 @@ def main_a9_final():
     print("A9 final ->", out_dir)
 
 
+def main_m3_final():
+    """Finalised M3 Split Panel: print PDF with 3 mm bleed + trim-size proof PNGs."""
+    L = {k: uri(MLOGO / f"Monsoor-{k}.svg") for k in ["Logo-White", "Icon-White"]}
+    QRN = qr("https://monsoormotors.com.au", N)
+    out_dir = OUT_M.parent / "Business Card Final - M3 Split Panel"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    _, _, f, b, _ = m3_refined(L, QRN, B=30)
+    print_pdf(f, b, out_dir / "Monsoor-Business-Card-90x55-3mm-bleed.pdf")
+    proof = [("M3R", "Split Panel · Final", *m3_refined(L, QRN)[2:])]
+    html = out_dir / "Monsoor-Business-Card-proof.html"
+    html.write_text(page("Monsoor Motors · business card final proof", proof), encoding="utf-8")
+    png_dir = render(html, proof, out_dir)
+    for side in ("front", "back"):
+        (png_dir / f"M3R-{side}.png").rename(out_dir / f"Monsoor-Business-Card-{side}-proof.png")
+    png_dir.rmdir()
+    print("M3 final ->", out_dir)
+
+
 def main():
     for brand, designs, out_dir, title in [("Monsoor", monsoor(), OUT_M, "Monsoor Motors · business card options (front | back)"),
                                            ("Aureus", aureus(), OUT_A, "Aureus Detailing · business card options (front | back)")]:
@@ -624,4 +643,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main_m3() if "--m3" in sys.argv else main_a9() if "--a9" in sys.argv else main_a9_final() if "--a9-final" in sys.argv else main()
+    main_m3() if "--m3" in sys.argv else main_a9() if "--a9" in sys.argv else main_a9_final() if "--a9-final" in sys.argv else main_m3_final() if "--m3-final" in sys.argv else main()

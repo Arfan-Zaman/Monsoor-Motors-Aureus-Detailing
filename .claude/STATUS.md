@@ -1,3 +1,8 @@
+## 17 Dec 2026 – Monsoor business card FINAL (M3 Split Panel)
+- **Did:** Finalised M3 Split Panel refined as a print file: 2-page PDF (front, back), 90×55 mm trim + 3 mm bleed (96×61 mm page), Montserrat embedded, all text inside the 3 mm safe zone, QR code tested from the PDF (opens https://monsoormotors.com.au). Also re-ran the full option set, so the 10 Aureus option sheets now show aureusdetailingperth@gmail.com.
+- **Files:** `Tools/business_cards.py` (`m3_refined(..., B)`, `main_m3_final()`, run with `--m3-final`); `Monsoor Motors/Brand Kit/04 Print/Business Card Final - M3 Split Panel/Monsoor-Business-Card-90x55-3mm-bleed.pdf` + proofs; refreshed `Aureus Detailing/10 Print/Business Card Options Dec 2026/`. Local copies in `Demo Cards/`.
+- **Next:** both cards are print-ready. Send PDFs to the printer and ask for a printed proof (RGB file; orange, aqua and pink can shift in CMYK). Confirm name spelling "Mohammod Monsor" before ordering.
+
 ## 17 Dec 2026 – Aureus business card FINAL (A9 Aqua Band)
 - **Did:** Finalised A9 Aqua Band refined as a print file: 2-page PDF (front, back), 90×55 mm trim + 3 mm bleed (96×61 mm page), Montserrat embedded, all text inside the 3 mm safe zone. Widened the back's aqua stripe from 2.2 mm to 4 mm so trimming drift can't make it look uneven. Trim-size proof PNGs alongside.
 - **Files:** `Tools/business_cards.py` (`print_pdf()`, `main_a9_final()`, run with `--a9-final`); `Aureus Detailing/10 Print/Business Card Final - A9 Aqua Band/Aureus-Business-Card-90x55-3mm-bleed.pdf` + proofs. Local copy in `Demo Cards/Aureus Detailing/FINAL - A9 Aqua Band/`.
