@@ -6,6 +6,7 @@ contact sheets for review.
 
 Run:  /opt/miniconda3/bin/python -I Tools/business_cards.py        (all 20 options)
       /opt/miniconda3/bin/python -I Tools/business_cards.py --m3   (M3 refined only)
+      /opt/miniconda3/bin/python -I Tools/business_cards.py --a9   (A9 refined only)
 """
 import base64, io, subprocess, pathlib, sys
 import qrcode, qrcode.image.svg
@@ -318,13 +319,54 @@ HANDLE = "@aureusdetailing.com.au"
 A_SERV = "Mobile &amp; Workshop Car Detailing"
 A_TAG = "The gold standard of car care."
 SUB = "by Monsoor Motors Pty Ltd"
+A_EMAIL = "aureusdetailingperth@gmail.com"   # Aureus email (owner, 17 Dec 2026)
+
+
+def a9_refined(L):
+    """A9 Aqua Band, refined (17 Dec 2026, owner's pick). 10 px = 1 mm.
+    Front: logo group optically centred in the navy field, legible subline, pink accent
+    between logo and subline. Back: phone as the primary line, lighter icon discs,
+    symbol centred in the open right field, footer hairline with the service line,
+    pink cap on the aqua band (pink stays under 10%)."""
+    SLATE = "#4b5d75"
+    f = (f'<div class="abs" style="inset:0;background:{AN}"></div>'
+         f'<div class="abs" style="inset:0;left:110px;background:radial-gradient(ellipse 55% 65% at 50% 42%, #10294d 0%, {AN} 72%)"></div>'
+         f'<div class="abs" style="left:0;top:0;bottom:0;width:110px;background:{AQ}"></div>'
+         f'<div class="abs" style="left:0;bottom:0;width:110px;height:64px;background:{PK}"></div>'
+         f'<div class="abs" style="left:55px;top:243px;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;'
+         f'font-weight:800;font-size:22px;letter-spacing:8px;color:{AN}">MOBILE DETAILING</div>'
+         f'<img class="abs" src="{L["stacked-3d-chrome"]}" style="left:325px;top:70px;width:360px">'
+         f'<div class="abs" style="left:485px;top:388px;width:40px;height:3px;background:{PK}"></div>'
+         f'<div class="abs" style="left:110px;right:0;top:414px;text-align:center;font-size:17px;letter-spacing:3.5px;'
+         f'font-weight:600;color:#a9b8cc">{SUB.upper()}</div>')
+
+    def line(icon, text, size=22, weight=500):
+        disc = (f'<span style="width:34px;height:34px;border-radius:50%;background:{AQ};flex:none;'
+                f'display:flex;align-items:center;justify-content:center">{ic(icon, AN, 18, 2.2)}</span>')
+        return (f'<div style="display:flex;align-items:flex-start;gap:16px;color:{AN};font-size:{size}px;'
+                f'font-weight:{weight};line-height:1.25"><span style="height:{max(34, size*1.25):.0f}px;display:flex;align-items:center">{disc}</span>'
+                f'<span style="padding-top:{max(0,(34-size*1.25)/2):.0f}px">{text}</span></div>')
+
+    b = (f'<div class="abs" style="inset:0;background:{IW}"></div>'
+         f'<div class="abs" style="right:0;top:0;bottom:0;width:22px;background:{AQ}"></div>'
+         f'<div class="abs" style="right:0;bottom:0;width:22px;height:64px;background:{PK}"></div>'
+         f'<div class="abs" style="left:60px;top:60px"><div style="font-size:40px;font-weight:700;color:{AN};letter-spacing:-.6px;line-height:1.1;white-space:nowrap">{A_NAME}</div>'
+         f'<div style="margin-top:10px;font-size:17px;font-weight:600;letter-spacing:4px;color:{SLATE}">{A_TITLE.upper()} · AUREUS DETAILING</div></div>'
+         f'<div class="abs" style="left:60px;top:186px;display:flex;flex-direction:column;gap:13px">'
+         + line("phone", PHONE, 27, 700) + line("insta", HANDLE) + line("mail", A_EMAIL)
+         + line("pin", ADDR1 + "<br>" + ADDR2) + '</div>'
+         f'<img class="abs" src="{L["symbol-3d-navy"]}" style="left:630px;top:178px;width:190px">'
+         f'<div class="abs" style="left:60px;right:82px;top:452px;height:2px;background:{AN};opacity:.12"></div>'
+         f'<div class="abs" style="left:60px;top:472px;font-size:16px;font-weight:700;letter-spacing:3px;color:{SLATE}">'
+         f'{A_SERV.upper()}</div>')
+    return ("A9R", "Aqua Band · Refined", f, b, False)
 
 
 def aureus():
     L = {k: uri(ALOGO / f"aureus-{k}.svg") for k in
          ["stacked-3d-chrome", "stacked-3d-navy", "horizontal-3d-chrome", "horizontal-3d-navy", "symbol-3d-chrome",
           "symbol-3d-navy", "horizontal-flat-reverse"]}
-    ALL4 = [("phone", PHONE), ("insta", HANDLE), ("mail", EMAIL), ("pin", ADDR)]
+    ALL4 = [("phone", PHONE), ("insta", HANDLE), ("mail", A_EMAIL), ("pin", ADDR)]
     sub = lambda c, x, y, w, size=15: f'<div class="abs" style="left:{x}px;top:{y}px;width:{w}px;text-align:center;font-size:{size}px;letter-spacing:3px;font-weight:600;color:{c}">{SUB.upper()}</div>'
     name = lambda c, tc, size=42, x=60, y=60, serif=False: (
         f'<div class="abs" style="left:{x}px;top:{y}px"><div class="{"serif" if serif else ""}" style="font-size:{size + (8 if serif else 0)}px;font-weight:{600 if serif else 700};color:{c};letter-spacing:{0 if serif else -.5}px">{A_NAME}</div>'
@@ -516,6 +558,20 @@ def main_m3():
     print("M3 refined ->", out_dir)
 
 
+def main_a9():
+    """Render only A9 and its refined version, plus a before/after sheet."""
+    designs = [x for x in aureus() if x[0] == "A9"]
+    L = {k: uri(ALOGO / f"aureus-{k}.svg") for k in ["stacked-3d-chrome", "symbol-3d-navy"]}
+    designs.append(a9_refined(L))
+    out_dir = OUT_A / "A9 Refined"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    html = out_dir / "Aureus-A9-Refined.html"
+    html.write_text(page("Aureus Detailing · A9 refined", designs), encoding="utf-8")
+    png_dir = render(html, designs, out_dir)
+    sheet(designs, png_dir, out_dir / "A9-Before-After.png", "Aureus Detailing · A9 before (top) and refined (bottom)")
+    print("A9 refined ->", out_dir)
+
+
 def main():
     for brand, designs, out_dir, title in [("Monsoor", monsoor(), OUT_M, "Monsoor Motors · business card options (front | back)"),
                                            ("Aureus", aureus(), OUT_A, "Aureus Detailing · business card options (front | back)")]:
@@ -529,4 +585,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main_m3() if "--m3" in sys.argv else main()
+    main_m3() if "--m3" in sys.argv else main_a9() if "--a9" in sys.argv else main()

@@ -1,3 +1,8 @@
+## 17 Dec 2026 – A9 business card refined (Aureus, owner's pick) + new Aureus email
+- **Did:** Refined A9 Aqua Band. Aureus email is now aureusdetailingperth@gmail.com (set as `A_EMAIL`, used on all Aureus cards). Front: logo group centred in a soft navy glow, subline larger (17 px), pink accent between logo and subline, pink cap on the aqua band. Back: phone bold as the main line, smaller aqua icon discs, A symbol centred beside the contacts, hairline footer with "Mobile & Workshop Car Detailing", matching pink cap on the band.
+- **Files:** `Tools/business_cards.py` (`a9_refined()`, run with `--a9`); `Aureus Detailing/10 Print/Business Card Options Dec 2026/A9 Refined/` (HTML, PNGs, `A9-Before-After.png`). Local copy in `Demo Cards/Aureus Detailing/A9 Refined/`.
+- **Next:** owner approves M3R + A9R → print-ready 90×55 mm PDFs with 3 mm bleed. The full 10-option Aureus sheets still show the old email until the full script is re-run.
+
 ## 16 Dec 2026 – M3 business card refined (Monsoor, owner's pick)
 - **Did:** Refined design M3 Split Panel. Type sized for print (contacts about 6.5 pt, licence 5 pt, was 4 pt), phone number bold as the main line, icons aligned to first line, hairline footer with shield + dealer licence, logo optically centred. Back: monochrome watermark car parked on the bottom edge, QR tile "Scan to browse cars" (links to monsoormotors.com.au), web address footer. Original M3 kept for comparison.
 - **Files:** `Tools/business_cards.py` (`m3_refined()`, run with `--m3`); `Monsoor Motors/Brand Kit/04 Print/Business Card Options Dec 2026/M3 Refined/` (HTML, PNGs, `M3-Before-After.png`). Local copy in `Demo Cards/Monsoor Motors/M3 Refined/` (not in git).
