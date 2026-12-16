@@ -72,3 +72,5 @@ Upload all four in one ad and assign each to its placement ("Select media by pla
 - Placements: Advantage+ (all). Audience Network (3 placements) can't show instant-form ads and WhatsApp Status can't show a verified-phone form; Meta skips those automatically. All other placements checked in Advanced preview.
 
 **Still open:** deposit amount and terms are explained on the phone call only. The Page's WhatsApp number is +61 433 205 162 (Page setting, not used by this ad).
+
+**Start time (owner, 17 Dec):** the owner asked for a draft starting 10 am Perth. The v2 ad set had already been published (still in review, $0 spent), and Meta locks the start date once it has passed, so the ad set was switched **off** at 7:25 am Perth and Meta rule "C-HR v2 – TURN ON at 10 am Perth (6 pm PT) 17 Dec" (current time > 16 Dec 2026 6:00 PM PT, checked every 30–60 min, Facebook notification) turns it on. Delete that rule after it fires, or it will switch the ad set back on whenever it is paused.

@@ -8,7 +8,8 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 ## 17 Dec 2026: C-HR ad relaunched without deposit/finance wording
 - **Did:** C-HR ad set had 0 impressions for ~21 h after approval; Meta had flagged Australian financial-services verification. Duplicated it as "3A v2", removed deposit/price-lock/finance wording from copy, form (new v2 form), carousel images (8 new ad-safe cards) and Messenger follow-up, added a Page-engager custom audience suggestion, checked all placements, published, switched the old ad set off.
 - **Files:** `Monsoor Motors/Facebook/2026-12 C-HR x3 Pre-Order Ad/Final Ad Pack/README - Ad Copy and Lead Form.md`, `.../Carousel v4 - Booking for January (8 slides)/Square 1x1 for ads - AD SAFE v2 (17 Dec)/`, `.../src/gen_square_adsafe.py`
-- **Next:** check delivery tonight (Perth); owner to decide on raising C-HR to US$10/day and the US$150 account spending limit.
+- **Then:** owner asked for draft + 10 am Perth start. Ad set switched off (nothing spent) and Meta rule "C-HR v2 – TURN ON at 10 am Perth (6 pm PT) 17 Dec" created.
+- **Next:** after 10–11 am Perth confirm it is on and delete the rule; owner to decide on C-HR US$10/day and the US$150 account spending limit.
 
 ---
 
