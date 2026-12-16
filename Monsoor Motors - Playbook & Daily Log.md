@@ -103,8 +103,10 @@ Run with: `/opt/miniconda3/bin/python -I "Tools/<script>.py"`
 | `make_facebook_cover.py` | Builds the Facebook cover at 3280×1440 from `Source Images/Showroom-C-HR-source.webp`: softened cars, bottom fade, services, contacts, watermark, Perth badge, licence line. Outputs to `Ready Posts/Facebook Cover/`; copy the PNG to `Facebook/Cover Photos/` when final. |
 | `showroom_cover_v2.py` | Helper used by the cover script (car softening + shared settings). Keep it next to the others. |
 | `docx_to_pdf.sh` | Exports a Word document to PDF through Microsoft Word (keeps Montserrat and the exact layout). Usage: `Tools/docx_to_pdf.sh "path/file.docx"`; the PDF is saved next to it. |
+| `upscale_esrgan.py` | Free local upscaler (Real-ESRGAN x4plus through spandrel, on the Apple GPU). `IN OUT [--out-scale 2] [--crop x0,y0,x1,y1]`. Model file: `~/Models/realesrgan/RealESRGAN_x4plus.pth` (64 MB, BSD-3, not in git). The raw output looks painted and invents marks on foam and tyres, so blend it 50/50 with a Lanczos plus unsharp-mask copy of the original (see the 16 Dec log) and check at full size. |
+| `subject_mask.swift` | Cuts out the main subject (a car) with macOS Vision subject lifting. Free, no credits. `swift Tools/subject_mask.swift /abs/in.jpg /abs/mask.png`, then use the mask as alpha (shrink it about 8 px for a clean edge). |
 
-Cutting a car out of its background: macOS built-in subject detection (Vision) via a small Swift tool. Ask Claude to set it up again if needed.
+Cutting a car out of its background: `Tools/subject_mask.swift` (above).
 
 ---
 
@@ -238,3 +240,4 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - What we made: new A5 flyer so it reads as a car wash at first glance. Navy background, centred chrome logo plus "by Monsoor Motors Pty Ltd", the headline "Premium CAR WASH" (script, Montserrat Black white CAR, giant aqua WASH with the car in front), and the website Macan split into snow foam and clean with an aqua seam. Also a pink 10% OFF badge, three packages, and a contact strip with a QR code. Arfan approved it for print.
 - Reusable: Mac Vision subject lifting (Swift `VNGenerateForegroundInstanceMaskRequest`) gives a free car cut-out for type-behind-car layouts. Snell Roundhand is built into macOS and works for script accents; Chrome embeds it in the PDF.
 - Lessons: the v2 studio-car flyer read as a car sale. A car wash flyer needs foam or water in the hero image. Arfan's typography reference was the Naspro "Premium CAR WASH" Instagram post.
+- Later the same day: the flyer phone number changed to 0433 205 162 (Arfan's request; the playbook business number is still 0434 137 393). The car image was upscaled 2x for free with `Tools/upscale_esrgan.py` (blended 50/50 with Lanczos), about 710 dpi in print. The cut-out was redone at 4320 px.

@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 16 Dec 2026: Flyer v3, new phone number + free 2x car upscale
+- **Did:** Flyer phone number changed to 0433 205 162. Downloaded Real-ESRGAN x4plus (free, 64 MB, in `~/Models/realesrgan/`). Upscaled the foam and clean Macan to 4320×2806 (a 50/50 blend with Lanczos so it doesn't look painted), rebuilt the split and the Vision cut-out, and rendered the PDF again. The car is now about 710 dpi in print (was about 356).
+- **Files:** `Aureus Detailing/11 Flyer/v3 Car Wash/` (flyer.html, PRINT PDF, preview, assets), `Tools/upscale_esrgan.py`, `Tools/subject_mask.swift`, playbook sections 5 and 8
+- **Next:** Send the PRINT PDF to the printer. Merge this branch into main.
+
 ## 16 Dec 2026: Aureus flyer v3 approved for print
 - **Did:** Arfan approved v3. Logged it as FINAL in playbook section 4 and the daily log.
 - **Files:** `Monsoor Motors - Playbook & Daily Log.md`, `.claude/STATUS.md`
