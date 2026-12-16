@@ -13,8 +13,9 @@ h1{font-size:50px;white-space:nowrap;font-weight:900;line-height:1;letter-spacin
 .tag{margin-left:auto;background:var(--navy);color:var(--white);font-weight:800;font-size:18px;padding:9px 16px;border-radius:12px;white-space:nowrap;text-align:center;line-height:1.3}
 .tag b{color:var(--soft)}
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:9px;position:relative}
+.body{flex:1;justify-content:space-between}
 .card{background:var(--white);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-height:0;box-shadow:0 2px 0 rgba(15,39,71,.12)}
-.ph{flex:1;min-height:0;background:#e9ebee center/contain no-repeat}
+.ph{flex:none;aspect-ratio:1.7;background:#e9ebee center/cover no-repeat}
 .ph.np{background:linear-gradient(150deg,#1B3A63,var(--navy) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .ph.np .na{color:var(--orange);font-weight:900;font-size:17px;letter-spacing:.6px}
 .ph.np .ps{color:#D9DEE8;font-weight:700;font-size:11.5px;letter-spacing:.4px}
@@ -32,20 +33,15 @@ h1{font-size:50px;white-space:nowrap;font-weight:900;line-height:1;letter-spacin
 .was s{text-decoration-thickness:2px;text-decoration-color:var(--orange);font-size:12.5px}
 .now{background:var(--navy);color:var(--white);border-radius:9px;padding:6px 9px;line-height:1}
 .now b{font-size:18px;font-weight:900;letter-spacing:-.4px}
-.howto{background:var(--navy);color:var(--white);border-radius:14px;padding:10px 18px;display:flex;align-items:center;gap:16px;position:relative}
-.howto .k{background:var(--orange);color:#fff;font-weight:900;font-size:12px;letter-spacing:.8px;border-radius:7px;padding:5px 9px;white-space:nowrap}
-.howto h3{font-size:20px;font-weight:900;line-height:1.1;letter-spacing:-.4px;white-space:nowrap}
-.howto h3 em{font-style:normal;color:var(--orange)}
-.howto p{font-size:12.5px;font-weight:600;line-height:1.3;color:#D9DEE8;margin-top:2px}
-.howto p b{color:#fff}
-.howto ul{list-style:none;display:flex;flex-direction:column;gap:1px;margin-left:auto}
-.howto li{font-size:12.5px;font-weight:700;display:flex;gap:6px;white-space:nowrap}
-.howto li::before{content:"✓";color:var(--orange);font-weight:900}
-footer{background:var(--navy);color:var(--white);margin:0 -40px;padding:12px 40px 14px;display:flex;flex-direction:column;gap:8px;position:relative}
-.cta{display:flex;align-items:center;justify-content:space-between}
-.cta .q{font-size:24px;font-weight:800;line-height:1.25}
-.cta .q span{display:block;font-size:17px;font-weight:600;color:var(--soft)}
-.call{background:var(--orange);color:#fff;border-radius:44px;font-weight:900;font-size:32px;padding:10px 30px;letter-spacing:.5px}
+footer{background:var(--navy);color:var(--white);margin:0 -40px;padding:14px 40px 14px;display:flex;flex-direction:column;gap:10px;position:relative}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.cta .k{display:inline-block;background:var(--orange);color:#fff;font-weight:900;font-size:12px;letter-spacing:.8px;border-radius:7px;padding:4px 8px;margin-bottom:5px}
+.cta h3{font-size:25px;font-weight:900;line-height:1.1;letter-spacing:-.5px}
+.cta h3 em{font-style:normal;color:var(--orange)}
+.cta p{font-size:13.5px;font-weight:600;line-height:1.35;color:#D9DEE8;margin-top:3px}
+.cta p b{color:#fff}
+.cta p.v{color:var(--soft);font-weight:700;font-size:14.5px}
+.call{flex:none;background:var(--orange);color:#fff;border-radius:44px;font-weight:900;font-size:32px;padding:10px 28px;letter-spacing:.5px}
 .fine{font-size:15px;font-weight:500;opacity:.85;display:flex;justify-content:space-between}
 </style></head>
 <body>
@@ -76,9 +72,8 @@ footer{background:var(--navy);color:var(--white);margin:0 -40px;padding:12px 40p
 <article class="card"><div class="ph" style="background-image:url('img/accord.jpg')"></div><div class="body"><div class="ey">2009 Honda</div><div class="t">Accord VTi</div><div class="s">287,919 km · 2.4L petrol</div><div class="feats"><span class=f>Cruise control</span><span class=f>Large boot</span></div><div class="price"><span class="was">Was <s>$5,980</s><span class="save">SAVE $650</span></span><span class="now"><b>$5,330</b></span></div></div></article>
 <article class="card"><div class="ph np"><span class="na">NEW ARRIVAL</span><span class="ps">Photos coming soon</span></div><div class="body"><div class="ey">2006 Honda</div><div class="t">Jazz GLi</div><div class="s">245,616 km · petrol hatch</div><div class="feats"><span class=f>Easy to park</span><span class=f>Economical</span></div><div class="price"><span class="was">Was <s>$5,480</s><span class="save">SAVE $650</span></span><span class="now"><b>$4,830</b></span></div></div></article>
 </section>
-<section class="howto"><span class="k">HOW IT WORKS</span><div><h3>Show this flyer, save up to <em>$850</em></h3><p>Bring it to the yard or mention it when you call. <b>$850 off</b> cars over $12,000, <b>$650 off</b> the rest. Prices exclude government charges.</p></div><ul><li>Finance available</li><li>Warranty options</li><li>Rent to own</li></ul></section>
 <footer>
-  <div class="cta"><span class="q">Visit or call us today<span>Victoria Park · Perth · Finance · Warranty · Rent to own</span></span><span class="call">0434 137 393</span></div>
+  <div class="cta"><div class="q"><span class="k">HOW IT WORKS</span><h3>Show this flyer, save up to <em>$850</em></h3><p>Bring it to the yard or mention it when you call. <b>$850 off</b> cars over $12,000, <b>$650 off</b> the rest. Prices exclude government charges.</p><p class="v">Visit or call us today · Finance available · Warranty options · Rent to own</p></div><span class="call">0434 137 393</span></div>
   <div class="fine"><span>530 Albany Hwy, Victoria Park WA 6100</span><span>monsoormotors.com.au</span><span>Dealer licence MD32748</span></div>
 </footer>
 </body></html>

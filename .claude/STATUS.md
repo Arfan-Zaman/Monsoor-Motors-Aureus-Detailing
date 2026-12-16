@@ -1,3 +1,8 @@
+## 17 Dec 2026 – Flyer back: real photos with backgrounds, best angles
+- **Did:** Owner didn't want backgrounds removed. Back to the real photos (studio shots for the 8 kept cars, website lot photos for the rest), each car framed whole inside its own photo. Reviewed all 63 listing photos and picked front three-quarter wherever the car is whole; ASX uses rear three-quarter (every front shot is cropped tight). Accord/Outlander 2014/Yaris YR/Lexus switched to their best whole-car shots. Photo frames taller (1.7:1, were 1.9:1); How-it-works text merged into the navy footer (no text lost). Plates blurred.
+- **Files:** `Tools/car_frame.py` (new: frames a car whole in its photo using the Vision mask for its box), `back/img/*.jpg`, `back/build_back.py`, `back/back.html`, `FINAL/*`, Flyer folder `2026-12-17 *`.
+- **Next:** owner approval, re-check website prices, print.
+
 ## 17 Dec 2026 – Flyer back page redesigned so every car shows whole
 - **Did:** Owner said cars were hidden by the text/white panels. Cut every car out (macOS Vision, one car per photo, flags/poles trimmed) and placed each whole on the same soft studio backdrop with a floor shadow, so all 18 photo cars look like one catalogue set; plates blurred. Car frames now ~115 px tall (were ~80), nothing overlaps a car: SAVE pill moved under the "Was" price, header put on one line, How-it-works strip slimmed. All text kept.
 - **Files:** `Tools/car_cutout.swift` (new: one-car Vision mask), `Tools/car_tile.py` (new: studio tile), `Ready Posts/C-HR Arriving Soon/back/img/*.jpg` (18 new tiles), `back/build_back.py`, `back/back.html`, `FINAL/*`, Flyer folder `2026-12-17 *`.
