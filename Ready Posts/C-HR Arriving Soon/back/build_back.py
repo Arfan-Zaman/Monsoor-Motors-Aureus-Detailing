@@ -57,28 +57,26 @@ CSS = """
 :root{--navy:#0F2747;--orange:#FF5F15;--white:#F7F5F2;--grey:#5E6778;--line:#E6E1DA;--soft:#FFB08A}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1350px;font-family:M,sans-serif;color:var(--navy)}
-body{background:var(--orange);padding:26px 40px 0;display:flex;flex-direction:column;gap:11px;overflow:hidden;position:relative}
-body::before{content:"";position:absolute;right:-220px;top:-250px;width:660px;height:660px;border-radius:50%;background:rgba(255,255,255,.10)}
-header{display:flex;align-items:center;justify-content:space-between;position:relative}
-.logo{background:var(--white);border-radius:20px;padding:12px 22px}
-.logo img{height:60px;display:block}
-.pill{background:var(--navy);color:var(--white);border-radius:999px;padding:11px 22px;font-weight:700;font-size:18px;text-align:center;line-height:1.3}
-.pill b{color:var(--orange);display:block}
-.title{display:flex;align-items:flex-end;justify-content:space-between;position:relative}
-h1{font-size:56px;white-space:nowrap;font-weight:900;line-height:1;letter-spacing:-2.4px}
-.tag{background:var(--navy);color:var(--white);font-weight:800;font-size:20px;padding:9px 17px;border-radius:12px;white-space:nowrap;margin-bottom:3px}
+body{background:var(--orange);padding:22px 40px 0;display:flex;flex-direction:column;gap:10px;overflow:hidden;position:relative}
+body::before{content:"";position:absolute;right:-220px;top:-260px;width:620px;height:620px;border-radius:50%;background:rgba(255,255,255,.10)}
+header{display:flex;align-items:center;gap:22px;position:relative}
+.logo{background:var(--white);border-radius:18px;padding:10px 18px;flex:none}
+.logo img{height:50px;display:block}
+h1{font-size:50px;white-space:nowrap;font-weight:900;line-height:1;letter-spacing:-2.2px}
+.tag{margin-left:auto;background:var(--navy);color:var(--white);font-weight:800;font-size:18px;padding:9px 16px;border-radius:12px;white-space:nowrap;text-align:center;line-height:1.3}
 .tag b{color:var(--soft)}
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:9px;position:relative}
-.card{background:var(--white);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
-.ph{flex:1;min-height:0;background:#cfcfcd center/cover no-repeat;position:relative}
-.save{position:absolute;right:6px;top:6px;background:var(--orange);color:#fff;font-weight:900;font-size:11px;letter-spacing:.3px;border-radius:999px;padding:4px 8px;box-shadow:0 3px 8px rgba(15,39,71,.25)}
-.ph.np{background:linear-gradient(150deg,#1B3A63,var(--navy) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding-top:26px}
-.ph.np .na{color:var(--orange);font-weight:900;font-size:16px;letter-spacing:.6px}
-.ph.np .ps{color:#D9DEE8;font-weight:700;font-size:11px;letter-spacing:.5px}
-.body{flex:none;padding:7px 10px 9px;display:flex;flex-direction:column}
-.ey{font-weight:800;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--orange);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.t{font-weight:900;font-size:16.5px;letter-spacing:-.4px;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.s{font-weight:700;font-size:11.5px;color:var(--grey);line-height:1.3;margin-top:2px;white-space:nowrap}
+.card{background:var(--white);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-height:0;box-shadow:0 2px 0 rgba(15,39,71,.12)}
+.ph{flex:1;min-height:0;background:#e9ebee center/contain no-repeat}
+.ph.np{background:linear-gradient(150deg,#1B3A63,var(--navy) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ph.np .na{color:var(--orange);font-weight:900;font-size:17px;letter-spacing:.6px}
+.ph.np .ps{color:#D9DEE8;font-weight:700;font-size:11.5px;letter-spacing:.4px}
+.body{flex:none;padding:7px 10px 9px;display:flex;flex-direction:column;border-top:3px solid var(--orange)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.ey{font-weight:800;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--orange);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.save{display:block;width:max-content;margin-top:3px;background:var(--orange);color:#fff;font-weight:900;font-size:10px;letter-spacing:.3px;border-radius:999px;padding:3px 7px}
+.t{font-weight:900;font-size:16.5px;letter-spacing:-.4px;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.s{font-weight:700;font-size:11.5px;color:var(--grey);line-height:1.3;margin-top:1px;white-space:nowrap}
 .feats{display:flex;flex-direction:column;gap:1px;margin-top:4px}
 .f{font-weight:700;font-size:11.5px;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
 .f::before{content:"✓";color:var(--orange);font-weight:900;font-size:12px}
@@ -87,35 +85,35 @@ h1{font-size:56px;white-space:nowrap;font-weight:900;line-height:1;letter-spacin
 .was s{text-decoration-thickness:2px;text-decoration-color:var(--orange);font-size:12.5px}
 .now{background:var(--navy);color:var(--white);border-radius:9px;padding:6px 9px;line-height:1}
 .now b{font-size:18px;font-weight:900;letter-spacing:-.4px}
-.howto{background:var(--navy);color:var(--white);border-radius:16px;padding:14px 20px;display:flex;align-items:center;gap:22px;position:relative}
-.howto .k{background:var(--orange);color:#fff;font-weight:900;font-size:13px;letter-spacing:.8px;border-radius:8px;padding:6px 10px;white-space:nowrap}
-.howto h3{font-size:24px;font-weight:900;line-height:1.05;letter-spacing:-.5px;white-space:nowrap}
+.howto{background:var(--navy);color:var(--white);border-radius:14px;padding:10px 18px;display:flex;align-items:center;gap:16px;position:relative}
+.howto .k{background:var(--orange);color:#fff;font-weight:900;font-size:12px;letter-spacing:.8px;border-radius:7px;padding:5px 9px;white-space:nowrap}
+.howto h3{font-size:20px;font-weight:900;line-height:1.1;letter-spacing:-.4px;white-space:nowrap}
 .howto h3 em{font-style:normal;color:var(--orange)}
-.howto p{font-size:14px;font-weight:600;line-height:1.35;color:#D9DEE8}
+.howto p{font-size:12.5px;font-weight:600;line-height:1.3;color:#D9DEE8;margin-top:2px}
 .howto p b{color:#fff}
-.howto ul{list-style:none;display:flex;flex-direction:column;gap:3px;margin-left:auto}
-.howto li{font-size:14px;font-weight:700;display:flex;gap:6px;white-space:nowrap}
+.howto ul{list-style:none;display:flex;flex-direction:column;gap:1px;margin-left:auto}
+.howto li{font-size:12.5px;font-weight:700;display:flex;gap:6px;white-space:nowrap}
 .howto li::before{content:"✓";color:var(--orange);font-weight:900}
-footer{background:var(--navy);color:var(--white);margin:2px -40px 0;padding:14px 40px 16px;display:flex;flex-direction:column;gap:9px;position:relative}
+footer{background:var(--navy);color:var(--white);margin:0 -40px;padding:12px 40px 14px;display:flex;flex-direction:column;gap:8px;position:relative}
 .cta{display:flex;align-items:center;justify-content:space-between}
-.cta .q{font-size:25px;font-weight:800;line-height:1.25}
-.cta .q span{display:block;font-size:18px;font-weight:600;color:var(--soft)}
-.call{background:var(--orange);color:#fff;border-radius:44px;font-weight:900;font-size:33px;padding:11px 30px;letter-spacing:.5px}
-.fine{font-size:16px;font-weight:500;opacity:.85;display:flex;justify-content:space-between}
+.cta .q{font-size:24px;font-weight:800;line-height:1.25}
+.cta .q span{display:block;font-size:17px;font-weight:600;color:var(--soft)}
+.call{background:var(--orange);color:#fff;border-radius:44px;font-weight:900;font-size:32px;padding:10px 30px;letter-spacing:.5px}
+.fine{font-size:15px;font-weight:500;opacity:.85;display:flex;justify-content:space-between}
 """
 
 
 def card(img, ey, t, km, eng, feats, price):
     o = off(price)
     if t in NO_PHOTO:
-        ph = (f'<div class="ph np"><span class="save">SAVE ${o}</span>'
-              '<span class="na">NEW ARRIVAL</span><span class="ps">Photos coming soon</span></div>')
+        ph = '<div class="ph np"><span class="na">NEW ARRIVAL</span><span class="ps">Photos coming soon</span></div>'
     else:
-        ph = f'<div class="ph" style="background-image:url(\'img/{img}.jpg\')"><span class="save">SAVE ${o}</span></div>'
+        ph = f'<div class="ph" style="background-image:url(\'img/{img}.jpg\')"></div>'
     return (f'<article class="card">{ph}'
-            f'<div class="body"><div class="ey">{ey}</div><div class="t">{t}</div><div class="s">{km} km · {eng}</div>'
+            f'<div class="body"><div class="ey">{ey}</div>'
+            f'<div class="t">{t}</div><div class="s">{km} km · {eng}</div>'
             f'<div class="feats">{"".join(f"<span class=f>{x}</span>" for x in feats)}</div>'
-            f'<div class="price"><span class="was">Was<br><s>{money(price)}</s></span>'
+            f'<div class="price"><span class="was">Was <s>{money(price)}</s><span class="save">SAVE ${o}</span></span>'
             f'<span class="now"><b>{money(price - o)}</b></span></div></div></article>')
 
 
@@ -124,17 +122,17 @@ def build_html():
     return (f'<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><title>Monsoor Motors stock list (flyer back)</title>'
             f'<style>{CSS}</style></head>\n<body>\n<header>\n'
             '  <div class="logo"><img src="../../../Monsoor Motors/Brand Kit/01 Logo/Monsoor-Logo-Horizontal-Navy.png" alt="Monsoor Motors"></div>\n'
-            '  <div class="pill">Victoria Park · Perth<b>Licensed dealer</b></div>\n</header>\n'
-            f'<div class="title"><h1>In stock now</h1><span class="tag">{len(cars)} cars · <b>up to $850 off</b> · all automatic</span></div>\n'
+            '  <h1>In stock now</h1>\n'
+            f'  <span class="tag">{len(cars)} cars · <b>up to $850 off</b><br>All automatic · Licensed dealer</span>\n</header>\n'
             '<section class="grid">\n' + "\n".join(card(*c) for c in cars) + '\n</section>\n'
             '<section class="howto"><span class="k">HOW IT WORKS</span>'
             '<div><h3>Show this flyer, save up to <em>$850</em></h3>'
             '<p>Bring it to the yard or mention it when you call. <b>$850 off</b> cars over $12,000, <b>$650 off</b> the rest. '
             'Prices exclude government charges.</p></div>'
             '<ul><li>Finance available</li><li>Warranty options</li><li>Rent to own</li></ul></section>\n'
-            '<footer>\n  <div class="cta"><span class="q">Visit or call us today<span>Finance · Warranty · Rent to own</span></span>'
+            '<footer>\n  <div class="cta"><span class="q">Visit or call us today<span>Victoria Park · Perth · Finance · Warranty · Rent to own</span></span>'
             '<span class="call">0434 137 393</span></div>\n'
-            '  <div class="fine"><span>530 Albany Hwy, Victoria Park WA 6100</span><span>monsoormotors.com.au</span><span>MD32748</span></div>\n'
+            '  <div class="fine"><span>530 Albany Hwy, Victoria Park WA 6100</span><span>monsoormotors.com.au</span><span>Dealer licence MD32748</span></div>\n'
             '</footer>\n</body></html>\n')
 
 
