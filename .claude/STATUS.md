@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 17 Dec 2026: C-HR ad relaunched without deposit/finance wording
+- **Did:** C-HR ad set had 0 impressions for ~21 h after approval; Meta had flagged Australian financial-services verification. Duplicated it as "3A v2", removed deposit/price-lock/finance wording from copy, form (new v2 form), carousel images (8 new ad-safe cards) and Messenger follow-up, added a Page-engager custom audience suggestion, checked all placements, published, switched the old ad set off.
+- **Files:** `Monsoor Motors/Facebook/2026-12 C-HR x3 Pre-Order Ad/Final Ad Pack/README - Ad Copy and Lead Form.md`, `.../Carousel v4 - Booking for January (8 slides)/Square 1x1 for ads - AD SAFE v2 (17 Dec)/`, `.../src/gen_square_adsafe.py`
+- **Next:** check delivery tonight (Perth); owner to decide on raising C-HR to US$10/day and the US$150 account spending limit.
+
+---
+
 ## 17 Dec 2026: Dec Special: every placement covered, Meta AI compared, published
 - **Did:** Both ads now run on all Advantage+ placements. Reels (IG and FB) and Audience Network rewarded use our 9:16 video. Stories use the 9:16 v2 and Marketplace the 1:1. Compared ours with Meta's AI in Advantage+ creative: turned on flex media, AI music, text improvements (headline from our own copy) and sticker CTA. Left off overlays, visual touch-ups (crops can hide price or phone), animation and layout details. Set the Threads profile to the Facebook Page (Threads was not delivering). Published both ads and the ad set; the old "SUV Car Under 10K" draft was left out. Opportunity score is 99.
 - **Files:** `.claude/skills/meta-ads-placement-creative/SKILL.md`, campaign setup notes, playbook tools list (`reels_safe_from_square.py`, `static_to_video.sh`).
