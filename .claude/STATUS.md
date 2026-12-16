@@ -1,3 +1,8 @@
+## 16 Dec 2026 – Business card options (both brands)
+- **Did:** 10 business card designs each for Monsoor Motors and Aureus Detailing (front + back), based on the old Illustrator card. Brand colours only, real logo files, Aureus subline "by Monsoor Motors Pty Ltd".
+- **Files:** `Tools/business_cards.py` (generator); `Monsoor Motors/Brand Kit/04 Print/Business Card Options Dec 2026/` and `Aureus Detailing/10 Print/Business Card Options Dec 2026/` (HTML source, PNG per face, contact sheets).
+- **Next:** owner picks one per brand → make print-ready 90×55 mm PDFs with 3 mm bleed. Confirm the Aureus website/email and whether the Aureus card should carry a name.
+
 # Status
 
 
