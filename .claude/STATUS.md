@@ -5,6 +5,136 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 17 Dec 2026: Dec Special: every placement covered, Meta AI compared, published
+- **Did:** Both ads now run on all Advantage+ placements. Reels (IG and FB) and Audience Network rewarded use our 9:16 video. Stories use the 9:16 v2 and Marketplace the 1:1. Compared ours with Meta's AI in Advantage+ creative: turned on flex media, AI music, text improvements (headline from our own copy) and sticker CTA. Left off overlays, visual touch-ups (crops can hide price or phone), animation and layout details. Set the Threads profile to the Facebook Page (Threads was not delivering). Published both ads and the ad set; the old "SUV Car Under 10K" draft was left out. Opportunity score is 99.
+- **Files:** `.claude/skills/meta-ads-placement-creative/SKILL.md`, campaign setup notes, playbook tools list (`reels_safe_from_square.py`, `static_to_video.sh`).
+- **Next:** Watch the first results in the 9 am daily report. If Meta's AI versions get the cheaper conversations, keep them; if not, turn them off per placement.
+
+---
+
+## 17 Dec 2026: Dec Special statics v2 live (Messenger CTA, no finance)
+- **Did:** Edited the 4 design sources ("Message us 1, 2 or 3", "Trade-ins welcome", footnote "Prices plus stamp duty"). Restored the brand font and logo in src. Re-rendered 8 statics, uploaded them and swapped them into both live ads (4:5 feeds, 9:16 Stories, 1:1 Marketplace). AI enhancements and translation are off. Published with no errors; opportunity score 96.
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/src/*.html`, static PNGs in `Ad Campaigns/2026-12 December Special - Budget Cars/` and `Static Ads/`, setup notes.
+- **Next:** Check delivery after Meta's review. The daily 9 am report logs numbers and leads.
+
+---
+
+## 17 Dec 2026: Dec Special placements cleaned up (live)
+- **Did:** Switched to manual placements: FB Feed, IG Feed, IG Explore, Marketplace, FB Stories, IG Stories. Removed Audience Network, Threads, Reels, profile feeds, in-stream, search and notifications. Marketplace now uses the 1:1 static on both ads. Published (ads back in review). Account opportunity score went from 6 to 91. The old "Copy" draft was left unpublished.
+- **Files:** `Monsoor Motors/Ad Campaigns/2026-12 December Special - Budget Cars/Campaign Setup, Tracking & Automation.md`.
+- **Next:** Switch off the old $3/day campaigns. Make a Reels-safe 9:16 (or a short video) if we want Reels later.
+
+---
+
+## 17 Dec 2026 (4 am Perth): Dec Special Messenger campaign PUBLISHED + alerts + daily report
+- **Did:** Set the start to 17 Dec 5:00 am Perth and published "Dec Special – Cars <$5K + SUVs <$10K – Messenger – 17–31 Dec" (US$15/day). Both ads are in Meta review ("Processing"). Created 2 notification-only Meta rules on the campaign and the daily Claude task (9:00 am Perth) that logs numbers and leads in the tracker.
+- **Files:** `Monsoor Motors/Ad Campaigns/2026-12 December Special - Budget Cars/Campaign Setup, Tracking & Automation.md`.
+- **Next:** Switch off the old $3/day campaigns "SUV Car Sell Under 10K" and "Cars Selling Ad - Under 5k" (still Active). Owner: website prices vs "under $5k/$10k", raise the US$150 account limit, update the USD→AUD rate in the tracker.
+
+---
+
+## 17 Dec 2026: Merged December Special Messenger campaign (draft) + lead tracker
+- **Did:** Finished the draft "Dec Special – Cars <$5K + SUVs <$10K – Messenger – 17–31 Dec" in Ads Manager (US$15/day campaign budget, Messenger only, 23 postcodes, 8 am–9 pm Perth, ends 11:59 pm 31 Dec Perth). Two ads with the real 4:5 / 9:16 / 1.91 statics. All Meta AI images, text, enhancements and translation are off. New copy has no finance wording. Each ad has a Messenger automated chat (car, phone, visit time, budget, other cars, trade-ins). The old copy ad is switched off. NOT published. Built the lead tracker workbook and Tools/build_lead_tracker.py.
+- **Files:** `Monsoor Motors/Ad Campaigns/2026-12 December Special - Budget Cars/Campaign Setup, Tracking & Automation.md`, `.../Lead Tracker - Dec Special Messenger.xlsx`, `Tools/build_lead_tracker.py`.
+- **Next:** Owner: fix website prices vs "under $5k/$10k", confirm US$15/day, raise the US$150 limit, publish (untick the political drafts), switch off the old $3/day campaigns (still showing Active). Then add 2 Meta notification rules and approve the daily report task.
+
+---
+
+## 16 Dec 2026: Cars under $5k ad, 9:16 vertical version
+- **Did:** Made the 9:16 vertical (2160×3840) of the Cars under $5,000 static, same layout as the SUV vertical (current 4:5 design placed inside the Stories/Reels safe zones, navy extended above and below).
+- **Files:** `Facebook/2026-12 December Special/Static Ads/December-Special-Cars-Under-5k-AD-VERTICAL-9x16.png`, same in `Ready Posts/2026-12-15-december-special/`, and `Ad Campaigns/2026-12 December Special - Budget Cars/Cars under $5k/Cars-Under-5k-9x16.png` (README updated).
+- **Next:** Both December ads now have 4:5, 1:1, 9:16 and 1.91:1. The $5k pricing still needs fixing before launch.
+
+---
+
+## 16 Dec 2026: Ad Campaigns folder (final ad files in one place)
+- **Did:** Created `Monsoor Motors/Ad Campaigns/` with copies of the final ad files: C-HR Hybrid Pre-Booking (square carousel 8 cards, single image ads in 4:5/1:1/9:16/1.91:1 with ad copy and lead form, 25 s reel + caption) and December Special - Budget Cars (Cars under $5k 4:5/1:1/1.91:1; SUVs under $10k 4:5/1:1/9:16/1.91:1; captions and SEO sheet), plus the Meta ads plan and a README index with the pre-launch checklist. The 4:5 and 1:1 December ads are the newest versions from the main folder.
+- **Files:** `Monsoor Motors/Ad Campaigns/` (this branch; reaches the main folder when the branch is merged) + README.md index.
+- **Next:** Cars under $5k has no 9:16 yet (make one if wanted); fix the $5k pricing before launch.
+
+---
+
+## 16 Dec 2026: C-HR pre-booking reel from the square carousel (Reels ad, 9:16)
+- **Did:** Built a 25 s 9:16 reel (HyperFrames) from the 8 square carousel slides for a Meta Reels ad. Hook on frame 0 ("Only 3 coming to Perth · Toyota C-HR Hybrid" over the cover); each slide swipes in like a carousel card on the music's bar (Exhilarate, 170 bpm), slow push while it holds, short caption above (e.g. "The G · lowest km", "Nero · from $25,990"), progress bar, orange highlight on the Nero price (stamp hit) and a ring moving across the three comparison cards; call-to-action card "Call or text 0434 137 393" slams in on the last bar with an impact. Whooshes rotate between three takes. All text inside Meta's Reels safe zone. Measured −15.3 LUFS, true peak −2.1 dB, no clipping; not listened to by ear.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel Reel - Square Slides (9x16)/` (CHR-PreBooking-Reel-9x16.mp4 local only, Caption.md with ad text and credits, frame-sheet.jpg, gen.py, index.html, compositions/). Music and sound files and the MP4 are git-ignored.
+- **v2 (same day):** Arfan asked for the full images and the designs animated, not static slides. Rebuilt as 8 live 9:16 scenes (`gen2.py`, `compositions/s1-s8.html` + `hud.html`): full-screen studio photos with push-in, headline words rise, price pill pops (stamp on Nero), km/features line slides in; polaroid auction photos fly in; comparison rows slide in with km bars filling and Lowest km / Lowest price badges; booking steps tick down a drawn line; end scene shows the three cars then the call-to-action card. Text kept inside the Reels ad safe area; fine print at the bottom of it. Measured −15.2 LUFS, true peak −2.3 dB, no clipping.
+- **v3 (same day):** Added an orange "BOOK NOW · Call or text 0434 137 393" button in the empty navy space under every scene (slides in at 0.55 s, pulses on each cut, fades as the end card lands). Copied to `Ad Campaigns/2026-12 C-HR Hybrid Pre-Booking/Reel 9x16/`.
+- **Next:** Arfan's OK; upload as the Reels/Stories placement in the C-HR campaign with the CC BY credit line and the AI info label.
+
+---
+
+## 16 Dec 2026: C-HR carousel v4, square 1:1 set for the carousel ad
+- **Did:** Made square (2160×2160) versions of all 8 carousel v4 slides so every card in the Meta carousel ad has the same ratio. Confirmed first that the source re-renders all 8 approved 4:5 slides identically. Same text and design; layout tightened for square. After Arfan said the cars were hidden by the crop, gradients and text, slides 1–4 were rebuilt: each car photo now sits in its own clear band between the headline and the price block, scaled so the whole car shows with no text or shading over it (photo edges fade into the navy); feature chips cut to 4 in one row below the car. Slide 5 rebuilt: three whole auction photos (no labels on the cars), names and km underneath, note below. Slide 6 rebuilt as a comparison: full car photo per card, number badge, colour dot, km bar, price, "Comment" tag, "Lowest km" (G) and "Lowest price" (Nero) badges under the photos. Then slides 1–4 changed from navy-faded photos to rounded photo cards (same style as slides 5–6): studio background fully visible inside the card, headline on plain navy above, chips below. Arfan then asked for the look of the 1:1 static instead: slides 1–4 are now full-bleed studio photos with text on the dark wall and a soft fade only into the price block; black borders inside the G and Bruno source photos cropped out and edges filled with a blurred extension of the studio; feature chips became one text line under the km line so nothing covers the car.
+- **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel v4 - Booking for January (8 slides)/Square 1x1 for ads/` (8 PNGs + overview); source `src/gen_square.py`.
+- **Next:** Arfan's OK; use the 8 squares as the carousel cards (the 4:5 set stays for organic posts).
+
+---
+
+## 16 Dec 2026: C-HR pre-booking ad finalised (ad pack)
+- **Did:** Built the final C-HR ad pack on the v2-A "January" design: added 1:1, 9:16 (inside Stories/Reels safe zones) and 1.91:1 landscape versions (text panel left, three C-HRs right); the 4:5 source re-renders identical to the approved image. Wrote the primary text (three cars, km, prices + stamp duty, deposit), headline, description, Book now button and the Higher-intent lead form with questions and completion message, plus an owner checklist.
+- **Files:** `Monsoor Motors/Facebook/2026-12 C-HR x3 Pre-Order Ad/Final Ad Pack/` (4 PNGs + README - Ad Copy and Lead Form.md); sources `src-static-navy-orange/ad_square.html`, `ad_story.html`, `ad_landscape.html`.
+- **Approved:** Arfan approved the pack on 16 Dec 2026.
+- **Next:** Owner confirms deposit terms and privacy URL; then build the C-HR campaign paused in Ads Manager.
+
+---
+
+## 16 Dec 2026: SUVs under $10k ad, 1.91:1 landscape version
+- **Did:** Made the 1.91:1 landscape (2400×1256) of the SUVs under $10,000 static on the same layout as the approved Cars landscape: Mercedes ML, Outlander and Lexus RX350 full width with number pins, a label under each SUV, logo and address top left, licence, call button and "We have more SUVs under $10,000 · Finance available*" top right. Checked the Cars landscape still renders identically from the shared template.
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/December-Special-SUVs-Under-10k-AD-LANDSCAPE-1.91x1.png` and the same in `Ready Posts/2026-12-15-december-special/`; `Static Ads/src/ad_landscape.html` (now `?v=suv` or `?v=car`).
+- **Next:** Arfan's OK; add it to the SUV ad set next to the 4:5, 1:1 and 9:16.
+
+---
+
+## 16 Dec 2026: SUVs under $10k ad, 9:16 vertical version
+- **Did:** Made a 9:16 vertical (2160×3840, 1080×1920 at 2x) of the SUVs under $10,000 static for Stories and Reels: the current 4:5 design (with "We have more SUVs under $10,000 · Finance available*") moved down 260 px so the logo and licence clear the top safe zone and the address and fine print stay above the bottom reply bar, with the navy extended above and below.
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/December-Special-SUVs-Under-10k-AD-VERTICAL-9x16.png` and the same in `Ready Posts/2026-12-15-december-special/`; source `Static Ads/src/ad_story.html` (open with `?v=suv`).
+- **Next:** Arfan's OK; add it to the SUV ad set next to the 4:5 and 1:1.
+
+---
+
+## 16 Dec 2026: Cars under $5k ad, 1.91:1 landscape version
+- **Did:** Made a 1.91:1 landscape version (2400×1256, i.e. 1200×628 at 2x) of the Cars under $5,000 static ad for Meta placements that use landscape (right column, Marketplace, search, link ads). Same real three-car scene, full width so the cars stay big; headline and "Comment 1, 2 or 3" above; logo and address top left; licence, call button and "We have more cars under $5,000 · Finance available*" top right; numbered pins over the cars; a label under each car (make, variant, model, year, km); fine print and website at the bottom. Matches the latest 4:5/square design on main (16 Dec, feature row removed). Checked at full size: cars sharp, text crisp.
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/Static Ads/December-Special-Cars-Under-5k-AD-LANDSCAPE-1.91x1.png` and the same in `Ready Posts/2026-12-15-december-special/`; source `Static Ads/src/ad_landscape.html` (needs logo.png and Montserrat-Variable.ttf beside it, uses car_b_d.png).
+- **Approved:** Arfan approved the design on 16 Dec 2026.
+- **Next:** The "under $5,000" headline still needs the price fix (website lists $5,480–$6,450) before any version runs. Add this 1.91:1 image to the Cars under $5k ad set next to the 4:5 and 1:1 versions.
+
+---
+
+## 16 Dec 2026: SEO for "Cars under $5,000": keywords, image titles, tags, copyright
+- **Did:** Keyword research with Ubersuggest for Perth WA (main keyword "cheap cars perth" 480/month; "used cars perth" 6,600; Corolla 720, Jazz 260, Accord 170; "cars under 5000 perth" 50) plus Google autocomplete long-tails. Wrote an image title, 10 tags, alt text, caption and description for each of the three Cars under $5k images; an IPTC copyright and metadata block; and listing titles, meta descriptions and photo names for the three cars on the website. Checked the live website: **all three cars are priced above $5,000 there** (Jazz $5,480, Accord $5,980, Corolla $6,450, Exc. Gov. Charges); the Jazz and Accord have no photos online; the Corolla km differs (206,727 site vs 207,500 ad). The first poster version shows readable number plates.
+- **Files:** `Monsoor Motors/Facebook/2026-12 December Special/SEO - Cars Under 5k - Keywords and Image Metadata.md` (new); Plan.md checklist; SEO-LOG.
+- **Next:** Owner decides the December prices: drop the website prices under $5,000, or change the ad headline. Then upload Jazz and Accord photos with the new names and alt text, and paste the listing titles. Don't publish the first poster with readable plates.
+
+---
+
+## 16 Dec 2026: Facebook Page analysis + expected results for the $500
+- **Did:** Read the Monsoor Motors Page insights in Chrome (read only). Last 30 days: 59.3K views from 15,766 people (+396%), 960 interactions, but only 4 conversations, 0 leads, 60% reply rate. Reels win (Mercedes reel 5,857 views; C-HR "Caught admiring" reel 2,862); the December SUV photo had 57 views. Followers 1,005: 90% men, mostly 25–34, 73% Perth, 10.5% Bangladesh. Instagram not connected; Meta benchmarks the Page against "Home Services". Estimated the $500 with US benchmarks converted to AUD (WordStream/LocaliQ 2025, AdBacklog 2026): about 12–35 December conversations, 5–10 C-HR form leads, 20–42K impressions. Clearly marked as estimates.
+- **Files:** new `Monsoor Motors/Ad Planner/2026-12-16 Meta Ads Plan - December Special + C-HR Pre-Booking/Page-Analysis-2026-12-16.md`; Plan.md section 4 (expected results).
+- **Next:** Reply to the 10 comments and 1 message; connect Instagram; check the Page category; use the C-HR "Caught admiring" reel as a C-HR ad; make a December Special reel; owner OKs the split and lifts the $150 limit.
+
+---
+
+## 16 Dec 2026: Ads budget set to $500 in total
+- **Did:** The owner's budget is $500 for both campaigns. Re-split it with lifetime budgets: 1A Cars under $5k $90 and 1B SUVs under $10k $90 (17–31 Dec), 3A C-HR prospecting $260 (17 Dec – 31 Jan), 3B C-HR retargeting $60 (1–31 Jan). About $265 in December ($17.65 a day, under Meta's $20 cap) and $235 in January. Paid awareness and the language test are on hold. Updated the budget rules, timeline, section 7 and checklist to match. Supersedes the $980 / $1,755 draft and the $300 trimmed start below.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-16 Meta Ads Plan - December Special + C-HR Pre-Booking/Plan.md` (header, sections 3, 4, 5, 7, 8).
+- **Next:** Owner OKs the split and raises the account spending limit on 329182567 from $150 to $500; then Claude builds the campaigns paused for review.
+
+---
+
+## 16 Dec 2026: Meta account check through Claude in Chrome
+- **Did:** Looked at Meta in Arfan's Chrome (read only, nothing changed). No Monsoor Motors business portfolio; the Page (about 1K followers, Instagram not connected, 10 unread comments + 1 message) sits under "Other assets". Arfan's own ad account 727680158732127 has no payment method or Page. Mohammod Monsor's ad account 329182567 (shared with Arfan) has a card on file but a $150 account spending limit and Meta's $20 daily limit, so the planned budget can't run yet. No Pixel. Added the findings, a trimmed $20-a-day start (1A $6, 1B $6, 3A $8) and new checklist items to Plan.md. GitHub push blocked by auto mode; files are saved locally.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-16 Meta Ads Plan - December Special + C-HR Pre-Booking/Plan.md` (sections 4, 7, 8).
+- **Next:** Owner agrees to use account 329182567 and raises the $150 limit; reply to the Page's unread comments; then Claude builds the campaigns paused in Ads Manager through Chrome for review.
+
+---
+
+## 16 Dec 2026: Meta ads plan, December Special + C-HR pre-booking
+- **Did:** Ranked the 54 Perth postcodes within 25 km of the yard from ABS Census 2021 data (income, uni/TAFE students, cars per home, household size, age, languages) for three buyer types, and wrote the full Meta ads plan: 3 campaigns (December Special messages, local awareness, C-HR pre-booking leads), ad sets, postcodes to paste, audiences, copy drafts, lead form, budget ($980 in December, $1,755 max to 31 Jan, owner to approve), timeline, reply rules and the steps to connect Meta so Claude can watch results. Checked: no Meta ad account is connected to any tool yet. Nothing live, nothing spent.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-16 Meta Ads Plan - December Special + C-HR Pre-Booking/Plan.md` and `Suburb-Data-Census-2021.csv`; new reusable `Tools/census_suburbs.py` (+ `Tools/data/perth_postcode_coords.json` cache).
+- **Next:** Arfan connects the Meta ad account (Claude sends the login link); owner checklist in Plan.md section 8 (cars unsold, prices, C-HR deposit terms, holiday hours, who replies, privacy URL, budget); make 9:16 and "Message us 1, 2 or 3" versions of the December statics; build campaigns paused for review.
+
+---
+
 ## 15 Dec 2026: December Special flyers, square 1:1 versions
 - **Did:** Facebook desktop shows 4:5 posts with navy side panels (it caps the height). Made 1080x1080 versions of both December Special ads (Cars under $5,000 and SUVs under $10,000): same design, tighter layout, so they fill the full width on desktop and mobile. Source `Static Ads/src/ad_square.html` (needs logo.png and Montserrat-Variable.ttf beside it to render).
 - **Files:** `December-Special-*-AD-SQUARE-1x1.png` in `Facebook/2026-12 December Special/Static Ads/` and `Ready Posts/2026-12-15-december-special/`.
