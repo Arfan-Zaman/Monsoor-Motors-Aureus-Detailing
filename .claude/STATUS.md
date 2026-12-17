@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 18 Dec 2026: C-HR reel made Reels/Stories-safe; daily report moved to new account
+- **Did:** Meta flagged the C-HR reel's safe zone: the logo was in the top 14%, and BOOK NOW and the fine print were in the bottom 35%. Rendered `CHR-PreBooking-Reel-9x16-v4-adsafe-REELS-SAFE.mp4`: content scaled into y 280–1240 over a darkened blur of the same video, 7.5 MB. Swapped it into the Stories/Reels group (8 placements) of both C-HR Ad 1 (main and FOLLOW-UP). Feeds keeps the full-frame reel. After Arfan finished Meta's authentication, updated the daily 9 am task to read Kabir Ad Account (both campaigns, C-HR form leads) and list today's follow-ups.
+- **Files:** render in `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel Reel - Square Slides (9x16)/renders/` (local only, video not in git); scheduled task prompt.
+- **Next:** Arfan reviews and publishes our campaigns only.
+
 ## 18 Dec 2026: follow-up system for interested people
 - **Did:** made 3 retargeting audiences in Kabir Ad Account (opened form/chat but didn't finish, messaged the Page, engaged with a post or ad). Added 2 FOLLOW-UP retarget ad sets as DRAFTS: Dec Special US$3/day, and C-HR sharing its campaign budget. Added a "Follow-up Sequence" sheet to the lead tracker (5-min first reply, +24 h, +72 h, visit reminders, scripts) plus Touches and Last contact columns. Nothing published.
 - **Files:** `Monsoor Motors/Ad Campaigns/2026-12 December Special - Budget Cars/Lead Tracker - Dec Special Messenger.xlsx`, `Campaign Setup, Tracking & Automation.md`
