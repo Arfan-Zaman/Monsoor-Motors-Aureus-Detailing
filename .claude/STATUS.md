@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 17 Dec 2026: C-HR v2 live; spending limit raised
+- **Did:** Owner raised the account spending limit (US$2,000 for 1–31 Dec) and switched the C-HR v2 ad set on (Preparing). Claude disabled the "C-HR v2 – TURN ON at 10 am Perth" rule (no longer needed). Dec Special alert rules still on. Meta daily cap still US$20.
+- **Files:** none (Ads Manager only).
+- **Next:** check C-HR delivery in a few hours; first leads → review form answers; lookalike once 5–10 leads.
+
+---
+
 ## 17 Dec 2026: C-HR v2 audience replaced, budget US$10/day
 - **Did:** Removed Page-engager suggestion; added Perth car-buyer, hybrid/economy and white-collar industry suggestions; budget US$6 → US$10/day; ad set still off (10 am rule).
 - **Files:** C-HR ad pack README.
