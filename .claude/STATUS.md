@@ -5,6 +5,14 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 18 Dec 2026: C-HR draft built in Kabir Ad Account (1765276587199285)
+- **Did:** the Higgsfield API route was blocked (the account sits in the Homayon Kabir portfolio, where Arfan doesn't have full control), so I built in Ads Manager in Chrome. Saved as a draft:
+  - Campaign "C-HR Pre-Booking – Jan 2027 arrivals (Kabir acct)": Leads, US$10/day.
+  - Ad set "C-HR 3A v2 – 22 Perth postcodes – Instant form": Monsoor Motors Page, the 22 postcodes only (Bangladesh default removed), 15 suggestions, age 21–65+, starts 18 Dec 7:00 am Perth, ends 31 Dec 11:59 pm Perth (account time zone is GMT+6, currency USD).
+  - The ad itself is not built: Meta's "authenticate your account" block (#3858385) stops new ads.
+- **Files:** this STATUS only (the build lives in Meta).
+- **Next:** Arfan completes Meta authentication. Then build the C-HR reel and carousel ads and the Dec Special campaign as drafts. **Arfan publishes himself.**
+
 ## 18 Dec 2026: rebuild spec for the new ad account
 - **Did:** saved the full settings, asset paths and 12 lessons for rebuilding the C-HR and Dec Special campaigns in a new ad account (the old account 329182567 never delivered). Confirmed the Higgsfield Meta connector can create campaigns, ad sets and ads by API.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-18 New Ad Account - Rebuild Spec + Lessons.md`
