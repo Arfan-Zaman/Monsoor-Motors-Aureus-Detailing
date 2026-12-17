@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 17 Dec 2026: C-HR v2 audience replaced, budget US$10/day
+- **Did:** Removed Page-engager suggestion; added Perth car-buyer, hybrid/economy and white-collar industry suggestions; budget US$6 → US$10/day; ad set still off (10 am rule).
+- **Files:** C-HR ad pack README.
+- **Next:** confirm it switches on after 10 am Perth, delete the rule; owner to raise the US$150 account spending limit and check the value rule.
+
+---
+
 ## 17 Dec 2026: C-HR v2 videos cleaned in place
 - **Did:** Found the reel (and its 16:9 version) still showed deposit / price-lock / finance / "Comment" wording. Rebuilt both clean (gen2.py patched, 16:9 frame rebuilt) and replaced them inside the existing v2 ads (no copies). Ad 2 carousel re-checked on all placements. Ad set still off; 10 am Perth rule turns it on.
 - **Files:** `Monsoor Motors/Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel Reel - Square Slides (9x16)/gen2.py`, `.../src-16x9/frame_v2.html`, C-HR ad pack README.
