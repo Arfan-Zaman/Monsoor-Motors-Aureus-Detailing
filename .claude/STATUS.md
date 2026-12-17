@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 18 Dec 2026: Dec Special ad copy + Messenger chats rewritten (SEO), published
+- **Did:** rewrote the headline and primary text on both live Dec Special ads using the saved local keywords ("cheap cars perth", "cheap used cars perth", Victoria Park, model names), added "more cars in the yard under $5K/$10K", and changed the CTA to "reply 1, 2, 3 or MORE". Replaced Meta's AI chat templates (one asked "Do you offer financing options?") with custom sales chats: greeting, 3 FAQs with answers, and an auto follow-up nudge. Published only these 2 ads; both are in Meta's quick review (Processing).
+- **Files:** `Monsoor Motors/Ad Campaigns/2026-12 December Special - Budget Cars/Copy and SEO/Captions.md` (live copy v2)
+- **Next:** check both ads go back to Scheduled/Active. C-HR Ad 2 still shows "Unpublished edits" that I didn't make; owner to review. The FOLLOW-UP ad sets aren't in the ads list (not published or discarded).
+
 ## 18 Dec 2026: C-HR reel made Reels/Stories-safe; daily report moved to new account
 - **Did:** Meta flagged the C-HR reel's safe zone: the logo was in the top 14%, and BOOK NOW and the fine print were in the bottom 35%. Rendered `CHR-PreBooking-Reel-9x16-v4-adsafe-REELS-SAFE.mp4`: content scaled into y 280–1240 over a darkened blur of the same video, 7.5 MB. Swapped it into the Stories/Reels group (8 placements) of both C-HR Ad 1 (main and FOLLOW-UP). Feeds keeps the full-frame reel. After Arfan finished Meta's authentication, updated the daily 9 am task to read Kabir Ad Account (both campaigns, C-HR form leads) and list today's follow-ups.
 - **Files:** render in `Ready Posts/2026-12-15-chr-hybrid-x3-preorder/Carousel Reel - Square Slides (9x16)/renders/` (local only, video not in git); scheduled task prompt.
