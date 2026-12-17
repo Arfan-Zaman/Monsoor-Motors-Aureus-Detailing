@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 18 Dec 2026: rebuild spec for the new ad account
+- **Did:** saved the full settings, asset paths and 12 lessons for rebuilding the C-HR and Dec Special campaigns in a new ad account (the old account 329182567 never delivered). Confirmed the Higgsfield Meta connector can create campaigns, ad sets and ads by API.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-18 New Ad Account - Rebuild Spec + Lessons.md`
+- **Next:** Arfan creates the new account (AUD, Perth time zone, card added) and says "go", then build everything PAUSED, review, publish.
+
 ## 17 Dec 2026: C-HR v2 live; spending limit raised
 - **Did:** Owner raised the account spending limit (US$2,000 for 1–31 Dec) and switched the C-HR v2 ad set on (Preparing). Claude disabled the "C-HR v2 – TURN ON at 10 am Perth" rule (no longer needed). Dec Special alert rules still on. Meta daily cap still US$20.
 - **Files:** none (Ads Manager only).
