@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 18 Dec 2026: follow-up system for interested people
+- **Did:** made 3 retargeting audiences in Kabir Ad Account (opened form/chat but didn't finish, messaged the Page, engaged with a post or ad). Added 2 FOLLOW-UP retarget ad sets as DRAFTS: Dec Special US$3/day, and C-HR sharing its campaign budget. Added a "Follow-up Sequence" sheet to the lead tracker (5-min first reply, +24 h, +72 h, visit reminders, scripts) plus Touches and Last contact columns. Nothing published.
+- **Files:** `Monsoor Motors/Ad Campaigns/2026-12 December Special - Budget Cars/Lead Tracker - Dec Special Messenger.xlsx`, `Campaign Setup, Tracking & Automation.md`
+- **Next:** owner approves updating the daily 9 am report task to the new account and adding the follow-up list. Publish the follow-up ad sets together with the main ads.
+
 ## 18 Dec 2026: all 4 ads built as DRAFTS in Kabir Ad Account (1765276587199285)
 - **Did:**
   - **C-HR** (US$10/day, 22 postcodes, start 7 am Perth 18 Dec, end 11:59 pm Perth 31 Dec):

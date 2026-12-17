@@ -55,3 +55,25 @@ Templates: "Dec Special – Cars under 5K – lead chat" and "Dec Special – SU
 3. Someone must reply to Messenger 8 am – 9 pm. The ad copy promises it.
 4. The old campaigns "SUV Car Sell Under 10K" and "Cars Selling Ad - Under 5k" still showed **Active** in Ads Manager on 17 Dec. Switch them off when this one goes live, so they don't compete.
 5. Publish with "Review and publish". Untick the 3 "Vote for Mohammod…" political drafts in the list.
+
+## Follow-up system (18 Dec 2026, Kabir ad account 1765276587199285)
+**1. Meta interest audiences (free):**
+- RT – Opened form/chat, didn't finish – 30d: all 4 Page forms, both C-HR forms and both Dec Special lead chats.
+- RT – Messaged Monsoor Page – 30d
+- RT – Engaged any Monsoor post/ad – 14d
+
+**2. Retargeting ad sets (DRAFTS, Perth postcodes only, these audiences only):**
+- "Dec Special – FOLLOW-UP retarget (interested people) – Perth": US$3/day, Cars + SUVs ads.
+- "C-HR – FOLLOW-UP retarget (interested people) – Perth": shares the C-HR US$10 campaign budget, reel + carousel.
+
+The audiences fill only after the main ads run; Meta needs roughly 100+ people before it will deliver. Publish with the main ads.
+
+**3. Human follow-up:** see the "Follow-up Sequence" sheet in the lead tracker.
+- First reply within 5 min (8 am – 9 pm).
+- C-HR call within 1 business day.
+- Then +24 h and +72 h; "No reply" after 7 days.
+- Visit reminders the day before and 2 h before.
+- Only contact people who contacted us first.
+- The Leads tab now has "Touches done" and "Last contact" columns and C-HR ad options.
+
+**4. Daily 9 am report:** still points at old account 329182567. Updating it to the Kabir account and adding a daily follow-up list needs the owner's OK (auto mode blocked the edit).
