@@ -5,6 +5,20 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 18 Dec 2026: all 4 ads built as DRAFTS in Kabir Ad Account (1765276587199285)
+- **Did:**
+  - **C-HR** (US$10/day, 22 postcodes, start 7 am Perth 18 Dec, end 11:59 pm Perth 31 Dec):
+    - Ad 1 reel: 9:16 v4-adsafe for feeds and stories/reels, 16:9 for search.
+    - Ad 2 carousel: 8 ad-safe cards with headlines and descriptions.
+    - Both ads: Book now button, form v2, multi-advertiser off, AI enhancements off.
+  - **Dec Special** (Engagement → Messenger only, US$10/day ad set, 23 postcodes, 8 am – 9 pm viewer time, same start and end):
+    - Cars <$5K and SUVs <$10K ads: 4:5 main image, 9:16 reels-safe for vertical, 1.91:1 for horizontal.
+    - Send message button, saved lead-chat templates.
+    - Music, brightness, Enhance CTA and crop-expand all off. No finance wording.
+  - Nothing published. Arfan publishes himself, after Meta's authentication (#3858385).
+- **Files:** STATUS only (the build lives in Meta).
+- **Next:** Arfan finishes authentication, then reviews and publishes only these 4 ads. Don't publish the "Tailored messages campaign 12/18/2026" draft. Switch off the old campaigns in 329182567 once the new ones are live.
+
 ## 18 Dec 2026: C-HR draft built in Kabir Ad Account (1765276587199285)
 - **Did:** the Higgsfield API route was blocked (the account sits in the Homayon Kabir portfolio, where Arfan doesn't have full control), so I built in Ads Manager in Chrome. Saved as a draft:
   - Campaign "C-HR Pre-Booking – Jan 2027 arrivals (Kabir acct)": Leads, US$10/day.
