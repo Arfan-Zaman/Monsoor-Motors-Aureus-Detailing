@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 18 Dec 2026: Number plate surround in our branding
+- **Did:** Redid the printer's plate surround proof (377 × 154 mm) in Monsoor branding: our real logo mark, Montserrat Bold, white plus one orange (PMS 172; dropped their off-brand PMS 137 amber). Black frame (printer's standard) is the print file; navy version made too, if the printer stocks navy.
+- **Files:** `Monsoor Motors/Brand Kit/04 Print/Number-Plate-Surround-377x154-Black.pdf` + `-Navy.pdf` + previews, new `Tools/make_plate_surround.py`, playbook tools table.
+- **Next:** send the Black PDF to the printer; ask them to print white + PMS 172 C only and treat the magenta dashed line as the plate window (not printed).
+
 ## 17 Dec 2026: Flyer v3 phone number back to 0434 137 393
 - **Did:** Arfan asked for the previous number. The flyer now shows the official shop number 0434 137 393 instead of 0433 205 162. Re-rendered the print PDF; preflight still passes (A5 trim, 3 mm bleed, 0 Type 3 fonts).
 - **Files:** `Aureus Detailing/11 Flyer/v3 Car Wash/flyer.html`, the PRINT PDF and preview JPG, playbook daily log.
