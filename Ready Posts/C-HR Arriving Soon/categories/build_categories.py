@@ -1,7 +1,7 @@
 """Flyer back side "Find your next car": five car categories (replaces the 17 Dec stock list).
 
 Arfan's brief, 18 Dec 2026: Japanese import (no price, just which cars we can import),
-Utes & vans, SUV under $10k, Budget under $5k, Family 7-8 seaters. Names only, no photos.
+Utes & vans, SUV under $10k, Budget under $5k, Family 7-8 seaters. Photos added 18 Dec (our cars first, Wikimedia for the rest).
 Utes/vans and family show a price range and "Call us for price".
 Models are examples of what we can source, not stock.
 
@@ -18,7 +18,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 DATE = "2026-12-18"
 
 # (title, price chip, note, [(model, short line, photo key in img/)])
-# Photos: Wikimedia Commons, cut out, plates blurred; credits in img/CREDITS.txt.
+# Photos: our own where available, else Wikimedia Commons; all framed alike (front 3/4, front right). Credits: img/CREDITS.txt.
 CATS = [
     ("Japanese imports", "Imported to order", "We show you the auction sheet before we bid", [
         ("Toyota C-HR Hybrid", "1.8 hybrid small SUV", "chr"),
@@ -79,11 +79,11 @@ h1{font-size:50px;white-space:nowrap;font-weight:900;line-height:1;letter-spacin
 .hd{background:var(--navy);color:var(--white);padding:9px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .hd h2{font-size:23px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
 .chip{flex:none;background:var(--orange);color:#fff;font-weight:900;font-size:15px;border-radius:999px;padding:5px 12px;white-space:nowrap}
-.cars{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:6px;padding:8px 9px 6px}
+.cars{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:5px 8px;padding:8px 10px 5px;align-items:start}
 .car{display:flex;flex-direction:column;min-height:0;min-width:0;text-align:center}
-.car i{flex:1;min-height:0;background:#fff center/contain no-repeat;border-radius:10px}
+.car i{flex:none;width:100%;aspect-ratio:1.75;background:#ddd center/cover no-repeat;border-radius:9px}
 .car b{font-weight:800;font-size:13.5px;letter-spacing:-.2px;line-height:1.12;margin-top:3px}
-.more{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed var(--soft);border-radius:10px;text-align:center;gap:2px}
+.more{aspect-ratio:1.75;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed var(--soft);border-radius:10px;text-align:center;gap:2px}
 .more b{font-size:16px;font-weight:900;color:var(--orange)}
 .more span{font-size:12px;font-weight:700;color:var(--grey)}
 .credit{font-size:10.5px;font-weight:500;opacity:.6;line-height:1.3}
@@ -120,8 +120,8 @@ def cat(title, chip, note, cars):
 def credit_line():
     c = json.loads((HERE / "img" / "credits.json").read_text())
     names = sorted({v["artist"].replace("User:", "").rstrip(".") for v in c.values()}, key=str.lower)
-    return ("Car photos are examples (illustrations, not our stock), from Wikimedia Commons, cut out with plates blurred. "
-            "By " + ", ".join(names) + ". Licences CC BY-SA 4.0, CC BY-SA 3.0, CC BY 2.0, CC0.")
+    return ("Photos: our own cars where we have them; the rest are examples from Wikimedia Commons (plates blurred, edges extended slightly) by "
+            + ", ".join(names) + ". Licences CC BY-SA 4.0, CC BY-SA 3.0, CC BY 2.0, CC0. Photos are examples, not stock.")
 
 
 def build_html():

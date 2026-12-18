@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 18 Dec 2026: Flyer back photos redone, our cars first, matched framing
+- **Did:** Arfan: use our photos where we have them, Wikimedia for the rest, keep backgrounds, match every angle. Now 10 of our own cars (C-HR pearl, HiAce, Kluger, Carnival from Arfan's WhatsApp zip, Pajero, RAV4, Corolla, Yaris, Outlander, Civic) + 19 Wikimedia. All front three-quarter with the front to the right, framed by the Vision car outline to the same size (about 92% width, 1.75:1), plates, a competitor's yard sign and a listing watermark blurred. Print PDF rebuilt.
+- **Files:** `Ready Posts/C-HR Arriving Soon/categories/img/` (+ CREDITS.txt), `build_categories.py`, Carnival originals in `Monsoor Motors/Cars/Kia Carnival 1HJU563/Original/`, 18 Dec print PDF and JPGs.
+- **Next:** Arfan to confirm the utes/vans and family price ranges, then print.
+
 ## 18 Dec 2026: Flyer back page, car photos added
 - **Did:** Every car on the "Find your next car" back now has a photo (29 free Wikimedia Commons photos, Arfan's choice). Each was cut out with Mac Vision onto the same white tile with a soft shadow, and number plates were blurred (Vision text detection + 3 by hand). SUVs under $10k now has 5 cars plus a "Many more" cell (Kluger dropped there, it's in Family). Photographer credits and "photos are examples" are in the fine print. Print PDF rebuilt.
 - **Files:** `Ready Posts/C-HR Arriving Soon/categories/` (`build_categories.py`, `img/*.jpg`, `img/CREDITS.txt`), `Tools/plate_text_boxes.swift`, the 18 Dec print PDF and JPGs in `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/`.
