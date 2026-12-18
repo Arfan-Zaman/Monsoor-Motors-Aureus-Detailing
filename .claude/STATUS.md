@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 19 Dec 2026: Old ad account (329182567) rebuilt as DRAFTS, not published
+- **Did:** In act 329182567 (Kabir account untouched): Dec Special campaign budget to US$20/day, Perth 23 postcodes kept, 13 car-buyer interests added, v2 SEO copy + "sales chat v2" Messenger templates on both ads, risky AI enhancements off. C-HR v2 ad set to US$20/day, 22 Perth postcodes, "SUVs" interest added; Ad 1 reel: Stories/Reels group swapped to the REELS-SAFE video (uploaded to this account), AI enhancements 0/5, follow-up chats on. Ad 2 (carousel, still named "Ad 1 … - Copy"): CTA Book now, AI enhancements 0/4. Review panel: our 2 ad sets + 4 ads show no errors. Nothing published; both ad sets still Off.
+- **Flags for owner:** (1) the table On/Off switch publishes straight away, so turning the ad sets on is left to you at publish time; (2) drafts also hold 3 "Vote for Mohammod Monsor" campaigns marked **Deleted** (with errors) and an audience edit on old ad set "SUV Car Under 10K" — not made by Claude; untick them in Review and publish if unwanted; (3) the account daily spending limit is about US$20, so 2 × $20 won't fully spend; (4) the account has never delivered before; (5) C-HR ad set has no end date and a value rule set "Age or Placement or Mobile OS (+2 more)" not added by Claude; (6) the daily 9 am report reads Kabir only.
+- **Files:** `.claude/STATUS.md`
+- **Next:** owner reviews and publishes; rename C-HR "Ad 1 … - Copy" to "Ad 2 – Carousel"; add old account to the daily report if it goes live.
+
 ## 18 Dec 2026: Dec Special ad copy + Messenger chats rewritten (SEO), published
 - **Did:** rewrote the headline and primary text on both live Dec Special ads using the saved local keywords ("cheap cars perth", "cheap used cars perth", Victoria Park, model names), added "more cars in the yard under $5K/$10K", and changed the CTA to "reply 1, 2, 3 or MORE". Replaced Meta's AI chat templates (one asked "Do you offer financing options?") with custom sales chats: greeting, 3 FAQs with answers, and an auto follow-up nudge. Published only these 2 ads; both are in Meta's quick review (Processing).
 - **Files:** `Monsoor Motors/Ad Campaigns/2026-12 December Special - Budget Cars/Copy and SEO/Captions.md` (live copy v2)
