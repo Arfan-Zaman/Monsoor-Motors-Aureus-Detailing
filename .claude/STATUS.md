@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 19 Dec 2026: Old account drafts finalised (small fixes)
+- **Did:** Renamed the C-HR carousel to "Ad 2 – Carousel 8 cards – Booking for January". Added the old account 329182567 (both campaigns, labelled "Old acct") to the daily 9 am report; it reports them once published. Checked: 4 ads + 2 ad sets saved as drafts, budgets US$20/day each, nothing published. C-HR end date and value rules are fixed text in this ad set (Meta does not allow editing them here); value rules are an account-level setting, left as is.
+- **Files:** `.claude/STATUS.md`; scheduled task `monsoor-dec-special-daily-ads-report` (outside the repo)
+- **Next:** owner publishes via "Review and publish", unticks the 3 "Vote for…" deletions and the "SUV Car Under 10K" edit if unwanted, and turns both ad sets On.
+
 ## 19 Dec 2026: Old ad account (329182567) rebuilt as DRAFTS, not published
 - **Did:** In act 329182567 (Kabir account untouched): Dec Special campaign budget to US$20/day, Perth 23 postcodes kept, 13 car-buyer interests added, v2 SEO copy + "sales chat v2" Messenger templates on both ads, risky AI enhancements off. C-HR v2 ad set to US$20/day, 22 Perth postcodes, "SUVs" interest added; Ad 1 reel: Stories/Reels group swapped to the REELS-SAFE video (uploaded to this account), AI enhancements 0/5, follow-up chats on. Ad 2 (carousel, still named "Ad 1 … - Copy"): CTA Book now, AI enhancements 0/4. Review panel: our 2 ad sets + 4 ads show no errors. Nothing published; both ad sets still Off.
 - **Flags for owner:** (1) the table On/Off switch publishes straight away, so turning the ad sets on is left to you at publish time; (2) drafts also hold 3 "Vote for Mohammod Monsor" campaigns marked **Deleted** (with errors) and an audience edit on old ad set "SUV Car Under 10K" — not made by Claude; untick them in Review and publish if unwanted; (3) the account daily spending limit is about US$20, so 2 × $20 won't fully spend; (4) the account has never delivered before; (5) C-HR ad set has no end date and a value rule set "Age or Placement or Mobile OS (+2 more)" not added by Claude; (6) the daily 9 am report reads Kabir only.
