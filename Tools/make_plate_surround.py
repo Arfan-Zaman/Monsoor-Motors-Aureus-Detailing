@@ -11,14 +11,14 @@ import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "Monsoor Motors"
 LOGO = ROOT / "Brand Kit/01 Logo/Monsoor-Logo-Horizontal-White.svg"
-FONT = pathlib.Path.home() / "Library/Fonts/Montserrat-Variable.ttf"
+FONTS = ROOT.parent / "Aureus Detailing/11 Flyer/v3 Car Wash/assets/fonts"  # static weights: no Type 3 fonts in the PDF
 OUT = ROOT / "Brand Kit/04 Print"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 ORANGE = "#FF5F15"  # print as PMS 172 C
 VARIANTS = {
-    "Black": "#000000",  # printer's standard 1001 MV Black frame
-    "Navy": "#0F2747",   # only if the printer stocks a navy frame
+    "Navy": "#0F2747",   # main file: brand navy, ask printer for PMS 2767 C frame / flood
+    "Black": "#000000",  # fallback: printer's standard 1001 MV Black frame
 }
 
 # The mark (car + sun) sits in this part of the logo's 579 x 140 viewBox.
@@ -48,7 +48,8 @@ def html(frame: str, preview: bool) -> str:
     mark_h = 15.5
     mark_w = mark_h * MARK_RATIO
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face {{ font-family: M; src: url('file://{FONT}'); font-weight: 100 900; }}
+@font-face {{ font-family: M; src: url('file://{FONTS}/Montserrat-600.ttf'); font-weight: 600; }}
+@font-face {{ font-family: M; src: url('file://{FONTS}/Montserrat-700.ttf'); font-weight: 700; }}
 @page {{ size: 377mm 154mm; margin: 0; }}
 html, body {{ margin: 0; padding: 0; background: {'#E9ECEF' if preview else 'transparent'}; }}
 .page {{ position: relative; width: 377mm; height: 154mm; font-family: M; }}
