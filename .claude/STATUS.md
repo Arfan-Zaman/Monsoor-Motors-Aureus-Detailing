@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 18 Dec 2026: Flyer back page, car photos added
+- **Did:** Every car on the "Find your next car" back now has a photo (29 free Wikimedia Commons photos, Arfan's choice). Each was cut out with Mac Vision onto the same white tile with a soft shadow, and number plates were blurred (Vision text detection + 3 by hand). SUVs under $10k now has 5 cars plus a "Many more" cell (Kluger dropped there, it's in Family). Photographer credits and "photos are examples" are in the fine print. Print PDF rebuilt.
+- **Files:** `Ready Posts/C-HR Arriving Soon/categories/` (`build_categories.py`, `img/*.jpg`, `img/CREDITS.txt`), `Tools/plate_text_boxes.swift`, the 18 Dec print PDF and JPGs in `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/`.
+- **Next:** Arfan to confirm the utes/vans and family price ranges, then print.
+
 ## 18 Dec 2026: C-HR flyer back page now "Find your next car" (5 categories)
 - **Did:** Replaced the 20-car stock-list back of the C-HR pre-order flyer with five categories of 6 cars each: Japanese imports (no price, auction sheet line), Utes and vans ($10k to $40k), SUVs under $10k, Budget cars under $5k, Family 7 and 8 seaters ($8k to $30k), plus a "Call us for price / Can't see your car? We'll find it" tile. Names only, no photos. Rebuilt the 2-sided print PDF (210 x 262.5 mm, 3 mm bleed).
 - **Files:** `Ready Posts/C-HR Arriving Soon/categories/build_categories.py` + `back.html`; `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/2026-12-18 Monsoor-Flyer-FINAL-2-SIDED-PRINT-210x262.5mm-3mm-bleed.pdf`, back HD JPG and WhatsApp JPG. The 17 Dec stock-list files are kept.

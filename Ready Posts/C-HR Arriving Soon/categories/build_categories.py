@@ -7,7 +7,7 @@ Models are examples of what we can source, not stock.
 
 Run:  /opt/miniconda3/bin/python -I "Ready Posts/C-HR Arriving Soon/categories/build_categories.py"
 """
-import pathlib, subprocess, shutil, sys
+import pathlib, subprocess, shutil, sys, json
 from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -17,47 +17,47 @@ FLYER = ROOT / "Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 DATE = "2026-12-18"
 
-# (title, price chip, note, [(model, short line)])
+# (title, price chip, note, [(model, short line, photo key in img/)])
+# Photos: Wikimedia Commons, cut out, plates blurred; credits in img/CREDITS.txt.
 CATS = [
     ("Japanese imports", "Imported to order", "We show you the auction sheet before we bid", [
-        ("Toyota C-HR Hybrid", "1.8 hybrid small SUV"),
-        ("Toyota Prius", "1.8 hybrid hatch"),
-        ("Toyota Aqua Hybrid", "1.5 hybrid city car"),
-        ("Toyota Harrier Hybrid 2021", "2.5 hybrid SUV"),
-        ("Honda Vezel Hybrid", "1.5 hybrid small SUV"),
-        ("Toyota Yaris Cross Hybrid", "1.5 hybrid compact SUV"),
+        ("Toyota C-HR Hybrid", "1.8 hybrid small SUV", "chr"),
+        ("Toyota Prius", "1.8 hybrid hatch", "prius"),
+        ("Toyota Aqua Hybrid", "1.5 hybrid city car", "aqua"),
+        ("Toyota Harrier 2021", "2.5 hybrid SUV", "harrier"),
+        ("Honda Vezel Hybrid", "1.5 hybrid small SUV", "vezel"),
+        ("Toyota Yaris Cross", "1.5 hybrid SUV", "yariscross"),
     ]),
     ("Utes and vans", "$10k to $40k", None, [
-        ("Toyota HiLux", "Diesel, 2WD or 4x4"),
-        ("Ford Ranger", "Turbo diesel, 4x4"),
-        ("Isuzu D-Max", "3.0 turbo diesel"),
-        ("Mitsubishi Triton", "Turbo diesel, 2WD or 4x4"),
-        ("Toyota HiAce", "Van or 12-seat commuter"),
-        ("Hyundai iLoad", "Turbo diesel van"),
+        ("Toyota HiLux", "Diesel, 2WD or 4x4", "hilux"),
+        ("Ford Ranger", "Turbo diesel, 4x4", "ranger"),
+        ("Isuzu D-Max", "3.0 turbo diesel", "dmax"),
+        ("Mitsubishi Triton", "Diesel, 2WD or 4x4", "triton"),
+        ("Toyota HiAce", "Van or 12-seater", "hiace"),
+        ("Hyundai iLoad", "Turbo diesel van", "iload"),
     ]),
     ("SUVs under $10k", "Under $10,000", None, [
-        ("Toyota RAV4", "Reliable, easy to park"),
-        ("Honda CR-V", "Big boot"),
-        ("Nissan X-Trail", "Roomy, 4x4 option"),
-        ("Mitsubishi Outlander", "5 or 7 seats"),
-        ("Subaru Forester", "All-wheel drive"),
-        ("Toyota Kluger", "V6, up to 7 seats"),
+        ("Toyota RAV4", "Reliable, easy to park", "rav4"),
+        ("Honda CR-V", "Big boot", "crv"),
+        ("Nissan X-Trail", "Roomy, 4x4 option", "xtrail"),
+        ("Mitsubishi Outlander", "5 or 7 seats", "outlander"),
+        ("Subaru Forester", "All-wheel drive", "forester"),
     ]),
     ("Budget cars under $5k", "Under $5,000", None, [
-        ("Toyota Corolla", "Cheap to run"),
-        ("Toyota Yaris", "Low fuel use"),
-        ("Honda Jazz", "Big space, small car"),
-        ("Mazda 2", "Easy city car"),
-        ("Hyundai Getz", "Good first car"),
-        ("Honda Civic", "Reliable sedan"),
+        ("Toyota Corolla", "Cheap to run", "corolla"),
+        ("Toyota Yaris", "Low fuel use", "yaris"),
+        ("Honda Jazz", "Big space, small car", "jazz"),
+        ("Mazda 2", "Easy city car", "mazda2"),
+        ("Hyundai Getz", "Good first car", "getz"),
+        ("Honda Civic", "Reliable sedan", "civic"),
     ]),
     ("Family 7 and 8 seaters", "$8k to $30k", None, [
-        ("Kia Carnival", "8 seats, sliding doors"),
-        ("Toyota Kluger", "7 seats, V6"),
-        ("Honda Odyssey", "7 or 8 seats"),
-        ("Toyota Tarago", "7 or 8 seats"),
-        ("Mitsubishi Pajero", "7 seats, 4WD"),
-        ("Toyota Noah or Voxy", "7 or 8 seats, Japanese import"),
+        ("Kia Carnival", "8 seats, sliding doors", "carnival"),
+        ("Toyota Kluger", "7 seats, V6", "kluger"),
+        ("Honda Odyssey", "7 or 8 seats", "odyssey"),
+        ("Toyota Tarago", "7 or 8 seats", "tarago"),
+        ("Mitsubishi Pajero", "7 seats, 4WD", "pajero"),
+        ("Toyota Noah or Voxy", "7-8 seats, import", "noah"),
     ]),
 ]
 
@@ -76,16 +76,19 @@ h1{font-size:50px;white-space:nowrap;font-weight:900;line-height:1;letter-spacin
 .tag b{color:var(--soft)}
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:14px;position:relative;padding-bottom:4px}
 .cat{background:var(--white);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:0;box-shadow:0 2px 0 rgba(15,39,71,.12)}
-.hd{background:var(--navy);color:var(--white);padding:13px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd{background:var(--navy);color:var(--white);padding:9px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .hd h2{font-size:23px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
 .chip{flex:none;background:var(--orange);color:#fff;font-weight:900;font-size:15px;border-radius:999px;padding:5px 12px;white-space:nowrap}
-ul{list-style:none;padding:8px 18px 6px;display:flex;flex-direction:column;flex:1;justify-content:space-around}
-li{display:flex;align-items:baseline;gap:8px;white-space:nowrap;border-bottom:1.5px solid var(--line);padding:3px 0}
-li:last-child{border-bottom:0}
-li::before{content:"✓";color:var(--orange);font-weight:900;font-size:16px}
-li b{font-weight:800;font-size:17.5px;letter-spacing:-.2px}
-li span{margin-left:auto;font-weight:600;font-size:14px;color:var(--grey)}
-.ft{border-top:3px solid var(--orange);padding:7px 18px 9px;font-weight:800;font-size:14.5px;display:flex;justify-content:space-between;align-items:center}
+.cars{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:6px;padding:8px 9px 6px}
+.car{display:flex;flex-direction:column;min-height:0;min-width:0;text-align:center}
+.car i{flex:1;min-height:0;background:#fff center/contain no-repeat;border-radius:10px}
+.car b{font-weight:800;font-size:13.5px;letter-spacing:-.2px;line-height:1.12;margin-top:3px}
+.more{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed var(--soft);border-radius:10px;text-align:center;gap:2px}
+.more b{font-size:16px;font-weight:900;color:var(--orange)}
+.more span{font-size:12px;font-weight:700;color:var(--grey)}
+.credit{font-size:10.5px;font-weight:500;opacity:.6;line-height:1.3}
+.car span{font-weight:600;font-size:11.5px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ft{border-top:3px solid var(--orange);padding:5px 18px 7px;font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:center}
 .ft em{font-style:normal;color:var(--orange)}
 .cfp{background:var(--navy);color:var(--white);border-radius:18px;padding:22px 26px;display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative;overflow:hidden}
 .cfp .k{align-self:flex-start;background:var(--orange);color:#fff;font-weight:900;font-size:14px;letter-spacing:.8px;border-radius:7px;padding:4px 9px}
@@ -93,7 +96,7 @@ li span{margin-left:auto;font-weight:600;font-size:14px;color:var(--grey)}
 .cfp h2 em{font-style:normal;color:var(--orange)}
 .cfp p{font-size:16px;font-weight:600;line-height:1.35;color:#D9DEE8;position:relative}
 .cfp .num{align-self:flex-start;background:var(--orange);color:#fff;border-radius:40px;font-weight:900;font-size:30px;padding:8px 22px;letter-spacing:.5px;position:relative}
-footer{background:var(--navy);color:var(--white);margin:0 -40px;padding:14px 40px 28px;display:flex;flex-direction:column;gap:10px;position:relative}
+footer{background:var(--navy);color:var(--white);margin:0 -40px;padding:12px 40px 22px;display:flex;flex-direction:column;gap:8px;position:relative}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .cta h3{font-size:25px;font-weight:900;line-height:1.1;letter-spacing:-.5px}
 .cta h3 em{font-style:normal;color:var(--orange)}
@@ -105,14 +108,25 @@ footer{background:var(--navy);color:var(--white);margin:0 -40px;padding:14px 40p
 
 
 def cat(title, chip, note, cars):
-    rows = "".join(f"<li><b>{m}</b><span>{s}</span></li>" for m, s in cars)
+    rows = "".join(f"<div class=car><i style=\"background-image:url('img/{k}.jpg')\"></i><b>{m}</b><span>{s}</span></div>" for m, s, k in cars)
+    if len(cars) < 6:
+        rows += '<div class="more"><b>Many more</b><span>Ask us for any model</span></div>'
     foot_html = (f'<div class="ft"><span>{note}</span></div>' if note
                  else '<div class="ft"><span><em>Call us</em> for today\'s price</span></div>')
     return (f'<article class="cat"><div class="hd"><h2>{title}</h2><span class="chip">{chip}</span></div>'
-            f'<ul>{rows}</ul>{foot_html}</article>')
+            f'<div class="cars">{rows}</div>{foot_html}</article>')
+
+
+def credit_line():
+    c = json.loads((HERE / "img" / "credits.json").read_text())
+    names = sorted({v["artist"].replace("User:", "").rstrip(".") for v in c.values()}, key=str.lower)
+    return ("Car photos are examples (illustrations, not our stock), from Wikimedia Commons, cut out with plates blurred. "
+            "By " + ", ".join(names) + ". Licences CC BY-SA 4.0, CC BY-SA 3.0, CC BY 2.0, CC0.")
 
 
 def build_html():
+    global CREDIT
+    CREDIT = credit_line()
     tiles = [cat(*c) for c in CATS]
     tiles.append('<article class="cfp"><span class="k">CALL US FOR PRICE</span>'
                  '<h2>Can\'t see your car? <em>We\'ll find it.</em></h2>'
@@ -125,10 +139,11 @@ def build_html():
             '  <span class="tag">Buy · Import · <b>Finance</b><br>Licensed dealer</span>\n</header>\n'
             '<section class="grid">\n' + "\n".join(tiles) + '\n</section>\n'
             '<footer>\n  <div class="cta"><div class="q"><h3>Visit or call us <em>today</em></h3>'
-            '<p>Cars listed are examples of what we can source; year, kilometres and price vary. Prices plus stamp duty and government charges.</p>'
+            '<p>Cars shown are examples of what we can source; year, kilometres and price vary. Prices plus stamp duty and government charges.</p>'
             '<p class="v">Finance available · Warranty options · Rent to own</p></div>'
             '<span class="call">0434 137 393</span></div>\n'
             '  <div class="fine"><span>530 Albany Hwy, Victoria Park WA 6100</span><span>monsoormotors.com.au</span><span>Dealer licence MD32748</span></div>\n'
+            f'  <div class="credit">{CREDIT}</div>\n'
             '</footer>\n</body></html>\n')
 
 
