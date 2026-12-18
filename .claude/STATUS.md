@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 19 Dec 2026: C-HR published in old account 329182567 (on Arfan's request)
+- **Did:** Found the C-HR ads already published (Ad 1 "In review") but the ad set back at US$10/day and Off (the $20 draft had not been kept). Set the ad set "3A v2 Prospecting – 22 postcodes – Instant form – 17 Dec" to US$20/day, turned it On and published that ad set only. Both C-HR ads (Reel, Carousel 8 cards) now "Preparing" at US$20/day. Audience: 22 Perth postcodes, interests incl. SUVs, hybrids, Toyota, used car, dealership. "Financial products" box is unticked. Dec Special and the other 7 drafts (incl. the "Vote for…" deletions) were NOT published.
+- **Files:** `.claude/STATUS.md`
+- **Next:** check in a few hours that both ads move to Active and start spending; pause manually at end of January (no end date). Dec Special still waits for owner's go.
+
 ## 19 Dec 2026: Old account drafts finalised (small fixes)
 - **Did:** Renamed the C-HR carousel to "Ad 2 – Carousel 8 cards – Booking for January". Added the old account 329182567 (both campaigns, labelled "Old acct") to the daily 9 am report; it reports them once published. Checked: 4 ads + 2 ad sets saved as drafts, budgets US$20/day each, nothing published. C-HR end date and value rules are fixed text in this ad set (Meta does not allow editing them here); value rules are an account-level setting, left as is.
 - **Files:** `.claude/STATUS.md`; scheduled task `monsoor-dec-special-daily-ads-report` (outside the repo)
