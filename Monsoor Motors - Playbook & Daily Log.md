@@ -242,3 +242,8 @@ Cutting a car out of its background: `Tools/subject_mask.swift` (above).
 - Lessons: the v2 studio-car flyer read as a car sale. A car wash flyer needs foam or water in the hero image. Arfan's typography reference was the Naspro "Premium CAR WASH" Instagram post.
 - Later the same day: the flyer phone number changed to 0433 205 162 (Arfan's request; the playbook business number is still 0434 137 393). The car image was upscaled 2x for free with `Tools/upscale_esrgan.py` (blended 50/50 with Lanczos), about 710 dpi in print. The cut-out was redone at 4320 px.
 - 17 Dec 2026: at Arfan's request the flyer number went back to the official 0434 137 393; PDF re-rendered.
+
+### 18 Dec 2026: C-HR flyer back page, "Find your next car" categories
+- What we made: new back for the C-HR pre-order flyer, replacing the stock list. Five categories, 6 example models each (names and a short line, no photos): Japanese imports (Arfan: no price, only which cars we can import; C-HR Hybrid, Prius, Aqua, Harrier Hybrid 2021, Vezel Hybrid, Yaris Cross Hybrid), Utes and vans ($10k to $40k), SUVs under $10k, Budget cars under $5k, Family 7 and 8 seaters ($8k to $30k), and a "Call us for price" tile.
+- Files: `Ready Posts/C-HR Arriving Soon/categories/build_categories.py` (edit the CATS list and rerun); `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/2026-12-18 Monsoor-Flyer-FINAL-2-SIDED-PRINT-210x262.5mm-3mm-bleed.pdf`.
+- Open: the utes/vans and family ranges are my estimates from past stock; Arfan to confirm.

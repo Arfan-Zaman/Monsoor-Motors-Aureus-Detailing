@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 18 Dec 2026: C-HR flyer back page now "Find your next car" (5 categories)
+- **Did:** Replaced the 20-car stock-list back of the C-HR pre-order flyer with five categories of 6 cars each: Japanese imports (no price, auction sheet line), Utes and vans ($10k to $40k), SUVs under $10k, Budget cars under $5k, Family 7 and 8 seaters ($8k to $30k), plus a "Call us for price / Can't see your car? We'll find it" tile. Names only, no photos. Rebuilt the 2-sided print PDF (210 x 262.5 mm, 3 mm bleed).
+- **Files:** `Ready Posts/C-HR Arriving Soon/categories/build_categories.py` + `back.html`; `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/2026-12-18 Monsoor-Flyer-FINAL-2-SIDED-PRINT-210x262.5mm-3mm-bleed.pdf`, back HD JPG and WhatsApp JPG. The 17 Dec stock-list files are kept.
+- **Next:** Arfan to confirm the two price ranges (I set them from past stock prices) and the model lists, then print.
+
 ## 17 Dec 2026: Flyer v3 phone number back to 0434 137 393
 - **Did:** Arfan asked for the previous number. The flyer now shows the official shop number 0434 137 393 instead of 0433 205 162. Re-rendered the print PDF; preflight still passes (A5 trim, 3 mm bleed, 0 Type 3 fonts).
 - **Files:** `Aureus Detailing/11 Flyer/v3 Car Wash/flyer.html`, the PRINT PDF and preview JPG, playbook daily log.
