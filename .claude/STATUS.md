@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 19 Dec 2026: Dec Special published in old account 329182567 (on Arfan's request)
+- **Did:** Turned the ad set "Dec Special – Perth 23 postcodes – Messenger" On and published only Dec Special items (campaign, ad set, SUVs ad; the Cars ad edits were already live). Unticked the 3 "Vote for Mohammod Monsor" deletions; they stay unpublished. All 4 ads (Cars, SUVs, C-HR reel, C-HR carousel) are now in Meta review (In review / Processing / Preparing). Audience: Perth postcodes only, 8 am–9 pm viewer time, "financial products" box unticked.
+- **Budget:** the live Dec Special campaign budget is US$29.32/day (my earlier US$20 draft was not kept). Arfan said "dont increase budget"; nothing was raised. One attempt to set US$20 did not save; budget left at US$29.32. Meta shows a warning suggesting more budget; ignored.
+- **Files:** `.claude/STATUS.md`
+- **Next:** check in a few hours that all 4 ads go Active and start spending. Ask Arfan whether to lower Dec Special to US$20/day.
+
 ## 19 Dec 2026: C-HR published in old account 329182567 (on Arfan's request)
 - **Did:** Found the C-HR ads already published (Ad 1 "In review") but the ad set back at US$10/day and Off (the $20 draft had not been kept). Set the ad set "3A v2 Prospecting – 22 postcodes – Instant form – 17 Dec" to US$20/day, turned it On and published that ad set only. Both C-HR ads (Reel, Carousel 8 cards) now "Preparing" at US$20/day. Audience: 22 Perth postcodes, interests incl. SUVs, hybrids, Toyota, used car, dealership. "Financial products" box is unticked. Dec Special and the other 7 drafts (incl. the "Vote for…" deletions) were NOT published.
 - **Files:** `.claude/STATUS.md`
