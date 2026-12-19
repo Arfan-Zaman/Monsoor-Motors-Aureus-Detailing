@@ -57,29 +57,29 @@ CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1350px;font-family:M,sans-serif;color:var(--white)}
 body{background:radial-gradient(900px 520px at 88% -8%,rgba(255,95,21,.16),transparent 60%),linear-gradient(180deg,#123056 0%,var(--navy) 38%,var(--deep) 100%);
- padding:30px 44px 0;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative}
-header{display:flex;align-items:center;gap:26px;position:relative;padding-bottom:16px;border-bottom:1px solid var(--line)}
+ padding:24px 30px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative}
+header{display:flex;align-items:center;gap:26px;position:relative;padding-bottom:12px;border-bottom:1px solid var(--line)}
 header::after{content:"";position:absolute;left:0;bottom:-1px;width:120px;height:2px;background:var(--orange)}
 .logo img{height:52px;display:block}
 h1{font-size:46px;white-space:nowrap;font-weight:800;line-height:1;letter-spacing:-1.6px;color:var(--white)}
 .tag{margin-left:auto;border:1px solid rgba(255,95,21,.55);color:var(--white);font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;white-space:nowrap;text-align:center;line-height:1.35;letter-spacing:.2px}
 .tag b{color:var(--orange);font-weight:800}
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:12px;position:relative;padding-bottom:6px}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:10px;position:relative;padding-bottom:6px}
 .cat{background:linear-gradient(180deg,rgba(247,245,242,.06),rgba(247,245,242,.025));border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
-.hd{padding:12px 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.hd h2{font-size:22px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;display:flex;align-items:center;gap:11px}
+.hd{padding:9px 14px 4px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd h2{font-size:21px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;display:flex;align-items:center;gap:11px}
 .hd h2::before{content:"";width:4px;height:22px;border-radius:2px;background:var(--orange)}
 .hd .r{display:flex;align-items:center;gap:14px}
 .hd .n{font-weight:600;font-size:14px;color:var(--mist)}
 .hd .n em{font-style:normal;color:var(--white);font-weight:800}
 .chip{flex:none;background:var(--orange);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:5px 13px;white-space:nowrap;letter-spacing:.2px}
-.cars{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:4px 16px 12px;align-items:center;align-content:center}
+.cars{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:4px 9px 8px;align-items:center;align-content:center}
 .car{display:flex;flex-direction:column;min-height:0;min-width:0;text-align:center}
-.car i{flex:none;width:100%;aspect-ratio:1.6;background:#1a2f4f center/cover no-repeat;border-radius:10px;box-shadow:0 0 0 1px rgba(247,245,242,.14),0 8px 18px rgba(0,0,0,.35)}
-.car b{white-space:nowrap;font-weight:700;font-size:17px;letter-spacing:-.2px;line-height:1.12;margin-top:8px;color:var(--white)}
+.car i{flex:none;width:100%;aspect-ratio:1.48;background:#1a2f4f center 62%/cover no-repeat;border-radius:10px;box-shadow:0 0 0 1px rgba(247,245,242,.14),0 8px 18px rgba(0,0,0,.35)}
+.car b{white-space:nowrap;font-weight:700;font-size:17px;letter-spacing:-.2px;line-height:1.12;margin-top:6px;color:var(--white)}
 .car span{font-weight:500;font-size:13.5px;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .credit{font-size:10.5px;font-weight:500;color:var(--mist);opacity:.7;line-height:1.3}
-footer{background:var(--ink);margin:0 -44px;padding:16px 44px 24px;display:flex;flex-direction:column;gap:9px;position:relative;border-top:1px solid rgba(255,95,21,.45)}
+footer{background:var(--ink);margin:0 -30px;padding:14px 34px 22px;display:flex;flex-direction:column;gap:9px;position:relative;border-top:1px solid rgba(255,95,21,.45)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .cta h3{font-size:25px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
 .cta h3 em{font-style:normal;color:var(--orange)}
