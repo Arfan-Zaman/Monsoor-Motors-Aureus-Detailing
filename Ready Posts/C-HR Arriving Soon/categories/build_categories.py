@@ -15,7 +15,7 @@ ROOT = HERE.parents[2]
 FINAL = HERE.parent / "FINAL"
 FLYER = ROOT / "Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-DATE = "2026-12-18"
+DATE = "2026-12-20"
 
 # (title, price chip, note, [(model, short line, photo key in img/)])
 # Layout and photo sources from Arfan's hand sketch, 20 Dec 2026: 4 rows of 5.
@@ -53,50 +53,40 @@ CATS = [
 
 CSS = """
 @font-face{font-family:M;src:url("../../../Monsoor Motors/Brand Kit/00 Fonts/Montserrat-Variable.ttf");font-weight:100 900}
-:root{--navy:#0F2747;--orange:#FF5F15;--white:#F7F5F2;--grey:#5E6778;--line:#E6E1DA;--soft:#FFB08A}
+:root{--navy:#0F2747;--deep:#0A1B33;--ink:#071428;--orange:#FF5F15;--white:#F7F5F2;--mist:#A9B6C9;--line:rgba(247,245,242,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1080px;height:1350px;font-family:M,sans-serif;color:var(--navy)}
-body{background:var(--orange);padding:18px 40px 0;display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative}
-body::before{content:"";position:absolute;right:-220px;top:-260px;width:620px;height:620px;border-radius:50%;background:rgba(255,255,255,.10)}
-header{display:flex;align-items:center;gap:22px;position:relative}
-.logo{background:var(--white);border-radius:18px;padding:10px 18px;flex:none}
-.logo img{height:50px;display:block}
-h1{font-size:50px;white-space:nowrap;font-weight:900;line-height:1;letter-spacing:-2.2px}
-.tag{margin-left:auto;background:var(--navy);color:var(--white);font-weight:800;font-size:18px;padding:9px 16px;border-radius:12px;white-space:nowrap;text-align:center;line-height:1.3}
-.tag b{color:var(--soft)}
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:12px;position:relative;padding-bottom:4px}
-.cat{background:var(--white);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:0;box-shadow:0 2px 0 rgba(15,39,71,.12)}
-.hd{background:var(--navy);color:var(--white);padding:9px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+html,body{width:1080px;height:1350px;font-family:M,sans-serif;color:var(--white)}
+body{background:radial-gradient(900px 520px at 88% -8%,rgba(255,95,21,.16),transparent 60%),linear-gradient(180deg,#123056 0%,var(--navy) 38%,var(--deep) 100%);
+ padding:30px 44px 0;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative}
+header{display:flex;align-items:center;gap:26px;position:relative;padding-bottom:16px;border-bottom:1px solid var(--line)}
+header::after{content:"";position:absolute;left:0;bottom:-1px;width:120px;height:2px;background:var(--orange)}
+.logo img{height:52px;display:block}
+h1{font-size:46px;white-space:nowrap;font-weight:800;line-height:1;letter-spacing:-1.6px;color:var(--white)}
+.tag{margin-left:auto;border:1px solid rgba(255,95,21,.55);color:var(--white);font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;white-space:nowrap;text-align:center;line-height:1.35;letter-spacing:.2px}
+.tag b{color:var(--orange);font-weight:800}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:12px;position:relative;padding-bottom:6px}
+.cat{background:linear-gradient(180deg,rgba(247,245,242,.06),rgba(247,245,242,.025));border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.hd{padding:12px 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd h2{font-size:22px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;display:flex;align-items:center;gap:11px}
+.hd h2::before{content:"";width:4px;height:22px;border-radius:2px;background:var(--orange)}
 .hd .r{display:flex;align-items:center;gap:14px}
-.hd .n{font-weight:700;font-size:14.5px;color:var(--soft)}
-.hd .n em{font-style:normal;color:#fff;font-weight:900}
-.hd h2{font-size:23px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
-.chip{flex:none;background:var(--orange);color:#fff;font-weight:900;font-size:15px;border-radius:999px;padding:5px 12px;white-space:nowrap}
-.cars{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:10px 12px;align-items:center;align-content:center}
+.hd .n{font-weight:600;font-size:14px;color:var(--mist)}
+.hd .n em{font-style:normal;color:var(--white);font-weight:800}
+.chip{flex:none;background:var(--orange);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:5px 13px;white-space:nowrap;letter-spacing:.2px}
+.cars{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:4px 16px 12px;align-items:center;align-content:center}
 .car{display:flex;flex-direction:column;min-height:0;min-width:0;text-align:center}
-.car i{flex:none;width:100%;aspect-ratio:1.6;background:#ddd center/cover no-repeat;border-radius:9px}
-.car b{white-space:nowrap;font-weight:800;font-size:17.5px;letter-spacing:-.2px;line-height:1.12;margin-top:3px}
-.more{aspect-ratio:1.75;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed var(--soft);border-radius:10px;text-align:center;gap:2px}
-.more b{font-size:16px;font-weight:900;color:var(--orange)}
-.more span{font-size:12px;font-weight:700;color:var(--grey)}
-.credit{font-size:10.5px;font-weight:500;opacity:.6;line-height:1.3}
-.car span{font-weight:600;font-size:14.5px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
-.ft{border-top:3px solid var(--orange);padding:5px 18px 7px;font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:center}
-.ft em{font-style:normal;color:var(--orange)}
-.cfp{background:var(--navy);color:var(--white);border-radius:18px;padding:22px 26px;display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative;overflow:hidden}
-.cfp .k{align-self:flex-start;background:var(--orange);color:#fff;font-weight:900;font-size:14px;letter-spacing:.8px;border-radius:7px;padding:4px 9px}
-.cfp h2{font-size:38px;font-weight:900;line-height:1.02;letter-spacing:-1.2px}
-.cfp h2 em{font-style:normal;color:var(--orange)}
-.cfp p{font-size:16px;font-weight:600;line-height:1.35;color:#D9DEE8;position:relative}
-.cfp .num{align-self:flex-start;background:var(--orange);color:#fff;border-radius:40px;font-weight:900;font-size:30px;padding:8px 22px;letter-spacing:.5px;position:relative}
-footer{background:var(--navy);color:var(--white);margin:0 -40px;padding:12px 40px 22px;display:flex;flex-direction:column;gap:8px;position:relative}
+.car i{flex:none;width:100%;aspect-ratio:1.6;background:#1a2f4f center/cover no-repeat;border-radius:10px;box-shadow:0 0 0 1px rgba(247,245,242,.14),0 8px 18px rgba(0,0,0,.35)}
+.car b{white-space:nowrap;font-weight:700;font-size:17px;letter-spacing:-.2px;line-height:1.12;margin-top:8px;color:var(--white)}
+.car span{font-weight:500;font-size:13.5px;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.credit{font-size:10.5px;font-weight:500;color:var(--mist);opacity:.7;line-height:1.3}
+footer{background:var(--ink);margin:0 -44px;padding:16px 44px 24px;display:flex;flex-direction:column;gap:9px;position:relative;border-top:1px solid rgba(255,95,21,.45)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.cta h3{font-size:25px;font-weight:900;line-height:1.1;letter-spacing:-.5px}
+.cta h3{font-size:25px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
 .cta h3 em{font-style:normal;color:var(--orange)}
-.cta p{font-size:13.5px;font-weight:600;line-height:1.35;color:#D9DEE8;margin-top:4px}
-.cta p.v{color:var(--soft);font-weight:700;font-size:14.5px}
-.call{flex:none;background:var(--orange);color:#fff;border-radius:44px;font-weight:900;font-size:32px;padding:10px 28px;letter-spacing:.5px}
-.fine{font-size:15px;font-weight:500;opacity:.85;display:flex;justify-content:space-between}
+.cta p{font-size:13.5px;font-weight:500;line-height:1.4;color:var(--mist);margin-top:5px}
+.cta p.v{color:var(--white);font-weight:600;font-size:14px}
+.call{flex:none;background:var(--orange);color:#fff;border-radius:44px;font-weight:800;font-size:31px;padding:11px 30px;letter-spacing:.6px;box-shadow:0 10px 26px rgba(255,95,21,.28)}
+.fine{font-size:14.5px;font-weight:500;color:var(--mist);display:flex;justify-content:space-between}
 """
 
 
@@ -122,7 +112,7 @@ def build_html():
 
     return ('<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><title>Monsoor Motors car categories (flyer back)</title>'
             f'<style>{CSS}</style></head>\n<body>\n<header>\n'
-            '  <div class="logo"><img src="../../../Monsoor Motors/Brand Kit/01 Logo/Monsoor-Logo-Horizontal-Navy.png" alt="Monsoor Motors"></div>\n'
+            '  <div class="logo"><img src="../../../Monsoor Motors/Brand Kit/01 Logo/Monsoor-Logo-Horizontal-White.png" alt="Monsoor Motors"></div>\n'
             '  <h1>Find your next car</h1>\n'
             '  <span class="tag">Buy · Import · <b>Finance</b><br>Licensed dealer</span>\n</header>\n'
             '<section class="grid">\n' + "\n".join(tiles) + '\n</section>\n'
@@ -174,10 +164,11 @@ def main():
     jpg = FINAL / "Monsoor-Categories-BACK-1080x1350.jpg"
     Image.open(png1).convert("RGB").save(jpg, quality=92)
     shutil.copy(jpg, FLYER / f"{DATE} Monsoor-Flyer-BACK-Categories-WhatsApp-Facebook-1080x1350.jpg")
-    front3 = FINAL / "Monsoor-CHR-Hybrid-Preorder-FINAL-PRINT-3240x4050.png"
+    front3 = FINAL / "Monsoor-CHR-Premium-FRONT-PRINT-3240x4050.png"   # premium navy front (chr-flyer-premium.html)
     print_ready(front3, png3, FLYER / f"{DATE} Monsoor-Flyer-FINAL-2-SIDED-PRINT-210x262.5mm-3mm-bleed.pdf")
-    Image.open(png3).convert("RGB").resize((2160, 2700), Image.LANCZOS).save(
-        FLYER / f"{DATE} Monsoor-Flyer-FINAL-BACK-HD-2160x2700.jpg", quality=92)
+    for src, name in [(front3, "FRONT"), (png3, "BACK")]:
+        Image.open(src).convert("RGB").resize((2160, 2700), Image.LANCZOS).save(
+            FLYER / f"{DATE} Monsoor-Flyer-FINAL-{name}-HD-2160x2700.jpg", quality=92)
     print("done")
 
 
