@@ -18,46 +18,36 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 DATE = "2026-12-18"
 
 # (title, price chip, note, [(model, short line, photo key in img/)])
-# Photos: our own where available, else Wikimedia Commons; all framed alike (front 3/4, front right). Credits: img/CREDITS.txt.
+# Layout and photo sources from Arfan's hand sketch, 20 Dec 2026: 4 rows of 5.
+# Our photos where we have them (auction / website / studio), Wikimedia for the rest. Credits: img/CREDITS.txt.
 CATS = [
     ("Japanese imports", "Imported to order", "We show you the auction sheet before we bid", [
-        ("Toyota C-HR Hybrid", "1.8 hybrid small SUV", "chr"),
-        ("Toyota Prius", "1.8 hybrid hatch", "prius"),
-        ("Toyota Aqua Hybrid", "1.5 hybrid city car", "aqua"),
-        ("Toyota Harrier 2021", "2.5 hybrid SUV", "harrier"),
-        ("Honda Vezel Hybrid", "1.5 hybrid small SUV", "vezel"),
-        ("Toyota Yaris Cross", "1.5 hybrid SUV", "yariscross"),
+        ("Toyota C-HR G", "2019 hybrid · pearl", "chr_pearl"),
+        ("C-HR Mode-Bruno", "2019 hybrid · brown roof", "chr_bruno"),
+        ("C-HR Mode-Nero", "2019 hybrid · black", "chr_black"),
+        ("Toyota Prius", "2022 · 1.8 hybrid", "prius"),
+        ("Toyota Harrier", "2021 · 2.5 hybrid", "harrier"),
     ]),
-    ("Utes and vans", "$10k to $40k", None, [
-        ("Toyota HiLux", "Diesel, 2WD or 4x4", "hilux"),
-        ("Ford Ranger", "Turbo diesel, 4x4", "ranger"),
-        ("Isuzu D-Max", "3.0 turbo diesel", "dmax"),
-        ("Mitsubishi Triton", "Diesel, 2WD or 4x4", "triton"),
-        ("Toyota HiAce", "Van or 12-seater", "hiace"),
-        ("Hyundai iLoad", "Turbo diesel van", "iload"),
+    ("Family 7 and 8 seaters and vans", "$8k to $30k", None, [
+        ("Kia Carnival", "2018 · 8 seats", "carnival"),
+        ("Mitsubishi Pajero", "2012 · 7 seats, 4WD", "pajero"),
+        ("Toyota Estima", "2010 · 7 or 8 seats", "estima"),
+        ("Toyota HiAce", "2014 · commuter van", "hiace"),
+        ("Toyota Prado", "2015 · 4WD", "prado"),
     ]),
     ("SUVs under $10k", "Under $10,000", None, [
-        ("Toyota RAV4", "Reliable, easy to park", "rav4"),
-        ("Honda CR-V", "Big boot", "crv"),
-        ("Nissan X-Trail", "Roomy, 4x4 option", "xtrail"),
-        ("Mitsubishi Outlander", "5 or 7 seats", "outlander"),
-        ("Subaru Forester", "All-wheel drive", "forester"),
+        ("Outlander ES 4x4", "2014 · Mitsubishi", "out14"),
+        ("Mercedes ML 300", "2009 · diesel AWD", "merc"),
+        ("Lexus RX350", "2008 · V6, sunroof", "lexus"),
+        ("Hyundai Tucson", "Compact SUV", "tucson"),
+        ("Toyota RAV4", "Reliable SUV", "rav4"),
     ]),
     ("Budget cars under $5k", "Under $5,000", None, [
-        ("Toyota Corolla", "Cheap to run", "corolla"),
-        ("Toyota Yaris", "Low fuel use", "yaris"),
-        ("Honda Jazz", "Big space, small car", "jazz"),
-        ("Mazda 2", "Easy city car", "mazda2"),
-        ("Hyundai Getz", "Good first car", "getz"),
-        ("Honda Civic", "Reliable sedan", "civic"),
-    ]),
-    ("Family 7 and 8 seaters", "$8k to $30k", None, [
-        ("Kia Carnival", "8 seats, sliding doors", "carnival"),
-        ("Toyota Kluger", "7 seats, V6", "kluger"),
-        ("Honda Odyssey", "7 or 8 seats", "odyssey"),
-        ("Toyota Tarago", "7 or 8 seats", "tarago"),
-        ("Mitsubishi Pajero", "7 seats, 4WD", "pajero"),
-        ("Toyota Noah or Voxy", "7-8 seats, import", "noah"),
+        ("Toyota Corolla", "2007 · hatch", "corolla"),
+        ("Honda Accord", "2009 · sedan", "accord"),
+        ("Honda Jazz GLi", "2006 · hatch", "jazz"),
+        ("Suzuki Swift", "2010 · hatch", "swift"),
+        ("Mitsubishi Colt", "Small hatch", "colt"),
     ]),
 ]
 
@@ -74,20 +64,23 @@ header{display:flex;align-items:center;gap:22px;position:relative}
 h1{font-size:50px;white-space:nowrap;font-weight:900;line-height:1;letter-spacing:-2.2px}
 .tag{margin-left:auto;background:var(--navy);color:var(--white);font-weight:800;font-size:18px;padding:9px 16px;border-radius:12px;white-space:nowrap;text-align:center;line-height:1.3}
 .tag b{color:var(--soft)}
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:14px;position:relative;padding-bottom:4px}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:12px;position:relative;padding-bottom:4px}
 .cat{background:var(--white);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:0;box-shadow:0 2px 0 rgba(15,39,71,.12)}
 .hd{background:var(--navy);color:var(--white);padding:9px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd .r{display:flex;align-items:center;gap:14px}
+.hd .n{font-weight:700;font-size:14.5px;color:var(--soft)}
+.hd .n em{font-style:normal;color:#fff;font-weight:900}
 .hd h2{font-size:23px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
 .chip{flex:none;background:var(--orange);color:#fff;font-weight:900;font-size:15px;border-radius:999px;padding:5px 12px;white-space:nowrap}
-.cars{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:5px 8px;padding:8px 10px 5px;align-items:start}
+.cars{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:10px 12px;align-items:center;align-content:center}
 .car{display:flex;flex-direction:column;min-height:0;min-width:0;text-align:center}
-.car i{flex:none;width:100%;aspect-ratio:1.75;background:#ddd center/cover no-repeat;border-radius:9px}
-.car b{font-weight:800;font-size:13.5px;letter-spacing:-.2px;line-height:1.12;margin-top:3px}
+.car i{flex:none;width:100%;aspect-ratio:1.6;background:#ddd center/cover no-repeat;border-radius:9px}
+.car b{white-space:nowrap;font-weight:800;font-size:17.5px;letter-spacing:-.2px;line-height:1.12;margin-top:3px}
 .more{aspect-ratio:1.75;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed var(--soft);border-radius:10px;text-align:center;gap:2px}
 .more b{font-size:16px;font-weight:900;color:var(--orange)}
 .more span{font-size:12px;font-weight:700;color:var(--grey)}
 .credit{font-size:10.5px;font-weight:500;opacity:.6;line-height:1.3}
-.car span{font-weight:600;font-size:11.5px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.car span{font-weight:600;font-size:14.5px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .ft{border-top:3px solid var(--orange);padding:5px 18px 7px;font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:center}
 .ft em{font-style:normal;color:var(--orange)}
 .cfp{background:var(--navy);color:var(--white);border-radius:18px;padding:22px 26px;display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative;overflow:hidden}
@@ -109,37 +102,32 @@ footer{background:var(--navy);color:var(--white);margin:0 -40px;padding:12px 40p
 
 def cat(title, chip, note, cars):
     rows = "".join(f"<div class=car><i style=\"background-image:url('img/{k}.jpg')\"></i><b>{m}</b><span>{s}</span></div>" for m, s, k in cars)
-    if len(cars) < 6:
-        rows += '<div class="more"><b>Many more</b><span>Ask us for any model</span></div>'
-    foot_html = (f'<div class="ft"><span>{note}</span></div>' if note
-                 else '<div class="ft"><span><em>Call us</em> for today\'s price</span></div>')
-    return (f'<article class="cat"><div class="hd"><h2>{title}</h2><span class="chip">{chip}</span></div>'
-            f'<div class="cars">{rows}</div>{foot_html}</article>')
+    side = f'<span class="n">{note}</span>' if note else '<span class="n"><em>Call us</em> for today\'s price</span>'
+    return (f'<article class="cat"><div class="hd"><h2>{title}</h2><div class="r">{side}<span class="chip">{chip}</span></div></div>'
+            f'<div class="cars">{rows}</div></article>')
 
 
 def credit_line():
     c = json.loads((HERE / "img" / "credits.json").read_text())
     names = sorted({v["artist"].replace("User:", "").rstrip(".") for v in c.values()}, key=str.lower)
-    return ("Photos: our own cars where we have them; the rest are examples from Wikimedia Commons (plates blurred, edges extended slightly) by "
-            + ", ".join(names) + ". Licences CC BY-SA 4.0, CC BY-SA 3.0, CC BY 2.0, CC0. Photos are examples, not stock.")
+    lic = sorted({v["lic"] for v in c.values()})
+    return ("Photos: our own cars where we have them; the rest are examples from Wikimedia Commons (plates blurred) by "
+            + ", ".join(names) + ". Licences " + ", ".join(lic) + ". Cars shown are examples, not current stock.")
 
 
 def build_html():
     global CREDIT
     CREDIT = credit_line()
     tiles = [cat(*c) for c in CATS]
-    tiles.append('<article class="cfp"><span class="k">CALL US FOR PRICE</span>'
-                 '<h2>Can\'t see your car? <em>We\'ll find it.</em></h2>'
-                 '<p>Tell us the model, year and budget. We search local stock and Japanese auctions and call you back with a price.</p>'
-                 '<span class="num">0434 137 393</span></article>')
+
     return ('<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><title>Monsoor Motors car categories (flyer back)</title>'
             f'<style>{CSS}</style></head>\n<body>\n<header>\n'
             '  <div class="logo"><img src="../../../Monsoor Motors/Brand Kit/01 Logo/Monsoor-Logo-Horizontal-Navy.png" alt="Monsoor Motors"></div>\n'
             '  <h1>Find your next car</h1>\n'
             '  <span class="tag">Buy · Import · <b>Finance</b><br>Licensed dealer</span>\n</header>\n'
             '<section class="grid">\n' + "\n".join(tiles) + '\n</section>\n'
-            '<footer>\n  <div class="cta"><div class="q"><h3>Visit or call us <em>today</em></h3>'
-            '<p>Cars shown are examples of what we can source; year, kilometres and price vary. Prices plus stamp duty and government charges.</p>'
+            '<footer>\n  <div class="cta"><div class="q"><h3>Can\'t see your car? <em>We\'ll find it.</em></h3>'
+            '<p>Tell us the model, year and budget; we search local stock and Japanese auctions. Prices plus stamp duty and government charges.</p>'
             '<p class="v">Finance available · Warranty options · Rent to own</p></div>'
             '<span class="call">0434 137 393</span></div>\n'
             '  <div class="fine"><span>530 Albany Hwy, Victoria Park WA 6100</span><span>monsoormotors.com.au</span><span>Dealer licence MD32748</span></div>\n'
