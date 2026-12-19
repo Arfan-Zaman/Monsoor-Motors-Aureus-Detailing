@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 20 Dec 2026: Suzuki Swift 1GCL872 stock photos edited (Adobe)
+- **Did:** 16 WhatsApp yard photos edited with Adobe (batch-edit skill): auto-straighten, auto-tone, highlights -60, darks +40. No grade, no preset, no crop. A 4:5 crop was tried, but it cut the front bumper and plate, so Arfan chose to keep 4:3. Originals kept.
+- **Files:** `Cars/Suzuki Swift 1GCL872/Originals/`, `Cars/Suzuki Swift 1GCL872/Edited (Adobe tone fix)/`.
+- **Next:** Arfan to check; optional 4:5 social versions with white bars, or sale cards.
+
 ## 20 Dec 2026: Flyer back, cars made bigger
 - **Did:** Car photo tiles enlarged about 25% in area (side margins 44 to 30 px, tighter gaps, slimmer row headers, tile crop 1.6 to 1.48 so each car fills about 98% of its tile). Checked at print size: no car clipped; content stays about 6 mm inside the trim. Print PDF rebuilt.
 - **Files:** `Ready Posts/C-HR Arriving Soon/categories/build_categories.py`, 20 Dec print PDF and JPGs.
