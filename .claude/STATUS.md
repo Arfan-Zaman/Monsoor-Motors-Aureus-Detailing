@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 20 Dec 2026: Flyer back rebuilt from Arfan's sketch (4 rows of 5)
+- **Did:** Four categories, 5 cars each, photo source per Arfan's sketch: Japanese imports (our 3 upscaled C-HR auction photos, Prius 2022 and Harrier 2021 from Wikimedia), Family 7-8 seaters and vans (Carnival + Pajero website, Estima Wikimedia, HiAce studio, Prado Wikimedia), SUVs under $10k (Outlander 2014 + website, ML 300 + RX350 studio, Tucson + RAV4 Wikimedia), Budget under $5k (Corolla + Accord website, Jazz GLi, Swift, Colt Wikimedia). Utes category and the call-for-price tile removed; "Can't see your car? We'll find it" moved to the footer. Same framing on every photo, plates and a competitor's sign blurred. Print PDF rebuilt.
+- **Files:** `Ready Posts/C-HR Arriving Soon/categories/` (`build_categories.py`, `img/`, `CREDITS.txt`), 18 Dec print PDF and JPGs (same file names).
+- **Next:** Arfan to check: Corolla 2007 ($5,800) and Accord 2009 ($5,330) are listed under $5k; Jazz has no website photo so it's a Wikimedia example.
+
 ## 18 Dec 2026: Flyer back photos redone, our cars first, matched framing
 - **Did:** Arfan: use our photos where we have them, Wikimedia for the rest, keep backgrounds, match every angle. Now 10 of our own cars (C-HR pearl, HiAce, Kluger, Carnival from Arfan's WhatsApp zip, Pajero, RAV4, Corolla, Yaris, Outlander, Civic) + 19 Wikimedia. All front three-quarter with the front to the right, framed by the Vision car outline to the same size (about 92% width, 1.75:1), plates, a competitor's yard sign and a listing watermark blurred. Print PDF rebuilt.
 - **Files:** `Ready Posts/C-HR Arriving Soon/categories/img/` (+ CREDITS.txt), `build_categories.py`, Carnival originals in `Monsoor Motors/Cars/Kia Carnival 1HJU563/Original/`, 18 Dec print PDF and JPGs.

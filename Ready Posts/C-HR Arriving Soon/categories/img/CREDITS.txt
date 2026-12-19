@@ -1,34 +1,25 @@
-Car photos for the flyer back. Every photo is framed the same way (front three-quarter, front to the right, car about 92% of the tile width, 1.75:1), background kept, number plates and other dealers' signs blurred. Where a photo was too tight, the plain edge was extended slightly.
+Flyer back photos (Arfan's sketch, 20 Dec 2026). All framed alike; plates and a competitor's sign blurred.
 
-Our own photos:
-chr.jpg: our pearl C-HR Hybrid G (auction photo)
-hiace.jpg: our HiAce Commuter 1JEL733
-kluger.jpg: our Kluger 1DDP822
-carnival.jpg: our Carnival 1HJU-563 (WhatsApp photos, 17 Dec 2026)
-pajero.jpg: our Pajero GLS (website listing)
-rav4.jpg: our RAV4 GX (website listing)
-corolla.jpg: our Corolla Conquest (website listing)
-yaris.jpg: our Yaris YR (website listing)
-outlander.jpg: our Outlander 1JCL153
-civic.jpg: our Civic 1FAE916
+Our photos:
+chr_pearl.jpg: our C-HR G pearl, upscaled auction photo
+chr_bruno.jpg: our C-HR Mode-Bruno, upscaled auction photo
+chr_black.jpg: our C-HR Mode-Nero, upscaled auction photo
+carnival.jpg: 2018 Kia Carnival S, website photo
+pajero.jpg: 2012 Mitsubishi Pajero GLS LWB, website photo
+hiace.jpg: 2014 Toyota HiAce Commuter, our studio photo
+out14.jpg: 2014 Mitsubishi Outlander ES 4x4, website photo
+merc.jpg: 2009 Mercedes-Benz ML 300 CDI, our studio photo
+lexus.jpg: 2008 Lexus RX350, our studio photo
+corolla.jpg: 2007 Toyota Corolla Conquest, website photo
+accord.jpg: 2009 Honda Accord VTi, website photo
 
-Wikimedia Commons photos (credit must stay on the flyer):
-prius.jpg: "TOYOTA PRIUS (XW30) China (7).jpg" by Dinkun Chen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:TOYOTA_PRIUS_(XW30)_China_(7).jpg
-harrier.jpg: "Toyota HARRIER HYBRID Z 2WD (front).jpg" by Tokumeigakarinoaoshima, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Toyota_HARRIER_HYBRID_Z_2WD_(front).jpg
-hilux.jpg: "2016 Toyota HiLux (GUN136R) SR5 4-door utility (2018-09-03) 01.jpg" by EurovisionNim, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2016_Toyota_HiLux_(GUN136R)_SR5_4-door_utility_(2018-09-03)_01.jpg
-dmax.jpg: "Isuzu D-Max, GIMS 2019, Le Grand-Saconnex (GIMS1313).jpg" by Matti Blume, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Isuzu_D-Max,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1313).jpg
-iload.jpg: "2018 Hyundai iLoad SE CRDi 2.5.jpg" by Vauxford, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2018_Hyundai_iLoad_SE_CRDi_2.5.jpg
-tarago.jpg: "Toyota Previa 2018 Bahrain.jpg" by Mohammed Hamad, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Toyota_Previa_2018_Bahrain.jpg
-noah.jpg: "Toyota Noah TRD 2019.jpg" by Jared Cabot, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Toyota_Noah_TRD_2019.jpg
-getz.jpg: "Hyundai Getz (first generation) (front), Serdang.jpg" by User:Two hundred percent., CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Hyundai_Getz_(first_generation)_(front),_Serdang.jpg
-ranger.jpg: "2018 Ford Ranger (PX) XLT 4WD 4-door utility (2018-10-22) 01.jpg" by EurovisionNim, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2018_Ford_Ranger_(PX)_XLT_4WD_4-door_utility_(2018-10-22)_01.jpg
-triton.jpg: "2017 Mitsubishi Triton (MQ MY18) GLS Double Cab 4x4 utility (2018-08-27) 01.jpg" by EurovisionNim, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2017_Mitsubishi_Triton_(MQ_MY18)_GLS_Double_Cab_4x4_utility_(2018-08-27)_01.jpg
-aqua.jpg: "The frontview of Toyota AQUA S (NHP10).JPG" by Tokumeigakarinoaoshima, CC0, https://commons.wikimedia.org/wiki/File:The_frontview_of_Toyota_AQUA_S_(NHP10).JPG
-yariscross.jpg: "Toyota Yaris Cross Hybrid (XP210) 1X7A1846.jpg" by Alexander-93, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Toyota_Yaris_Cross_Hybrid_(XP210)_1X7A1846.jpg
-odyssey.jpg: "Honda ODYSSEY G (RC1) front.jpg" by Tokumeigakarinoaoshima, CC0, https://commons.wikimedia.org/wiki/File:Honda_ODYSSEY_G_(RC1)_front.jpg
-crv.jpg: "2007-2009 Honda CR-V (RE MY2007) Sport wagon 01.jpg" by OSX, Public domain, https://commons.wikimedia.org/wiki/File:2007-2009_Honda_CR-V_(RE_MY2007)_Sport_wagon_01.jpg
-xtrail.jpg: "NISSAN X-TRAIL (T31) China (2).jpg" by Dinkun Chen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:NISSAN_X-TRAIL_(T31)_China_(2).jpg
-forester.jpg: "SUBARU FORESTER (SH) China (2).jpg" by Dinkun Chen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SUBARU_FORESTER_(SH)_China_(2).jpg
-mazda2.jpg: "2011 Mazda2 Touring -- 12-06-2010.jpg" by IFCAR, Public domain, https://commons.wikimedia.org/wiki/File:2011_Mazda2_Touring_--_12-06-2010.jpg
-jazz.jpg: "2018 Honda Jazz SE i-VTEC facelift 1.3.jpg" by Vauxford, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2018_Honda_Jazz_SE_i-VTEC_facelift_1.3.jpg
-vezel.jpg: "Honda Vezel Hybrid Z front - Tokyo Motor Show 2013.jpg" by Loadbeta, CC0, https://commons.wikimedia.org/wiki/File:Honda_Vezel_Hybrid_Z_front_-_Tokyo_Motor_Show_2013.jpg
+Wikimedia Commons (credit must stay on the flyer):
+prius.jpg: "2019 Toyota Prius AWD-e in Super White, Front Left, 08-21-2022.jpg" by Elise240SX, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2019_Toyota_Prius_AWD-e_in_Super_White,_Front_Left,_08-21-2022.jpg
+harrier.jpg: "TOYOTA HARRIER (XU80) China (3).jpg" by Dinkun Chen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:TOYOTA_HARRIER_(XU80)_China_(3).jpg
+estima.jpg: "TOYOTA ESTIMA (XR50) HONG KONG (5).jpg" by Dinkun Chen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:TOYOTA_ESTIMA_(XR50)_HONG_KONG_(5).jpg
+prado.jpg: "2015 Toyota Land Cruiser Prado (KDJ150R MY14) GXL 5-door wagon (2015-06-03) 01.jpg" by OSX, Public domain, https://commons.wikimedia.org/wiki/File:2015_Toyota_Land_Cruiser_Prado_(KDJ150R_MY14)_GXL_5-door_wagon_(2015-06-03)_01.jpg
+tucson.jpg: "2010 Hyundai Tucson GL in Diamond Silver, Front Left.jpg" by Elise240SX, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2010_Hyundai_Tucson_GL_in_Diamond_Silver,_Front_Left.jpg
+rav4.jpg: "Toyota RAV4 (XA30) Washington DC Metro Area, USA (2).jpg" by OWS Photography, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Toyota_RAV4_(XA30)_Washington_DC_Metro_Area,_USA_(2).jpg
+swift.jpg: "2010-2013 Suzuki Swift XG.jpg" by TTTNIS, CC0, https://commons.wikimedia.org/wiki/File:2010-2013_Suzuki_Swift_XG.jpg
+colt.jpg: "Mitsubishi Colt CZ3 1.1 ClearTec Inform (Z30, Facelift) – Frontansicht, 7. Juni 2011, Mettmann.jpg" by M 93, CC BY-SA 3.0 de, https://commons.wikimedia.org/wiki/File:Mitsubishi_Colt_CZ3_1.1_ClearTec_Inform_(Z30,_Facelift)_%E2%80%93_Frontansicht,_7._Juni_2011,_Mettmann.jpg
+jazz.jpg: "2001-2004 Honda Fit.jpg" by TTTNIS, Public domain, https://commons.wikimedia.org/wiki/File:2001-2004_Honda_Fit.jpg
