@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 20 Dec 2026: Flyer back, cars made bigger
+- **Did:** Car photo tiles enlarged about 25% in area (side margins 44 to 30 px, tighter gaps, slimmer row headers, tile crop 1.6 to 1.48 so each car fills about 98% of its tile). Checked at print size: no car clipped; content stays about 6 mm inside the trim. Print PDF rebuilt.
+- **Files:** `Ready Posts/C-HR Arriving Soon/categories/build_categories.py`, 20 Dec print PDF and JPGs.
+- **Next:** Arfan to approve for print.
+
 ## 20 Dec 2026: AWB and matched lighting on all 20 flyer-back photos
 - **Did:** Yard photos looked blue. New `Tools/awb_auto_match.py`: white-patch AWB from the brightest low-saturation paint/concrete in the car area (red brick, blue fence, sky and signs ignored), 85% strength, in linear light; then exposure matched on the bright areas so black cars aren't pushed brighter. White balance and exposure only, no grade; car colours kept. Biggest fixes: Lexus (silver was blue), Pajero, Accord, Outlander, Corolla. Print PDF rebuilt.
 - **Files:** `Tools/awb_auto_match.py`, `Ready Posts/C-HR Arriving Soon/categories/img/*.jpg`, 20 Dec print PDF and JPGs.
