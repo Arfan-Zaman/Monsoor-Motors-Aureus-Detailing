@@ -15,7 +15,7 @@ accord.jpg: 2009 Honda Accord VTi, website photo
 
 Wikimedia Commons (credit must stay on the flyer):
 prius.jpg: "2019 Toyota Prius AWD-e in Super White, Front Left, 08-21-2022.jpg" by Elise240SX, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2019_Toyota_Prius_AWD-e_in_Super_White,_Front_Left,_08-21-2022.jpg
-harrier.jpg: "Toyota HARRIER HYBRID Z 2WD (6AA-AXUH80-ANXSB) front.jpg" by Tokumeigakarinoaoshima, CC BY-SA 4.0, mirrored and cropped, https://commons.wikimedia.org/wiki/File:Toyota_HARRIER_HYBRID_Z_2WD_(6AA-AXUH80-ANXSB)_front.jpg
+harrier.jpg: "Toyota HARRIER PLUG-IN HYBRID Z (6LA-AXUP85-ANXSB) front.jpg" by Tokumeigakarinoaoshima, CC BY-SA 4.0, cropped, https://commons.wikimedia.org/wiki/File:Toyota_HARRIER_PLUG-IN_HYBRID_Z_(6LA-AXUP85-ANXSB)_front.jpg
 estima.jpg: "TOYOTA ESTIMA (XR50) HONG KONG (5).jpg" by Dinkun Chen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:TOYOTA_ESTIMA_(XR50)_HONG_KONG_(5).jpg
 prado.jpg: "2015 Toyota Land Cruiser Prado (KDJ150R MY14) GXL 5-door wagon (2015-06-03) 01.jpg" by OSX, Public domain, https://commons.wikimedia.org/wiki/File:2015_Toyota_Land_Cruiser_Prado_(KDJ150R_MY14)_GXL_5-door_wagon_(2015-06-03)_01.jpg
 tucson.jpg: "2010 Hyundai Tucson GL in Diamond Silver, Front Left.jpg" by Elise240SX, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2010_Hyundai_Tucson_GL_in_Diamond_Silver,_Front_Left.jpg
