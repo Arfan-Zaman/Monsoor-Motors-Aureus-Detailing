@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 20 Dec 2026: C-HR flyer, both sides restyled premium "navy night"
+- **Did:** Arfan: design looked boring, use orange and navy more cleverly. Both sides now deep navy gradient, white logo and type, translucent panels with hairlines, orange only on accent bars, chips, prices and the phone. Front text matches the 17 Dec final (Bruno: Modellista Aero), photos on the right. New 2-sided print PDF dated 20 Dec; 18 Dec files kept.
+- **Files:** `Ready Posts/C-HR Arriving Soon/chr-flyer-premium.html` (front), `categories/build_categories.py` (back + PDF), `FINAL/Monsoor-CHR-Premium-FRONT-PRINT-3240x4050.png`, `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/2026-12-20 *`.
+- **Next:** Arfan to approve for print; confirm Corolla/Accord under $5k.
+
 ## 20 Dec 2026: Flyer back rebuilt from Arfan's sketch (4 rows of 5)
 - **Did:** Four categories, 5 cars each, photo source per Arfan's sketch: Japanese imports (our 3 upscaled C-HR auction photos, Prius 2022 and Harrier 2021 from Wikimedia), Family 7-8 seaters and vans (Carnival + Pajero website, Estima Wikimedia, HiAce studio, Prado Wikimedia), SUVs under $10k (Outlander 2014 + website, ML 300 + RX350 studio, Tucson + RAV4 Wikimedia), Budget under $5k (Corolla + Accord website, Jazz GLi, Swift, Colt Wikimedia). Utes category and the call-for-price tile removed; "Can't see your car? We'll find it" moved to the footer. Same framing on every photo, plates and a competitor's sign blurred. Print PDF rebuilt.
 - **Files:** `Ready Posts/C-HR Arriving Soon/categories/` (`build_categories.py`, `img/`, `CREDITS.txt`), 18 Dec print PDF and JPGs (same file names).
