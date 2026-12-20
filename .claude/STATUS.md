@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 21 Dec 2026: Team meeting deck (digital growth briefing for Alex Toro)
+- **Did:** 13-slide deck for tonight's 8:30 pm meeting: baseline, AI-led team model, content (88 projects, 23,598 views), websites (Aureus dashboard live, Monsoor site + estimator, 360° photos, AI chatbot), search (GBP ~60% to 100%, GA4, Search Console, keywords, blogs, AEO), 3 Meta campaigns (C-HR pre-booking, cars under $5k, SUVs under $10k), 7-step lead flow, sales role, KPIs, roadmap, team asks. Gamma refused (free plan, 0 credits), so built as a navy-night HTML deck + PDF. No figures invented beyond the logs and Arfan's update.
+- **Files:** `Monsoor Motors/Reports/2026-12-21 Team Meeting Deck/` (`deck.html`, `Monsoor-Digital-Growth-Briefing-2026-12-21.pdf`, `deck-outline.md`, `assets/`).
+- **Next:** Arfan reviews before the meeting; once Gamma has credits, the outline can be pasted into Gamma.
+
 ## 20 Dec 2026: Flyer back, cars made bigger
 - **Did:** Car photo tiles enlarged about 25% in area (side margins 44 to 30 px, tighter gaps, slimmer row headers, tile crop 1.6 to 1.48 so each car fills about 98% of its tile). Checked at print size: no car clipped; content stays about 6 mm inside the trim. Print PDF rebuilt.
 - **Files:** `Ready Posts/C-HR Arriving Soon/categories/build_categories.py`, 20 Dec print PDF and JPGs.

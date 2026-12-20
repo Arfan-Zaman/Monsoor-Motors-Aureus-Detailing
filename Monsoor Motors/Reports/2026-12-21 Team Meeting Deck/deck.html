@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Monsoor Motors · Digital Growth Briefing · 21 Dec 2026</title>
+<style>
+@font-face{font-family:"Montserrat";src:url("assets/Montserrat-Variable.ttf") format("truetype");font-weight:100 900}
+:root{--navy:#0F2747;--navy2:#123056;--deep:#0A1B33;--or:#FF5F15;--ww:#F7F5F2;--mut:rgba(247,245,242,.68);--line:rgba(247,245,242,.14);--panel:rgba(255,255,255,.045)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#050e1c;font-family:"Montserrat",sans-serif;color:var(--ww)}
+.deck{display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;padding:110px 130px 100px;
+ background:radial-gradient(900px 600px at 92% 4%,rgba(255,95,21,.13),transparent 60%),linear-gradient(160deg,var(--navy2) 0%,var(--navy) 45%,var(--deep) 100%);
+ transform-origin:top left}
+.slide::after{content:"";position:absolute;left:130px;right:130px;bottom:70px;height:1px;background:var(--line)}
+.logo{position:absolute;top:52px;left:130px;height:44px;opacity:.55}
+.pg{position:absolute;bottom:30px;right:130px;font-size:18px;color:var(--mut);letter-spacing:.08em}
+.foot{position:absolute;bottom:30px;left:130px;font-size:18px;color:var(--mut);letter-spacing:.04em}
+.kicker{font-size:22px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or);margin-top:24px;display:flex;align-items:center;gap:18px}
+.kicker::before{content:"";width:56px;height:4px;background:var(--or);border-radius:2px}
+h1{font-size:96px;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+h2{font-size:64px;font-weight:800;line-height:1.08;letter-spacing:-.015em;margin:14px 0 34px;max-width:1500px}
+h3{font-size:30px;font-weight:700;margin-bottom:14px}
+p,li{font-size:27px;line-height:1.45;color:var(--mut)}
+b,strong{color:var(--ww);font-weight:700}
+.o{color:var(--or)}
+ul{list-style:none}
+ul li{position:relative;padding-left:34px;margin-bottom:10px}
+ul li::before{content:"";position:absolute;left:0;top:17px;width:12px;height:12px;border-radius:50%;border:2px solid var(--or)}
+.grid{display:grid;gap:28px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px 36px}
+.card.acc{border-top:4px solid var(--or)}
+.stat{font-size:88px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.stat small{font-size:34px;font-weight:700}
+.lbl{font-size:22px;color:var(--mut);margin-top:12px;line-height:1.35}
+.tag{display:inline-block;font-size:18px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 16px;border-radius:40px;border:1px solid var(--line);color:var(--mut);margin-bottom:18px}
+.tag.on{border-color:var(--or);color:var(--or)}
+.why{margin-top:26px;padding:24px 32px;border-left:4px solid var(--or);background:rgba(255,95,21,.06);border-radius:0 16px 16px 0;font-size:26px;color:var(--ww)}
+.bar{height:22px;border-radius:12px;background:rgba(255,255,255,.08);overflow:hidden;margin:18px 0 8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3d5a85,#7f9bc4)}
+.bar i.full{background:linear-gradient(90deg,var(--or),#ff8a4f)}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:10px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px 22px;position:relative;min-height:430px}
+.step .n{width:54px;height:54px;border-radius:50%;border:2px solid var(--or);color:var(--or);font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.step h3{font-size:26px}
+.step p{font-size:20px;line-height:1.4}
+.step:not(:last-child)::after{content:"";position:absolute;right:-13px;top:52px;width:10px;height:10px;border-top:3px solid var(--or);border-right:3px solid var(--or);transform:rotate(45deg)}
+.loop{margin-top:26px;font-size:24px;color:var(--mut);text-align:center}
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:30px}
+.tl::before{content:"";position:absolute;top:22px;left:0;right:0;height:2px;background:var(--line)}
+.tl .dot{width:46px;height:46px;border-radius:50%;background:var(--deep);border:3px solid var(--or);position:relative;z-index:1;margin-bottom:28px}
+.tl .when{font-size:22px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.tl li{font-size:23px}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:12px}
+.funnel div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;font-size:24px;font-weight:600}
+.title-slide .kicker{margin-top:150px}.title-slide h1{margin-top:60px;max-width:1450px}
+.title-slide .sub{font-size:32px;color:var(--mut);margin-top:36px;line-height:1.5}
+.title-slide .logo{height:70px;opacity:1;top:110px}
+@media screen{.slide{box-shadow:0 20px 60px rgba(0,0,0,.5)}}
+@page{size:1920px 1080px;margin:0}
+@media print{html,body{background:none}.deck{display:block;padding:0}.slide{page-break-after:always;box-shadow:none;transform:none!important;margin:0!important}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 TITLE -->
+<section class="slide title-slide">
+ <img class="logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="Monsoor Motors">
+ <div class="kicker">Team briefing · Monday 21 December 2026 · 8:30 pm</div>
+ <h1>From attention to <span class="o">appointments</span>: our digital growth plan</h1>
+ <p class="sub">Monsoor Motors &amp; Aureus Detailing · What we built in the last month, why we built it, and how we bring in new leads<br><b>Md Arfan Uz Zaman</b>, CEO – AI, Digital Marketing &amp; Business Development</p>
+ <div class="foot">For Mohammod A Monsor, Director · and Alex Toro, Sales</div>
+</section>
+
+<!-- 2 WHY HERE -->
+<section class="slide">
+ <img class="logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="">
+ <div class="kicker">Why we are here</div>
+ <h2>Welcome, Alex. Tonight we connect marketing to the sales floor.</h2>
+ <div class="grid g3">
+  <div class="card acc"><span class="tag on">Welcome</span><h3>Alex Toro joins sales</h3><p>Experienced BMW sales professional with an AI-led digital marketing background, now supporting the Director on the Monsoor Motors yard.</p></div>
+  <div class="card acc"><span class="tag on">Tonight</span><h3>The last month, explained</h3><p>What we did, <b>why</b> we did it, how it works, and how paid ads and search will bring us new buyers.</p></div>
+  <div class="card acc"><span class="tag on">Next few days</span><h3>One complete lead flow</h3><p>A measurable system from the first ad view to a car sold, a review left and a referral asked for.</p></div>
+ </div>
+ <div class="pg">02</div>
+</section>
+
+<!-- 3 BASELINE -->
+<section class="slide">
+ <img class="logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="">
+ <div class="kicker">Where we started · mid November 2026</div>
+ <h2>Good cars and a trusted team, but no system turning attention into buyers.</h2>
+ <div class="grid g4">
+  <div class="card"><div class="stat">4<small> / day</small></div><div class="lbl">phone calls, none tracked to a source</div></div>
+  <div class="card"><div class="stat">6<small> / day</small></div><div class="lbl">enquiries across all channels</div></div>
+  <div class="card"><div class="stat">3</div><div class="lbl">photos on the Google Business Profile, with a 6-word description</div></div>
+  <div class="card"><div class="stat">9<small> of 34</small></div><div class="lbl">Google reviews answered</div></div>
+ </div>
+ <div class="grid g2" style="margin-top:28px">
+  <div class="card"><ul><li>Website without service pages or consistent contact details</li><li>No SEO content, no keyword plan</li></ul></div>
+  <div class="card"><ul><li>No CRM and no lead tracking</li><li>No paid ads delivering</li></ul></div>
+ </div>
+ <div class="pg">03</div>
+</section>
+
+<!-- 4 TEAM -->
+<section class="slide">
+ <img class="logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="">
+ <div class="kicker">Operating model</div>
+ <h2>An AI-led growth team, run like a modern agency, inside the business.</h2>
+ <div class="grid g3">
+  <div class="card acc"><span class="tag on">Lead</span><h3>CEO – AI, Digital Marketing &amp; BD</h3><ul><li>Strategy, brand and positioning</li><li>Content, video and AI production</li><li>Campaign planning and creative</li><li>Systems, reporting, team lead</li></ul></div>
+  <div class="card acc"><span class="tag on">Build</span><h3>Website developer</h3><ul><li>Aureus site + admin dashboard</li><li>New Monsoor Motors website</li><li>Buy/sell pricing estimator</li><li>AI chatbot for both sites</li></ul></div>
+  <div class="card acc"><span class="tag on">Grow</span><h3>SEO &amp; paid ads specialist</h3><ul><li>Google Business Profile</li><li>Analytics + Search Console</li><li>Keyword research and blogs</li><li>Meta campaigns</li></ul></div>
+ </div>
+ <div class="why"><b>AI in daily use:</b> AI video and image production, AI copywriting, an autonomous daily SEO agent, automated reporting, and a shared playbook so no work is ever repeated.</div>
+ <div class="pg">04</div>
+</section>
+
+<!-- 5 CONTENT -->
+<section class="slide">
+ <img class="logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="">
+ <div class="kicker">What we did · content and brand · 11 Nov – 10 Dec</div>
+ <h2>88 content projects in 30 days.</h2>
+ <div class="grid g4">
+  <div class="card"><div class="stat">53</div><div class="lbl">projects for Monsoor Motors</div></div>
+  <div class="card"><div class="stat">35</div><div class="lbl">projects for Aureus Detailing</div></div>
+  <div class="card"><div class="stat">31</div><div class="lbl">Facebook posts and stories published (19 + 12)</div></div>
+  <div class="card"><div class="stat o">23,598</div><div class="lbl">views on the Monsoor Facebook page</div></div>
+ </div>
+ <div class="grid g3" style="margin-top:28px">
+  <div class="card"><h3>12 vehicle sale sets</h3><p>Golf, ML 300, Kluger, Lexus, Elantra, Mazda 3, C-HR, HiAce, MG ZS, Outlander…</p></div>
+  <div class="card"><h3>12 reel &amp; video projects</h3><p>C-HR reels, finance and warranty, "We buy cars", Car Smarts buyer education</p></div>
+  <div class="card"><h3>A full brand system</h3><p>Facebook cover, templates, cards, 6 m display board, premium C-HR flyer</p></div>
+ </div>
+ <div class="why">Why: people buy from people they trust. Real cars, real staff and buyer education earn that trust before anyone picks up the phone.</div>
+ <div class="pg">05</div>
+</section>
+
+<!-- 6 WEBSITES -->
+<section class="slide">
+ <img class="logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="">
+ <div class="kicker">What we did · websites and systems</div>
+ <h2>Websites that work as sales tools, not brochures.</h2>
+ <div class="grid g2">
+  <div class="card acc"><span class="tag on">Done</span><h3>Aureus Detailing</h3><ul><li>Full front end and back end, built and live</li><li>Admin dashboard: bookings and leads managed in one place</li><li>SEO blogs already published</li></ul></div>
+  <div class="card acc"><span class="tag on">In build</span><h3>Monsoor Motors</h3><ul><li>New website with an admin panel</li><li>Pricing estimator for buying or selling a car</li><li>Same lead dashboard as Aureus</li></ul></div>
+  <div class="card"><span class="tag">Planned</span><h3>360° exterior &amp; interior photos</h3><p>Every car inspectable online before a visit, so the people who come in are ready to buy.</p></div>
+  <div class="card"><span class="tag">In development</span><h3>AI chatbot, both websites</h3><p>Answers questions, qualifies buyers and books test drives or details 24/7, including after hours.</p></div>
+ </div>
+ <div class="pg">06</div>
+</section>
+
+<!-- 7 SEARCH -->
+<section class="slide">
+ <img class="logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="">
+ <div class="kicker">What we did · search</div>
+ <h2>Google Business Profile: from about 60% to 100% strength.</h2>
+ <div class="grid g2">
+  <div class="card">
+   <h3>Profile strength</h3>
+   <p>Before (mid November)</p><div class="bar"><i style="width:58%"></i></div><p style="margin-bottom:22px">about 55–60%</p>
+   <p>Now</p><div class="bar"><i class="full" style="width:100%"></i></div><p><b class="o">100%</b></p>
+  </div>
+  <div class="card"><ul>
+   <li><b>Google Analytics</b> and <b>Search Console</b> connected, plus everything the profile needs</li>
+   <li><b>Keyword research</b> done: Perth used cars, Japanese imports, "sell my car Perth", detailing</li>
+   <li><b>SEO blogs</b> live on Aureus; Monsoor service pages and blogs written, ready for the new site</li>
+   <li><b>AEO</b>: content written so Google's AI answers and AI assistants can quote us</li>
+  </ul></div>
+ </div>
+ <div class="why">Why: search is the buyer who is already looking. It compounds every month; Google's own guidance is 4 to 12 months for full SEO results.</div>
+ <div class="pg">07</div>
+</section>
+
+<!-- 8 ADS -->
+<section class="slide">
+ <img class="logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="">
+ <div class="kicker">Paid ads · Meta (Facebook + Instagram)</div>
+ <h2>Three campaigns, each aimed at a buyer with a reason to act now.</h2>
+ <div class="grid g3">
+  <div class="card acc"><span class="tag on">Campaign 1</span><h3>Toyota C-HR Hybrid pre-booking</h3><p>Three 2019 C-HR Hybrids from Japan, arriving January 2027. From <b>$25,990 + stamp duty</b>. Lock the price before they land.</p></div>
+  <div class="card acc"><span class="tag on">Campaign 2</span><h3>Cars under $5k</h3><p>First cars, students, budget buyers and second family cars.</p></div>
+  <div class="card acc"><span class="tag on">Campaign 3</span><h3>SUVs under $10k</h3><p>Families who need space on a tight budget.</p></div>
+ </div>
+ <div class="grid g2" style="margin-top:28px">
+  <div class="card"><h3>How they run</h3><ul><li>People in Perth, 7 am – 9 pm, so every lead gets a fast reply</li><li>Instant forms plus Messenger / WhatsApp</li></ul></div>
+  <div class="card"><h3>Honesty checks on every ad</h3><ul><li>Real cars and real prices, "+ stamp duty"</li><li>No repayment figures; finance subject to lender approval</li></ul></div>
+ </div>
+ <div class="pg">08</div>
+</section>
+
+<!-- 9 FLOW -->
+<section class="slide">
+ <img class="logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="">
+ <div class="kicker">The full lead generation flow · live in the next few days</div>
+ <h2>Every lead, from first view to five-star review.</h2>
+ <div class="flow">
+  <div class="step"><div class="n">1</div><h3>Attention</h3><p>Meta ads, reels, Google profile, SEO blogs, flyers, display board</p></div>
+  <div class="step"><div class="n">2</div><h3>Capture</h3><p>Instant forms, Messenger, WhatsApp, website forms, estimator, AI chatbot, calls</p></div>
+  <div class="step"><div class="n">3</div><h3>Organise</h3><p>Every lead in the dashboard / CRM with source, car and time</p></div>
+  <div class="step"><div class="n">4</div><h3>Respond</h3><p>Sales replies within the hour, same day at the latest</p></div>
+  <div class="step"><div class="n">5</div><h3>Convert</h3><p>Test drive, auction sheet for imports, finance and warranty, deposit</p></div>
+  <div class="step"><div class="n">6</div><h3>Close &amp; grow</h3><p>Handover photo, Google review, referral, Aureus detail offer</p></div>
+  <div class="step"><div class="n">7</div><h3>Improve</h3><p>Weekly report; budget moves to what sells cars</p></div>
+ </div>
+ <p class="loop">Step 7 feeds step 1: what sells cars gets more budget; what doesn't is switched off.</p>
+ <div class="pg">09</div>
+</section>
+
+<!-- 10 ALEX -->
+<section class="slide">
+ <img class="logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="">
+ <div class="kicker">Sales in the flow</div>
+ <h2>Ads create the conversation. Sales turns it into a sale.</h2>
+ <div class="grid g3">
+  <div class="card acc"><div class="stat o">15<small> min</small></div><h3 style="margin-top:16px">Speed to lead</h3><p>The first dealer to call back usually wins. Target reply time during ad hours.</p></div>
+  <div class="card acc"><h3>Qualify and log</h3><p>Budget, car type, timing, trade-in, finance need. Every lead logged in the dashboard.</p><h3 style="margin-top:22px">Follow-up rhythm</h3><p>Call, text, WhatsApp, then day 1, day 3, day 7.</p></div>
+  <div class="card acc"><h3>Feedback loop</h3><p>Tell marketing which ads bring serious buyers, so weak ads are cut fast.</p><h3 style="margin-top:22px">Reviews and video</h3><p>A review request at every handover; short yard videos with real staff.</p></div>
+ </div>
+ <div class="pg">10</div>
+</section>
+
+<!-- 11 KPIs -->
+<section class="slide">
+ <img class="logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="">
+ <div class="kicker">How we measure success</div>
+ <h2>We judge on enquiries, test drives and cars sold, not likes.</h2>
+ <div class="grid g4">
+  <div class="card"><h3>Leads / week</h3><p>by source: Meta, Google, website, chatbot, walk-in, referral</p></div>
+  <div class="card"><h3>Cost per lead</h3><p>and cost per sale for every paid campaign</p></div>
+  <div class="card"><h3>Response time</h3><p>from lead in to first reply</p></div>
+  <div class="card"><h3>Conversion</h3><p>lead → test drive → sale</p></div>
+  <div class="card"><h3>Google actions</h3><p>calls, directions, website clicks</p></div>
+  <div class="card"><h3>Website</h3><p>visitors, enquiries, estimator use, chatbot chats</p></div>
+  <div class="card"><h3>Reviews</h3><p>new reviews per month and average rating</p></div>
+  <div class="card acc"><h3 class="o">Baseline to beat</h3><p><b>4 calls + 6 enquiries</b> a day</p></div>
+ </div>
+ <div class="pg">11</div>
+</section>
+
+<!-- 12 ROADMAP -->
+<section class="slide">
+ <img class="logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="">
+ <div class="kicker">Roadmap</div>
+ <h2>Foundations done. Now we scale what works.</h2>
+ <div class="tl">
+  <div><div class="dot"></div><div class="when">This week → 4 Jan</div><ul><li>Ads live, flow running end to end</li><li>Dashboard tracking every lead</li><li>First leads traced to ads; holidays are quieter</li></ul></div>
+  <div><div class="dot"></div><div class="when">January</div><ul><li>New Monsoor website live</li><li>C-HRs arrive and hand over</li><li>Retargeting; more budget to winners</li><li>Three yard videos a week</li></ul></div>
+  <div><div class="dot"></div><div class="when">Feb – Apr 2027</div><ul><li>360° photos on every car</li><li>AI chatbot live on both sites</li><li>A blog or service page weekly</li><li>Steady Google leads from Mar / Apr</li></ul></div>
+  <div><div class="dot"></div><div class="when">Always</div><ul><li>Weekly report to the Director</li><li>Director approves every launch, budget change and pause</li></ul></div>
+ </div>
+ <div class="pg">12</div>
+</section>
+
+<!-- 13 ASKS + CLOSE -->
+<section class="slide">
+ <img class="logo" src="assets/Monsoor-Logo-Horizontal-White.svg" alt="">
+ <div class="kicker">What we need from the team</div>
+ <h2>One team, one flow. Let's turn attention into sales.</h2>
+ <div class="grid g4">
+  <div class="card acc"><h3>Director</h3><p>Approve ad budgets and deposit / refund wording; confirm stock and prices weekly.</p></div>
+  <div class="card acc"><h3>Sales (Alex)</h3><p>Own lead follow-up and the dashboard; weekly feedback on lead quality.</p></div>
+  <div class="card acc"><h3>Yard</h3><p>Keep cars photo-ready; help film short videos each week.</p></div>
+  <div class="card acc"><h3>Everyone</h3><p>Ask every buyer for a Google review.</p></div>
+ </div>
+ <div class="why" style="margin-top:50px">Questions and discussion.</div>
+ <div class="foot">Monsoor Motors Pty Ltd · 530 Albany Highway, Victoria Park WA 6100 · 0434 137 393 · monsoormotors.com.au · MV Dealership Licence MD32748</div>
+</section>
+
+</div>
+<script>
+// Fit each slide to the window width on screen; arrow keys / space jump between slides.
+const slides=[...document.querySelectorAll('.slide')];
+function fit(){const s=Math.min(1,(innerWidth-40)/1920);slides.forEach(el=>{el.style.transform=`scale(${s})`;el.style.marginBottom=`${(s-1)*1080}px`;el.style.marginRight=`${(s-1)*1920}px`;});}
+addEventListener('resize',fit);fit();
+let i=0;addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key))i=Math.min(slides.length-1,i+1);else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))i=Math.max(0,i-1);else return;e.preventDefault();slides[i].scrollIntoView({behavior:'smooth',block:'center'});});
+</script>
+</body>
+</html>
