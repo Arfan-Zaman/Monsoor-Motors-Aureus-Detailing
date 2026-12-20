@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 21 Dec 2026: Visual deck in Adobe Express, real screenshots
+- **Did:** Arfan wanted fewer words, real before/after visuals, free tools. Collected 21 images (GBP before 11 Nov vs live listing now with 38 reviews, live Monsoor + Aureus sites and blog, flyers, reel covers, display board, Facebook cover). Rebuilt 13 image-led slides and imported to Adobe Express (free). Wrote the screenshot request list for the developer and SEO/ads specialist.
+- **Files:** `Monsoor Motors/Reports/2026-12-21 Team Meeting Deck/` (`build_visual_deck.py`, `deck-visual.html`, `visuals/`, `SCREENSHOTS-NEEDED.md`, `DECK-LINKS.md`, VISUAL PDF).
+- **Next:** team sends D1-D8, S1-S10, A1-A3; swap into slide 6 placeholders and add GA4/Meta screenshots. Check Aureus site claims ("4.9/5, 850+ reviews", "$10M insured") and its hotline number.
+
 ## 21 Dec 2026: Meeting deck rebuilt in Figma Slides
 - **Did:** Arfan found the HTML deck looked cheap, so the 13 slides were rebuilt in Figma Slides (navy-night, Montserrat, real white logo, panels, stat callouts, 7-step flow diagram, timeline, KPI grid). Same content, no invented figures. Figma Starter plan hit its MCP call limit before the last screenshots, so the footer logos and the slide 8 price nudge are unchecked.
 - **Files:** Figma file https://www.figma.com/slides/9aIZDhWyF2XyZbPZ6X02LT; link saved in `Monsoor Motors/Reports/2026-12-21 Team Meeting Deck/FIGMA-LINK.md`.
