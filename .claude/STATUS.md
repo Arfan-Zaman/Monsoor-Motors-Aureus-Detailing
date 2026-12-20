@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 21 Dec 2026: Meeting deck rebuilt in Figma Slides
+- **Did:** Arfan found the HTML deck looked cheap, so the 13 slides were rebuilt in Figma Slides (navy-night, Montserrat, real white logo, panels, stat callouts, 7-step flow diagram, timeline, KPI grid). Same content, no invented figures. Figma Starter plan hit its MCP call limit before the last screenshots, so the footer logos and the slide 8 price nudge are unchecked.
+- **Files:** Figma file https://www.figma.com/slides/9aIZDhWyF2XyZbPZ6X02LT; link saved in `Monsoor Motors/Reports/2026-12-21 Team Meeting Deck/FIGMA-LINK.md`.
+- **Next:** Arfan glances over slides 2-13 in Figma before 8:30 pm.
+
 ## 21 Dec 2026: Team meeting deck (digital growth briefing for Alex Toro)
 - **Did:** 13-slide deck for tonight's 8:30 pm meeting: baseline, AI-led team model, content (88 projects, 23,598 views), websites (Aureus dashboard live, Monsoor site + estimator, 360° photos, AI chatbot), search (GBP ~60% to 100%, GA4, Search Console, keywords, blogs, AEO), 3 Meta campaigns (C-HR pre-booking, cars under $5k, SUVs under $10k), 7-step lead flow, sales role, KPIs, roadmap, team asks. Gamma refused (free plan, 0 credits), so built as a navy-night HTML deck + PDF. No figures invented beyond the logs and Arfan's update.
 - **Files:** `Monsoor Motors/Reports/2026-12-21 Team Meeting Deck/` (`deck.html`, `Monsoor-Digital-Growth-Briefing-2026-12-21.pdf`, `deck-outline.md`, `assets/`).
