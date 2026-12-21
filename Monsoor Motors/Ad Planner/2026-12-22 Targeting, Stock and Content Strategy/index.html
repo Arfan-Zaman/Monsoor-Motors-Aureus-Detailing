@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoor Motors selling strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--ink:#0A1B33;--navy:#0F2747;--mute:#56657A;--faint:#8A96A6;--o:#FF5F15;--o2:#FF8A4C;--o3:#E04A06;
+--line:rgba(15,39,71,.10);--line2:rgba(15,39,71,.06);
+--chrome:linear-gradient(180deg,#FFFFFF 0%,#F4F6F8 50%,#E9ECF0 100%);
+--sh:0 1px 0 rgba(255,255,255,.95) inset,0 1px 2px rgba(10,27,51,.05),0 18px 40px -18px rgba(10,27,51,.22);
+--og:linear-gradient(135deg,var(--o2) 0%,var(--o) 50%,var(--o3) 100%);
+--nv:linear-gradient(180deg,#1D3D66,var(--ink))}
+html,body{margin:0}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,#F3F5F7 0%,#E4E8ED 100%) fixed}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.bar-top{background:var(--nv);color:#fff}
+.bar-top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:12px}
+.mark{font-weight:800;letter-spacing:.22em;font-size:13px}
+.mark b{color:var(--o)}
+.bar-top small{font-size:12px;color:rgba(255,255,255,.7);font-weight:500}
+.hero{position:relative;overflow:hidden;background:var(--og)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 34%),radial-gradient(800px 400px at 100% 120%,rgba(10,27,51,.22),transparent 60%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#AEB6C0,#FFFFFF 28%,#9AA3AE 58%,#F4F6F8 82%,#B8C0C9)}
+.hero .wrap{position:relative;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,5vw,60px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+h1{margin:0;font-size:clamp(38px,6.6vw,80px);line-height:.98;letter-spacing:-.035em;font-weight:800}
+h1 span{display:block;font-weight:300;letter-spacing:-.03em}
+.lede{margin:18px 0 0;font-size:clamp(16px,1.8vw,19px);font-weight:500;max-width:34em;color:rgba(10,27,51,.85)}
+.facts{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);border-radius:22px;padding:20px 22px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 20px 40px -20px rgba(122,40,0,.55);display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.facts div strong{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.facts div span{font-size:12px;font-weight:600;color:rgba(10,27,51,.8)}
+.facts p{grid-column:1/-1;margin:0;font-size:11px;font-weight:600;color:rgba(10,27,51,.7)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(243,245,247,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.nav a{flex:none;text-decoration:none;font-size:13px;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;min-height:38px;display:inline-flex;align-items:center;transition:.15s}
+.nav a:hover,.nav a.on{background:var(--nv);color:#fff;border-color:transparent}
+section{padding:clamp(40px,5vw,64px) 0;scroll-margin-top:60px}
+section+section{border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:24px}
+.num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:var(--og);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 20px -8px rgba(224,74,6,.65)}
+h2{margin:4px 0 4px;font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-.025em}
+.sub{margin:0;color:var(--mute);font-size:15px;font-weight:500;max-width:46em}
+.card{background:var(--chrome);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:var(--sh);padding:clamp(18px,2.4vw,26px)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.card p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.card li{font-size:14px;padding-left:16px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--o)}
+.pill{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--nv);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.pill.o{background:var(--og)}
+.models{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.models span{font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin-top:10px}
+.kv b{font-weight:700}
+.kv span{color:var(--mute)}
+
+/* rings */
+.rings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:center}
+.ringviz{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto}
+.ringviz button{position:absolute;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:flex-start;justify-content:center;padding-top:6%;font-size:12px;font-weight:800;transition:.2s}
+.ringviz .r3{inset:0;background:radial-gradient(circle,rgba(15,39,71,.06),rgba(15,39,71,.14));color:var(--navy);box-shadow:inset 0 0 0 1px rgba(15,39,71,.15)}
+.ringviz .r2{inset:20%;background:radial-gradient(circle,rgba(255,255,255,.9),#E9ECF0);color:var(--navy);box-shadow:0 10px 30px -10px rgba(10,27,51,.3),inset 0 0 0 1px rgba(255,255,255,.9)}
+.ringviz .r1{inset:38%;background:var(--og);color:#fff;align-items:center;padding-top:0;box-shadow:0 12px 28px -8px rgba(224,74,6,.7)}
+.ringviz button[aria-pressed=true]{outline:3px solid var(--navy);outline-offset:-3px}
+.ringviz .pin{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--ink);pointer-events:none;z-index:2;transform:translateY(16px)}
+.ringinfo h3{font-size:22px}
+.ringinfo .where{font-size:14px;color:var(--mute);margin:0 0 12px}
+
+/* tabs for segments */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;min-height:42px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;box-shadow:0 1px 2px rgba(10,27,51,.05)}
+.tab[aria-selected=true]{background:var(--nv);color:#fff;border-color:transparent}
+.seg{display:none}
+.seg.on{display:grid}
+.seg .card{display:grid;gap:4px}.seg .card .pill{justify-self:start}
+
+/* shot list */
+.shots{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.shot label{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;min-height:48px;font-size:14px;font-weight:600;transition:.15s}
+.shot input{appearance:none;width:22px;height:22px;margin:0;border:2px solid rgba(15,39,71,.3);border-radius:7px;display:grid;place-items:center;cursor:pointer;background:#fff}
+.shot input:checked{background:var(--og);border-color:var(--o3)}
+.shot input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.shot input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.shot small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.shot input:checked+span{opacity:.55}
+.shotbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px;flex-wrap:wrap}
+.btn{border:0;border-radius:99px;padding:10px 18px;min-height:40px;font-size:13px;font-weight:700;cursor:pointer;color:#fff;background:var(--og);box-shadow:0 10px 20px -10px rgba(224,74,6,.8)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn:focus-visible,.tab:focus-visible,.nav a:focus-visible,.ringviz button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
+/* week */
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.day{background:var(--chrome);border:1px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:var(--sh);padding:16px}
+.day b{display:block;font-size:12px;font-weight:800;color:var(--o3);margin-bottom:4px}
+.day span{font-size:14px;font-weight:600}
+.callout{margin-top:16px;background:var(--nv);color:#fff;border-radius:22px;padding:clamp(18px,2.4vw,26px);box-shadow:0 18px 40px -18px rgba(10,27,51,.5)}
+.callout h3{color:#fff}
+.callout p{margin:0;color:rgba(255,255,255,.82);font-size:14px}
+.callout b{color:#fff}
+.src{font-size:12px;color:var(--faint);margin-top:14px}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:13px;color:var(--mute)}
+footer b{color:var(--ink)}
+@media(max-width:900px){.hero .wrap,.rings{grid-template-columns:1fr}}
+@media(max-width:560px){.sh{grid-template-columns:44px minmax(0,1fr);gap:12px}.num{width:44px;height:44px;font-size:17px}.facts{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar-top"><div class="wrap"><div class="mark">MONSOOR <b>MOTORS</b></div><small>Selling strategy · Dec 2026</small></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Who we sell to<span>and how we show it</span></h1>
+      <p class="lede">Where to target from Victoria Park, which cars to stock for each buyer, how to shoot them in Perth sun, and the content that sells them.</p>
+    </div>
+    <div class="facts">
+      <div><strong>34</strong><span>median age, Victoria Park</span></div>
+      <div><strong>47%</strong><span>of homes rented</span></div>
+      <div><strong>1 in 3</strong><span>homes speak another language</span></div>
+      <div><strong>1.6</strong><span>cars per home</span></div>
+      <p>ABS Census 2021, Victoria Park electoral district</p>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a href="#where">1 · Where to target</a><a href="#cars">2 · Which cars</a><a href="#shoot">3 · How to shoot</a><a href="#content">4 · Content</a><a href="#brand">5 · Brand line</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="where">
+  <div class="sh"><div class="num">1</div><div><h2>Where to target</h2><p class="sub">Three rings out from 530 Albany Highway. Tap a ring.</p></div></div>
+  <div class="rings card">
+    <div class="ringviz" id="ringviz">
+      <button class="r3" data-r="3" aria-pressed="false">Regional WA</button>
+      <button class="r2" data-r="2" aria-pressed="false">Perth metro</button>
+      <button class="r1" data-r="1" aria-pressed="true">10 km</button>
+    </div>
+    <div class="ringinfo" id="ringinfo" aria-live="polite"></div>
+  </div>
+  <div class="callout">
+    <h3>About targeting communities</h3>
+    <p>Meta does not allow targeting by race or ethnicity, and we shouldn't try to. To reach Aboriginal and other regional and remote communities, <b>target the places and the cars they need</b>: towns, 4WDs, utes and reliable high-clearance SUVs. Show real cars with honest prices, and keep the ads respectful, with no stereotypes.</p>
+  </div>
+</section>
+
+<section id="cars">
+  <div class="sh"><div class="num">2</div><div><h2>Which cars to focus on</h2><p class="sub">Five buyer groups. Stock and ads follow the same five.</p></div></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="segs"></div>
+  <p class="src">Sales leaders: CarsGuide, 2025 national new-car sales (Toyota HiLux and Ford Ranger top the charts). Used-car demand follows the same models. Model lists are where to look first, not a guarantee of margin: check auction and trade prices per car.</p>
+</section>
+
+<section id="shoot">
+  <div class="sh"><div class="num">3</div><div><h2>How to shoot cars in Perth sun</h2><p class="sub">Harsh midday sun gives hard reflections, black shadows and blown-out paint. The fix is timing, one fixed photo bay and the same shot list every time.</p></div></div>
+  <div class="grid">
+    <div class="card"><span class="pill o">When</span><h3>Soft light only</h3><ul>
+      <li>First 2 hours after sunrise or the last 2 before sunset</li>
+      <li>Overcast days are perfect: shoot all day</li>
+      <li>Midday only in full open shade, never half sun and half shade on the car</li></ul></div>
+    <div class="card"><span class="pill o">Where</span><h3>One photo bay in the yard</h3><ul>
+      <li>A clean, plain background: a wall or fence, no other cars or signs</li>
+      <li>Tape marks on the ground for the car and the camera, so every car matches</li>
+      <li>Sun behind the camera, off to one side</li></ul></div>
+    <div class="card"><span class="pill o">Camera</span><h3>Phone set-up</h3><ul>
+      <li>Camera at headlight height, about 1 m</li>
+      <li>Use the 2× lens and step back: no wide-angle distortion</li>
+      <li>Grid on, exposure locked on the paint</li>
+      <li>Clip-on polarising (CPL) filter to cut windscreen and paint glare</li></ul></div>
+    <div class="card"><span class="pill o">Prep &amp; edit</span><h3>Honest and clean</h3><ul>
+      <li>Wash and dry, light tyre shine, clean the interior</li>
+      <li>Turn the front wheel so the rim faces the camera on angled shots</li>
+      <li>Edit white balance only: no colour grade, never change the car</li>
+      <li>Blur number plates. Show real flaws in close-up.</li></ul></div>
+  </div>
+  <div class="shotbar"><h3 style="margin:0">Shot list for every car</h3><div><button class="btn ghost" id="shotReset" type="button">Start next car</button></div></div>
+  <div class="shots" id="shots"></div>
+</section>
+
+<section id="content">
+  <div class="sh"><div class="num">4</div><div><h2>Content that sells</h2><p class="sub">Every car gets one content pack. A weekly rhythm keeps the page alive. Each buyer group gets its own ad angle.</p></div></div>
+  <div class="grid two">
+    <div class="card"><span class="pill">Per car</span><h3>The car pack</h3><ul>
+      <li>14-photo set from the shot list</li>
+      <li>30–45 s walk-around video in 9:16, with the engine starting</li>
+      <li>One hero image in 1:1 and 1.91:1 for ads</li>
+      <li>Listing copy: year, km, key features, honest notes, price + stamp duty</li>
+      <li>Posted to every listing site the day it's ready</li></ul></div>
+    <div class="card"><span class="pill">Trust</span><h3>What only we can show</h3><ul>
+      <li>Japanese imports: the auction sheet reveal, before we bid</li>
+      <li>What we check: a short inspection video for each car</li>
+      <li>Honest flaws shown up close. It builds trust fast.</li>
+      <li>Handover moments, with the customer's permission</li></ul></div>
+  </div>
+  <h3 style="margin:28px 0 12px">Weekly rhythm</h3>
+  <div class="week">
+    <div class="day"><b>MON</b><span>New arrivals: photo carousel</span></div>
+    <div class="day"><b>TUE</b><span>Walk-around reel of one car</span></div>
+    <div class="day"><b>WED</b><span>Import story: auction sheet or "what we check"</span></div>
+    <div class="day"><b>THU</b><span>Category post: "SUVs under $10k"</span></div>
+    <div class="day"><b>FRI</b><span>Handover or "Sold" (with permission)</span></div>
+    <div class="day"><b>SAT</b><span>"We buy cars" post</span></div>
+  </div>
+  <h3 style="margin:28px 0 12px">Ad angle by buyer</h3>
+  <div class="grid" id="angles"></div>
+</section>
+
+<section id="brand">
+  <div class="sh"><div class="num">5</div><div><h2>The brand line that ties it together</h2><p class="sub">Every ad and post proves the same promise.</p></div></div>
+  <div class="grid">
+    <div class="card"><span class="pill o">Promise</span><h3>Built on trust. Driven by community.</h3><p>Your local Perth car dealer. Family-run, honest prices, no surprises.</p></div>
+    <div class="card"><span class="pill o">Proof</span><h3>Show, don't claim</h3><ul><li>Real cars, real flaws, real prices + stamp duty</li><li>Auction sheet before we bid</li><li>Real customers, real handovers</li></ul></div>
+    <div class="card"><span class="pill o">Never</span><h3>What we don't do</h3><ul><li>No "best deal guaranteed"</li><li>No finance or deposit wording in ads</li><li>No stock photos, no edited cars</li></ul></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap"><b>Monsoor Motors Pty Ltd</b> · MV Dealer Licence MD32748 · 530 Albany Highway, Victoria Park WA 6100 · 0434 137 393 · monsoormotors.com.au</div></footer>
+
+<script>
+{
+  const RINGS={
+    1:{t:'Ring 1 · 10 km around the yard',w:'Victoria Park, Carlisle, Lathlain, Bentley, Kensington, Como, St James, Belmont, Rivervale, Welshpool, Cannington, East Perth',
+       who:['Young renters and new arrivals: a median age of 34, and 1 in 3 homes speak a language other than English','Curtin University students and staff in Bentley','Families after a second car'],
+       sell:'Budget cars, small SUVs, Japanese imports',ads:'Walk-in offers, "in the yard today", Marketplace, Google Search'},
+    2:{t:'Ring 2 · Perth metro, about 50 km',w:'The whole metro area, from Joondalup to Rockingham and out to Midland and Armadale',
+       who:['Families in the outer suburbs','Trades and small businesses','Buyers searching for a specific model'],
+       sell:'7–8 seaters, family SUVs, utes, vans, imports',ads:'Model-led ads, Carsales and Drive listings, Google Search by model'},
+    3:{t:'Ring 3 · Regional WA',w:'Peel (Mandurah), South West (Bunbury, Busselton), Wheatbelt (Northam, York), Great Southern (Albany), Goldfields (Kalgoorlie), Mid West (Geraldton), and remote Pilbara and Kimberley towns',
+       who:['Farm, mine and trade workers','Regional and remote families, including Aboriginal communities','People who will travel to Perth for the right car at the right price'],
+       sell:'Utes, 4WDs, high-clearance SUVs, diesel workhorses',ads:'Town-by-town location targeting, "worth the drive" video, inspection by video call. Only offer transport if we really do.'}
+  };
+  const ri=document.getElementById('ringinfo');
+  function ring(n){
+    const r=RINGS[n];
+    document.querySelectorAll('#ringviz button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===String(n))));
+    ri.innerHTML='<span class="pill o">Ring '+n+'</span><h3>'+r.t+'</h3><p class="where">'+r.w+'</p><ul class="card" style="padding:0;background:none;border:0;box-shadow:none">'+r.who.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+      '<div class="kv"><b>Sell</b><span>'+r.sell+'</span><b>Ads</b><span>'+r.ads+'</span></div>';
+  }
+  document.querySelectorAll('#ringviz button').forEach(b=>b.addEventListener('click',()=>ring(+b.dataset.r)));
+  ring(1);
+
+  const SEGS=[
+    {k:'Budget',title:'First and budget cars',who:'Students, new arrivals, young renters (Ring 1)',price:'Under $10k',
+     models:['Toyota Corolla','Toyota Yaris','Mazda 3','Honda Jazz','Hyundai i30','Kia Rio'],
+     why:'This is the biggest group around the yard. They want cheap to run, reliable and quick to buy.',
+     angle:'Carousel with prices + stamp duty. "Reliable, cheap to run, in the yard today."'},
+    {k:'Family',title:'Family 7–8 seaters and SUVs',who:'Families across Perth (Rings 1–2)',price:'$10k–$30k',
+     models:['Toyota Kluger','Mitsubishi Outlander','Mazda CX-5','Toyota RAV4','Kia Carnival','Mitsubishi Pajero','Toyota Prado'],
+     why:'Space, safety and boot size sell these. Show the third row folding.',
+     angle:'Video of the seats folding and the boot. "Room for the whole family."'},
+    {k:'Imports',title:'Japanese imports',who:'Value seekers across Perth (Rings 1–2)',price:'By model',
+     models:['Toyota C-HR Hybrid','Toyota Harrier','Toyota Prius','Toyota Estima'],
+     why:'This is our edge: hand-picked at auction, with the auction sheet shown before we bid. Hybrids save fuel.',
+     angle:'The auction sheet reveal reel. Pre-order with real auction photos.'},
+    {k:'Utes & 4WD',title:'Utes and 4WDs',who:'Trades, farm and mine workers, regional families (Rings 2–3)',price:'$15k–$50k+',
+     models:['Toyota HiLux','Ford Ranger','Mitsubishi Triton','Nissan Navara','Isuzu D-Max','Toyota LandCruiser','Toyota Prado'],
+     why:'The best-selling vehicles in Australia, and what regional WA runs on: towing, clearance, diesel, parts in every town.',
+     angle:'A rugged walk-around: tray, tow bar, tyres, service history. "Worth the drive to Perth."'},
+    {k:'Work vans',title:'Work vans',who:'Small businesses and trades (Ring 2)',price:'$15k–$40k',
+     models:['Toyota HiAce','Hyundai iLoad','Renault Trafic'],
+     why:'Bought for the work: load space, kilometres and service history matter most.',
+     angle:'Load-space video with dimensions on screen. "Ready to work."'}
+  ];
+  const tabs=document.getElementById('tabs'), segs=document.getElementById('segs');
+  tabs.innerHTML=SEGS.map((s,i)=>'<button class="tab" role="tab" type="button" id="t'+i+'" aria-controls="p'+i+'" aria-selected="false">'+s.k+'</button>').join('');
+  segs.innerHTML=SEGS.map((s,i)=>'<div class="seg" role="tabpanel" id="p'+i+'" aria-labelledby="t'+i+'"><div class="card">'+
+    '<span class="pill o">'+s.price+'</span><h3>'+s.title+'</h3><p><b style="color:var(--ink)">Who:</b> '+s.who+'</p><p>'+s.why+'</p>'+
+    '<div class="models">'+s.models.map(m=>'<span>'+m+'</span>').join('')+'</div></div></div>').join('');
+  function seg(i){document.querySelectorAll('.tab').forEach((t,j)=>t.setAttribute('aria-selected',String(i===j)));document.querySelectorAll('.seg').forEach((p,j)=>p.classList.toggle('on',i===j))}
+  document.querySelectorAll('.tab').forEach((t,i)=>t.addEventListener('click',()=>seg(i)));
+  seg(0);
+  document.getElementById('angles').innerHTML=SEGS.map(s=>'<div class="card"><span class="pill">'+s.k+'</span><p style="color:var(--ink);font-weight:600;margin:0">'+s.angle+'</p></div>').join('');
+
+  const SHOTS=[['Front 3/4, left','Hero shot'],['Front, straight on',''],['Side profile','Wheels straight'],['Rear 3/4',''],['Rear, straight on',''],['Wheel and tyre','Tread visible'],['Dashboard','Engine on, no warning lights'],['Odometer','km clearly readable'],['Front seats',''],['Rear seats','Third row up and folded'],['Boot','Empty and clean'],['Engine bay',''],['Keys and books','Service history'],['Real flaws','Close-up, honest']];
+  const KEY='mm-shotlist-v1';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  const sh=document.getElementById('shots');
+  sh.innerHTML=SHOTS.map((s,i)=>'<div class="shot"><label><input type="checkbox" id="sh'+i+'"><span>'+(i+1)+'. '+s[0]+(s[1]?'<small>'+s[1]+'</small>':'')+'</span></label></div>').join('');
+  const boxes=[...sh.querySelectorAll('input')];
+  boxes.forEach(b=>{b.checked=!!done[b.id];b.addEventListener('change',()=>{if(b.checked)done[b.id]=1;else delete done[b.id];try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}})});
+  document.getElementById('shotReset').addEventListener('click',()=>{done={};boxes.forEach(b=>b.checked=false);try{localStorage.setItem(KEY,'{}')}catch(e){}});
+
+  const links=[...document.querySelectorAll('.nav a')], secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(s=>s&&io.observe(s));
+}
+</script>
+</body>
+</html>

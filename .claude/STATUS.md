@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 22 Dec 2026: Selling strategy page (targeting, cars, shooting, content)
+- **Did:** New premium interactive page in the same orange/chrome/navy style. (1) Three target rings from the yard: 10 km, Perth metro, regional WA by town, with Victoria Park census facts (ABS 2021). (2) Five buyer groups with model lists: Budget, Family, Imports, Utes & 4WD, Work vans. (3) How to shoot in Perth sun: soft-light times, one photo bay, phone set-up, CPL filter, white balance only, and a 14-shot list with tick boxes. (4) Content: per-car pack, trust content, weekly rhythm, ad angle per buyer. (5) Brand line. Note on the page: Meta can't target by ethnicity, so regional and Aboriginal communities are reached by location and the cars they need.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-22 Targeting, Stock and Content Strategy/index.html` (page: https://claude.ai/artifact/TQnkAdHoc7nii6zpK6pdPK).
+- **Next:** Arfan to review; confirm whether we offer transport to regional buyers; set up the yard photo bay.
+
 ## 22 Dec 2026: Paid ads page, premium dealer-style redesign
 - **Did:** Rebuilt the page as a premium interactive task app. Orange gradient hero with a big % meter and one progress bar per step. Sticky "Show tasks for" filter (Founder, Arfan, Ads expert, Website admin, Sales team) with open-task counts. Step nav on the left (horizontal on phones). Steps open and close, the next one is marked "Next up", and each task carries its owner. Hide done toggle; Copy as message copies the open tasks by person (or for the selected person). Same 42 tasks, ids kept so existing ticks stay. Checked at phone and 1400 px widths.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-22 Paid Ads Launch - Brief for Ad Expert/index.html` (page: https://claude.ai/artifact/UesDbtn2VoJBgsiiRs8r9x).
