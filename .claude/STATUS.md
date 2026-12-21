@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 22 Dec 2026: Strategy page, no transport
+- **Did:** Arfan confirmed we don't offer transport. Regional ads on the strategy page now say buyers collect from the yard, with a video-call inspection before they travel.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-22 Targeting, Stock and Content Strategy/index.html`.
+- **Next:** Set up the yard photo bay; Arfan to share the pages.
+
 ## 22 Dec 2026: Selling strategy page (targeting, cars, shooting, content)
 - **Did:** New premium interactive page in the same orange/chrome/navy style. (1) Three target rings from the yard: 10 km, Perth metro, regional WA by town, with Victoria Park census facts (ABS 2021). (2) Five buyer groups with model lists: Budget, Family, Imports, Utes & 4WD, Work vans. (3) How to shoot in Perth sun: soft-light times, one photo bay, phone set-up, CPL filter, white balance only, and a 14-shot list with tick boxes. (4) Content: per-car pack, trust content, weekly rhythm, ad angle per buyer. (5) Brand line. Note on the page: Meta can't target by ethnicity, so regional and Aboriginal communities are reached by location and the cars they need.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-22 Targeting, Stock and Content Strategy/index.html` (page: https://claude.ai/artifact/TQnkAdHoc7nii6zpK6pdPK).
