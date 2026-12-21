@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 22 Dec 2026: Paid ads page, access list and more listing sites
+- **Did:** Added "Access we need first" at the top, by person (Founder, Website admin, Sales team, SEO & ads expert), with a "Copy as message" button so Arfan can send it to the team. Listings step now has easy free sites first (Facebook Marketplace, Google Business Profile Products, Instagram, Gumtree), then dealer accounts that need MD32748 + ABN (Carsales, Drive, CarsGuide). 42 tasks.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-22 Paid Ads Launch - Brief for Ad Expert/index.html` (page: https://claude.ai/artifact/UesDbtn2VoJBgsiiRs8r9x).
+- **Next:** Arfan to share the page and send the access message to the founder, sales team, website admin and expert.
+
 ## 22 Dec 2026: Paid ads page cut to tasks only
 - **Did:** Per Arfan: no brief and no creative sections, tasks only. The goal is to get every setup ready within 3 days so we can launch the moment the ad content arrives. Removed the rules, toolkit and "why" lines. The ad rules are now a check task in Launch. The campaigns are now built and paused, waiting for content. Added Carsales dealer and Gumtree account setup (we have neither yet). 26 tasks in 6 steps.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-22 Paid Ads Launch - Brief for Ad Expert/index.html` (page: https://claude.ai/artifact/UesDbtn2VoJBgsiiRs8r9x).

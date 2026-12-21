@@ -78,6 +78,20 @@ background:linear-gradient(180deg,#1D3D66,var(--ink));box-shadow:0 1px 0 rgba(25
 .tag{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(150deg,var(--o2),var(--o3));border-radius:99px;padding:2px 8px;margin-left:6px;letter-spacing:.03em;vertical-align:middle}
 footer{padding:28px 0 44px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 footer b{color:var(--ink)}
+
+.acc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.acc-head h2{margin:0}
+.copy{font:inherit;font-size:14px;font-weight:700;color:#fff;border:0;border-radius:99px;padding:11px 20px;min-height:44px;cursor:pointer;background:linear-gradient(150deg,var(--o2),var(--o) 50%,var(--o3));box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 22px -8px rgba(224,74,6,.7)}
+.copy:hover{filter:brightness(1.05)}
+.copy:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px}
+.who{background:var(--chrome);border:1px solid rgba(255,255,255,.85);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow)}
+.who h3{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:10px}
+.who h3::before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(150deg,var(--o2),var(--o3))}
+.pill{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:2px 9px;margin-right:6px;vertical-align:1px;letter-spacing:.02em;color:#fff}
+.pill.easy{background:linear-gradient(180deg,#1D3D66,var(--ink))}
+.pill.dealer{background:linear-gradient(150deg,var(--o2),var(--o3))}
+.check h4{margin:14px 0 2px;font-size:13px;font-weight:800;color:var(--mute);letter-spacing:.02em}
 @media(max-width:560px){.step{grid-template-columns:1fr;gap:10px}.num{width:44px;height:44px;font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -88,13 +102,52 @@ footer b{color:var(--ink)}
     <div class="top"><div class="brand">MONSOOR <span>MOTORS</span></div><div>Task list</div></div>
     <div class="hero">
       <h1>Paid ads launch tasks</h1>
-      <p class="lede"><b>Get every setup ready within 3 days.</b> When the ad content arrives, we drop it in and launch.</p>
+      <p class="lede"><b>Get the access, then every setup ready within 3 days.</b> When the ad content arrives, we drop it in and launch.</p>
       <div class="prog"><div class="bar"><i id="fill"></i></div><span class="pct" id="pct">0 of 0 done</span><button class="reset" id="reset" type="button">Clear ticks</button></div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
+<section>
+  <div class="acc-head"><h2>Access we need first</h2><button class="copy" id="copy" type="button">Copy as message</button></div>
+  <div class="people">
+    <div class="who" data-who="Founder">
+      <h3>Founder</h3>
+      <ul class="check">
+          <li><label><input type="checkbox" id="a1"><span>Admin access to the Facebook Page and Instagram for Arfan and the ads expert</span></label></li>
+          <li><label><input type="checkbox" id="a2"><span>Admin on Meta Business Manager (or create it), plus documents for business verification</span></label></li>
+          <li><label><input type="checkbox" id="a3"><span>Add the payment card to the new ad account himself</span></label></li>
+          <li><label><input type="checkbox" id="a4"><span>Manager access to Google Business Profile</span></label></li>
+          <li><label><input type="checkbox" id="a5"><span>OK to open dealer accounts on Carsales, Drive and CarsGuide, plus Gumtree, with the dealer licence and ABN details</span></label></li>
+          <li><label><input type="checkbox" id="a6"><span>WhatsApp Business set up on 0434 137 393</span></label></li>
+      </ul>
+    </div>
+    <div class="who" data-who="Website admin">
+      <h3>Website admin</h3>
+      <ul class="check">
+          <li><label><input type="checkbox" id="a7"><span>Admin access to monsoormotors.com.au, or install of Google Tag Manager</span></label></li>
+          <li><label><input type="checkbox" id="a8"><span>Domain (DNS) access, for Meta domain verification and Search Console</span></label></li>
+      </ul>
+    </div>
+    <div class="who" data-who="Sales team">
+      <h3>Sales team</h3>
+      <ul class="check">
+          <li><label><input type="checkbox" id="a9"><span>Current stock list: car, year, km, price + stamp duty, photos</span></label></li>
+          <li><label><input type="checkbox" id="a10"><span>One named person answering leads, with phone and Messenger notifications on</span></label></li>
+          <li><label><input type="checkbox" id="a11"><span>Every lead logged in the lead sheet: called, visit, test drive, sold</span></label></li>
+      </ul>
+    </div>
+    <div class="who" data-who="SEO & ads expert">
+      <h3>SEO &amp; ads expert</h3>
+      <ul class="check">
+          <li><label><input type="checkbox" id="a12"><span>Send the Facebook login email to be added as a partner</span></label></li>
+          <li><label><input type="checkbox" id="a13"><span>Send the Google email for Google Ads, GA4, Search Console and Business Profile access</span></label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section>
     <div class="steps">
 
@@ -130,13 +183,18 @@ footer b{color:var(--ink)}
       <div>
         <h3>Listings <span class="day">Day 2</span></h3>
         <ul class="check">
-          <li><label><input type="checkbox" id="c3a"><span>Every car in stock on Facebook Marketplace</span></label></li>
-          <li><label><input type="checkbox" id="c3d"><span><b>Carsales dealer account set up.</b> We don't have one yet.</span></label></li>
-          <li><label><input type="checkbox" id="c3e"><span><b>Gumtree account set up.</b> We don't have one yet.</span></label></li>
-          <li><label><input type="checkbox" id="c3b"><span>Best stock listed on Carsales and Gumtree</span></label></li>
+          <h4>EASY, FREE: START HERE</h4>
+          <li><label><input type="checkbox" id="c3a"><span><span class="pill easy">Easy</span><b>Facebook Marketplace:</b> every car, posted from our Page. We already have access.</span></label></li>
+          <li><label><input type="checkbox" id="c3f"><span><span class="pill easy">Easy</span><b>Google Business Profile, Products:</b> every car with photo and price. We already have access.</span></label></li>
+          <li><label><input type="checkbox" id="c3g"><span><span class="pill easy">Easy</span><b>Instagram:</b> every car as a post with the price. We already have access.</span></label></li>
+          <li><label><input type="checkbox" id="c3e"><span><span class="pill easy">Easy</span><b>Gumtree:</b> free account with an email sign-up, then list every car.</span></label></li>
+          <h4>DEALER ACCOUNTS: NEED LICENCE MD32748 AND ABN</h4>
+          <li><label><input type="checkbox" id="c3d"><span><span class="pill dealer">Dealer</span><b>Carsales:</b> dealer account. The biggest car-buyer audience in Australia.</span></label></li>
+          <li><label><input type="checkbox" id="c3h"><span><span class="pill dealer">Dealer</span><b>Drive Marketplace (drive.com.au):</b> dealer account.</span></label></li>
+          <li><label><input type="checkbox" id="c3i"><span><span class="pill dealer">Dealer</span><b>CarsGuide (carsguide.com.au):</b> dealer account.</span></label></li>
           <li><label><input type="checkbox" id="c3c"><span>Google Business Profile up to date: hours, photos, current cars</span></label></li>
         </ul>
-        <div class="links"><a href="https://www.facebook.com/marketplace/">Marketplace</a><a href="https://www.carsales.com.au/">Carsales</a><a href="https://www.gumtree.com.au/">Gumtree</a><a href="https://business.google.com/">Google Business Profile</a></div>
+        <div class="links"><a href="https://www.facebook.com/marketplace/">Marketplace</a><a href="https://business.google.com/">Google Business Profile</a><a href="https://www.gumtree.com.au/">Gumtree</a><a href="https://www.carsales.com.au/">Carsales</a><a href="https://www.drive.com.au/">Drive</a><a href="https://www.carsguide.com.au/">CarsGuide</a></div>
       </div>
     </div>
 
@@ -219,6 +277,17 @@ footer b{color:var(--ink)}
   document.getElementById('reset').addEventListener('click', () => {
     boxes.forEach(b => { b.checked = false; });
     save(); update();
+  });
+  const copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', async () => {
+    let t = 'Monsoor Motors paid ads: access we need first\n';
+    document.querySelectorAll('[data-who]').forEach(w => {
+      t += '\n' + w.dataset.who + ':\n';
+      w.querySelectorAll('li span').forEach(sp => { t += '- ' + sp.textContent.trim() + '\n'; });
+    });
+    try { await navigator.clipboard.writeText(t); copyBtn.textContent = 'Copied'; }
+    catch (e) { copyBtn.textContent = 'Copy failed'; }
+    setTimeout(() => { copyBtn.textContent = 'Copy as message'; }, 1800);
   });
   update();
 }
