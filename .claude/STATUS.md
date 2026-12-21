@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 22 Dec 2026: Paid ads launch brief for the ads expert
+- **Did:** Interactive Claude Doc with tick-box checklists for the SEO and ads expert: business facts, ad rules, setup needed (Meta, Google, listings, lead handling), campaigns to launch, lead handling, 3-day launch plan. No per-task timings, no budget, as Arfan asked. Private until he shares it.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-22 Paid Ads Launch - Brief for Ad Expert/LINK.md` (doc link: https://claude.ai/artifact/XX7Rp7g8NHXuVeig7LHPhH).
+- **Next:** Arfan to review and share it with the expert; new ad account to be created so the campaigns can be built paused.
+
 ## 20 Dec 2026: Flyer back, cars made bigger
 - **Did:** Car photo tiles enlarged about 25% in area (side margins 44 to 30 px, tighter gaps, slimmer row headers, tile crop 1.6 to 1.48 so each car fills about 98% of its tile). Checked at print size: no car clipped; content stays about 6 mm inside the trim. Print PDF rebuilt.
 - **Files:** `Ready Posts/C-HR Arriving Soon/categories/build_categories.py`, 20 Dec print PDF and JPGs.
