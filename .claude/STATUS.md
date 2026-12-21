@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 22 Dec 2026: Perth dealer ads research (Meta + Google)
+- **Did:** Found 24 dealers on Google Maps and checked 17 used-car competitors. Meta Ad Library (via AdMakeAI): 5 run Meta ads now (Westside 25, Car Giant 4, Carmart 4, We Buy Your Car WA 1, Capital 1), 37 ads in all. Google Ads Transparency (AU, all time): John Hughes ~500, Car Giant ~200 (57 text / 32 image / 18 video), Westside 75, Carmart 24, 3MT 21, WBYC 19, easyauto123 18. Monsoor 0 on both. Winners judged by days running: Car Giant stock carousel 881 days, Westside servicing video 574, WBYC Messenger "we buy your car" 214, Westside "WA runs on Utes" and "made for 4x4s" catalogues 172+. Built a visual report: sortable scoreboard, 12 winning ads with previews and "how it's made", 6 patterns, near-yard rivals, and what Monsoor should copy and beat.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-22 Perth Dealer Ads Research/` (`index.html`, `img/01-12.jpg`, `meta_ads_2026-12-22.json`). Page: https://claude.ai/artifact/NyRZzDTjY97ccnVbW6q9kb
+- **Next:** Firecrawl credits ran out mid-task (refresh about 17 h). Re-check monthly. Build our own white photo bay and a stock catalogue.
+
 ## 22 Dec 2026: Strategy page, no transport
 - **Did:** Arfan confirmed we don't offer transport. Regional ads on the strategy page now say buyers collect from the yard, with a video-call inspection before they travel.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-22 Targeting, Stock and Content Strategy/index.html`.

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perth dealer ads research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--ink:#0A1B33;--navy:#0F2747;--mute:#56657A;--faint:#8A96A6;--o:#FF5F15;--o2:#FF8A4C;--o3:#E04A06;
+--line:rgba(15,39,71,.10);--line2:rgba(15,39,71,.06);
+--chrome:linear-gradient(180deg,#FFFFFF 0%,#F4F6F8 50%,#E9ECF0 100%);
+--sh:0 1px 0 rgba(255,255,255,.95) inset,0 1px 2px rgba(10,27,51,.05),0 18px 40px -18px rgba(10,27,51,.22);
+--og:linear-gradient(135deg,var(--o2) 0%,var(--o) 50%,var(--o3) 100%);--nv:linear-gradient(180deg,#1D3D66,var(--ink))}
+html,body{margin:0}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,#F3F5F7 0%,#E4E8ED 100%) fixed}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.bar-top{background:var(--nv);color:#fff}
+.bar-top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:12px}
+.mark{font-weight:800;letter-spacing:.22em;font-size:13px}
+.mark b{color:var(--o)}
+.bar-top small{font-size:12px;color:rgba(255,255,255,.7);font-weight:500}
+.hero{position:relative;overflow:hidden;background:var(--og)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 34%),radial-gradient(800px 400px at 100% 120%,rgba(10,27,51,.22),transparent 60%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#AEB6C0,#FFFFFF 28%,#9AA3AE 58%,#F4F6F8 82%,#B8C0C9)}
+.hero .wrap{position:relative;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,5vw,60px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+h1{margin:0;font-size:clamp(38px,6.4vw,78px);line-height:.98;letter-spacing:-.035em;font-weight:800}
+h1 span{display:block;font-weight:300;letter-spacing:-.03em}
+.lede{margin:18px 0 0;font-size:clamp(16px,1.8vw,19px);font-weight:500;max-width:34em;color:rgba(10,27,51,.85)}
+.facts{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);border-radius:22px;padding:20px 22px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 20px 40px -20px rgba(122,40,0,.55);display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.facts div strong{display:block;font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.facts div span{font-size:12px;font-weight:600;color:rgba(10,27,51,.8)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(243,245,247,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.nav a{flex:none;text-decoration:none;font-size:13px;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;min-height:38px;display:inline-flex;align-items:center;transition:.15s}
+.nav a:hover{background:var(--nv);color:#fff;border-color:transparent}
+section{padding:clamp(40px,5vw,64px) 0;scroll-margin-top:60px}
+section+section{border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:24px}
+.num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:var(--og);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 20px -8px rgba(224,74,6,.65)}
+h2{margin:4px 0 4px;font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-.025em}
+.sub{margin:0;color:var(--mute);font-size:15px;font-weight:500;max-width:48em}
+.card{background:var(--chrome);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:var(--sh);padding:clamp(18px,2.4vw,26px)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.card p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.card li{font-size:14px;padding-left:16px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--o)}
+.pill{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--nv);border-radius:99px;padding:3px 10px}
+.pill.o{background:var(--og)}
+/* table */
+.scroll{overflow-x:auto;border-radius:22px;box-shadow:var(--sh);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+th{text-align:left;font-size:12px;font-weight:700;color:var(--mute);padding:14px 16px;background:#F4F6F8;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+th[aria-sort]::after{content:" ↕";color:var(--faint)}
+th[aria-sort=ascending]::after{content:" ↑";color:var(--o3)}
+th[aria-sort=descending]::after{content:" ↓";color:var(--o3)}
+td{padding:12px 16px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#C9D0D8}
+.dot.on{background:var(--o)}
+tr.us td{background:#FFF4EE}
+.bar{display:inline-block;height:6px;border-radius:99px;background:var(--og);vertical-align:middle;margin-left:8px}
+/* gallery */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.f{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;min-height:42px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+.f[aria-pressed=true]{background:var(--nv);color:#fff;border-color:transparent}
+.gal{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.ad{background:var(--chrome);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.ad[hidden]{display:none}
+.ad figure{margin:0;aspect-ratio:1;background:#fff;display:grid;place-items:center;overflow:hidden;position:relative}
+.ad figure img{width:100%;height:100%;object-fit:contain;display:block}
+.ad .days{position:absolute;top:12px;left:12px;background:var(--og);color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:5px 11px;box-shadow:0 8px 16px -6px rgba(224,74,6,.7)}
+.ad .days.short{background:var(--nv)}
+.ad .body{padding:16px 18px 18px;display:grid;gap:6px;flex:1}
+.ad .who{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;font-weight:700;color:var(--mute)}
+.ad h3{font-size:16px;margin:0}
+.ad p{margin:0;font-size:13px;color:var(--mute)}
+.ad p b{color:var(--ink)}
+.ad a.lib{margin-top:6px;font-size:12px;font-weight:700;text-decoration:none;color:var(--o3)}
+.ad a.lib::after{content:" ↗"}
+.cap{font-size:12px;color:var(--faint);margin-top:12px}
+/* patterns */
+.pat{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.pat .k{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--nv)}
+.callout{margin-top:16px;background:var(--nv);color:#fff;border-radius:22px;padding:clamp(18px,2.4vw,26px);box-shadow:0 18px 40px -18px rgba(10,27,51,.5)}
+.callout h3{color:#fff}
+.callout p{margin:0;color:rgba(255,255,255,.85);font-size:14px}
+.callout ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.callout li{font-size:14px;padding-left:16px;position:relative;color:rgba(255,255,255,.92)}
+.callout li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--o)}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:13px;color:var(--mute)}
+.f:focus-visible,th:focus-visible,.nav a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.sh{grid-template-columns:44px minmax(0,1fr);gap:12px}.num{width:44px;height:44px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar-top"><div class="wrap"><div class="mark">MONSOOR <b>MOTORS</b></div><small>Competitor ads · checked 22 Dec 2026</small></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Who's winning<span>Perth car ads</span></h1>
+      <p class="lede">17 Perth used-car dealers checked on the Meta Ad Library and Google Ads Transparency Center. Here are the ads that keep running, what they look like and how they're made.</p>
+    </div>
+    <div class="facts">
+      <div><strong>5</strong><span>dealers running Meta ads now</span></div>
+      <div><strong>7</strong><span>dealers with Google ads</span></div>
+      <div><strong>881</strong><span>days: the longest-running ad (Car Giant)</span></div>
+      <div><strong>0</strong><span>Monsoor ads live on either</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a href="#board">1 · Scoreboard</a><a href="#winners">2 · Winning ads</a><a href="#how">3 · How they're made</a><a href="#near">4 · Near our yard</a><a href="#us">5 · What we do</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="board">
+  <div class="sh"><div class="num">1</div><div><h2>Scoreboard</h2><p class="sub">Tap a column to sort. Meta = ads live in Australia today. Google = all ads on record in Australia.</p></div></div>
+  <div class="scroll"><table class="stack" id="tbl">
+    <thead><tr><th data-k="name" aria-sort="none" tabindex="0">Dealer</th><th data-k="where" aria-sort="none" tabindex="0">Where</th><th data-k="meta" aria-sort="descending" tabindex="0">Meta ads live</th><th data-k="long" aria-sort="none" tabindex="0">Longest Meta ad (days)</th><th data-k="google" aria-sort="none" tabindex="0">Google ads</th><th data-k="rev" aria-sort="none" tabindex="0">Google reviews</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table></div>
+  <p class="cap">Sources: Meta Ad Library (via AdMakeAI), Google Ads Transparency Center, Google Maps. "~" means Google shows a rounded count. John Hughes' count covers the whole group, including new-car brands.</p>
+</section>
+
+<section id="winners">
+  <div class="sh"><div class="num">2</div><div><h2>The winning ads</h2><p class="sub">Meta doesn't show sales, so we judge by staying power: an ad that has run for months is one the dealer keeps paying for, because it brings buyers. The orange badge is days running.</p></div></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter ads"></div>
+  <div class="gal" id="gal"></div>
+  <p class="cap">Images are previews from the Meta Ad Library, for internal reference only. Open "See in Ad Library" for the full ad, video and copy.</p>
+</section>
+
+<section id="how">
+  <div class="sh"><div class="num">3</div><div><h2>How they make it</h2><p class="sub">Six patterns behind the ads that last.</p></div></div>
+  <div class="grid">
+    <div class="card pat"><div class="k">1</div><div><h3>One photo booth, every car</h3><p>Westside and Car Giant shoot every car in the same white room, front 3/4, with the stock number on the image. Every ad looks consistent and professional at no extra cost per car.</p></div></div>
+    <div class="card pat"><div class="k">2</div><div><h3>Stock catalogue carousels</h3><p>Their stock feeds straight into ads: each card shows the year, model and price, and opens the car's page. These run for months and refresh themselves as stock changes.</p></div></div>
+    <div class="card pat"><div class="k">3</div><div><h3>A WA line on top</h3><p>The same stock ads carry one local line per buyer group: 4x4s, utes, family SUVs. The cars change, the line stays.</p></div></div>
+    <div class="card pat"><div class="k">4</div><div><h3>Real people on video</h3><p>Westside's longest video is a real customer at the service bay, and its newest is a staff member talking to camera in the showroom. Simple, handheld, human.</p></div></div>
+    <div class="card pat"><div class="k">5</div><div><h3>One line, straight to Messenger</h3><p>We Buy Your Car WA has run one simple "We buy your car" ad for 7 months: logo, bold words, and a tap that opens a Messenger quote chat.</p></div></div>
+    <div class="card pat"><div class="k">6</div><div><h3>WA lifestyle and useful content</h3><p>Car Giant uses outback scenery ("cars to take you there") for regional buyers, and a monthly WA used-car market update that builds trust.</p></div></div>
+  </div>
+  <div class="callout"><h3>What doesn't last</h3><ul>
+    <li>Yard photos in harsh sun with other cars behind (Capital Motors): cheap-looking, and only running about two months</li>
+    <li>Glossy generic renders with big text (Carmart's Christmas clearance): short seasonal pushes, not long-runners</li>
+    <li>Finance-led wording: it puts ads into Meta's restricted category</li></ul></div>
+</section>
+
+<section id="near">
+  <div class="sh"><div class="num">4</div><div><h2>Near our yard</h2><p class="sub">Who's within about 3 km of 530 Albany Highway, and what they run.</p></div></div>
+  <div class="grid" id="nearGrid"></div>
+</section>
+
+<section id="us">
+  <div class="sh"><div class="num">5</div><div><h2>What Monsoor does with this</h2><p class="sub">Copy what lasts, and add what only we have.</p></div></div>
+  <div class="grid">
+    <div class="card"><span class="pill o">Copy</span><h3>From the winners</h3><ul>
+      <li>One photo bay: same spot, same angle, stock number on every image</li>
+      <li>A stock catalogue on Meta with our own buyer-group lines</li>
+      <li>A "We buy your car" ad that opens a Messenger chat</li>
+      <li>Google Search on day one: 7 of these dealers are there and we aren't</li></ul></div>
+    <div class="card"><span class="pill o">Beat</span><h3>What only we have</h3><ul>
+      <li>The auction-sheet reveal for Japanese imports: nobody else shows this</li>
+      <li>Walk-around reels: almost no rival uses video for its stock</li>
+      <li>Our 5.0 Google rating on every ad</li>
+      <li>Regional "worth the drive" ads with WA scenery</li></ul></div>
+    <div class="card"><span class="pill">Avoid</span><h3>What doesn't work</h3><ul>
+      <li>Yard photos in harsh sun with cars behind</li>
+      <li>Generic glossy renders</li>
+      <li>Finance or deposit wording in ads</li></ul></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">Checked 22 December 2026 · Meta Ad Library (Australia, live ads) via AdMakeAI · Google Ads Transparency Center (Australia) · Google Maps listings. Counts change daily.</div></footer>
+
+<script>
+{
+  const DEALERS=[
+    {name:'Westside Auto Wholesale',where:'Bentley',meta:25,long:574,google:75,gtxt:'75',rev:14119},
+    {name:'Car Giant WA',where:'Jandakot',meta:4,long:881,google:200,gtxt:'~200',rev:837},
+    {name:'Carmart Perth',where:'East Victoria Park',meta:4,long:55,google:24,gtxt:'24',rev:738},
+    {name:'We Buy Your Car WA',where:'Victoria Park',meta:1,long:214,google:19,gtxt:'19',rev:1798},
+    {name:'Capital Motors WA',where:'Victoria Park',meta:1,long:67,google:0,gtxt:'0',rev:1010},
+    {name:'John Hughes (group)',where:'Victoria Park',meta:null,long:null,google:500,gtxt:'~500',rev:2010},
+    {name:'3MT True Value Auto',where:'Victoria Park',meta:0,long:null,google:21,gtxt:'21',rev:2648},
+    {name:'easyauto123',where:'Cannington',meta:0,long:null,google:18,gtxt:'18',rev:1446},
+    {name:'JL Motors',where:'Bayswater',meta:0,long:null,google:0,gtxt:'0',rev:832},
+    {name:'Perth City Auto Group',where:'Victoria Park',meta:0,long:null,google:0,gtxt:'0',rev:441},
+    {name:'AutoTribe',where:'West Perth',meta:0,long:null,google:0,gtxt:'0',rev:257},
+    {name:'Car Craze WA',where:'Northbridge',meta:null,long:null,google:0,gtxt:'0',rev:239},
+    {name:'Monsoor Motors',where:'Victoria Park',meta:0,long:null,google:0,gtxt:'0',rev:39,us:true}
+  ];
+  const tb=document.getElementById('tb');
+  const maxLong=881;
+  let sortK='meta',dir=-1;
+  function render(){
+    const rows=[...DEALERS].sort((a,b)=>{const x=a[sortK],y=b[sortK];if(typeof x==='string')return dir*x.localeCompare(y);return dir*((x??-1)-(y??-1))});
+    tb.innerHTML=rows.map(d=>'<tr'+(d.us?' class="us"':'')+'><td><b>'+d.name+'</b></td><td>'+d.where+'</td>'+
+      '<td class="n"><span class="dot'+(d.meta?' on':'')+'"></span>'+(d.meta===null?'Page not found':d.meta)+'</td>'+
+      '<td class="n">'+(d.long?d.long+'<span class="bar" style="width:'+Math.round(d.long/maxLong*60)+'px"></span>':'–')+'</td>'+
+      '<td class="n">'+d.gtxt+'</td><td class="n">'+d.rev.toLocaleString('en-AU')+'</td></tr>').join('');
+    document.querySelectorAll('th').forEach(th=>th.setAttribute('aria-sort',th.dataset.k===sortK?(dir<0?'descending':'ascending'):'none'));
+  }
+  document.querySelectorAll('th').forEach(th=>{const go=()=>{if(sortK===th.dataset.k)dir=-dir;else{sortK=th.dataset.k;dir=typeof DEALERS[0][sortK]==='string'?1:-1}render()};th.addEventListener('click',go);th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  render();
+
+  const ADS=[
+    {f:'01.jpg',id:'793435739568872',d:'Car Giant WA',days:881,type:'Stock catalogue',fmt:'Carousel',title:'Stock catalogue: one car per card',how:'White photo booth, front 3/4, stock number badge. Each card is a real car with its price, and Shop now opens the car page.'},
+    {f:'02.jpg',id:'871644484869175',d:'Car Giant WA',days:880,type:'Lifestyle',fmt:'Image + Instant Experience',title:'"Cars to take you there"',how:'WA outback river crossing with one short line, opening a full-screen browse-the-stock page. Aimed at 4x4 and regional buyers.'},
+    {f:'03.jpg',id:'726319853149526',d:'Westside',days:574,type:'Real people',fmt:'Video',title:'Fixed-price servicing from $249',how:'A real customer in their car at the service bay, shot handheld in 9:16. A clear fixed price and Learn more.'},
+    {f:'04.jpg',id:'1926642524720085',d:'We Buy Your Car WA',days:214,type:'Sell your car',fmt:'Image to Messenger',title:'"We buy your car!"',how:'Logo and bold yellow words on white. The button opens a Messenger chat for a quote: no website, no form.'},
+    {f:'05.jpg',id:'1333402835665257',d:'Westside',days:173,type:'Stock catalogue',fmt:'Carousel',title:'"WA was made for 4x4s"',how:'Catalogue of 4x4 stock from the same white booth, with one WA line on top. Price and model on every card.'},
+    {f:'06.jpg',id:'1320843013048894',d:'Westside',days:172,type:'Stock catalogue',fmt:'Carousel',title:'"WA runs on Utes"',how:'Same booth and framing, ute stock only. The line speaks to tradies and regional buyers.'},
+    {f:'07.jpg',id:'2232777474149856',d:'Westside',days:172,type:'Stock catalogue',fmt:'Carousel',title:'"Safe, spacious" family SUVs',how:'Family SUV stock in the same booth. The line sells safety and space to parents.'},
+    {f:'08.jpg',id:'1414378850273337',d:'Capital Motors WA',days:67,type:'Stock catalogue',fmt:'Carousel',title:'Yard photo carousel',how:'Phone photos in the yard, in hard sun with other cars behind, and finance and trade-in wording. It works, but it looks cheap.'},
+    {f:'09.jpg',id:'1772046177432569',d:'Carmart Perth',days:55,type:'Real people',fmt:'Carousel to Messenger',title:'Happy customers',how:'Customer handovers outside the shop, with a bow on the car. Real faces and the address on the post.'},
+    {f:'10.jpg',id:'1140801675444535',d:'Carmart Perth',days:13,type:'Offer',fmt:'Image',title:'Christmas clearance',how:'A glossy generic car render with a big brand name. A short seasonal push.'},
+    {f:'11.jpg',id:'1485137403746438',d:'Car Giant WA',days:13,type:'Content',fmt:'Image to blog',title:'WA used-car market update',how:'A monthly infographic that links to a blog post. It builds trust and brings people to the site, then into the stock.'},
+    {f:'12.jpg',id:'2747802672303706',d:'Westside',days:1,type:'Real people',fmt:'Video',title:'Staff to camera: the "Classic Catch" competition',how:'A staff member talking to camera in the showroom, UGC style. A cricket-catch competition for a family pass that brings in followers.'}
+  ];
+  const TYPES=['All',...new Set(ADS.map(a=>a.type))];
+  let cur='All';
+  const fl=document.getElementById('filters');
+  fl.innerHTML=TYPES.map(t=>'<button class="f" type="button" data-t="'+t+'" aria-pressed="'+(t==='All')+'">'+t+'</button>').join('');
+  const gal=document.getElementById('gal');
+  gal.innerHTML=ADS.map(a=>'<article class="ad" data-t="'+a.type+'"><figure><img src="img/'+a.f+'" alt="'+a.d+' ad: '+a.title.replace(/"/g,'')+'" loading="lazy"><span class="days'+(a.days<60?' short':'')+'">'+a.days+' days</span></figure>'+
+    '<div class="body"><div class="who"><span>'+a.d+'</span><span>'+a.fmt+'</span></div><h3>'+a.title+'</h3><p><b>How it\'s made:</b> '+a.how+'</p>'+
+    '<a class="lib" href="https://www.facebook.com/ads/library/?id='+a.id+'">See in Ad Library</a></div></article>').join('');
+  fl.addEventListener('click',e=>{const b=e.target.closest('.f');if(!b)return;cur=b.dataset.t;
+    fl.querySelectorAll('.f').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    gal.querySelectorAll('.ad').forEach(c=>c.hidden=!(cur==='All'||c.dataset.t===cur))});
+
+  const NEAR=[
+    ['Carmart Perth','707 Albany Hwy','Meta: happy-customer handovers and seasonal clearances. Google: 24 ads.'],
+    ['We Buy Your Car WA','661 Albany Hwy','A Messenger "we buy your car" ad running for 7 months, plus 19 Google ads.'],
+    ['3MT True Value Auto','667 Albany Hwy','Google only (21 ads). No Meta ads, but 2,648 reviews.'],
+    ['Capital Motors WA','579 Albany Hwy','One yard-photo carousel on Meta. No Google ads.'],
+    ['John Hughes','Albany Hwy and nearby','About 500 Google ads across the group. Its Facebook Page wasn\'t found in the search.'],
+    ['Westside Auto Wholesale','Bentley, about 3 km','The benchmark: 25 live Meta ads, a photo booth, 4x4 and ute lines, and 14,000+ reviews.']
+  ];
+  document.getElementById('nearGrid').innerHTML=NEAR.map(n=>'<div class="card"><span class="pill">'+n[1]+'</span><h3 style="margin-top:10px">'+n[0]+'</h3><p>'+n[2]+'</p></div>').join('');
+}
+</script>
+</body>
+</html>
