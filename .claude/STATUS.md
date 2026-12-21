@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 22 Dec 2026: Paid ads page, premium dealer-style redesign
+- **Did:** Rebuilt the page as a premium interactive task app. Orange gradient hero with a big % meter and one progress bar per step. Sticky "Show tasks for" filter (Founder, Arfan, Ads expert, Website admin, Sales team) with open-task counts. Step nav on the left (horizontal on phones). Steps open and close, the next one is marked "Next up", and each task carries its owner. Hide done toggle; Copy as message copies the open tasks by person (or for the selected person). Same 42 tasks, ids kept so existing ticks stay. Checked at phone and 1400 px widths.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-22 Paid Ads Launch - Brief for Ad Expert/index.html` (page: https://claude.ai/artifact/UesDbtn2VoJBgsiiRs8r9x).
+- **Next:** Arfan to review and share; filter by person and Copy as message to send each person their list.
+
 ## 22 Dec 2026: Paid ads page, access list and more listing sites
 - **Did:** Added "Access we need first" at the top, by person (Founder, Website admin, Sales team, SEO & ads expert), with a "Copy as message" button so Arfan can send it to the team. Listings step now has easy free sites first (Facebook Marketplace, Google Business Profile Products, Instagram, Gumtree), then dealer accounts that need MD32748 + ABN (Carsales, Drive, CarsGuide). 42 tasks.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-22 Paid Ads Launch - Brief for Ad Expert/index.html` (page: https://claude.ai/artifact/UesDbtn2VoJBgsiiRs8r9x).

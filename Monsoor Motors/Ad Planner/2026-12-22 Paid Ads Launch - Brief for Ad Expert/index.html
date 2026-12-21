@@ -6,289 +6,322 @@
 <title>Monsoor Motors paid ads launch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
-:root{color-scheme:light;--ink:#0A1B33;--navy:#0F2747;--mute:#4A5B73;--o:#FF5F15;--o2:#FF8A4C;--o3:#E04A06;--line:rgba(15,39,71,.10);
---chrome:linear-gradient(180deg,#FFFFFF 0%,#F1F3F6 45%,#E3E7EC 100%);
---shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(10,27,51,.06),0 12px 32px -8px rgba(10,27,51,.16)}
+:root{color-scheme:light;--ink:#0A1B33;--navy:#0F2747;--mute:#56657A;--faint:#8A96A6;--o:#FF5F15;--o2:#FF8A4C;--o3:#E04A06;
+--line:rgba(15,39,71,.10);--line2:rgba(15,39,71,.06);
+--chrome:linear-gradient(180deg,#FFFFFF 0%,#F4F6F8 50%,#E9ECF0 100%);
+--sh:0 1px 0 rgba(255,255,255,.95) inset,0 1px 2px rgba(10,27,51,.05),0 18px 40px -18px rgba(10,27,51,.22);
+--og:linear-gradient(135deg,var(--o2) 0%,var(--o) 50%,var(--o3) 100%)}
 html,body{margin:0}
 body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;
-background:radial-gradient(1200px 600px at 85% -10%,rgba(255,95,21,.10),transparent 60%),linear-gradient(180deg,#EEF1F4 0%,#DCE1E7 60%,#E9ECF0 100%) fixed}
+background:linear-gradient(180deg,#F3F5F7 0%,#E4E8ED 100%) fixed}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-header{position:relative;overflow:hidden;color:var(--ink);
-background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 38%),linear-gradient(135deg,var(--o2) 0%,var(--o) 48%,var(--o3) 100%);
-box-shadow:0 20px 50px -20px rgba(224,74,6,.55)}
-header::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,#B9C0C9,#FFFFFF 30%,#9AA3AE 60%,#F4F6F8 85%,#AEB6C0)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0;font-size:14px;font-weight:600;color:rgba(10,27,51,.78);flex-wrap:wrap}
-.brand{font-weight:800;letter-spacing:.04em;color:var(--ink);font-size:16px}
-.brand span{color:#fff;text-shadow:0 1px 2px rgba(10,27,51,.25)}
-.hero{padding:clamp(28px,6vw,64px) 0 clamp(32px,5vw,52px)}
-h1{font-size:clamp(36px,6.6vw,66px);line-height:1.02;margin:0 0 14px;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.25)}
-.lede{font-size:clamp(16px,2vw,19px);color:rgba(10,27,51,.82);margin:0;max-width:40em;font-weight:500}
-.lede b{color:var(--ink);font-weight:800}
-.prog{margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.bar{flex:1 1 260px;height:12px;border-radius:99px;background:rgba(10,27,51,.18);box-shadow:inset 0 1px 3px rgba(10,27,51,.3);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(180deg,#FFFFFF,#D7DCE2);border-radius:99px;transition:width .3s}
-.pct{font-weight:800;font-size:15px;white-space:nowrap}
-.reset{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--chrome);border:1px solid rgba(255,255,255,.7);border-radius:99px;padding:8px 16px;cursor:pointer;min-height:38px;box-shadow:0 4px 12px -4px rgba(10,27,51,.35)}
-.reset:hover{background:#fff}
-section{padding:clamp(36px,5vw,60px) 0}
-section+section{border-top:1px solid var(--line)}
-h2{font-size:clamp(24px,3.2vw,32px);margin:0 0 6px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
-.sub{color:var(--mute);margin:0 0 24px;font-size:15px;font-weight:500}
-.rules{display:flex;flex-wrap:wrap;gap:14px}
-.rule{flex:1 1 180px;background:var(--chrome);border:1px solid rgba(255,255,255,.8);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.rule::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--o2),var(--o3))}
-.rule b{display:block;font-size:16px;font-weight:800;margin-bottom:3px;color:var(--ink)}
-.rule span{color:var(--mute);font-size:14px}
-.rule b em{font-style:normal;color:var(--o3)}
-.steps{display:grid;gap:18px}
-.step{display:grid;grid-template-columns:56px 1fr;gap:20px;background:var(--chrome);border:1px solid rgba(255,255,255,.85);border-radius:20px;padding:clamp(20px,3vw,30px);box-shadow:var(--shadow)}
-.num{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;
-background:linear-gradient(150deg,var(--o2),var(--o) 50%,var(--o3));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 18px -6px rgba(224,74,6,.6)}
-.step.done .num{background:linear-gradient(150deg,#1D3D66,var(--navy) 55%,var(--ink));box-shadow:0 8px 18px -6px rgba(10,27,51,.5)}
-.step h3{margin:6px 0 2px;font-size:20px;font-weight:800;letter-spacing:-.01em;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;color:var(--ink)}
-.day{font-size:12px;font-weight:700;color:#fff;background:linear-gradient(180deg,#1D3D66,var(--ink));border-radius:99px;padding:3px 11px;letter-spacing:.02em}
-.why{color:var(--mute);font-size:14px;margin:0 0 12px;font-weight:500}
-ul.check{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.check label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;font-size:15px;min-height:44px;color:var(--ink)}
-.check label+label,.check li+li label{border-top:1px solid var(--line)}
-.check input{appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:2px solid rgba(15,39,71,.35);background:#fff;border-radius:7px;display:grid;place-items:center;cursor:pointer;transition:.15s;box-shadow:inset 0 1px 2px rgba(10,27,51,.12)}
-.check input:checked{background:linear-gradient(150deg,var(--o2),var(--o3));border-color:var(--o3);box-shadow:0 4px 10px -3px rgba(224,74,6,.6)}
-.check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.check input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.check input:checked+span{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(224,74,6,.7)}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.links a{font-size:13px;font-weight:700;text-decoration:none;color:#fff;border-radius:99px;padding:8px 14px;min-height:36px;display:inline-flex;align-items:center;
-background:linear-gradient(180deg,#1D3D66,var(--ink));box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 14px -6px rgba(10,27,51,.6);transition:.15s}
-.links a:hover{background:linear-gradient(150deg,var(--o2),var(--o3))}
-.note{font-size:14px;color:var(--mute);margin:12px 0 0}
-.note b{color:var(--ink)}
-.kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.kit{background:var(--chrome);border:1px solid rgba(255,255,255,.85);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
-.kit h3{margin:0 0 12px;font-size:17px;font-weight:800;color:var(--navy)}
-.kit a{display:block;text-decoration:none;padding:11px 0;border-top:1px solid var(--line)}
-.kit a:first-of-type{border-top:0}
-.kit a b{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:700}
-.kit a b::after{content:"↗";color:var(--o3)}
-.kit a span{display:block;font-size:13px;color:var(--mute)}
-.kit a:hover b{color:var(--o3)}
-.tag{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(150deg,var(--o2),var(--o3));border-radius:99px;padding:2px 8px;margin-left:6px;letter-spacing:.03em;vertical-align:middle}
-footer{padding:28px 0 44px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.bar-top{background:linear-gradient(180deg,#13305A,var(--ink));color:#fff}
+.bar-top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:12px}
+.mark{font-weight:800;letter-spacing:.22em;font-size:13px}
+.mark b{color:var(--o)}
+.bar-top small{font-size:12px;color:rgba(255,255,255,.7);font-weight:500}
+.hero{position:relative;overflow:hidden;background:var(--og);color:var(--ink)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 34%),radial-gradient(800px 400px at 100% 120%,rgba(10,27,51,.22),transparent 60%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#AEB6C0,#FFFFFF 28%,#9AA3AE 58%,#F4F6F8 82%,#B8C0C9)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,5vw,60px)}
+h1{margin:0;font-size:clamp(40px,7vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:800}
+h1 span{display:block;font-weight:300;letter-spacing:-.03em}
+.lede{margin:18px 0 0;font-size:clamp(16px,1.8vw,19px);font-weight:500;max-width:34em;color:rgba(10,27,51,.85)}
+.meter{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);border-radius:22px;padding:22px 24px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 20px 40px -20px rgba(122,40,0,.55)}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big strong{font-size:clamp(48px,6vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.big span{font-weight:600;font-size:14px}
+.segs{display:grid;gap:4px;margin:16px 0 10px}
+.segs i{height:8px;border-radius:99px;background:rgba(10,27,51,.18);overflow:hidden;position:relative}
+.segs i b{position:absolute;inset:0 auto 0 0;width:0;background:#fff;border-radius:99px;transition:width .35s}
+.meter p{margin:0;font-size:13px;font-weight:600;color:rgba(10,27,51,.8)}
+.controls{position:sticky;top:0;z-index:5;background:rgba(243,245,247,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.controls .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.lbl{font-size:12px;font-weight:700;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 auto}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;min-height:40px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s;box-shadow:0 1px 2px rgba(10,27,51,.05)}
+.chip:hover{border-color:rgba(15,39,71,.3)}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#1D3D66,var(--ink));color:#fff;border-color:transparent}
+.chip em{font-style:normal;opacity:.6;margin-left:6px;font-weight:500}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tog{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px;padding:0 4px}
+.tog input{appearance:none;width:36px;height:22px;border-radius:99px;background:rgba(15,39,71,.2);position:relative;cursor:pointer;transition:.2s;margin:0}
+.tog input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.tog input:checked{background:var(--o)}
+.tog input:checked::after{left:17px}
+.btn{border:0;border-radius:99px;padding:10px 18px;min-height:40px;font-size:13px;font-weight:700;cursor:pointer;color:#fff;background:var(--og);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 20px -10px rgba(224,74,6,.8)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(10,27,51,.06)}
+.btn:focus-visible,.chip:focus-visible,.step-h:focus-visible,.rail a:focus-visible,.tog input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,3vw,48px);padding-top:36px;padding-bottom:64px}
+.rail{position:sticky;top:150px;align-self:start;display:grid;gap:2px}
+.rail a{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-decoration:none;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600;color:var(--mute);transition:.15s}
+.rail a:hover{background:rgba(255,255,255,.7);color:var(--ink)}
+.rail a.now{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.rail .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:1.5px solid rgba(15,39,71,.25)}
+.rail a.now .n{border-color:var(--o);color:var(--o3)}
+.rail a.done .n{background:var(--navy);border-color:var(--navy);color:#fff}
+.rail .c{font-size:12px;font-weight:600;color:var(--faint)}
+.steps{display:grid;gap:16px}
+.step{background:var(--chrome);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:var(--sh);overflow:hidden;scroll-margin-top:150px}
+.step-h{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:18px;align-items:center;padding:clamp(18px,2.4vw,26px) clamp(18px,2.6vw,30px);cursor:pointer}
+.num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:var(--og);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 20px -8px rgba(224,74,6,.65)}
+.step.done .num{background:linear-gradient(150deg,#1D3D66,var(--navy) 55%,var(--ink));box-shadow:0 10px 20px -8px rgba(10,27,51,.5)}
+.t{display:block}
+.t h2{margin:0;font-size:clamp(18px,2vw,22px);font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.when{font-size:11px;font-weight:700;color:#fff;background:linear-gradient(180deg,#1D3D66,var(--ink));border-radius:99px;padding:3px 10px;letter-spacing:.02em}
+.next{font-size:11px;font-weight:800;color:var(--o3);border:1.5px solid var(--o);border-radius:99px;padding:2px 9px}
+.next[hidden]{display:none}
+.mini{display:flex;align-items:center;gap:10px;margin-top:8px}
+.mini i{flex:0 1 180px;height:4px;border-radius:99px;background:rgba(15,39,71,.12);overflow:hidden}
+.mini i b{display:block;height:100%;width:0;background:var(--og);border-radius:99px;transition:width .35s}
+.mini span{font-size:12px;font-weight:600;color:var(--mute)}
+.chev{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:#fff;transition:transform .25s}
+.chev::before{content:"";width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.step.open .chev{transform:rotate(180deg)}
+.body{display:none;padding:0 clamp(18px,2.6vw,30px) clamp(18px,2.4vw,26px) calc(clamp(18px,2.6vw,30px) + 70px)}
+.step.open .body{display:block}
+.grp{margin:16px 0 2px;font-size:12px;font-weight:700;color:var(--faint)}
+.grp:first-child{margin-top:0}
+.grp[hidden]{display:none}
+ul{list-style:none;margin:0;padding:0}
+.task{border-top:1px solid var(--line2)}
+.task:first-child{border-top:0}
+.task label{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 0;cursor:pointer;min-height:48px}
+.task input{appearance:none;width:22px;height:22px;margin:1px 0 0;border:2px solid rgba(15,39,71,.3);background:#fff;border-radius:7px;display:grid;place-items:center;cursor:pointer;transition:.15s;box-shadow:inset 0 1px 2px rgba(10,27,51,.1)}
+.task input:checked{background:var(--og);border-color:var(--o3);box-shadow:0 4px 10px -3px rgba(224,74,6,.6)}
+.task input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.task input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.txt{font-size:15px;color:var(--ink)}
+.txt b{font-weight:700}
+.task input:checked~.txt{color:var(--faint);text-decoration:line-through;text-decoration-color:rgba(224,74,6,.6)}
+.own{font-size:11px;font-weight:700;color:var(--navy);background:rgba(15,39,71,.07);border-radius:99px;padding:3px 9px;white-space:nowrap;margin-top:2px}
+.tag{font-size:10px;font-weight:800;border-radius:99px;padding:2px 8px;margin-right:6px;color:#fff;vertical-align:1px}
+.tag.easy{background:linear-gradient(180deg,#1D3D66,var(--ink))}
+.tag.dealer{background:var(--og)}
+.task[hidden]{display:none}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.links a{font-size:12px;font-weight:700;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:36px;display:inline-flex;align-items:center;gap:6px;transition:.15s;box-shadow:0 1px 2px rgba(10,27,51,.05)}
+.links a::after{content:"↗";color:var(--o3)}
+.links a:hover{border-color:var(--o);color:var(--o3)}
+.empty{display:none;font-size:14px;color:var(--faint);margin:0;padding:8px 0}
+.step.none .empty{display:block}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:13px;color:var(--mute)}
 footer b{color:var(--ink)}
-
-.acc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.acc-head h2{margin:0}
-.copy{font:inherit;font-size:14px;font-weight:700;color:#fff;border:0;border-radius:99px;padding:11px 20px;min-height:44px;cursor:pointer;background:linear-gradient(150deg,var(--o2),var(--o) 50%,var(--o3));box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 22px -8px rgba(224,74,6,.7)}
-.copy:hover{filter:brightness(1.05)}
-.copy:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px}
-.who{background:var(--chrome);border:1px solid rgba(255,255,255,.85);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow)}
-.who h3{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:10px}
-.who h3::before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(150deg,var(--o2),var(--o3))}
-.pill{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:2px 9px;margin-right:6px;vertical-align:1px;letter-spacing:.02em;color:#fff}
-.pill.easy{background:linear-gradient(180deg,#1D3D66,var(--ink))}
-.pill.dealer{background:linear-gradient(150deg,var(--o2),var(--o3))}
-.check h4{margin:14px 0 2px;font-size:13px;font-weight:800;color:var(--mute);letter-spacing:.02em}
-@media(max-width:560px){.step{grid-template-columns:1fr;gap:10px}.num{width:44px;height:44px;font-size:18px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:99px;box-shadow:0 12px 30px rgba(10,27,51,.35);transition:.25s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr}
+  .rail{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .rail a{flex:none;grid-template-columns:28px auto;white-space:nowrap}
+  .rail .c{display:none}
+}
+@media(max-width:560px){
+  .body{padding-left:clamp(18px,2.6vw,30px)}
+  .step-h{grid-template-columns:44px minmax(0,1fr) auto;gap:12px}
+  .num{width:44px;height:44px;font-size:17px}
+  .task label{grid-template-columns:24px minmax(0,1fr)}
+  .own{grid-column:2;justify-self:start;margin-top:0}
+  .controls .wrap{gap:8px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
+<div class="bar-top"><div class="wrap"><div class="mark">MONSOOR <b>MOTORS</b></div><small>Paid ads launch · task list</small></div></div>
+
+<header class="hero">
   <div class="wrap">
-    <div class="top"><div class="brand">MONSOOR <span>MOTORS</span></div><div>Task list</div></div>
-    <div class="hero">
-      <h1>Paid ads launch tasks</h1>
-      <p class="lede"><b>Get the access, then every setup ready within 3 days.</b> When the ad content arrives, we drop it in and launch.</p>
-      <div class="prog"><div class="bar"><i id="fill"></i></div><span class="pct" id="pct">0 of 0 done</span><button class="reset" id="reset" type="button">Clear ticks</button></div>
+    <div>
+      <h1>Paid ads launch<span>ready in 3 days</span></h1>
+      <p class="lede">Get the access, then every setup ready. When the ad content arrives, we drop it in and launch.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <div class="big"><strong id="pctBig">0%</strong><span id="pctTxt">0 of 0 tasks done</span></div>
+      <div class="segs" id="segs"></div>
+      <p id="nextTxt">Next: Access</p>
     </div>
   </div>
 </header>
 
-<main class="wrap">
-<section>
-  <div class="acc-head"><h2>Access we need first</h2><button class="copy" id="copy" type="button">Copy as message</button></div>
-  <div class="people">
-    <div class="who" data-who="Founder">
-      <h3>Founder</h3>
-      <ul class="check">
-          <li><label><input type="checkbox" id="a1"><span>Admin access to the Facebook Page and Instagram for Arfan and the ads expert</span></label></li>
-          <li><label><input type="checkbox" id="a2"><span>Admin on Meta Business Manager (or create it), plus documents for business verification</span></label></li>
-          <li><label><input type="checkbox" id="a3"><span>Add the payment card to the new ad account himself</span></label></li>
-          <li><label><input type="checkbox" id="a4"><span>Manager access to Google Business Profile</span></label></li>
-          <li><label><input type="checkbox" id="a5"><span>OK to open dealer accounts on Carsales, Drive and CarsGuide, plus Gumtree, with the dealer licence and ABN details</span></label></li>
-          <li><label><input type="checkbox" id="a6"><span>WhatsApp Business set up on 0434 137 393</span></label></li>
-      </ul>
-    </div>
-    <div class="who" data-who="Website admin">
-      <h3>Website admin</h3>
-      <ul class="check">
-          <li><label><input type="checkbox" id="a7"><span>Admin access to monsoormotors.com.au, or install of Google Tag Manager</span></label></li>
-          <li><label><input type="checkbox" id="a8"><span>Domain (DNS) access, for Meta domain verification and Search Console</span></label></li>
-      </ul>
-    </div>
-    <div class="who" data-who="Sales team">
-      <h3>Sales team</h3>
-      <ul class="check">
-          <li><label><input type="checkbox" id="a9"><span>Current stock list: car, year, km, price + stamp duty, photos</span></label></li>
-          <li><label><input type="checkbox" id="a10"><span>One named person answering leads, with phone and Messenger notifications on</span></label></li>
-          <li><label><input type="checkbox" id="a11"><span>Every lead logged in the lead sheet: called, visit, test drive, sold</span></label></li>
-      </ul>
-    </div>
-    <div class="who" data-who="SEO & ads expert">
-      <h3>SEO &amp; ads expert</h3>
-      <ul class="check">
-          <li><label><input type="checkbox" id="a12"><span>Send the Facebook login email to be added as a partner</span></label></li>
-          <li><label><input type="checkbox" id="a13"><span>Send the Google email for Google Ads, GA4, Search Console and Business Profile access</span></label></li>
-      </ul>
+<div class="controls">
+  <div class="wrap">
+    <span class="lbl">Show tasks for</span>
+    <div class="chips" id="chips" role="group" aria-label="Filter by person"></div>
+    <div class="tools">
+      <label class="tog"><input type="checkbox" id="hideDone"> Hide done</label>
+      <button class="btn" id="copy" type="button">Copy as message</button>
+      <button class="btn ghost" id="reset" type="button">Clear ticks</button>
     </div>
   </div>
-</section>
+</div>
 
-<section>
-    <div class="steps">
-
-    <div class="step" data-step>
-      <div class="num">1</div>
-      <div>
-        <h3>Accounts &amp; access <span class="day">Day 1</span></h3>
-        <ul class="check">
-          <li><label><input type="checkbox" id="c1a"><span>New Meta ad account: <b>AUD, Perth time</b>. Don't use the old account, it never delivered.</span></label></li>
-          <li><label><input type="checkbox" id="c1b"><span>Payment method added and the business verified</span></label></li>
-          <li><label><input type="checkbox" id="c1c"><span>Facebook Page and Instagram linked to the ad account, with access for the expert</span></label></li>
-          <li><label><input type="checkbox" id="c1d"><span>Messenger and WhatsApp Business (0434 137 393) connected</span></label></li>
-        </ul>
-        <div class="links"><a href="https://business.facebook.com/">Meta Business Suite</a><a href="https://business.whatsapp.com/">WhatsApp Business</a></div>
-      </div>
-    </div>
-
-    <div class="step" data-step>
-      <div class="num">2</div>
-      <div>
-        <h3>Tracking <span class="day">Day 1</span></h3>
-        <ul class="check">
-          <li><label><input type="checkbox" id="c2a"><span>Meta Pixel and Conversions API on monsoormotors.com.au: <b>ViewContent</b> (car pages), <b>Lead</b> (form), <b>Contact</b> (call and WhatsApp clicks)</span></label></li>
-          <li><label><input type="checkbox" id="c2b"><span>Google Ads linked to GA4 and Search Console, with call and form conversions</span></label></li>
-          <li><label><input type="checkbox" id="c2c"><span>One lead sheet: date, ad, name, phone, car, called, visit, test drive, sold</span></label></li>
-        </ul>
-        <div class="links"><a href="https://business.facebook.com/events_manager">Events Manager</a><a href="https://tagmanager.google.com/">Tag Manager</a><a href="https://analytics.google.com/">GA4</a><a href="https://search.google.com/search-console">Search Console</a><a href="https://sheets.new">New Google Sheet</a></div>
-      </div>
-    </div>
-
-    <div class="step" data-step>
-      <div class="num">3</div>
-      <div>
-        <h3>Listings <span class="day">Day 2</span></h3>
-        <ul class="check">
-          <h4>EASY, FREE: START HERE</h4>
-          <li><label><input type="checkbox" id="c3a"><span><span class="pill easy">Easy</span><b>Facebook Marketplace:</b> every car, posted from our Page. We already have access.</span></label></li>
-          <li><label><input type="checkbox" id="c3f"><span><span class="pill easy">Easy</span><b>Google Business Profile, Products:</b> every car with photo and price. We already have access.</span></label></li>
-          <li><label><input type="checkbox" id="c3g"><span><span class="pill easy">Easy</span><b>Instagram:</b> every car as a post with the price. We already have access.</span></label></li>
-          <li><label><input type="checkbox" id="c3e"><span><span class="pill easy">Easy</span><b>Gumtree:</b> free account with an email sign-up, then list every car.</span></label></li>
-          <h4>DEALER ACCOUNTS: NEED LICENCE MD32748 AND ABN</h4>
-          <li><label><input type="checkbox" id="c3d"><span><span class="pill dealer">Dealer</span><b>Carsales:</b> dealer account. The biggest car-buyer audience in Australia.</span></label></li>
-          <li><label><input type="checkbox" id="c3h"><span><span class="pill dealer">Dealer</span><b>Drive Marketplace (drive.com.au):</b> dealer account.</span></label></li>
-          <li><label><input type="checkbox" id="c3i"><span><span class="pill dealer">Dealer</span><b>CarsGuide (carsguide.com.au):</b> dealer account.</span></label></li>
-          <li><label><input type="checkbox" id="c3c"><span>Google Business Profile up to date: hours, photos, current cars</span></label></li>
-        </ul>
-        <div class="links"><a href="https://www.facebook.com/marketplace/">Marketplace</a><a href="https://business.google.com/">Google Business Profile</a><a href="https://www.gumtree.com.au/">Gumtree</a><a href="https://www.carsales.com.au/">Carsales</a><a href="https://www.drive.com.au/">Drive</a><a href="https://www.carsguide.com.au/">CarsGuide</a></div>
-      </div>
-    </div>
-
-    <div class="step" data-step>
-      <div class="num">4</div>
-      <div>
-        <h3>Campaigns ready, waiting for content <span class="day">Day 3</span></h3>
-        <ul class="check">
-          <li><label><input type="checkbox" id="c4a"><span><b>Meta: C-HR Hybrid x3 pre-order.</b> Leads campaign built and paused, using the Page's lead form v2.</span></label></li>
-          <li><label><input type="checkbox" id="c4b"><span><b>Meta: cars in stock / December Special.</b> Leads or Messages campaign built and paused.</span></label></li>
-          <li><label><input type="checkbox" id="c4c"><span><b>Meta: We buy cars.</b> Leads campaign built and paused, for people selling their car.</span></label></li>
-          <li><label><input type="checkbox" id="c4e"><span>Meta targeting: Perth 40–50 km around Victoria Park, age 21+, Advantage+ audience, all placements</span></label></li>
-          <li><label><input type="checkbox" id="c4d"><span><b>Google Search:</b> campaign built and paused, with keywords: used cars Victoria Park, used cars Perth, cars under 10k Perth, Japanese import cars Perth, sell my car Perth</span></label></li>
-        </ul>
-        <div class="links"><a href="https://adsmanager.facebook.com/">Ads Manager</a><a href="https://ads.google.com/">Google Ads</a><a href="https://ads.google.com/home/tools/keyword-planner/">Keyword Planner</a></div>
-      </div>
-    </div>
-
-    <div class="step" data-step>
-      <div class="num">5</div>
-      <div>
-        <h3>Launch <span class="day">When content arrives</span></h3>
-        <ul class="check">
-          <li><label><input type="checkbox" id="c5f"><span>Upload the content to each campaign in every size: 9:16, 1:1 and 1.91:1</span></label></li>
-          <li><label><input type="checkbox" id="c5e"><span>Check every ad: price "+ stamp duty", licence MD32748, no finance wording, real cars only</span></label></li>
-          <li><label><input type="checkbox" id="c5a"><span>Arfan approves everything in one review</span></label></li>
-          <li><label><input type="checkbox" id="c5b"><span>Publish, then send a test lead through every form</span></label></li>
-          <li><label><input type="checkbox" id="c5c"><span>Check that every Pixel event and Google conversion fires</span></label></li>
-          <li><label><input type="checkbox" id="c5d"><span>Switch the old campaigns off</span></label></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="step" data-step>
-      <div class="num">6</div>
-      <div>
-        <h3>Every lead <span class="day">Always</span></h3>
-        <ul class="check">
-          <li><label><input type="checkbox" id="c6a"><span>Reply within 5 minutes: call first, then message</span></label></li>
-          <li><label><input type="checkbox" id="c6b"><span>Book a yard visit: "It's in the yard today. When can you come and see it?"</span></label></li>
-          <li><label><input type="checkbox" id="c6c"><span>Log the lead in the sheet, then put more behind the ads that bring visits and sales</span></label></li>
-        </ul>
-        <div class="links"><a href="https://n8n.io/">n8n: instant lead alerts</a><a href="https://www.facebook.com/ads/library/">Meta Ad Library</a></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
+<main class="wrap layout">
+  <nav class="rail" id="rail" aria-label="Steps"></nav>
+  <div class="steps" id="steps"></div>
 </main>
 
-<footer><div class="wrap">
-  <b>Monsoor Motors Pty Ltd</b> · MV Dealer Licence MD32748 · 530 Albany Highway, Victoria Park WA 6100 · 0434 137 393 · monsoormotors.com.au
-</div></footer>
+<footer><div class="wrap"><b>Monsoor Motors Pty Ltd</b> · MV Dealer Licence MD32748 · 530 Albany Highway, Victoria Park WA 6100 · 0434 137 393 · monsoormotors.com.au</div></footer>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-  const KEY = 'mm-ads-launch-v1';
-  const boxes = [...document.querySelectorAll('.check input')];
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-  boxes.forEach(b => { b.checked = !!saved[b.id]; });
-  const fill = document.getElementById('fill');
-  const pct = document.getElementById('pct');
-  function update() {
-    const done = boxes.filter(b => b.checked).length;
-    fill.style.width = (boxes.length ? done / boxes.length * 100 : 0) + '%';
-    pct.textContent = done + ' of ' + boxes.length + ' done';
-    document.querySelectorAll('[data-step]').forEach(s => {
-      const bs = [...s.querySelectorAll('input')];
-      s.classList.toggle('done', bs.length > 0 && bs.every(b => b.checked));
+  const F='Founder', W='Website admin', S='Sales team', X='Ads expert', A='Arfan';
+  const STEPS=[
+    {name:'Access',when:'First',links:[],groups:[{items:[
+      ['a1','Admin access to the Facebook Page and Instagram for Arfan and the ads expert',F],
+      ['a2','Admin on Meta Business Manager (or create it), plus documents for business verification',F],
+      ['a3','Add the payment card to the new ad account himself',F],
+      ['a4','Manager access to Google Business Profile',F],
+      ['a5','OK to open dealer accounts on Carsales, Drive and CarsGuide, plus Gumtree, with the dealer licence and ABN details',F],
+      ['a6','WhatsApp Business set up on 0434 137 393',F],
+      ['a7','Admin access to monsoormotors.com.au, or install of Google Tag Manager',W],
+      ['a8','Domain (DNS) access, for Meta domain verification and Search Console',W],
+      ['a9','Current stock list: car, year, km, price + stamp duty, photos',S],
+      ['a10','One named person answering leads, with phone and Messenger notifications on',S],
+      ['a11','Every lead logged in the lead sheet: called, visit, test drive, sold',S],
+      ['a12','Send the Facebook login email to be added as a partner',X],
+      ['a13','Send the Google email for Google Ads, GA4, Search Console and Business Profile access',X]]}]},
+    {name:'Accounts',when:'Day 1',links:[['Meta Business Suite','https://business.facebook.com/'],['WhatsApp Business','https://business.whatsapp.com/']],groups:[{items:[
+      ['c1a','New Meta ad account: <b>AUD, Perth time</b>. Don\'t use the old account, it never delivered.',X],
+      ['c1b','Payment method added and the business verified',F],
+      ['c1c','Facebook Page and Instagram linked to the ad account, with access for the expert',X],
+      ['c1d','Messenger and WhatsApp Business (0434 137 393) connected',X]]}]},
+    {name:'Tracking',when:'Day 1',links:[['Events Manager','https://business.facebook.com/events_manager'],['Tag Manager','https://tagmanager.google.com/'],['GA4','https://analytics.google.com/'],['Search Console','https://search.google.com/search-console'],['New Google Sheet','https://sheets.new']],groups:[{items:[
+      ['c2a','Meta Pixel and Conversions API on monsoormotors.com.au: <b>ViewContent</b> (car pages), <b>Lead</b> (form), <b>Contact</b> (call and WhatsApp clicks)',X],
+      ['c2b','Google Ads linked to GA4 and Search Console, with call and form conversions',X],
+      ['c2c','One lead sheet: date, ad, name, phone, car, called, visit, test drive, sold',X]]}]},
+    {name:'Listings',when:'Day 2',links:[['Marketplace','https://www.facebook.com/marketplace/'],['Google Business Profile','https://business.google.com/'],['Gumtree','https://www.gumtree.com.au/'],['Carsales','https://www.carsales.com.au/'],['Drive','https://www.drive.com.au/'],['CarsGuide','https://www.carsguide.com.au/']],groups:[
+      {title:'Easy and free: start here',items:[
+        ['c3a','<span class="tag easy">Easy</span><b>Facebook Marketplace:</b> every car, posted from our Page',S],
+        ['c3f','<span class="tag easy">Easy</span><b>Google Business Profile, Products:</b> every car with photo and price',X],
+        ['c3g','<span class="tag easy">Easy</span><b>Instagram:</b> every car as a post with the price',X],
+        ['c3e','<span class="tag easy">Easy</span><b>Gumtree:</b> free account with an email sign-up, then list every car',S]]},
+      {title:'Dealer accounts: need licence MD32748 and ABN',items:[
+        ['c3d','<span class="tag dealer">Dealer</span><b>Carsales:</b> the biggest car-buyer audience in Australia',F],
+        ['c3h','<span class="tag dealer">Dealer</span><b>Drive Marketplace</b> (drive.com.au)',F],
+        ['c3i','<span class="tag dealer">Dealer</span><b>CarsGuide</b> (carsguide.com.au)',F]]},
+      {title:'Always',items:[
+        ['c3c','Google Business Profile up to date: hours, photos, current cars',X]]}]},
+    {name:'Campaigns',when:'Day 3',links:[['Ads Manager','https://adsmanager.facebook.com/'],['Google Ads','https://ads.google.com/'],['Keyword Planner','https://ads.google.com/home/tools/keyword-planner/']],groups:[{items:[
+      ['c4a','<b>Meta: C-HR Hybrid x3 pre-order.</b> Leads campaign built and paused, using the Page\'s lead form v2.',X],
+      ['c4b','<b>Meta: cars in stock / December Special.</b> Leads or Messages campaign built and paused.',X],
+      ['c4c','<b>Meta: We buy cars.</b> Leads campaign built and paused, for people selling their car.',X],
+      ['c4e','Meta targeting: Perth 40–50 km around Victoria Park, age 21+, Advantage+ audience, all placements',X],
+      ['c4d','<b>Google Search:</b> campaign built and paused. Keywords: used cars Victoria Park, used cars Perth, cars under 10k Perth, Japanese import cars Perth, sell my car Perth',X]]}]},
+    {name:'Launch',when:'When content arrives',links:[],groups:[{items:[
+      ['c5f','Upload the content to each campaign in every size: 9:16, 1:1 and 1.91:1',X],
+      ['c5e','Check every ad: price "+ stamp duty", licence MD32748, no finance wording, real cars only',X],
+      ['c5a','Approve everything in one review',A],
+      ['c5b','Publish, then send a test lead through every form',X],
+      ['c5c','Check that every Pixel event and Google conversion fires',X],
+      ['c5d','Switch the old campaigns off',X]]}]},
+    {name:'Every lead',when:'Always',links:[['n8n: instant lead alerts','https://n8n.io/'],['Meta Ad Library','https://www.facebook.com/ads/library/']],groups:[{items:[
+      ['c6a','Reply within 5 minutes: call first, then message',S],
+      ['c6b','Book a yard visit: "It\'s in the yard today. When can you come and see it?"',S],
+      ['c6c','Log the lead in the sheet, then put more behind the ads that bring visits and sales',S]]}]}
+  ];
+  const OWNERS=['All',F,A,X,W,S];
+  const KEY='mm-ads-launch-v1', UKEY='mm-ads-ui-v1';
+  let ticks={}, ui={who:'All',hide:false};
+  try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  try{ui=Object.assign(ui,JSON.parse(localStorage.getItem(UKEY)||'{}')||{})}catch(e){}
+  if(!OWNERS.includes(ui.who))ui.who='All';
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks));localStorage.setItem(UKEY,JSON.stringify(ui))}catch(e){}};
+  const all=STEPS.flatMap((s,si)=>s.groups.flatMap(g=>g.items.map(it=>({id:it[0],html:it[1],who:it[2],si}))));
+  const plain=h=>{const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('.tag').forEach(t=>t.remove());return d.textContent.trim()};
+
+  const segsEl=document.getElementById('segs');
+  segsEl.style.gridTemplateColumns='repeat('+STEPS.length+',1fr)';
+  segsEl.innerHTML=STEPS.map(()=>'<i><b></b></i>').join('');
+  document.getElementById('chips').innerHTML=OWNERS.map(o=>'<button class="chip" type="button" data-who="'+o+'" aria-pressed="false">'+o+'<em></em></button>').join('');
+  document.getElementById('rail').innerHTML=STEPS.map((s,i)=>'<a href="#s'+i+'" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span>'+s.name+'</span><span class="c"></span></a>').join('');
+  document.getElementById('steps').innerHTML=STEPS.map((s,i)=>
+    '<article class="step" id="s'+i+'" data-i="'+i+'">'+
+      '<button class="step-h" type="button" aria-expanded="false" aria-controls="b'+i+'">'+
+        '<span class="num">'+(i+1)+'</span>'+
+        '<span class="t"><h2>'+s.name+' <span class="when">'+s.when+'</span><span class="next" hidden>Next up</span></h2>'+
+        '<span class="mini"><i><b></b></i><span></span></span></span>'+
+        '<span class="chev" aria-hidden="true"></span>'+
+      '</button>'+
+      '<div class="body" id="b'+i+'">'+
+        s.groups.map(g=>(g.title?'<div class="grp">'+g.title+'</div>':'')+'<ul>'+g.items.map(it=>
+          '<li class="task" data-who="'+it[2]+'"><label><input type="checkbox" id="'+it[0]+'"><span class="txt">'+it[1]+'</span><span class="own">'+it[2]+'</span></label></li>').join('')+'</ul>').join('')+
+        '<p class="empty">Nothing here for this person.</p>'+
+        (s.links.length?'<div class="links">'+s.links.map(l=>'<a href="'+l[1]+'">'+l[0]+'</a>').join('')+'</div>':'')+
+      '</div>'+
+    '</article>').join('');
+
+  const boxes=[...document.querySelectorAll('.task input')];
+  boxes.forEach(b=>{b.checked=!!ticks[b.id]});
+
+  function firstOpenStep(){const i=STEPS.findIndex((s,si)=>all.some(t=>t.si===si&&!ticks[t.id]));return i<0?STEPS.length-1:i}
+  function setOpen(i,open){const el=document.getElementById('s'+i);el.classList.toggle('open',open);el.querySelector('.step-h').setAttribute('aria-expanded',String(open))}
+  function openForWho(){STEPS.forEach((s,i)=>setOpen(i,all.some(t=>t.si===i&&t.who===ui.who)))}
+
+  function update(){
+    const done=all.filter(t=>ticks[t.id]).length;
+    const p=all.length?Math.round(done/all.length*100):0;
+    document.getElementById('pctBig').textContent=p+'%';
+    document.getElementById('pctTxt').textContent=done+' of '+all.length+' tasks done';
+    const nx=firstOpenStep(), allDone=done===all.length;
+    document.getElementById('nextTxt').textContent=allDone?'Everything is done.':'Next: '+STEPS[nx].name;
+    const segs=segsEl.querySelectorAll('b');
+    STEPS.forEach((s,i)=>{
+      const ts=all.filter(t=>t.si===i), d=ts.filter(t=>ticks[t.id]).length, sd=d===ts.length;
+      segs[i].style.width=(d/ts.length*100)+'%';
+      const el=document.getElementById('s'+i);
+      el.classList.toggle('done',sd);
+      el.querySelector('.mini b').style.width=(d/ts.length*100)+'%';
+      el.querySelector('.mini span').textContent=d+' of '+ts.length;
+      el.querySelector('.next').hidden=allDone||i!==nx;
+      const r=document.querySelector('#rail a[data-i="'+i+'"]');
+      r.classList.toggle('done',sd);r.classList.toggle('now',!allDone&&i===nx);
+      r.querySelector('.c').textContent=d+'/'+ts.length;
+      let shown=0;
+      el.querySelectorAll('.task').forEach(li=>{
+        const inp=li.querySelector('input');
+        const hide=(ui.who!=='All'&&li.dataset.who!==ui.who)||(ui.hide&&inp.checked);
+        li.hidden=hide; if(!hide)shown++;
+      });
+      el.querySelectorAll('.grp').forEach(g=>{const ul=g.nextElementSibling;g.hidden=![...ul.children].some(li=>!li.hidden)});
+      el.classList.toggle('none',shown===0);
+    });
+    document.querySelectorAll('.chip').forEach(c=>{
+      const w=c.dataset.who, n=all.filter(t=>(w==='All'||t.who===w)&&!ticks[t.id]).length;
+      c.setAttribute('aria-pressed',String(w===ui.who));c.querySelector('em').textContent=n;
     });
   }
-  function save() {
-    const o = {};
-    boxes.forEach(b => { if (b.checked) o[b.id] = true; });
-    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
-  }
-  boxes.forEach(b => b.addEventListener('change', () => { save(); update(); }));
-  document.getElementById('reset').addEventListener('click', () => {
-    boxes.forEach(b => { b.checked = false; });
-    save(); update();
-  });
-  const copyBtn = document.getElementById('copy');
-  copyBtn.addEventListener('click', async () => {
-    let t = 'Monsoor Motors paid ads: access we need first\n';
-    document.querySelectorAll('[data-who]').forEach(w => {
-      t += '\n' + w.dataset.who + ':\n';
-      w.querySelectorAll('li span').forEach(sp => { t += '- ' + sp.textContent.trim() + '\n'; });
+
+  boxes.forEach(b=>b.addEventListener('change',()=>{if(b.checked)ticks[b.id]=true;else delete ticks[b.id];save();update()}));
+  document.querySelectorAll('.step-h').forEach(h=>h.addEventListener('click',()=>{const el=h.closest('.step');setOpen(+el.dataset.i,!el.classList.contains('open'))}));
+  document.querySelectorAll('#rail a').forEach(a=>a.addEventListener('click',()=>setOpen(+a.dataset.i,true)));
+  document.getElementById('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;ui.who=c.dataset.who;if(ui.who!=='All')openForWho();save();update()});
+  const hd=document.getElementById('hideDone');hd.checked=!!ui.hide;hd.addEventListener('change',()=>{ui.hide=hd.checked;save();update()});
+  document.getElementById('reset').addEventListener('click',()=>{if(!confirm('Clear every tick on this device?'))return;ticks={};boxes.forEach(b=>b.checked=false);save();update()});
+
+  const toast=document.getElementById('toast');let tt;
+  function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2000)}
+  document.getElementById('copy').addEventListener('click',async()=>{
+    const people=ui.who==='All'?OWNERS.slice(1):[ui.who];
+    let t='Monsoor Motors paid ads launch: tasks still open\n';
+    people.forEach(p=>{
+      const mine=all.filter(x=>x.who===p&&!ticks[x.id]);
+      if(!mine.length)return;
+      t+='\n'+p+':\n';
+      STEPS.forEach((s,si)=>{const m=mine.filter(x=>x.si===si);if(m.length){t+='  '+s.name+'\n';m.forEach(x=>t+='  - '+plain(x.html)+'\n')}});
     });
-    try { await navigator.clipboard.writeText(t); copyBtn.textContent = 'Copied'; }
-    catch (e) { copyBtn.textContent = 'Copy failed'; }
-    setTimeout(() => { copyBtn.textContent = 'Copy as message'; }, 1800);
+    try{await navigator.clipboard.writeText(t);say(ui.who==='All'?'Copied every open task, by person':'Copied open tasks for '+ui.who)}
+    catch(e){say('Copy failed. Select the text and copy it instead.')}
   });
+
+  setOpen(firstOpenStep(),true);
+  if(ui.who!=='All')openForWho();
   update();
 }
 </script>
