@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 22 Dec 2026: Paid ads page cut to tasks only
+- **Did:** Per Arfan: no brief and no creative sections, tasks only. The goal is to get every setup ready within 3 days so we can launch the moment the ad content arrives. Removed the rules, toolkit and "why" lines. The ad rules are now a check task in Launch. The campaigns are now built and paused, waiting for content. Added Carsales dealer and Gumtree account setup (we have neither yet). 26 tasks in 6 steps.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-22 Paid Ads Launch - Brief for Ad Expert/index.html` (page: https://claude.ai/artifact/UesDbtn2VoJBgsiiRs8r9x).
+- **Next:** Arfan to share it with the expert.
+
 ## 22 Dec 2026: Paid ads brief redesigned as a premium page
 - **Did:** Per Arfan's voice notes: a short, premium interactive page instead of the plain doc. Orange and chrome base, dark navy text, shadows and gradients. Six ordered steps with tick boxes and a progress bar, ad rules, and a toolkit with links (Meta, Google, n8n, Twenty CRM, Mautic, Claude, CapCut, Whisper, Upscayl). Checked in the browser: ticks save, no sideways scroll.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-22 Paid Ads Launch - Brief for Ad Expert/index.html`, `LINK.md` (page: https://claude.ai/artifact/UesDbtn2VoJBgsiiRs8r9x).
