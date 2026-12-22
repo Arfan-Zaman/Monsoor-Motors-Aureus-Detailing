@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 2026-12-23 — "Soft Bright" studio shoot (Higgsfield)
+- **Did:** Planned and generated a 4-frame premium studio shoot (C-HR + AI fashion model, built arch/plinth/colour-block sets in brand tints). Frames 1–3 keep; frame 4 (door detail) rejected for wrong car geometry.
+- **Files:** `Website/Studio Shoot Soft Bright 2026-12-23/*.png`, generation log.
+- **Next:** Arfan reviews; redo frame 4 if wanted; label as AI where platforms require.
+
 ## 2026-12-23 — Website hero backgrounds (Higgsfield)
 - **Did:** Generated 4 photo-real full-screen hero backgrounds (4K, 16:9, left side clear for text): golden-hour yard, bright showroom, morning car yard, headlight detail.
 - **Files:** `Website/Hero Backgrounds 2026-12-23/*.png`, generation log.
