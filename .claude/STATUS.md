@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 23 Dec 2026: Website concepts and build plan
+- **Did:** Researched leading dealer sites (Carvana: 360° views, 150-point inspection, payment filters; CarMax test drives; Tesla and Toyota minimal layouts; McKinsey: buyers' biggest blockers are inspection and test drives). Plan page with: research table, three concepts in the site's current look (A Showroom Daylight, B Night Showroom, C WA Roads; recommendation A+B, with C for 4x4/regional headers), features by journey (Find / Trust / Decide / Act / After), motion without long videos, and the Higgsfield plan: generate environments only, composite our real car cutouts. Quoted 3 backgrounds = 2.25 credits (nano_banana_3), 4 s loop = 28 credits (seedance_2_6); balance about 2,968.
+- **Files:** `Monsoor Motors/Website/2026-12-23 Website Concepts Plan/` (`index.html`, `img/cut-*.png`), `.claude/launch.json` (monsoor-plan).
+- **Next:** Arfan picks a concept, features and the loop yes/no; then generate the 3 test backgrounds (Monsoor Motors project) and build the demo.
+
 ## 23 Dec 2026: Showroom Daylight mockup + developer task list
 - **Did:** (1) Interactive mockup of the homepage and a car page in the site's current look (Plus Jakarta Sans, coral-to-pink, navy, cream), with a Desktop/Phone toggle. Real studio frames of 7 recent cars, a working search and chips, a stock rail, Buy/Import/Sell doors, a proof strip, an import timeline, a compliant finance illustration with placeholders, FAQ, and a phone sticky bar. The car page is the 2009 Kluger: gallery with real flaw tags, condition block, specs, and a sticky enquire panel. (2) Staging review page: added a "Developer task list" button that turns the ticked items into a numbered list with Copy. Arfan has 15 of 22 ticked (stored only in his browser).
 - **Files:** `Monsoor Motors/Website/2026-12-23 Showroom Daylight Mockup/` (`index.html`, `img/`), `Monsoor Motors/Website/2026-12-23 Staging Review/index.html`, `.claude/launch.json` (monsoor-mockup, monsoor-review).

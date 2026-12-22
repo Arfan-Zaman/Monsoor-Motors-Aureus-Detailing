@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoor website: concepts and build plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--ink:#0F172A;--mute:#5B6478;--faint:#8F97A8;--bg:#FAF9F6;--navy:#001729;--g1:#FE5B46;--g2:#E91E5A;--grad:linear-gradient(135deg,var(--g1),var(--g2));--line:#E8E6E1;--sh:0 1px 2px rgba(15,23,42,.05),0 16px 36px -18px rgba(15,23,42,.22)}
+html,body{margin:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+header{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 360px at 100% 0,rgba(254,91,70,.35),transparent 60%),radial-gradient(600px 300px at 0 120%,rgba(233,30,90,.22),transparent 60%)}
+header .wrap{position:relative;padding-top:clamp(36px,6vw,64px);padding-bottom:clamp(32px,5vw,52px)}
+.kick{font-size:13px;font-weight:700;color:rgba(255,255,255,.7);margin:0 0 10px}
+h1{margin:0;font-size:clamp(34px,5.4vw,62px);line-height:1.03;letter-spacing:-.03em;font-weight:800;max-width:14em}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:16px 0 0;font-size:clamp(15px,1.7vw,18px);color:rgba(255,255,255,.82);max-width:40em}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+.steps4 div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px 14px;font-size:13px}
+.steps4 b{display:block;color:#fff;font-size:14px}
+.steps4 .now{background:rgba(254,91,70,.18);border-color:rgba(254,91,70,.6)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(250,249,246,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.nav a{flex:none;text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;min-height:38px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--navy);color:#fff}
+section{padding:clamp(36px,5vw,60px) 0;scroll-margin-top:60px}
+section+section{border-top:1px solid var(--line)}
+h2{margin:0 0 4px;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.025em}
+.sub{margin:0 0 22px;color:var(--mute);font-size:15px;max-width:52em}
+/* research table */
+.scroll{overflow-x:auto;border-radius:18px;box-shadow:var(--sh);background:#fff;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+th{text-align:left;font-size:12px;font-weight:800;color:var(--mute);background:#F5F3EF;padding:12px 16px}
+td{padding:13px 16px;border-top:1px solid var(--line);vertical-align:top}
+td b{font-weight:800}
+.src{font-size:12px;color:var(--faint);margin-top:10px}
+/* concepts */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:800;min-height:44px}
+.tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab:focus-visible,.pick:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.concept{display:none;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+.concept.on{display:grid}
+.prev{border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(15,23,42,.45);position:relative;aspect-ratio:16/10;isolation:isolate}
+.prev .bar{position:absolute;left:0;right:0;top:0;height:11%;display:flex;align-items:center;gap:6%;padding:0 4%;font-size:clamp(8px,1.1vw,12px);font-weight:700;z-index:3}
+.prev .bar i{display:block;height:34%;aspect-ratio:3.6;border-radius:4px}
+.prev h3{position:absolute;left:5%;top:20%;margin:0;font-size:clamp(16px,2.7vw,32px);line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:48%;z-index:3}
+.prev p{position:absolute;left:5%;top:47%;margin:0;font-size:clamp(9px,1.1vw,13px);max-width:40%;z-index:3}
+.prev .sb{position:absolute;left:5%;top:62%;width:40%;height:11%;border-radius:12px;z-index:3;display:flex;align-items:center;justify-content:flex-end;padding:4px}
+.prev .sb span{height:100%;aspect-ratio:2.6;border-radius:9px;background:var(--grad)}
+.prev .car{position:absolute;right:-2%;bottom:10%;width:62%;z-index:2;filter:drop-shadow(0 24px 18px rgba(0,0,0,.45));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.prev:hover .car{transform:translateX(-3%) scale(1.02)}
+.prev .sweep{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);background-size:250% 100%;animation:sw 6s ease-in-out infinite}
+@keyframes sw{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+/* concept A */
+.pa{background:linear-gradient(180deg,#F4F2ED 0%,#E9E6DF 62%,#D9D5CC 100%);color:var(--ink)}
+.pa .bar{background:#fff;border-bottom:1px solid var(--line)}.pa .bar i{background:var(--navy)}
+.pa .sb{background:#fff;box-shadow:var(--sh)}
+.pa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,#D9D5CC,#CFCAC0)}
+/* concept B */
+.pb{background:radial-gradient(60% 55% at 68% 62%,#2A3E58 0%,#0B1D33 55%,#030C17 100%);color:#fff}
+.pb .bar{background:rgba(0,0,0,.35)}.pb .bar i{background:#fff}
+.pb h3 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pb .sb{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
+.pb::after{content:"";position:absolute;left:30%;right:-5%;bottom:4%;height:14%;background:radial-gradient(50% 50% at 50% 50%,rgba(254,91,70,.35),transparent 70%);z-index:1}
+/* concept C */
+.pc{background:linear-gradient(180deg,#F7B58A 0%,#E9876A 30%,#8C5A6B 58%,#2B2E46 100%);color:#fff}
+.pc .bar{background:rgba(0,23,41,.45)}.pc .bar i{background:#fff}
+.pc .sb{background:rgba(255,255,255,.9)}
+.pc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#7A3E2A,#4A2318);clip-path:polygon(0 30%,30% 10%,60% 25%,100% 0,100% 100%,0 100%)}
+.pc .car{filter:drop-shadow(0 18px 12px rgba(40,10,0,.6)) saturate(.95)}
+.info{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:22px}
+.info .tag{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:var(--grad);border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.info h3{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.info p{margin:0 0 12px;font-size:14.5px;color:var(--mute)}
+.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px}
+.info dt{font-weight:800}
+.info dd{margin:0;color:var(--mute)}
+.pick{margin-top:16px;width:100%;border:0;border-radius:99px;min-height:48px;font-weight:800;font-size:15px;color:#fff;background:var(--grad);box-shadow:0 10px 22px -10px rgba(233,30,90,.6)}
+.pick[aria-pressed=true]{background:var(--navy)}
+.prevnote{font-size:12px;color:var(--faint);margin-top:10px}
+/* features */
+.fgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.fcol{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:20px}
+.fcol h3{margin:0 0 10px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.fcol h3 em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--navy);border-radius:99px;padding:2px 8px}
+.fcol ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.fcol li{font-size:14px;padding-left:16px;position:relative}
+.fcol li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--grad)}
+.fcol li b{font-weight:800}
+.fcol li span{display:block;color:var(--mute);font-size:13px}
+/* motion */
+.mgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.mot{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh)}
+.mot b{display:block;font-size:15px;font-weight:800;margin-bottom:4px}
+.mot span{font-size:13.5px;color:var(--mute)}
+.demo{height:70px;border-radius:12px;margin-bottom:12px;position:relative;overflow:hidden;background:#EFEDE8}
+.d1::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.85) 45%,transparent 60%);background-size:250% 100%;animation:sw 3.5s ease-in-out infinite}
+.d2 i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:12px;background:var(--grad);animation:sp 3s linear infinite}
+@keyframes sp{to{transform:rotateY(360deg)}}
+.d3 i{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--g2);box-shadow:0 0 0 0 rgba(233,30,90,.6);animation:pu 1.8s infinite}
+.d3 i:nth-child(1){left:30%;top:40%}.d3 i:nth-child(2){left:62%;top:55%;animation-delay:.6s}
+@keyframes pu{70%{box-shadow:0 0 0 14px rgba(233,30,90,0)}100%{box-shadow:0 0 0 0 rgba(233,30,90,0)}}
+.d4 i{position:absolute;bottom:12px;left:12px;right:12px;height:10px;border-radius:99px;background:#DDD9D1;overflow:hidden}
+.d4 i::after{content:"";position:absolute;inset:0;width:0;background:var(--grad);animation:gr 3s ease-in-out infinite}
+@keyframes gr{60%,100%{width:100%}}
+.d5{display:flex;gap:8px;align-items:flex-end;padding:12px}
+.d5 i{flex:1;border-radius:6px;background:var(--navy);animation:up 2.4s ease-in-out infinite}
+.d5 i:nth-child(1){height:40%}.d5 i:nth-child(2){height:70%;animation-delay:.2s}.d5 i:nth-child(3){height:55%;animation-delay:.4s}
+@keyframes up{50%{transform:translateY(-6px)}}
+.d6::before{content:"";position:absolute;left:-30%;top:0;bottom:0;width:60%;background:linear-gradient(90deg,#C9C4BA,#EFEDE8);animation:px 4s ease-in-out infinite alternate}
+@keyframes px{to{left:70%}}
+/* higgsfield */
+.plan{display:grid;gap:12px}
+.ph{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh)}
+.ph .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--grad)}
+.ph b{display:block;font-size:15.5px;font-weight:800}
+.ph span{font-size:13.5px;color:var(--mute)}
+.ph .cr{font-size:14px;font-weight:800;text-align:right;white-space:nowrap}
+.ph .cr small{display:block;font-size:11.5px;font-weight:600;color:var(--faint)}
+.callout{margin-top:16px;background:var(--navy);color:#fff;border-radius:20px;padding:22px}
+.callout h3{margin:0 0 6px;font-size:18px}
+.callout p{margin:0;color:#C3CCD8;font-size:14px}
+.callout b{color:#fff}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.concept{grid-template-columns:1fr}.steps4{grid-template-columns:1fr 1fr}.ph{grid-template-columns:44px minmax(0,1fr)}.ph .cr{grid-column:2;text-align:left}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="kick">Monsoor Motors · new website · plan before building</p>
+  <h1>A <span>premium dealer site</span> built on real cars and honest detail</h1>
+  <p class="lede">What the world's best car sites do, three design concepts in the site's current look, the features that help buyers most, and how we'll use Higgsfield, with real costs. Pick a concept, and I'll build the demo.</p>
+  <div class="steps4">
+    <div class="now"><b>1 · Plan</b>Research, concepts, features (this page)</div>
+    <div><b>2 · You pick</b>One concept plus your feature ticks</div>
+    <div><b>3 · Visuals</b>Higgsfield backgrounds plus our real cars</div>
+    <div><b>4 · Demo</b>Clickable high-end demo site</div>
+  </div>
+</div></header>
+
+<nav class="nav"><div class="wrap"><a href="#research">1 · What the best do</a><a href="#concepts">2 · Three concepts</a><a href="#features">3 · Features for buyers</a><a href="#motion">4 · Motion, not long videos</a><a href="#higgs">5 · Higgsfield plan and cost</a></div></nav>
+
+<main class="wrap">
+
+<section id="research">
+  <h2>What the best car sites do</h2>
+  <p class="sub">Patterns from leading online dealers and the research on what makes buyers hesitate. The biggest blocker is not being able to inspect or test-drive, so trust features matter most.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Pattern</th><th>Who does it</th><th>Our version (better, because it's real)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Search by weekly payment, not just price</b></td><td>Carvana (filters include payment and price, make, body, fuel, features)</td><td>A budget slider in the hero. The finance figure always shows its comparison rate.</td></tr>
+      <tr><td><b>360° views with zoom</b></td><td>Carvana (turntable views; some are renderings, not photos)</td><td>Drag-to-spin made from <b>our real photo-bay shots</b>, with tap-points on <b>real flaws</b></td></tr>
+      <tr><td><b>Published inspection</b></td><td>Carvana (150-point inspection)</td><td>A per-car "Honest condition" panel plus the <b>auction sheet</b> for imports</td></tr>
+      <tr><td><b>Clean, quiet layout</b></td><td>Tesla, Toyota (minimal, uncluttered)</td><td>Fewer words, big real photos, one clear action per screen</td></tr>
+      <tr><td><b>Test drive in person</b></td><td>CarMax (its edge over online-only rivals)</td><td>"Book a test drive", with slot times at our Victoria Park yard</td></tr>
+      <tr><td><b>Saved searches and alerts</b></td><td>Common across leading sites</td><td>"Tell me when a 7 seater under $20k arrives", by WhatsApp or email</td></tr>
+      <tr><td><b>Lifestyle filters</b></td><td>Recommended by UX research (budget, fuel, safety, lifestyle fit)</td><td>Chips like "First car", "Family 7 seater", "Tradie ute", "Hybrid saver"</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Sources: Carvana's own pages and reviews (360° views, 150-point inspection, filters), McKinsey on used-car buying barriers, design roundups of dealer sites (Toyota, Tesla, Carvana, CarMax). Roundups from design agencies are marketing content, so we use them for ideas only.</p>
+</section>
+
+<section id="concepts">
+  <h2>Three design concepts</h2>
+  <p class="sub">All three keep the site's current look: Plus Jakarta Sans, coral-to-pink buttons, navy and cream. They differ in mood and imagery. The previews use our real car cutouts. The final backgrounds come from Higgsfield.</p>
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" type="button" aria-selected="true" data-c="a">A · Showroom Daylight</button>
+    <button class="tab" role="tab" type="button" aria-selected="false" data-c="b">B · Night Showroom</button>
+    <button class="tab" role="tab" type="button" aria-selected="false" data-c="c">C · WA Roads</button>
+  </div>
+
+  <div class="concept on" id="ca" role="tabpanel">
+    <div>
+      <div class="prev pa"><div class="bar"><i></i><span>Buy</span><span>Import</span><span>Sell</span></div><h3>Quality used cars, done honestly.</h3><p>Real photos. Real flaws shown. Prices + stamp duty.</p><div class="sb"><span></span></div><img class="car" src="img/cut-volvo.png" alt="Volvo S60 cutout preview"></div>
+      <p class="prevnote">Hover the preview: the car eases in. Already mocked up in detail (homepage and car page).</p>
+    </div>
+    <div class="info"><span class="tag">Safe and friendly</span><h3>Showroom Daylight</h3><p>Bright, clean and easy to shop. Feels like a modern, trustworthy dealer.</p>
+      <dl><dt>Mood</dt><dd>Cream, white cards, soft studio light</dd><dt>Hero</dt><dd>A real car in a daylight studio, with the search beside it</dd><dt>Best for</dt><dd>First-car buyers, families, fast browsing on phones</dd><dt>Risk</dt><dd>Less "wow" than B</dd></dl>
+      <button class="pick" type="button" data-pick="A">Choose A</button></div>
+  </div>
+
+  <div class="concept" id="cb" role="tabpanel">
+    <div>
+      <div class="prev pb"><div class="sweep"></div><div class="bar"><i></i><span>Buy</span><span>Import</span><span>Sell</span></div><h3>Every car, <span>in the spotlight.</span></h3><p style="color:#B9C4D2">Hand-picked Japanese imports and inspected local stock.</p><div class="sb"><span></span></div><img class="car" src="img/cut-volvo.png" alt="Volvo S60 cutout preview"></div>
+      <p class="prevnote">A light sweeps across the showroom. That's image-based motion, not a video.</p>
+    </div>
+    <div class="info"><span class="tag">Most premium</span><h3>Night Showroom</h3><p>A dark navy showroom with a single spotlight on each car. It feels like a luxury brand, and the cars look expensive.</p>
+      <dl><dt>Mood</dt><dd>Deep navy, polished floor reflections, coral rim light</dd><dt>Hero</dt><dd>A spotlight reveal of the featured car; a light sweep on scroll</dd><dt>Best for</dt><dd>Japanese imports, premium stock, brand image</dd><dt>Risk</dt><dd>Dark pages are harder to browse for long, so only the hero and car pages go dark</dd></dl>
+      <button class="pick" type="button" data-pick="B">Choose B</button></div>
+  </div>
+
+  <div class="concept" id="cc" role="tabpanel">
+    <div>
+      <div class="prev pc"><div class="bar"><i></i><span>Buy</span><span>Import</span><span>Sell</span></div><h3>Built for WA roads.</h3><p>From Albany Highway to the Pilbara: utes, 4x4s and family cars that go the distance.</p><div class="sb"><span></span></div><img class="car" src="img/cut-kluger.png" alt="Kluger cutout preview"></div>
+      <p class="prevnote">Real cars placed into WA scenes (dusk, red dirt, Swan River). The car itself is never generated.</p>
+    </div>
+    <div class="info"><span class="tag">Most local</span><h3>WA Roads</h3><p>Lifestyle-led: each buyer group gets its own WA scene. Ties in with the regional targeting strategy.</p>
+      <dl><dt>Mood</dt><dd>WA dusk, red earth, open sky, with navy text panels</dd><dt>Hero</dt><dd>Slowly drifting layers of a WA landscape behind a real car</dd><dt>Best for</dt><dd>Utes, 4x4s, family SUVs, regional buyers</dd><dt>Risk</dt><dd>Hardest to make look real, because the car's lighting must match each scene</dd></dl>
+      <button class="pick" type="button" data-pick="C">Choose C</button></div>
+  </div>
+
+  <div class="callout"><h3>My recommendation: A + B together</h3><p><b>B's Night Showroom for the hero and the car pages</b> (premium, the cars look their best), and <b>A's Daylight for everything else</b> (stock list, forms and FAQ stay bright and easy). C's WA scenes then become the header images for the Utes &amp; 4x4 and Regional pages.</p></div>
+</section>
+
+<section id="features">
+  <h2>Features that help buyers</h2>
+  <p class="sub">Grouped by the buyer's journey. "Core" features go in the demo first.</p>
+  <div class="fgrid">
+    <div class="fcol"><h3>Find <em>Core</em></h3><ul>
+      <li><b>Plain-English search</b><span>"7 seater hybrid under 20k" works</span></li>
+      <li><b>Budget slider</b><span>By total price, or a rough weekly figure with a comparison rate</span></li>
+      <li><b>Lifestyle chips</b><span>First car · Family · Tradie · Hybrid saver · Under $10k</span></li>
+      <li><b>Live stock count</b><span>"23 cars in the yard today"</span></li></ul></div>
+    <div class="fcol"><h3>Trust <em>Core</em></h3><ul>
+      <li><b>Drag-to-spin real photos</b><span>Built from our photo-bay angles</span></li>
+      <li><b>Flaw hotspots</b><span>Tap a pulsing dot to see the real mark close up</span></li>
+      <li><b>Auction sheet viewer</b><span>Zoom into the real sheet, with a plain-English legend</span></li>
+      <li><b>Live Google reviews</b><span>Real reviews only</span></li></ul></div>
+    <div class="fcol"><h3>Decide</h3><ul>
+      <li><b>Compare up to 3 cars</b><span>Side by side: price, km, fuel, seats, condition</span></li>
+      <li><b>Save and alerts</b><span>Heart a car; get a WhatsApp alert for similar arrivals</span></li>
+      <li><b>Video walk-around on request</b><span>For regional buyers before they travel</span></li>
+      <li><b>Running-cost hints</b><span>Fuel type and economy shown clearly</span></li></ul></div>
+    <div class="fcol"><h3>Act <em>Core</em></h3><ul>
+      <li><b>Book a test drive</b><span>Pick a time slot at the yard</span></li>
+      <li><b>Sell your car</b><span>Upload photos, get an offer (no promised times)</span></li>
+      <li><b>Import request</b><span>Model, budget, must-haves; then auction sheets are sent before we bid</span></li>
+      <li><b>Sticky Call / WhatsApp / Enquire</b><span>Always one tap away on phones</span></li></ul></div>
+    <div class="fcol"><h3>After</h3><ul>
+      <li><b>Import tracker</b><span>Bid · Won · Shipping · Compliance · Ready to collect</span></li>
+      <li><b>Rent-to-own explainer</b><span>Simple steps, then "Talk to us"</span></li>
+      <li><b>FAQ with schema</b><span>Short answers that Google and AI tools can quote</span></li>
+      <li><b>AI chat assistant (later)</b><span>The real-time agent we planned</span></li></ul></div>
+  </div>
+</section>
+
+<section id="motion">
+  <h2>Motion, not long videos</h2>
+  <p class="sub">As you asked: no long background videos. The motion comes from images and light code, so the site stays fast. At most, one optional 4-second loop for the hero.</p>
+  <div class="mgrid">
+    <div class="mot"><div class="demo d1"></div><b>Light sweep</b><span>A soft studio light glides across the car or floor (concept B)</span></div>
+    <div class="mot"><div class="demo d2"><i></i></div><b>Drag-to-spin</b><span>Real photos, turned by your finger or mouse</span></div>
+    <div class="mot"><div class="demo d3"><i></i><i></i></div><b>Flaw hotspots</b><span>Pulsing dots on real marks; tap to zoom</span></div>
+    <div class="mot"><div class="demo d6"></div><b>Parallax layers</b><span>Background and car move at different speeds as you scroll</span></div>
+    <div class="mot"><div class="demo d4"><i></i></div><b>Progress fills</b><span>Import tracker and form steps fill smoothly</span></div>
+    <div class="mot"><div class="demo d5"><i></i><i></i><i></i></div><b>Reveal on scroll</b><span>Cards rise gently into place, never flashy</span></div>
+  </div>
+</section>
+
+<section id="higgs">
+  <h2>Higgsfield plan and real costs</h2>
+  <p class="sub">How we keep it real: Higgsfield makes the <b>environments</b> (empty showrooms, WA scenes, light textures). Our <b>real cars</b> are placed into them from the studio cutouts we already have, so no car is ever generated or changed. Every asset is filed in the Monsoor Motors project in Higgsfield.</p>
+  <div class="plan">
+    <div class="ph"><div class="n">1</div><div><b>Concept test: 3 background images for the chosen concept</b><span>e.g. the empty night showroom with polished floor and coral rim light, 16:9, tack-sharp</span></div><div class="cr">2.25 credits<small>quoted for all 3</small></div></div>
+    <div class="ph"><div class="n">2</div><div><b>Full demo backgrounds</b><span>Hero, car-page stage, Buy / Import / Sell doors, the Regional header, the finance band. The same model is quoted per set of 3 before generating.</span></div><div class="cr">≈ 2.25 per 3<small>quoted again before each set</small></div></div>
+    <div class="ph"><div class="n">3</div><div><b>Optional: one 4-second hero loop</b><span>A light sweeping across the empty showroom floor, looped. Only if you want it.</span></div><div class="cr">28 credits<small>quoted, 4 s</small></div></div>
+    <div class="ph"><div class="n">4</div><div><b>Build the demo</b><span>A clickable high-end demo with Core features, using our 7 real cars. Coded by me, so there's no Higgsfield cost.</span></div><div class="cr">0 credits</div></div>
+  </div>
+  <div class="callout"><h3>What I need from you</h3><p><b>1.</b> Pick a concept (or the A + B mix). <b>2.</b> Say if any feature should be added or dropped. <b>3.</b> Say yes or no to the optional 4-second loop. Then I'll generate the 3 test backgrounds first, show you, and only then build the full demo.</p></div>
+</section>
+</main>
+<footer><div class="wrap">Plan prepared 23 Dec 2026 · Higgsfield prices quoted live (nano_banana_3 images, seedance_2_6 video) · Balance at planning: about 2,968 credits</div></footer>
+<script>
+{
+  const tabs=[...document.querySelectorAll('.tab')];
+  tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',String(x===t)));document.querySelectorAll('.concept').forEach(c=>c.classList.toggle('on',c.id==='c'+t.dataset.c))}));
+  document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pick').forEach(x=>{x.setAttribute('aria-pressed','false');x.textContent='Choose '+x.dataset.pick});b.setAttribute('aria-pressed','true');b.textContent='Chosen: '+b.dataset.pick+'. Tell Claude in chat'}));
+}
+</script>
+</body>
+</html>

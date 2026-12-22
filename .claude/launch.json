@@ -52,6 +52,20 @@
         "Monsoor Motors/Website/2026-12-23 Staging Review"
       ],
       "port": 4191
+    },
+    {
+      "name": "monsoor-plan",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4192",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "Monsoor Motors/Website/2026-12-23 Website Concepts Plan"
+      ],
+      "port": 4192
     }
   ]
 }
