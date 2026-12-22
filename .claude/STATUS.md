@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 23 Dec 2026: Lead plan, 50 qualified leads a week
+- **Did:** Checked the live website, Google search, Facebook and listing sites, plus our earlier reports. Wrote the setup plan (lead definition, source targets, team roles, follow-up) and the direct fixes. Main blockers: Meta ads not delivering, no lead tracking by source, no cars found on carsales/Marketplace/Gumtree.
+- **Files:** `Monsoor Motors/Reports/2026-12-23 Lead Plan 50 a Week/Lead-Plan-50-Qualified-Leads-a-Week.md`.
+- **Next:** Owner approves ad budget and the new ad account; start the lead list; list stock on carsales and Marketplace; send website fixes to the developer.
+
 ## 23 Dec 2026: Trustpilot description
 - **Did:** Wrote Monsoor Motors Trustpilot "About" text (short + long). Owner confirmed warranty is offered and someone replies to every review; added warranty to playbook services.
 - **Files:** `Monsoor Motors - Playbook & Daily Log.md` (services line).
