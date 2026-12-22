@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoor website staging review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--ink:#0F172A;--navy:#001729;--mute:#55627A;--faint:#8A93A6;--bg:#FAF9F6;--g1:#FE5B46;--g2:#E91E5A;--grad:linear-gradient(135deg,var(--g1),var(--g2));--line:rgba(15,23,42,.10);--sh:0 1px 2px rgba(15,23,42,.05),0 16px 36px -18px rgba(15,23,42,.22)}
+html,body{margin:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+header.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+header.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 360px at 100% 0,rgba(254,91,70,.35),transparent 60%),radial-gradient(600px 300px at 0 120%,rgba(233,30,90,.25),transparent 60%)}
+header.hero .wrap{position:relative;padding-top:clamp(36px,6vw,64px);padding-bottom:clamp(32px,5vw,52px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.kick{font-size:13px;font-weight:700;color:rgba(255,255,255,.7);margin:0 0 10px}
+h1{margin:0;font-size:clamp(34px,5.6vw,64px);line-height:1.02;letter-spacing:-.03em;font-weight:800}
+.lede{margin:16px 0 0;font-size:clamp(15px,1.7vw,18px);color:rgba(255,255,255,.82);max-width:36em}
+.score{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.score div strong{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.score div span{font-size:12px;color:rgba(255,255,255,.72);font-weight:600}
+.score .bad strong{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prog{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+.prog i{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .3s}
+.prog span{font-size:13px;font-weight:700;white-space:nowrap}
+.nav{position:sticky;top:0;z-index:5;background:rgba(250,249,246,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.nav a{flex:none;text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;min-height:38px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--navy);color:#fff}
+section{padding:clamp(36px,5vw,56px) 0;scroll-margin-top:60px}
+section+section{border-top:1px solid var(--line)}
+h2{margin:0 0 4px;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:800;color:#fff;border-radius:99px;padding:4px 12px;letter-spacing:.01em}
+.tag.c{background:var(--grad)}
+.tag.h{background:var(--navy)}
+.tag.m{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.sub{margin:0 0 20px;color:var(--mute);font-size:15px}
+.list{display:grid;gap:12px}
+.item{background:#fff;border-radius:16px;box-shadow:var(--sh);border:1px solid var(--line)}
+.item label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;padding:16px 18px;cursor:pointer}
+.item input{appearance:none;width:22px;height:22px;margin:2px 0 0;border:2px solid rgba(15,23,42,.3);border-radius:7px;display:grid;place-items:center;cursor:pointer;background:#fff}
+.item input:checked{background:var(--grad);border-color:var(--g2)}
+.item input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.item input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.item b{display:block;font-size:16px;font-weight:800;margin-bottom:2px}
+.item p{margin:0;font-size:14px;color:var(--mute)}
+.item p+p{margin-top:6px}
+.item .fix{color:var(--ink)}
+.item .fix::before{content:"Fix: ";font-weight:800;color:var(--g2)}
+.item code{font-size:12.5px;background:#F1F2F5;border-radius:6px;padding:1px 6px}
+.item input:checked~div{opacity:.5}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:#fff;border-radius:16px;box-shadow:var(--sh);border:1px solid var(--line);padding:20px 22px}
+.card h3{margin:0 0 6px;font-size:17px;font-weight:800}
+.card p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.card li{font-size:14px;padding-left:16px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--grad)}
+.concept{background:var(--navy);color:#fff;border-radius:22px;padding:clamp(20px,3vw,32px);margin-top:16px;box-shadow:0 20px 40px -20px rgba(0,23,41,.6)}
+.concept h3{margin:0 0 8px;font-size:22px;font-weight:800}
+.concept p{margin:0 0 12px;color:rgba(255,255,255,.82);font-size:15px}
+.concept ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;color:rgba(255,255,255,.92)}
+.concept ol b{color:#fff}
+.note{font-size:12px;color:var(--faint);margin-top:14px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){header.hero .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div>
+    <p class="kick">Monsoor Motors · new website · staging check, 23 Dec 2026</p>
+    <h1>What to fix before launch</h1>
+    <p class="lede">The site's structure and look are strong. But the staging build isn't production-ready yet, the stock isn't loading, and AI search engines are blocked. These fixes come first, then design upgrades.</p>
+  </div>
+  <div class="score">
+    <div class="bad"><strong>9 s</strong><span>to load the homepage (6.4 MB)</span></div>
+    <div class="bad"><strong>0</strong><span>cars showing on /cars</span></div>
+    <div class="bad"><strong>1</strong><span>title shared by every page</span></div>
+    <div class="bad"><strong>0</strong><span>structured data blocks</span></div>
+    <div class="prog"><i><b id="bar"></b></i><span id="cnt">0 of 0 fixed</span></div>
+  </div>
+</div></header>
+
+<nav class="nav"><div class="wrap"><a href="#critical">Must fix</a><a href="#high">Should fix</a><a href="#tracking">Tracking</a><a href="#design">Design upgrades</a></div></nav>
+
+<main class="wrap">
+<section id="critical">
+  <h2>Must fix before launch <span class="tag c">Critical</span></h2>
+  <p class="sub">These block sales, rankings or legal compliance.</p>
+  <div class="list">
+    <div class="item"><label><input type="checkbox" id="k1"><div><b>The site runs in development mode, not production</b><p>It loads dev builds of React, Next devtools and the hot-reload client (with failing <code>/_next/hmr</code> socket errors). That's why the homepage is 6.4 MB and takes about 9 seconds.</p><p class="fix">Run <code>next build</code> then <code>next start</code> (or deploy to the host's production mode). Then test again with PageSpeed Insights on mobile.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="k2"><div><b>No cars load</b><p>/cars says "0 vehicles" with grey placeholders, the homepage "Most viewed cars" row is empty, and no car data request is made at all.</p><p class="fix">Connect the stock database or API in staging and load the real stock. Every car needs its own page at a clean URL, e.g. <code>/cars/2014-toyota-kluger-1ddp822</code>.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="k3"><div><b>AI search engines are blocked in robots.txt</b><p>It blocks OAI-SearchBot (ChatGPT search), PerplexityBot, Claude-SearchBot, GPTBot, Google-Extended and others. ChatGPT, Perplexity and Claude can't read or cite the site, which defeats GEO. It looks like Cloudflare's managed robots.txt.</p><p class="fix">In Cloudflare (AI Crawl Control / managed robots.txt), allow the <b>search</b> bots: OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User, Bingbot and Googlebot. Blocking training-only bots is optional. Check this again on the real domain before launch.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="k4"><div><b>Every page has the same title and description</b><p>/cars, /finance, /contact, /sell-your-car and /import-a-car all use "Monsoor Motors Perth | Buy, Import &amp; Sell Used Cars in WA". Google sees them as duplicates.</p><p class="fix">Use <code>generateMetadata</code> to give each page its own title and description, e.g. "Sell Your Car in Perth | Fair Offer, Fast Payment | Monsoor Motors". Car pages get "2014 Toyota Kluger GX · 128,000 km · $14,990 + stamp duty | Monsoor Motors".</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="k5"><div><b>No sitemap</b><p><code>/sitemap.xml</code> returns 404, so Google can't discover car pages quickly.</p><p class="fix">Add <code>app/sitemap.ts</code> listing every page and every car, updated automatically. Submit it in Search Console and Bing Webmaster Tools.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="k6"><div><b>No structured data (schema)</b><p>No JSON-LD on any page, so there are no rich results and AI tools get no clear facts to quote.</p><p class="fix">Add <b>AutoDealer</b> (name, address, phone, hours, licence, geo) on every page, <b>Car + Offer</b> on each car page (make, model, year, km, price, VIN or stock number), <b>FAQPage</b> on the FAQ, and <b>BreadcrumbList</b>.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="k7"><div><b>No privacy policy or terms</b><p><code>/privacy</code> and <code>/terms</code> return 404, but the site has sign-in accounts, finance enquiries and sell-your-car forms that collect personal details.</p><p class="fix">Add a Privacy Policy (Australian Privacy Principles) and Terms of Use, link both in the footer and next to every form, and add a consent line on forms.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="k8"><div><b>The price wording doesn't match our ads</b><p>The site promises "exact WA Drive-Away pricing", but our ads and flyers advertise "price <b>+ stamp duty</b>".</p><p class="fix">Pick one and use it everywhere: site, ads, listings. If prices are "+ stamp duty", change the site copy and show "+ stamp duty" next to every price.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="k9"><div><b>The finance calculator shows an interest rate with no comparison rate</b><p>It shows "9.49% p.a." with a 6.99–16.99% range. Australian credit rules generally require a comparison rate wherever an annual rate is advertised.</p><p class="fix">Check with the finance partner or broker: add the comparison rate and its warning, an "indicative only, not an offer of credit" note, and the credit provider's or broker's details, or remove the rate figure.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="k10"><div><b>Claims that must be 100% true</b><p>"Guaranteed seller payouts", "120-point inspected", "Grade 4.5+ direct sourcing", "JEVIC verification", "6–10 weeks", "360° views" and "mm-ruler imperfection photos".</p><p class="fix">Keep only what we actually do on every car. Reword "guaranteed" unless it really is guaranteed in writing, because Australian Consumer Law treats unproven claims as misleading.</p></div></label></div>
+  </div>
+</section>
+
+<section id="high">
+  <h2>Should fix <span class="tag h">High</span></h2>
+  <p class="sub">Rankings, sharing, usability and trust.</p>
+  <div class="list">
+    <div class="item"><label><input type="checkbox" id="h1"><div><b>No canonical, Open Graph or Twitter tags</b><p>Links shared on Facebook, WhatsApp or Messenger show no image or proper title.</p><p class="fix">Add a canonical URL on every page, plus <code>og:title</code>, <code>og:description</code> and <code>og:image</code> (each car's photo on car pages).</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="h2"><div><b>5 of 11 homepage images have no alt text</b><p class="fix">Describe each image: "White 2021 Toyota Harrier front view at Monsoor Motors, Victoria Park".</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="h3"><div><b>Menu text disappears on light sections</b><p>When the page scrolls, the white menu over the cream sections is hard to read.</p><p class="fix">Make the header solid (navy, or white with dark text) once the page scrolls past the hero.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="h4"><div><b>Scrolling is taken over</b><p>Scrolling jumps and won't go straight to the bottom. This is frustrating on phones and trackpads.</p><p class="fix">Remove the smooth-scroll script and use the browser's normal scrolling.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="h5"><div><b>On phones, there's no quick call or WhatsApp</b><p>The phone and WhatsApp bar is hidden on mobile, and 22 buttons or links are smaller than a thumb.</p><p class="fix">Add a sticky bottom bar on phones (Call · WhatsApp · Enquire), and make every tap target at least 44 px.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="h6"><div><b>Pages that are missing</b><p>Rent-to-own, FAQ, How importing works and About all return 404. They're services we offer and the pages AI tools quote.</p><p class="fix">Add <code>/rent-to-own</code>, <code>/faq</code> (with FAQPage schema), <code>/how-importing-works</code> (including the auction sheet) and <code>/about</code>.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="h7"><div><b>The email address differs</b><p>The site shows hello@monsoormotors.com.au, while the official email in our records is info@monsoormotors.com.au.</p><p class="fix">Use one email everywhere (site, Google Business Profile, directories). Keeping details identical everywhere matters for local SEO and GEO.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="h8"><div><b>llms.txt, manifest and font</b><p><code>/llms.txt</code> and <code>/manifest.json</code> return 404, and the Geist font fails with a 403.</p><p class="fix">Add an llms.txt (a short plain summary for AI crawlers: who we are, services, address, key pages) and a manifest, and remove the unused Geist font.</p></div></label></div>
+  </div>
+</section>
+
+<section id="tracking">
+  <h2>Tracking to add before launch <span class="tag m">Setup</span></h2>
+  <p class="sub">So every lead can be traced back to the ad or search it came from.</p>
+  <div class="list">
+    <div class="item"><label><input type="checkbox" id="t1"><div><b>GA4 and Google Tag Manager</b><p class="fix">Install them, and mark enquiry, call-click, WhatsApp-click and sell-your-car as conversions.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="t2"><div><b>Meta Pixel and Conversions API</b><p class="fix">Track ViewContent on car pages, Lead on forms, and Contact on call and WhatsApp clicks, with matching event IDs.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="t3"><div><b>Search Console and Bing Webmaster Tools</b><p class="fix">Verify the domain by DNS, submit the sitemap, and watch indexing for the first two weeks.</p></div></label></div>
+    <div class="item"><label><input type="checkbox" id="t4"><div><b>Redirects from the old site</b><p class="fix">Map every old URL that gets traffic to its new page with a 301, so existing Google rankings carry over.</p></div></label></div>
+  </div>
+</section>
+
+<section id="design">
+  <h2>Design upgrades <span class="tag h">Same look, more trust</span></h2>
+  <p class="sub">These keep the site's current style (Plus Jakarta Sans, coral-to-pink buttons, navy, cream), but make it feel like a premium dealer and sell harder.</p>
+  <div class="grid">
+    <div class="card"><h3>1 · Real cars in the hero</h3><p>The hero shows modified show cars that aren't our stock, and the 3D toy icons look like clip art.</p><ul><li>Use a real hero photo: our yard or a real car from the photo bay</li><li>Swap the 3D icons for real photos (a car in the bay, the auction sheet, a handover)</li></ul></div>
+    <div class="card"><h3>2 · Search first</h3><p>Buyers come to find a car. Put the search bar <b>in</b> the hero, with quick chips (Under $10k, 7 seaters, Hybrids, Utes) and a live count: "38 cars in stock today".</p></div>
+    <div class="card"><h3>3 · Trust strip under the hero</h3><ul><li>5.0★ on Google (live count)</li><li>Licensed dealer MD32748</li><li>Auction sheet shown before we bid</li><li>530 Albany Hwy, open today until 6 pm</li></ul></div>
+    <div class="card"><h3>4 · Car cards that sell</h3><ul><li>Booth photo with the same angle on every car</li><li>Year, make and model, then km · fuel · transmission</li><li>Price + stamp duty in large type</li><li>Badges: Japanese import · Hybrid · Just arrived</li><li>On phones, a "Call about this car" button</li></ul></div>
+    <div class="card"><h3>5 · A car page built to convert</h3><ul><li>Gallery plus a 30 s walk-around video</li><li>Key specs, honest condition notes and flaw close-ups</li><li>Auction sheet image for imports</li><li>A sticky "Enquire · Call · WhatsApp · Book a test drive" panel</li><li>Similar cars underneath</li></ul></div>
+    <div class="card"><h3>6 · Proof sections</h3><ul><li>Real Google reviews with names</li><li>"How importing works" as a 4-step timeline</li><li>Happy-customer handovers (with permission)</li><li>An FAQ with short answers (AEO)</li></ul></div>
+  </div>
+  <div class="concept">
+    <h3>Optional new concept: "Showroom Daylight"</h3>
+    <p>If you want a bigger step up, here's one direction, using the same fonts and colours:</p>
+    <ol>
+      <li><b>Hero:</b> a full-width real photo of one hero car in our bay, a short headline ("Quality used cars and Japanese imports, Victoria Park"), and the search bar in the hero.</li>
+      <li><b>Stock band:</b> a horizontal scroll of the 8 newest cars, with prices.</li>
+      <li><b>Three doors:</b> Buy · Import · Sell, as three big photo cards (no icons).</li>
+      <li><b>Trust:</b> reviews, licence, the auction sheet, a map and opening hours.</li>
+      <li><b>Finance and rent-to-own:</b> a calm, compliant calculator with a comparison rate.</li>
+      <li><b>FAQ and footer:</b> FAQ, then the same address, phone and hours as on Google.</li>
+    </ol>
+    <p style="margin-top:12px">If you approve the direction, I can mock up the homepage and a car page first, before the developer builds anything.</p>
+  </div>
+  <p class="note">Checked on the staging URL on 23 Dec 2026, desktop and iPhone-size views. Load figures come from dev mode, so retest after the production build.</p>
+</section>
+</main>
+<footer><div class="wrap">Monsoor Motors Pty Ltd · MV Dealer Licence MD32748 · 530 Albany Highway, Victoria Park WA 6100 · 0434 137 393</div></footer>
+<script>
+{
+  const KEY='mm-site-review-v1';let s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  const bx=[...document.querySelectorAll('.item input')];
+  const up=()=>{const d=bx.filter(b=>b.checked).length;document.getElementById('bar').style.width=(d/bx.length*100)+'%';document.getElementById('cnt').textContent=d+' of '+bx.length+' fixed'};
+  bx.forEach(b=>{b.checked=!!s[b.id];b.addEventListener('change',()=>{if(b.checked)s[b.id]=1;else delete s[b.id];try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}up()})});
+  up();
+}
+</script>
+</body>
+</html>
