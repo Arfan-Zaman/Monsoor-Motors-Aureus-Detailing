@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 23 Dec 2026: AEO guide for developer and SEO specialist
+- **Did:** Wrote an Answer Engine Optimisation guide built on the 16 Nov SEO audit. Part A is for the developer: robots.txt for AI bots, server-rendered HTML, AutoDealer and Aureus JSON-LD, the open audit fixes, Bing/IndexNow, llms.txt and GA4 AI tracking. Part B is for the SEO specialist: question research, answer-first writing, priority pages, GBP/Bing/Apple listings, reviews, directories and a monthly 20-prompt AI visibility test. Both parts end with checklists.
+- **Files:** `SEO/AEO-Guide-Developer-and-SEO.md`
+- **Next:** Owner to confirm opening hours, the Aureus web address and packages, social/GBP URLs and the business email for the schema, then send the guide to the developer and SEO specialist.
+
 ## 22 Dec 2026: Daily ads report (21 Dec data)
 - **Did:** Read Kabir and old ad accounts (read only). Both spent US$0 on 21 Dec: the Kabir campaigns are Off, and the old account's 4 ads show Active but did not deliver. No new leads. Filled the 21 Dec row in Daily Insights.
 - **Files:** `Lead Tracker - Dec Special Messenger.xlsx` (in the bangladesh-gadget-market worktree).
