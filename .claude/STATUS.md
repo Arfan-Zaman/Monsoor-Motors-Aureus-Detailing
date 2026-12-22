@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 2026-12-23 — Website hero drafts (Higgsfield)
+- **Did:** Made 4 premium hero-page drafts in Higgsfield (Nano Banana 3, 4K, 8 credits) using `Monsoor_Billboard_HD.png` as the hero photo: A Ivory Split, B Cinematic Full-Bleed, C Editorial Centre, D Glass Card. Photo filed in the Higgsfield Monsoor Motors project.
+- **Files:** `Website/Hero Drafts 2026-12-23/*.png`, generation log.
+- **Next:** Arfan picks one; then make the mobile 9:16 and next sections in the same style. Billboard in the photo shows Finance/Warranty and garbled small print — confirm or fix before the site goes live.
+
 ## 22 Dec 2026: Daily ads report (21 Dec data)
 - **Did:** Read Kabir and old ad accounts (read only). Both spent US$0 on 21 Dec: the Kabir campaigns are Off, and the old account's 4 ads show Active but did not deliver. No new leads. Filled the 21 Dec row in Daily Insights.
 - **Files:** `Lead Tracker - Dec Special Messenger.xlsx` (in the bangladesh-gadget-market worktree).
