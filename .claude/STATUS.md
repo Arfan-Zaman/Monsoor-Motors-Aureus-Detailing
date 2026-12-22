@@ -1,6 +1,11 @@
 # Status
 
 
+## 23 Dec 2026: Monsoor Google + ChatGPT ads plan and content references
+- **Did:** Checked monsoormotors.com.au for ad readiness (no Google/GA4/Ads/Meta tags, contact snippet shows 0433 205 162, missing H1s, robots.txt 404, AI bots allowed). Confirmed Google vehicle ads are available in Australia and ChatGPT Ads Manager is self-serve at A$25/day. Pulled long-running Westside Auto and John Hughes Meta ads and YouTube view counts as content references.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-23 Google + ChatGPT Ads - Website Needs + Content References.md`
+- **Next:** Owner gives platform/tag access, a Google Ads account and a test budget; install tracking first.
+
 ## 23 Dec 2026: Aureus website fix checklist
 - **Did:** Built a tick-off checklist (49 items from the audit: this week, next 2 weeks, weeks 3–8, monthly). Ticks save in the browser with the date done; progress can be saved to / loaded from a file.
 - **Files:** `SEO/Aureus-Website-Fix-Checklist.html`
