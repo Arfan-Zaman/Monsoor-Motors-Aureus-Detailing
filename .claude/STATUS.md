@@ -1,6 +1,11 @@
 # Status
 
 
+## 23 Dec 2026: Aureus tracking + blocking re-check
+- **Did:** Tracking: GA4 G-YP1CB1RYE1 receives page_view and phone_call_click (tested live; 2–3 test call-click events were sent on 23 Dec, so ignore them). Site code also sends generate_lead (contact, quote, chat) and booking_completed. GTM-WMZGTCMK holds a second GA4 ID G-44B3Y2N2YW and is loaded 3 times. No Google Ads tag, Meta Pixel not loaded (fbq undefined), no TikTok pixel, no Microsoft Clarity (the earlier audit was wrong on Clarity). Blocking: AI bots (OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot) 403, GPTBot 520; Googlebot 200; Bingbot 200 now (403 earlier). After about 30 requests my IP was blocked for 3+ minutes even as a normal browser, including robots.txt.
+- **Files:** none changed (check only)
+- **Next:** Cloudflare: allow AI search bots and relax the IP rate limit; add the Meta Pixel and Google Ads conversion tag; use one GA4 property; mark generate_lead, booking_completed and phone_call_click as key events.
+
 ## 23 Dec 2026: Monsoor Google + ChatGPT ads plan and content references
 - **Did:** Checked monsoormotors.com.au for ad readiness (no Google/GA4/Ads/Meta tags, contact snippet shows 0433 205 162, missing H1s, robots.txt 404, AI bots allowed). Confirmed Google vehicle ads are available in Australia and ChatGPT Ads Manager is self-serve at A$25/day. Pulled long-running Westside Auto and John Hughes Meta ads and YouTube view counts as content references.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-23 Google + ChatGPT Ads - Website Needs + Content References.md`
