@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aureus Detailing – Website Fix Checklist</title>
+<style>
+  :root{--navy:#071A33;--aqua:#00A8A8;--pink:#FF4D8D;--ink:#1d2433;--muted:#5d6678;--line:#e3e7ee;--bg:#f6f8fb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Montserrat,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  header{background:var(--navy);color:#fff;padding:28px 20px 22px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header .wrap{padding:0}
+  h1{margin:0 0 4px;font-size:24px;letter-spacing:.2px}
+  .sub{color:#b9c6d8;font-size:13px}
+  .bar{margin-top:16px;background:rgba(255,255,255,.14);border-radius:99px;height:12px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--aqua);transition:width .3s}
+  .stats{display:flex;justify-content:space-between;font-size:13px;margin-top:8px;color:#dfe7f1}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+  button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+  button:hover{border-color:var(--aqua)}
+  button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  section{background:#fff;border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}
+  section h2{margin:0;padding:14px 16px;font-size:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+  section h2 small{font-weight:600;color:var(--muted);font-size:12px}
+  .when{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:2px 8px;border-radius:99px;margin-right:8px;background:#e6f6f6;color:#007b7b}
+  .when.now{background:#ffe8f0;color:#c2185b}
+  label.item{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;align-items:flex-start}
+  label.item:last-child{border-bottom:0}
+  label.item:hover{background:#fafcfe}
+  input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--aqua);flex:none;cursor:pointer}
+  .t{font-weight:600;font-size:14.5px}
+  .d{color:var(--muted);font-size:13px;margin-top:2px}
+  .d code{background:#f0f3f7;padding:1px 5px;border-radius:4px;font-size:12px}
+  .tag{font-size:11px;font-weight:700;color:var(--navy);background:#eef1f6;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+  .done .t{text-decoration:line-through;color:#8a93a3}
+  .done .d{opacity:.6}
+  .stamp{font-size:11.5px;color:#007b7b;margin-top:4px;display:none}
+  .done .stamp{display:block}
+  .hide-done label.item.done{display:none}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 20px 40px}
+  @media print{.tools{display:none}header{background:#fff;color:#000}.sub,.stats{color:#444}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Aureus Detailing: Website Fix Checklist</h1>
+  <div class="sub">aureusdetailing.com.au · from the SEO / GEO / AEO audit of 23 Dec 2026 · goal: 50 leads a week</div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="stats"><span id="count">0 of 0 done</span><span id="pct">0%</span></div>
+</div></header>
+
+<div class="wrap">
+  <div class="tools">
+    <button id="hideBtn">Hide done items</button>
+    <button id="exportBtn">Save progress to a file</button>
+    <button id="importBtn">Load progress from a file</button>
+    <button id="printBtn">Print</button>
+    <button id="resetBtn">Untick everything</button>
+    <input type="file" id="fileIn" accept=".json" hidden>
+  </div>
+  <div id="list"></div>
+</div>
+<footer>Your ticks are saved in this browser automatically. Opening the file in a different browser or computer? Use "Save progress to a file" here, then "Load progress" there.</footer>
+
+<script>
+const DATA = [
+ {id:"week1", when:"now", title:"This week: lead blockers", items:[
+  ["phone","Fix the phone number on every page","Header, hero, packages, reviews, contact and footer. Use <code>tel:+61434137393</code>, shown as 0434 137 393 (or the number the owner chooses, always with the 0).","Site"],
+  ["phone-schema","Fix the phone in the hidden business data (schema)","The <code>telephone</code> field says \"433 205 162\". Change it to <code>+61434137393</code>.","Site"],
+  ["reviews","Remove the six interstate \"Verified\" reviews","Brisbane, Sydney, Gold Coast, Melbourne, Sunshine Coast. Replace with \"Reviews coming soon\" until real Google reviews come in. Also remove \"5.0 based on 6 verified reviews\".","Site"],
+  ["insured","Confirm or remove \"$10M insured\" (About page)","Keep it only if a current public liability policy says $10M.","Owner"],
+  ["offer","Simplify the top offer banner","One offer only, with an end date and a short term. Right now it says \"$25 off first 100 customers also $50 cash vouchers\".","Site"],
+  ["email","Show the email as a normal link","aureusdetailingperth@gmail.com as a <code>mailto:</code> link (it currently shows \"[email protected]\").","Site"],
+  ["cf-bots","Cloudflare: let search and AI crawlers in","Turn off \"Block AI bots\" and allow Googlebot, Bingbot, OAI-SearchBot, PerplexityBot and ClaudeBot. All except Google currently get a 403.","Cloudflare"],
+  ["cf-rate","Cloudflare: ease the firewall rate limit","After about 20 page loads every page returned 403. Normal visitors and Google must not be blocked.","Cloudflare"],
+  ["robots","Fix the sitemap line in robots.txt","Change to <code>Sitemap: https://www.aureusdetailing.com.au/sitemap.xml</code> (with www).","Site"],
+  ["gsc","Google Search Console: verify, submit sitemap, request indexing","Request indexing for Home, Services, Packages, Book, Workshop, Contact. Only 3 pages show in Google now.","Google"],
+  ["bing","Bing Webmaster Tools: verify and submit sitemap","ChatGPT search uses Bing, so this matters for AI answers too. You can import from Search Console.","Bing"],
+  ["ga4","GA4: track calls, bookings and quotes as key events","Mark <code>tel:</code> clicks, booking-form submits and quote-form submits. Without this we can't count leads.","Google"],
+ ]},
+ {id:"week2", when:"next", title:"Next 2 weeks: local + trust", items:[
+  ["gbp","Google Business Profile for Aureus (create or claim)","Category \"Car detailing service\", exact name and address, hours Mon–Sun 8:30–6:00, service area, booking link.","Google"],
+  ["gbp-photos","Add real photos to the Google profile","At least 10 real before/after shots, then a few new ones every week.","Google"],
+  ["reviews-ask","Start asking every customer for a Google review","Short review link on the receipt, SMS and a counter card. Target 30+ real reviews.","Owner"],
+  ["nap","Same name, address and phone everywhere","Aureus Detailing · by Monsoor Motors Pty Ltd · 530 Albany Highway, Victoria Park WA 6100. Fix the \"Monsor motors\" spelling and \"530, Albany Hwy, WA-6100\".","Site"],
+  ["home-title","New home page title and description","Title: <code>Mobile Car Detailing Perth | Aureus Detailing, Victoria Park</code>. Description in the audit report.","Site"],
+  ["home-h1","New home page headline (H1)","\"Mobile Car Detailing in Perth: We Come to You\". Keep \"Stay shiny\" as a small line under it.","Site"],
+  ["schema","Full business data (schema) on every page","Paste the JSON-LD from the audit report: hours, service area, map coordinates, prices, parent company.","Site"],
+  ["service-schema","Service and price data on the Packages page","Add <code>Service</code> + <code>Offer</code> schema with the real prices ($149 Express, $199 Premium…).","Site"],
+  ["llms","Add an llms.txt file","Plain text: what Aureus does, services and prices, suburbs, phone, booking link.","Site"],
+  ["faq","FAQ blocks on Home, Packages and Services","6–10 questions, short answers that start with the answer, marked up as <code>FAQPage</code>.","Site"],
+  ["photos","Swap the stock photos for real Aureus work","Every hero image and the social share image. Real file names and alt text.","Site"],
+  ["mobile-bar","Sticky Call / Book bar on mobile","Always visible at the bottom of the screen on phones.","Site"],
+  ["source-field","Add \"How did you hear about us?\" to the booking form","Google, Maps, Facebook, Instagram, TikTok, friend, Monsoor Motors.","Site"],
+  ["dirs","Free directory listings with the same details","Bing Places, Apple Business Connect, Yellow Pages, True Local, Hotfrog, StartLocal, Word of Mouth.","Owner"],
+  ["crosslink","Link Monsoor Motors ↔ Aureus","Aureus link on the monsoormotors.com.au Services page, and back from Aureus.","Site"],
+ ]},
+ {id:"grow", when:"grow", title:"Weeks 3–8: grow traffic", items:[
+  ["p-ceramic","Service page: Ceramic coating Perth","Price, real photos, FAQ, call to action.","Content"],
+  ["p-interior","Service page: Interior detailing / steam clean Perth","","Content"],
+  ["p-paint","Service page: Paint correction Perth","","Content"],
+  ["p-presale","Service page: Pre-sale car detail Perth","Also a natural link from Monsoor Motors \"sell my car\".","Content"],
+  ["p-fleet","Service page: Fleet / commercial detailing Perth","","Content"],
+  ["s-vicpark","Suburb page: Victoria Park","Real local detail, not copy-paste. Workshop map and directions.","Content"],
+  ["s-southperth","Suburb page: South Perth / Como","","Content"],
+  ["s-belmont","Suburb page: Belmont","","Content"],
+  ["s-cannington","Suburb page: Cannington / Bentley","","Content"],
+  ["s-applecross","Suburb page: Applecross","","Content"],
+  ["s-cbd","Suburb page: Perth CBD (office car parks)","","Content"],
+  ["b-cost","Blog: How much does mobile car detailing cost in Perth?","Quick-answer box at the top, author and date, real photos.","Content"],
+  ["b-time","Blog: How long does a full detail take?","","Content"],
+  ["b-water","Blog: Do you need my water or power?","","Content"],
+  ["b-summer","Blog: How often to detail your car in Perth's summer","","Content"],
+  ["blog-author","Add author, date and real photos to the 4 existing blog posts","","Content"],
+  ["paid","Decide on paid ads while SEO builds","Google Search / Local Services Ads and Meta ads. Budget is the owner's call.","Owner"],
+  ["monsoor-offer","Aureus offer for every Monsoor Motors car buyer","Warm leads from existing customers.","Owner"],
+ ]},
+ {id:"monthly", when:"grow", title:"Every month: check progress", items:[
+  ["m-index","Check how many pages Google has indexed","Search Console → Pages.","Google"],
+  ["m-leads","Count leads: calls + bookings + quotes vs 50/week","GA4 key events + Google profile calls + form \"how did you hear\".","Owner"],
+  ["m-bots","Re-test that Bing and AI crawlers aren't blocked","Cloudflare → Security → Events, look for 403s on bots.","Cloudflare"],
+  ["m-reviews","Count new real Google reviews and reply to each","","Owner"],
+ ]},
+];
+const KEY="aureus-fix-checklist-v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+const list=document.getElementById("list");
+function fmt(ts){return new Date(ts).toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"})}
+function render(){
+  list.innerHTML="";
+  let total=0,done=0;
+  DATA.forEach(sec=>{
+    const s=document.createElement("section");
+    const sd=sec.items.filter(i=>state[i[0]]).length; total+=sec.items.length; done+=sd;
+    const label={now:"Now",next:"Next",grow:"Later"}[sec.when];
+    s.innerHTML=`<h2><span><span class="when ${sec.when==='now'?'now':''}">${label}</span>${sec.title}</span><small>${sd}/${sec.items.length}</small></h2>`;
+    sec.items.forEach(([id,t,d,tag])=>{
+      const l=document.createElement("label"); l.className="item"+(state[id]?" done":"");
+      l.innerHTML=`<input type="checkbox" ${state[id]?"checked":""}><div><div class="t">${t}<span class="tag">${tag}</span></div>${d?`<div class="d">${d}</div>`:""}<div class="stamp">Done ${state[id]?fmt(state[id]):""}</div></div>`;
+      l.querySelector("input").addEventListener("change",e=>{ if(e.target.checked) state[id]=Date.now(); else delete state[id]; save(); render(); });
+      s.appendChild(l);
+    });
+    list.appendChild(s);
+  });
+  const p=total?Math.round(done/total*100):0;
+  document.getElementById("fill").style.width=p+"%";
+  document.getElementById("count").textContent=`${done} of ${total} done`;
+  document.getElementById("pct").textContent=p+"%";
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+document.getElementById("hideBtn").onclick=e=>{document.body.classList.toggle("hide-done");e.target.classList.toggle("on");e.target.textContent=document.body.classList.contains("hide-done")?"Show done items":"Hide done items"};
+document.getElementById("printBtn").onclick=()=>window.print();
+document.getElementById("resetBtn").onclick=()=>{if(confirm("Untick every item? (You can't undo this unless you saved progress to a file.)")){state={};save();render()}};
+document.getElementById("exportBtn").onclick=()=>{const b=new Blob([JSON.stringify(state,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="aureus-checklist-progress-"+new Date().toISOString().slice(0,10)+".json";a.click()};
+const fileIn=document.getElementById("fileIn");
+document.getElementById("importBtn").onclick=()=>fileIn.click();
+fileIn.onchange=()=>{const f=fileIn.files[0];if(!f)return;f.text().then(t=>{try{state=JSON.parse(t);save();render()}catch(e){alert("That file isn't a checklist progress file.")}})};
+render();
+</script>
+</body>
+</html>

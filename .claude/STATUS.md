@@ -1,6 +1,11 @@
 # Status
 
 
+## 23 Dec 2026: Aureus website fix checklist
+- **Did:** Built a tick-off checklist (49 items from the audit: this week, next 2 weeks, weeks 3–8, monthly). Ticks save in the browser with the date done; progress can be saved to / loaded from a file.
+- **Files:** `SEO/Aureus-Website-Fix-Checklist.html`
+- **Next:** Work the "This week" items, starting with the phone number and the fake reviews.
+
 ## 23 Dec 2026: Aureus website SEO / GEO / AEO audit
 - **Did:** Audited aureusdetailing.com.au live for SEO, GEO, AEO and the 50-leads-a-week goal. Found: every call button dials 433 205 162 (no leading 0, and the personal number), six fake-looking interstate "Verified" reviews, AI crawlers and Bingbot blocked (403), strict firewall, few pages indexed, no FAQ, schema or llms.txt.
 - **Files:** `SEO/Aureus-Detailing-SEO-GEO-AEO-Audit-2026-12-23.md`, `.claude/skills/monsoor-aureus-seo-agent/assets/SEO-LOG.md`
