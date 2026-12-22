@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 2026-12-23 — Website hero backgrounds (Higgsfield)
+- **Did:** Generated 4 photo-real full-screen hero backgrounds (4K, 16:9, left side clear for text): golden-hour yard, bright showroom, morning car yard, headlight detail.
+- **Files:** `Website/Hero Backgrounds 2026-12-23/*.png`, generation log.
+- **Next:** Arfan picks one; place it behind the chosen hero layout. These are AI images, not stock cars: label or swap for real yard photos before using as listings.
+
 ## 2026-12-23 — Website hero drafts (Higgsfield)
 - **Did:** Made 4 premium hero-page drafts in Higgsfield (Nano Banana 3, 4K, 8 credits) using `Monsoor_Billboard_HD.png` as the hero photo: A Ivory Split, B Cinematic Full-Bleed, C Editorial Centre, D Glass Card. Photo filed in the Higgsfield Monsoor Motors project.
 - **Files:** `Website/Hero Drafts 2026-12-23/*.png`, generation log.
