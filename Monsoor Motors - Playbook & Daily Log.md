@@ -20,7 +20,7 @@
 | Website | **monsoormotors.com.au** |
 | Address | **530 Albany Hwy, Victoria Park WA 6100** (Perth) |
 | Tagline | *Built on trust. Driven by community!* |
-| Services | **Import** (hand-picked at Japanese auctions) · **Buy** (quality used cars + **finance**) · **Sell** (fair offers on your car) |
+| Services | **Import** (hand-picked at Japanese auctions) · **Buy** (quality used cars + **finance** + **warranty**, confirmed 23 Dec 2026) · **Sell** (fair offers on your car) |
 | ❌ Not offered | **Car rental**. Don't mention it anywhere, ever |
 | Positioning | **Your local Perth car dealer**: family-run, honest, fair drive-away prices |
 

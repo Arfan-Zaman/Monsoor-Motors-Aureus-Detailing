@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 23 Dec 2026: Trustpilot description
+- **Did:** Wrote Monsoor Motors Trustpilot "About" text (short + long). Owner confirmed warranty is offered and someone replies to every review; added warranty to playbook services.
+- **Files:** `Monsoor Motors - Playbook & Daily Log.md` (services line).
+- **Next:** Owner pastes the description into Trustpilot Business.
+
 ## 22 Dec 2026: Daily ads report (21 Dec data)
 - **Did:** Read Kabir and old ad accounts (read only). Both spent US$0 on 21 Dec: the Kabir campaigns are Off, and the old account's 4 ads show Active but did not deliver. No new leads. Filled the 21 Dec row in Daily Insights.
 - **Files:** `Lead Tracker - Dec Special Messenger.xlsx` (in the bangladesh-gadget-market worktree).
