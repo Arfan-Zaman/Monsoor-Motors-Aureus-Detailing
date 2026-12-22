@@ -1,6 +1,11 @@
 # Status
 
 
+## 23 Dec 2026: Aureus website SEO / GEO / AEO audit
+- **Did:** Audited aureusdetailing.com.au live for SEO, GEO, AEO and the 50-leads-a-week goal. Found: every call button dials 433 205 162 (no leading 0, and the personal number), six fake-looking interstate "Verified" reviews, AI crawlers and Bingbot blocked (403), strict firewall, few pages indexed, no FAQ, schema or llms.txt.
+- **Files:** `SEO/Aureus-Detailing-SEO-GEO-AEO-Audit-2026-12-23.md`, `.claude/skills/monsoor-aureus-seo-agent/assets/SEO-LOG.md`
+- **Next:** Owner confirms the public phone number and the "$10M insured" claim; fix the phone, remove the reviews, open the bots in Cloudflare; set up Search Console, Bing and GBP.
+
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
 
 ---
