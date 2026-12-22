@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoor Motors · Showroom Daylight demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--ink:#0F172A;--mute:#5B6478;--faint:#8F97A8;--bg:#FAF9F6;--navy:#001729;--g1:#FE5B46;--g2:#E91E5A;--grad:linear-gradient(135deg,var(--g1),var(--g2));--line:#E8E6E1;--soft:#F3F1EC;--ok:#1F9D57;--sh:0 1px 2px rgba(15,23,42,.05),0 14px 34px -16px rgba(15,23,42,.18);--r:16px}
+html,body{margin:0}
+html{scroll-padding-top:90px}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.demo-flag{background:#14161B;color:#D9DCE3;font-size:12px;text-align:center;padding:6px 12px}
+.demo-flag b{color:#FF8A73}
+/* util + header */
+.util{background:var(--navy);color:#C7D0DC;font-size:12.5px}
+.util .wrap{display:flex;gap:18px;align-items:center;min-height:38px;flex-wrap:wrap}
+.open{color:#fff;font-weight:700;display:flex;align-items:center;gap:6px}
+.open i{width:8px;height:8px;border-radius:50%;background:#3DDC84}
+.open.closed i{background:#F5A524}
+.util .sp{margin-left:auto;display:flex;gap:18px}
+.util a{color:#fff;font-weight:600}
+.hdr{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.hdr .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.logo{height:34px;width:auto}
+.menu{display:flex;gap:2px}
+.menu a{font-size:14.5px;font-weight:600;padding:8px 12px;border-radius:99px}
+.menu a:hover,.menu a.on{background:var(--soft)}
+.hdr .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:18px}
+.icon-btn .n{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:99px;background:var(--grad);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.icon-btn .n:empty{display:none}
+.burger{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;font-weight:700;font-size:14.5px;min-height:46px;padding:0 22px;white-space:nowrap;transition:transform .15s,box-shadow .15s,background .15s}
+.btn.pri{background:var(--grad);color:#fff;box-shadow:0 10px 22px -10px rgba(233,30,90,.6)}
+.btn.pri:hover{transform:translateY(-1px)}
+.btn.out{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13.5px}
+.btn:focus-visible,.icon-btn:focus-visible,.chip:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.drawer{position:fixed;inset:0;z-index:80;display:none}
+.drawer.on{display:block}
+.drawer .bk{position:absolute;inset:0;background:rgba(0,23,41,.45)}
+.drawer nav{position:absolute;right:0;top:0;bottom:0;width:min(86vw,340px);background:#fff;padding:20px;display:grid;align-content:start;gap:4px}
+.drawer nav a{padding:14px 12px;border-radius:12px;font-weight:700;font-size:16px}
+.drawer nav a:hover{background:var(--soft)}
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero .bgimg{position:absolute;inset:0;z-index:-2;background:#EDEAE4 center/cover no-repeat;transform:scale(1.06);transition:transform 1.2s ease}
+.hero.ready .bgimg{transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(250,249,246,.97) 0%,rgba(250,249,246,.88) 38%,rgba(250,249,246,.35) 70%,rgba(250,249,246,.15) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(36px,6vw,80px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.eyebrow b{color:var(--g2)}
+h1.big{font-size:clamp(36px,5.2vw,62px);line-height:1.03;letter-spacing:-.035em;font-weight:800;margin:16px 0 14px}
+h1.big span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,1.6vw,18px);color:var(--mute);margin:0 0 22px;max-width:30em}
+.search{background:#fff;border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);padding:8px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto;gap:4px}
+.search label{display:grid;padding:8px 14px;border-radius:14px}
+.search label:hover{background:var(--bg)}
+.search small{font-size:11.5px;font-weight:700;color:var(--faint)}
+.search input,.search select{border:0;font-size:15.5px;font-weight:600;background:transparent;padding:2px 0;outline:none;min-height:28px;width:100%}
+.search .btn{min-height:58px;border-radius:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:700;min-height:40px;transition:.15s}
+.chip:hover{border-color:#cfcabf}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.trust b{color:var(--ink)}
+.stars{color:#F5A524;letter-spacing:1px}
+.feat{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,23,42,.45);border:1px solid var(--line);transform:translateY(16px);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.hero.ready .feat{transform:none;opacity:1}
+.feat .ph{position:relative;aspect-ratio:4/3;background:#8f8f8f;overflow:hidden}
+.feat .ph img{width:100%;height:100%;object-fit:cover}
+.feat .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 60%);background-size:260% 100%;animation:sweep 5.5s ease-in-out 1s infinite}
+@keyframes sweep{0%{background-position:130% 0}55%,100%{background-position:-60% 0}}
+.feat .bd{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.feat small{font-size:12px;font-weight:800;color:var(--g2)}
+.feat h3{margin:2px 0;font-size:17px;font-weight:800}
+.feat .m{font-size:13px;color:var(--mute)}
+.price{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1;text-align:right}
+.price small{display:block;font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:3px}
+/* sections */
+.sec{padding:clamp(40px,5vw,76px) 0}
+.sec.white{background:#fff}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sh h2{margin:0;font-size:clamp(24px,3.2vw,38px);letter-spacing:-.025em;font-weight:800;line-height:1.08}
+.sh p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.car{scroll-snap-align:start;background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .25s,box-shadow .25s;position:relative}
+.car:hover{transform:translateY(-4px);box-shadow:0 24px 40px -22px rgba(15,23,42,.35)}
+.car .ph{position:relative;aspect-ratio:4/3;background:#8d8d8d;overflow:hidden}
+.car .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.car .ph .alt{position:absolute;inset:0;opacity:0}
+.car:hover .ph .alt{opacity:1}
+.badge{position:absolute;top:12px;left:12px;font-size:11.5px;font-weight:800;border-radius:99px;padding:5px 10px;background:#fff}
+.badge.hot{background:var(--grad);color:#fff}
+.heart{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:18px;color:var(--mute);transition:transform .15s}
+.heart[aria-pressed=true]{color:var(--g2)}
+.heart:active{transform:scale(.88)}
+.car .bd{padding:14px 16px 16px;display:grid;gap:4px;flex:1}
+.car h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.car .meta{font-size:13px;color:var(--mute)}
+.car .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;gap:8px}
+.car .foot .price{text-align:left;font-size:22px}
+.cmp{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--mute);cursor:pointer;min-height:32px}
+.cmp input{width:18px;height:18px;accent-color:#E91E5A}
+/* lifestyle tiles */
+.life{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.lt{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#8d8d8d;color:#fff;display:flex;align-items:flex-end;padding:14px;box-shadow:var(--sh);text-align:left;border:0}
+.lt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.lt:hover img{transform:scale(1.06)}
+.lt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,23,41,.85))}
+.lt span{position:relative;z-index:1;font-weight:800;font-size:15px}
+.lt small{display:block;font-weight:600;font-size:12px;color:#d7dde6}
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.door{position:relative;border-radius:20px;overflow:hidden;min-height:320px;display:flex;align-items:flex-end;color:#fff;box-shadow:var(--sh)}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.door:hover img{transform:scale(1.05)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,23,41,0) 30%,rgba(0,23,41,.9))}
+.door .tx{position:relative;z-index:1;padding:22px}
+.door small{font-size:12px;font-weight:800;color:#FFB4A6}
+.door h3{margin:4px 0 6px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.door p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.85)}
+.door .lnk{display:inline-flex;font-weight:700;font-size:14px;background:#fff;color:var(--ink);border-radius:99px;padding:9px 16px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.st{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--sh);border:1px solid var(--line)}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;margin-bottom:12px}
+.st h3{margin:0 0 4px;font-size:16px;font-weight:800}
+.st p{margin:0;font-size:13.5px;color:var(--mute)}
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pf{background:var(--bg);border-radius:var(--r);padding:20px;border:1px solid var(--line)}
+.pf strong{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.pf span{font-size:13.5px;color:var(--mute)}
+.note-box{margin-top:16px;border:1.5px dashed #D9D5CC;border-radius:var(--r);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;font-size:14px;color:var(--mute)}
+.note-box b{color:var(--ink)}
+/* visit band */
+.visit{position:relative;overflow:hidden;border-radius:24px;isolation:isolate;min-height:380px;display:grid;align-items:center;box-shadow:var(--sh)}
+.visit .bgimg{position:absolute;inset:0;z-index:-2;background:#E9E4DA center/cover no-repeat}
+.visit::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,23,41,.88) 0%,rgba(0,23,41,.65) 45%,rgba(0,23,41,.1) 100%)}
+.visit .in{padding:clamp(24px,4vw,48px);color:#fff;max-width:560px}
+.visit h2{margin:0 0 10px;font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.02em}
+.visit p{color:#CBD3DE;margin:0 0 16px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px;margin:0 0 18px}
+.hours .today{color:#FFB4A6;font-weight:800}
+/* aureus band */
+.aur{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#071A33;color:#fff;border-radius:20px;padding:22px 24px}
+.aur b{color:#00C2C2}
+.aur p{margin:4px 0 0;color:#B7C3D3;font-size:14px}
+/* stock page */
+.stock{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start;padding:24px 0 60px}
+.filters{position:sticky;top:90px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh);display:grid;gap:16px}
+.filters h3{margin:0;font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.filters h3 button{border:0;background:none;color:var(--g2);font-weight:700;font-size:13px}
+.fg{display:grid;gap:8px}
+.fg>span{font-size:12px;font-weight:800;color:var(--faint)}
+.fg input[type=text],.fg select{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;background:#fff;font-size:16px}
+.fg input[type=range]{accent-color:#E91E5A;width:100%;min-height:28px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar h1{margin:0;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em}
+.toolbar select{border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:42px;background:#fff;font-weight:700}
+.empty{grid-column:1/-1;background:#fff;border:1.5px dashed #D9D5CC;border-radius:20px;padding:30px;text-align:center}
+.empty h3{margin:0 0 6px}
+.ffab{display:none}
+/* car page */
+.crumb{font-size:13px;color:var(--mute);padding:18px 0 10px}
+.crumb a{font-weight:600}
+.vp{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:40px}
+.gal{position:relative}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:#8f8f8f;aspect-ratio:4/3;box-shadow:var(--sh);touch-action:pan-y;user-select:none}
+.stage img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.stage .count{position:absolute;right:14px;bottom:14px;background:rgba(0,23,41,.75);color:#fff;font-size:12.5px;font-weight:700;border-radius:99px;padding:6px 12px}
+.stage .mode{position:absolute;left:14px;bottom:14px;display:flex;gap:6px}
+.stage .mode button{border:0;border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.92);min-height:34px}
+.stage .mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.spinhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,23,41,.7);color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700;pointer-events:none;transition:opacity .4s}
+.navarr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:18px;font-weight:800}
+.navarr.l{left:12px}.navarr.r{right:12px}
+.hot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;background:var(--g2);box-shadow:0 0 0 0 rgba(233,30,90,.6);animation:pulse 1.8s infinite;padding:0}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(233,30,90,0)}100%{box-shadow:0 0 0 0 rgba(233,30,90,0)}}
+.hotcard{position:absolute;max-width:240px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:var(--sh);font-size:13.5px;z-index:3}
+.hotcard b{display:block;color:var(--g2)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:10px}
+.thumbs button{border:2px solid transparent;border-radius:12px;padding:0;overflow:hidden;aspect-ratio:4/3;background:#8d8d8d;position:relative}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-current=true]{border-color:var(--g2)}
+.panel{position:sticky;top:90px;background:#fff;border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);padding:22px}
+.panel .k{font-size:12.5px;font-weight:800;color:var(--g2)}
+.panel h1{margin:4px 0 2px;font-size:clamp(24px,2.6vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.panel .tl{color:var(--mute);font-size:14.5px;margin:0 0 14px}
+.panel .pr{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.panel .pr small{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0;margin-left:6px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.specs div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.specs b{display:block;font-size:15px;font-weight:800}
+.specs span{font-size:12px;color:var(--mute);font-weight:600}
+.actions{display:grid;gap:8px}
+.actions .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.minis{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.minis button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-size:13px;font-weight:700;min-height:44px}
+.minis button[aria-pressed=true]{border-color:var(--g2);color:var(--g2)}
+.vis{margin-top:14px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.vis::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC84;flex:none}
+.block{background:#fff;border-radius:20px;border:1px solid var(--line);box-shadow:var(--sh);padding:22px;margin-top:16px}
+.block h2{margin:0 0 12px;font-size:20px;font-weight:800;letter-spacing:-.015em}
+.hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.hl span{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+.hl span::before{content:"✓";color:var(--g2);font-weight:800}
+.flaws{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.flaw{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:8px;border:0;text-align:left}
+.flaw img{width:84px;height:63px;object-fit:cover;border-radius:10px}
+.flaw b{display:block;font-size:14px}
+.flaw span{font-size:12.5px;color:var(--mute)}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+table.t td,table.t th{padding:10px 0;border-bottom:1px solid var(--line);text-align:left}
+table.t td:first-child{color:var(--mute);width:45%}
+.est{display:grid;gap:10px}
+.est .row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute)}
+.est input{accent-color:#E91E5A;width:100%;min-height:28px}
+.est .out{background:var(--bg);border-radius:14px;padding:14px;text-align:center}
+.est .out strong{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.fine{font-size:11.5px;color:var(--faint);line-height:1.45;margin:8px 0 0}
+/* forms */
+.formwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start;padding:28px 0 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:clamp(18px,3vw,28px)}
+.prog{display:flex;gap:6px;margin-bottom:18px}
+.prog i{flex:1;height:6px;border-radius:99px;background:var(--soft);overflow:hidden;position:relative}
+.prog i.on::after{content:"";position:absolute;inset:0;background:var(--grad);animation:fill .5s ease forwards;transform-origin:left}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld span{font-size:13px;font-weight:700}
+.fld input,.fld select,.fld textarea{border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;background:#fff;font-size:16px;width:100%}
+.fld textarea{min-height:96px;resize:vertical}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drop{border:2px dashed #D9D5CC;border-radius:16px;padding:22px;text-align:center;color:var(--mute);background:var(--bg);cursor:pointer;display:block}
+.drop:hover{border-color:var(--g2)}
+.thumbs-up{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;margin-top:10px}
+.thumbs-up img{aspect-ratio:1;object-fit:cover;border-radius:10px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute);margin:6px 0 16px}
+.consent input{width:20px;height:20px;accent-color:#E91E5A;margin-top:1px}
+.formnav{display:flex;justify-content:space-between;gap:10px}
+.done{text-align:center;padding:20px 0}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:30px;margin:0 auto 12px}
+.side h3{margin:0 0 10px;font-size:18px;font-weight:800}
+.side ol{margin:0;padding-left:20px;display:grid;gap:10px;font-size:14.5px;color:var(--mute)}
+.side ol b{color:var(--ink)}
+/* auction sheet */
+.sheet{position:relative;background:#FFFDF7;border:1px solid #E5DFCF;border-radius:14px;padding:16px;font-size:12px;color:#5b5446}
+.sheet .grid2{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}
+.sheet .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sheet .boxes div{border:1px solid #E5DFCF;border-radius:8px;padding:6px;text-align:center;background:#fff}
+.sheet .boxes b{display:block;font-size:18px;color:#2b2a26}
+.diagram{position:relative;aspect-ratio:1.6;border:1px solid #E5DFCF;border-radius:10px;background:#fff}
+.diagram svg{position:absolute;inset:8%;width:84%;height:84%}
+.code{position:absolute;border:0;border-radius:6px;padding:2px 6px;font-size:12px;font-weight:800;background:#FFE4DC;color:#B42318;cursor:pointer;min-height:26px}
+.code[aria-pressed=true]{background:#B42318;color:#fff}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:12px}
+.legend button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;text-align:left;font-size:13px;min-height:40px}
+.legend button b{color:#B42318;margin-right:6px}
+.legend button[aria-pressed=true]{border-color:#B42318;background:#FFF4F1}
+.explain{margin-top:10px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;min-height:46px}
+.track{display:grid;gap:0;margin-top:14px}
+.tk{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding-bottom:16px;position:relative}
+.tk::before{content:"";position:absolute;left:16px;top:30px;bottom:0;width:2px;background:var(--line)}
+.tk:last-child::before{display:none}
+.tk i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--soft);color:var(--mute)}
+.tk.done i{background:var(--grad);color:#fff}
+.tk.now i{background:#fff;border:2px solid var(--g2);color:var(--g2)}
+.tk b{display:block;font-size:15px}
+.tk span{font-size:13px;color:var(--mute)}
+/* compare */
+.cmpbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:60;background:var(--navy);color:#fff;border-radius:99px;padding:8px 8px 8px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px -12px rgba(0,23,41,.6);transition:transform .35s}
+.cmpbar.on{transform:translate(-50%,0)}
+.cmpbar span{font-size:14px;font-weight:700}
+.ctable{overflow-x:auto;background:#fff;border-radius:20px;border:1px solid var(--line);box-shadow:var(--sh)}
+.ctable table{width:100%;border-collapse:collapse;min-width:640px}
+.ctable th,.ctable td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+.ctable th{font-size:12px;color:var(--mute);width:160px}
+.ctable img{width:100%;max-width:220px;border-radius:12px;aspect-ratio:4/3;object-fit:cover}
+.best{color:var(--ok);font-weight:800}
+/* faq */
+.faq{display:grid;gap:10px}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px}
+.q button{width:100%;text-align:left;border:0;background:none;padding:16px 18px;font-size:15.5px;font-weight:700;display:flex;justify-content:space-between;gap:12px;min-height:56px;align-items:center}
+.q button::after{content:"+";font-size:22px;color:var(--g2);transition:transform .2s}
+.q.open button::after{transform:rotate(45deg)}
+.q .a{display:none;padding:0 18px 16px;font-size:14.5px;color:var(--mute)}
+.q.open .a{display:block}
+.q[hidden]{display:none}
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal .bk{position:absolute;inset:0;background:rgba(0,23,41,.5)}
+.modal .box{position:relative;background:#fff;border-radius:22px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);animation:pop .25s ease}
+@keyframes pop{from{transform:translateY(12px);opacity:0}}
+.modal h3{margin:0 0 4px;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.modal .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);font-size:18px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.days button,.slots button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;font-size:13px;font-weight:700;min-height:52px;line-height:1.2}
+.days button small{display:block;font-weight:600;color:var(--mute);font-size:11.5px}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.days button[aria-pressed=true] small{color:#C7D0DC}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.slots button{min-height:42px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:95;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:99px;box-shadow:0 12px 30px rgba(15,23,42,.35);transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* footer + mobile bar */
+.ft{background:var(--navy);color:#B9C4D2;padding:48px 0 28px;font-size:14px}
+.ft .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.ft img{height:34px;width:auto;margin-bottom:14px}
+.ft h4{margin:0 0 10px;color:#fff;font-size:14px}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ft a:hover{color:#fff}
+.ft .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px;grid-template-columns:1fr 1fr 1.3fr}
+.mbar .btn{min-height:48px;padding:0 10px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+[data-view][hidden]{display:none}
+@media(max-width:1020px){
+  .menu{display:none}.burger{display:grid}
+  .hdr .right .btn{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero::before{background:linear-gradient(180deg,rgba(250,249,246,.96) 0%,rgba(250,249,246,.9) 60%,rgba(250,249,246,.7) 100%)}
+  .life{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .doors,.steps,.proof{grid-template-columns:1fr 1fr}
+  .vp,.formwrap{grid-template-columns:1fr}
+  .panel{position:static}
+  .stock{grid-template-columns:1fr}
+  .filters{position:static;display:none}
+  .filters.on{display:grid}
+  .ffab{display:inline-flex}
+  .ft .wrap{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .util .sp,.util .lic{display:none}
+  .search{grid-template-columns:1fr}
+  .search .btn{width:100%}
+  .rail{grid-auto-columns:84%}
+  .life{grid-template-columns:1fr 1fr}
+  .doors,.steps,.proof,.two-col{grid-template-columns:1fr}
+  .ft .wrap{grid-template-columns:1fr}
+  .mbar{display:grid}
+  body{padding-bottom:76px}
+  .cmpbar{bottom:86px}
+  .days{grid-template-columns:repeat(4,1fr)}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .sheet .grid2{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo-flag"><b>Demo</b> · Showroom Daylight concept for Monsoor Motors · sample stock from recent listings · forms don't send anything</div>
+
+<div class="util"><div class="wrap">
+  <span class="open" id="openNow"><i></i><span>Open today</span></span>
+  <span class="lic">Licensed dealer MD32748</span>
+  <span class="sp"><a href="#" data-act="call">0434 137 393</a><a href="#" data-act="wa">WhatsApp</a></span>
+</div></div>
+
+<header class="hdr"><div class="wrap">
+  <a href="#/" aria-label="Monsoor Motors home"><img class="logo" src="img/logo-h-navy.svg" alt="Monsoor Motors"></a>
+  <nav class="menu" aria-label="Main">
+    <a href="#/cars" data-nav="cars">Buy a car</a><a href="#/import" data-nav="import">Import from Japan</a><a href="#/sell" data-nav="sell">Sell or trade</a><a href="#/finance" data-nav="finance">Finance &amp; rent-to-own</a><a href="#/visit" data-nav="visit">Visit us</a><a href="#/help" data-nav="help">Help</a>
+  </nav>
+  <div class="right">
+    <a class="icon-btn" href="#/saved" aria-label="Saved cars">♥<span class="n" id="savedN"></span></a>
+    <a class="btn out sm" href="#" data-act="testdrive">Book a test drive</a>
+    <a class="btn pri sm" href="#" data-act="call">Call us</a>
+    <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu">☰</button>
+  </div>
+</div></header>
+
+<div class="drawer" id="drawer"><div class="bk" data-close></div><nav aria-label="Mobile menu">
+  <a href="#/cars">Buy a car</a><a href="#/import">Import from Japan</a><a href="#/sell">Sell or trade</a><a href="#/finance">Finance &amp; rent-to-own</a><a href="#/saved">Saved cars</a><a href="#/compare">Compare</a><a href="#/visit">Visit us</a><a href="#/help">Help</a>
+</nav></div>
+
+<main id="app">
+
+<!-- ===== HOME ===== -->
+<section data-view="home">
+  <div class="hero" id="hero"><div class="bgimg" style="background-image:url(img/bg-showroom.jpg)"></div><div class="wrap">
+    <div>
+      <span class="eyebrow"><b>●</b> 530 Albany Hwy, Victoria Park · Perth</span>
+      <h1 class="big">Find a car you'll <span>trust</span>, at a price that's clear.</h1>
+      <p class="lead">Every car photographed in our studio, real marks shown up close, prices + stamp duty. Come and drive it in Victoria Park.</p>
+      <form class="search" id="homeSearch">
+        <label><small>Make, model or need</small><input id="hq" placeholder="e.g. 7 seater, Yaris, diesel" autocomplete="off"></label>
+        <label><small>Max price</small><select id="hp"><option value="999999">Any</option><option value="10000">$10k</option><option value="15000">$15k</option><option value="20000">$20k</option><option value="35000">$35k</option></select></label>
+        <label><small>Body</small><select id="hb"><option value="">Any</option><option>SUV</option><option>Hatch</option><option>Sedan</option><option>Van</option></select></label>
+        <button class="btn pri" type="submit" id="hgo">Show cars</button>
+      </form>
+      <div class="chips" id="homeChips"></div>
+      <div class="trust"><span><span class="stars">★★★★★</span> <b>5.0</b> on Google (39)</span><span>✓ Licensed MD32748</span><span>✓ Auction sheet before we bid</span></div>
+    </div>
+    <a class="feat" id="featCard" href="#/car/volvo"></a>
+  </div></div>
+
+  <div class="sec white"><div class="wrap">
+    <div class="sh reveal"><div><h2>In the yard now</h2><p id="yardCount"></p></div><div style="display:flex;gap:8px"><button class="icon-btn" type="button" id="rPrev" aria-label="Scroll left">←</button><button class="icon-btn" type="button" id="rNext" aria-label="Scroll right">→</button></div></div>
+    <div class="rail" id="homeRail"></div>
+  </div></div>
+
+  <div class="sec"><div class="wrap">
+    <div class="sh reveal"><div><h2>Shop by how you'll use it</h2><p>Tell us your life, we'll show the cars that fit.</p></div></div>
+    <div class="life reveal" id="lifeTiles"></div>
+  </div></div>
+
+  <div class="sec white"><div class="wrap">
+    <div class="sh reveal"><div><h2>Buy, import or sell</h2><p>Three ways we help. Pick yours.</p></div></div>
+    <div class="doors reveal">
+      <a class="door" href="#/cars"><img src="img/cars/outlander18-01.jpg" alt=""><div class="tx"><small>BUY</small><h3>Quality used cars</h3><p>Studio photos, honest condition notes, prices + stamp duty.</p><span class="lnk">Browse stock →</span></div></a>
+      <a class="door" href="#/import"><img src="img/cars/volvo-01.jpg" alt=""><div class="tx"><small>IMPORT</small><h3>Straight from Japan</h3><p>You see the auction sheet before we bid. You decide.</p><span class="lnk">How importing works →</span></div></a>
+      <a class="door" href="#/sell"><img src="img/cars/kluger-01.jpg" alt=""><div class="tx"><small>SELL OR TRADE</small><h3>We buy your car</h3><p>Send a few photos and get a fair offer.</p><span class="lnk">Get an offer →</span></div></a>
+    </div>
+  </div></div>
+
+  <div class="sec"><div class="wrap">
+    <div class="sh reveal"><div><h2>How buying works here</h2><p>Simple, in person, no pressure.</p></div></div>
+    <div class="steps reveal">
+      <div class="st"><h3>Shortlist online</h3><p>Every photo is real, every mark is shown. Save or compare cars.</p></div>
+      <div class="st"><h3>Ask anything</h3><p>Call, WhatsApp or enquire. Regional? We'll do a video walk-around.</p></div>
+      <div class="st"><h3>Drive it</h3><p>Book a test drive at the yard and see the car in person.</p></div>
+      <div class="st"><h3>Drive away happy</h3><p>Finance or rent-to-own if it suits you. Collect from Victoria Park.</p></div>
+    </div>
+  </div></div>
+
+  <div class="sec white"><div class="wrap">
+    <div class="sh reveal"><div><h2>Why Perth buys from Monsoor</h2><p>Proof, not promises.</p></div></div>
+    <div class="proof reveal">
+      <div class="pf"><strong data-count="5.0">5.0 ★</strong><span>Google rating from 39 local reviews</span></div>
+      <div class="pf"><strong>MD32748</strong><span>Licensed WA motor vehicle dealer</span></div>
+      <div class="pf"><strong>Before we bid</strong><span>You see the Japanese auction sheet first</span></div>
+      <div class="pf"><strong>Marks shown</strong><span>Close-up photos of real wear on every car</span></div>
+    </div>
+    <div class="note-box reveal"><span><b>Live Google reviews appear here</b> on the real site, pulled from our Google Business Profile. We never write sample reviews.</span><a class="btn out sm" href="#">Read reviews on Google</a></div>
+  </div></div>
+
+  <div class="sec"><div class="wrap">
+    <div class="visit reveal"><div class="bgimg" style="background-image:url(img/bg-lounge.jpg)"></div><div class="in">
+      <h2>Come in, look around, take a drive.</h2>
+      <p>530 Albany Highway, Victoria Park WA 6100.</p>
+      <div class="hours" id="hoursHome"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn pri" href="#" data-act="testdrive">Book a test drive</a><a class="btn ghost" href="#/visit">Directions</a></div>
+    </div></div>
+  </div></div>
+
+  <div class="sec" style="padding-top:0"><div class="wrap">
+    <div class="aur reveal"><div><span style="font-size:12px;font-weight:800;color:#00C2C2">FROM THE SAME TEAM</span><div style="font-size:20px;font-weight:800;margin-top:2px">Make it shine: detailing by <b>Aureus Detailing</b></div><p>Our sister business can detail your car before you collect it, or your current one.</p></div><a class="btn out" href="#" style="border-color:#fff;color:#071A33">Learn about Aureus</a></div>
+  </div></div>
+
+  <div class="sec white"><div class="wrap" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start" id="homeBottom">
+    <div class="reveal"><div class="sh"><div><h2>Quick answers</h2><p>More in the help centre.</p></div></div><div class="faq" id="faqHome"></div></div>
+    <div class="card reveal"><h3 style="margin:0 0 6px;font-size:20px;font-weight:800">Can't see your car yet?</h3><p style="margin:0 0 16px;color:var(--mute);font-size:14.5px">Tell us what you want. We'll message you when a match arrives, or source it from Japan.</p>
+      <form id="alertForm"><div class="fld"><span>What are you after?</span><input required placeholder="e.g. 7 seater SUV under $20k"></div><div class="fld"><span>Mobile or email</span><input required placeholder="0400 000 000"></div><label class="consent"><input type="checkbox" required> I agree to be contacted about cars that match. See our Privacy Policy.</label><button class="btn pri" type="submit" style="width:100%">Set my car alert</button></form></div>
+  </div></div>
+</section>
+
+<!-- ===== STOCK ===== -->
+<section data-view="cars" hidden><div class="wrap"><div class="stock">
+  <aside class="filters" id="filters" aria-label="Filters">
+    <h3>Filter <button type="button" id="fReset">Reset</button></h3>
+    <div class="fg"><span>SEARCH</span><input type="text" id="fq" placeholder="Make, model, feature"></div>
+    <div class="fg"><span>MAX PRICE · <b id="fpv">Any</b></span><input type="range" id="fp" min="5000" max="40000" step="1000" value="40000" aria-label="Maximum price"></div>
+    <div class="fg"><span>BODY</span><div class="seg" id="fbody"></div></div>
+    <div class="fg"><span>SEATS</span><div class="seg" id="fseats"></div></div>
+    <div class="fg"><span>FUEL</span><div class="seg" id="ffuel"></div></div>
+    <div class="fg"><span>MAX KILOMETRES</span><select id="fkm"><option value="9999999">Any</option><option value="60000">Under 60,000</option><option value="120000">Under 120,000</option><option value="220000">Under 220,000</option></select></div>
+    <button class="btn ghost" type="button" data-act="alert">🔔 Alert me to new matches</button>
+  </aside>
+  <div>
+    <div class="toolbar"><div><h1>Cars in the yard</h1><span id="sCount" style="color:var(--mute);font-size:14px"></span></div><div style="display:flex;gap:8px;align-items:center"><button class="btn ghost sm ffab" type="button" id="fToggle">Filters</button><select id="sort" aria-label="Sort"><option value="new">Just arrived</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="km">Lowest km</option><option value="yr">Newest year</option></select></div></div>
+    <div class="chips" id="stockChips" style="margin:0 0 16px"></div>
+    <div class="grid" id="stockGrid"></div>
+  </div>
+</div></div></section>
+
+<!-- ===== CAR ===== -->
+<section data-view="car" hidden><div class="wrap" id="carView"></div>
+  <div class="sec white" style="padding-top:36px"><div class="wrap"><div class="sh"><div><h2>You might also like</h2></div></div><div class="rail" id="simRail"></div></div></div>
+</section>
+
+<!-- ===== COMPARE ===== -->
+<section data-view="compare" hidden><div class="wrap" style="padding:28px 0 60px">
+  <div class="toolbar"><div><h1>Compare cars</h1><span style="color:var(--mute);font-size:14px">Up to 3 cars side by side. Best value in each row is green.</span></div><a class="btn ghost sm" href="#/cars">Add more cars</a></div>
+  <div id="cmpOut"></div>
+</div></section>
+
+<!-- ===== SAVED ===== -->
+<section data-view="saved" hidden><div class="wrap" style="padding:28px 0 60px">
+  <div class="toolbar"><div><h1>Saved cars</h1><span style="color:var(--mute);font-size:14px">Saved on this device. We'll never share them.</span></div></div>
+  <div class="grid" id="savedGrid"></div>
+</div></section>
+
+<!-- ===== SELL ===== -->
+<section data-view="sell" hidden><div class="wrap"><div class="formwrap">
+  <div class="card">
+    <h1 style="margin:0 0 4px;font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em">Sell or trade in your car</h1>
+    <p style="margin:0 0 16px;color:var(--mute)">Three short steps. We'll reply with a fair offer or book a quick inspection.</p>
+    <div class="prog" id="sellProg"><i class="on"></i><i></i><i></i></div>
+    <form id="sellForm">
+      <div data-step="1">
+        <div class="two-col"><div class="fld"><span>Make</span><input required placeholder="Toyota"></div><div class="fld"><span>Model</span><input required placeholder="RAV4"></div></div>
+        <div class="two-col"><div class="fld"><span>Year</span><input required inputmode="numeric" placeholder="2017"></div><div class="fld"><span>Kilometres</span><input required inputmode="numeric" placeholder="95,000"></div></div>
+        <div class="fld"><span>Selling outright or trading in?</span><select><option>Selling outright</option><option>Trading in on a Monsoor car</option><option>Not sure yet</option></select></div>
+      </div>
+      <div data-step="2" hidden>
+        <div class="fld"><span>Overall condition</span><select><option>Excellent</option><option>Good, minor marks</option><option>Fair, some damage</option><option>Needs work</option></select></div>
+        <div class="fld"><span>Anything we should know? (service history, damage, finance owing)</span><textarea placeholder="e.g. Full service history, small scratch on rear bumper"></textarea></div>
+        <label class="drop" for="ph">📷 <b>Add photos</b> (front, back, both sides, interior, odometer)<input id="ph" type="file" accept="image/*" multiple hidden></label>
+        <div class="thumbs-up" id="phPrev"></div>
+      </div>
+      <div data-step="3" hidden>
+        <div class="fld"><span>Your name</span><input required placeholder="First and last name"></div>
+        <div class="two-col"><div class="fld"><span>Mobile</span><input required inputmode="tel" placeholder="0400 000 000"></div><div class="fld"><span>Suburb</span><input placeholder="Victoria Park"></div></div>
+        <label class="consent"><input type="checkbox" required> I agree to Monsoor Motors contacting me about my car. See our Privacy Policy.</label>
+      </div>
+      <div class="formnav"><button class="btn ghost" type="button" id="sBack" hidden>Back</button><button class="btn pri" type="submit" id="sNext" style="margin-left:auto">Next</button></div>
+    </form>
+    <div class="done" id="sellDone" hidden><div class="tick">✓</div><h3 style="margin:0 0 6px">Thanks, we've got your car details.</h3><p style="color:var(--mute);margin:0">(Demo: nothing was sent.) On the real site, our team replies with an offer or a time to inspect.</p></div>
+  </div>
+  <div class="card side"><h3>What happens next</h3><ol><li><b>We review your details and photos.</b> Clear photos help us give a firmer number.</li><li><b>We make you an offer</b>, or invite you for a quick look at the yard.</li><li><b>You decide.</b> No obligation, no pressure.</li><li><b>Trading in?</b> We'll take your car off the price of your next one.</li></ol></div>
+</div></div></section>
+
+<!-- ===== IMPORT ===== -->
+<section data-view="import" hidden>
+  <div class="wrap" style="padding:28px 0 10px">
+    <h1 style="margin:0 0 6px;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.025em">Import your car from Japan</h1>
+    <p style="margin:0 0 20px;color:var(--mute);max-width:42em">We shortlist cars at Japanese auctions, send you the auction sheet and photos <b>before</b> we bid, then handle shipping, compliance and WA registration. You collect from Victoria Park.</p>
+    <div class="steps">
+      <div class="st"><h3>Tell us the car</h3><p>Model, budget, must-haves.</p></div>
+      <div class="st"><h3>See the auction sheet</h3><p>Grade, marks and km, before we bid.</p></div>
+      <div class="st"><h3>We buy, ship, comply</h3><p>Shipping, compliance and WA rego handled.</p></div>
+      <div class="st"><h3>Collect in Victoria Park</h3><p>Pick it up from our yard.</p></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="formwrap" style="padding-top:20px">
+    <div class="card">
+      <h2 style="margin:0 0 4px;font-size:22px;font-weight:800">How to read an auction sheet</h2>
+      <p style="margin:0 0 12px;color:var(--mute);font-size:14px">Tap a code on the car diagram or in the list. <i>Example layout for learning, not a real car's sheet.</i></p>
+      <div class="sheet">
+        <div class="grid2">
+          <div><div class="boxes"><div><small>Overall grade</small><b>4.5</b></div><div><small>Interior</small><b>B</b></div><div><small>Exterior</small><b>B</b></div></div>
+            <div class="explain" id="gradeExplain">Grade <b>4.5</b> is a very good car with only light marks. Interior <b>B</b> means clean with light wear.</div></div>
+          <div class="diagram" id="diag">
+            <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="40" y="10" width="120" height="100" rx="34" fill="none" stroke="#bdb5a1" stroke-width="2"/><rect x="62" y="30" width="76" height="22" rx="6" fill="none" stroke="#bdb5a1"/><rect x="62" y="70" width="76" height="20" rx="6" fill="none" stroke="#bdb5a1"/><line x1="40" y1="60" x2="160" y2="60" stroke="#e2dccb"/></svg>
+            <button class="code" type="button" data-c="A1" style="left:18%;top:20%">A1</button>
+            <button class="code" type="button" data-c="U1" style="left:70%;top:46%">U1</button>
+            <button class="code" type="button" data-c="W1" style="left:44%;top:78%">W1</button>
+            <button class="code" type="button" data-c="S1" style="left:74%;top:80%">S1</button>
+          </div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="explain" id="codeExplain">Tap a code to see what it means.</div>
+      </div>
+    </div>
+    <div>
+      <div class="card"><h2 style="margin:0 0 12px;font-size:22px;font-weight:800">Request an import</h2>
+        <form id="impForm"><div class="two-col"><div class="fld"><span>Make and model</span><input required placeholder="Toyota Harrier hybrid"></div><div class="fld"><span>Budget (AUD)</span><input required inputmode="numeric" placeholder="35,000"></div></div>
+        <div class="two-col"><div class="fld"><span>Year range</span><input placeholder="2019–2022"></div><div class="fld"><span>Max km</span><input placeholder="60,000"></div></div>
+        <div class="fld"><span>Must-haves</span><input placeholder="7 seats, sunroof, white or pearl"></div>
+        <div class="fld"><span>Mobile</span><input required inputmode="tel" placeholder="0400 000 000"></div>
+        <label class="consent"><input type="checkbox" required> I agree to be contacted about this import request.</label>
+        <button class="btn pri" type="submit" style="width:100%">Send my request</button></form></div>
+      <div class="card" style="margin-top:16px"><h2 style="margin:0 0 4px;font-size:20px;font-weight:800">Track your import</h2><p style="margin:0 0 10px;color:var(--mute);font-size:14px">Enter your order number. Try <b>DEMO</b>.</p>
+        <form id="trackForm" style="display:flex;gap:8px"><input id="trackIn" style="flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;font-size:16px" placeholder="Order number"><button class="btn pri" type="submit">Track</button></form>
+        <div class="track" id="trackOut"></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== FINANCE ===== -->
+<section data-view="finance" hidden><div class="wrap"><div class="formwrap">
+  <div class="card">
+    <h1 style="margin:0 0 4px;font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em">Finance and rent-to-own</h1>
+    <p style="margin:0 0 18px;color:var(--mute)">Get a rough weekly figure, then talk to us about the option that suits your situation.</p>
+    <div class="est">
+      <div class="row"><span>Car price</span><b id="fv1">$15,000</b></div><input type="range" id="fPrice" min="5000" max="50000" step="500" value="15000" aria-label="Car price">
+      <div class="row"><span>Deposit or trade-in</span><b id="fv2">$2,000</b></div><input type="range" id="fDep" min="0" max="20000" step="500" value="2000" aria-label="Deposit">
+      <div class="row"><span>Term</span><b id="fv3">5 years</b></div><input type="range" id="fTerm" min="1" max="7" step="1" value="5" aria-label="Loan term">
+      <div class="out"><small style="color:var(--mute);font-weight:600;font-size:12.5px">Rough weekly repayment</small><br><strong id="fOut">$—</strong></div>
+      <p class="fine">Illustration only, not an offer of credit. Example rate [x]% p.a., comparison rate [y]% p.a., to be supplied by our finance partner. The comparison rate is based on a $30,000 secured loan over 5 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate.</p>
+    </div>
+    <h2 style="margin:22px 0 10px;font-size:20px;font-weight:800">Rent-to-own, simply explained</h2>
+    <div class="steps" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="st"><h3>Choose a car</h3><p>From our yard.</p></div><div class="st"><h3>Agree the terms</h3><p>Clear weekly payments, explained up front.</p></div><div class="st"><h3>Drive and own</h3><p>We'll walk you through how ownership works.</p></div></div>
+  </div>
+  <div class="card"><h2 style="margin:0 0 12px;font-size:22px;font-weight:800">Talk to us about finance</h2>
+    <form id="finForm"><div class="fld"><span>I'm interested in</span><select><option>Car finance</option><option>Rent-to-own</option><option>Not sure, explain both</option></select></div>
+    <div class="fld"><span>Car you're looking at (optional)</span><select id="finCar"></select></div>
+    <div class="two-col"><div class="fld"><span>Name</span><input required></div><div class="fld"><span>Mobile</span><input required inputmode="tel"></div></div>
+    <label class="consent"><input type="checkbox" required> I agree to be contacted about finance options. This is not a credit application.</label>
+    <button class="btn pri" type="submit" style="width:100%">Request a call back</button></form></div>
+</div></div></section>
+
+<!-- ===== VISIT ===== -->
+<section data-view="visit" hidden><div class="wrap" style="padding:28px 0 60px">
+  <div class="visit" style="min-height:300px"><div class="bgimg" style="background-image:url(img/bg-lounge.jpg)"></div><div class="in"><h2>Visit Monsoor Motors</h2><p>530 Albany Highway, Victoria Park WA 6100 · Licensed dealer MD32748</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn pri" href="https://www.google.com/maps/search/?api=1&query=530+Albany+Highway+Victoria+Park+WA+6100">Open in Google Maps</a><a class="btn ghost" href="#" data-act="testdrive">Book a test drive</a></div></div></div>
+  <div class="formwrap" style="padding-bottom:0">
+    <div class="card"><h2 style="margin:0 0 10px;font-size:22px;font-weight:800">Opening hours</h2><div class="hours" id="hoursVisit" style="color:var(--ink)"></div><h2 style="margin:16px 0 10px;font-size:22px;font-weight:800">Talk to us</h2><div class="actions"><a class="btn pri" href="#" data-act="call">Call 0434 137 393</a><a class="btn out" href="#" data-act="wa">WhatsApp us</a><a class="btn ghost" href="#">info@monsoormotors.com.au</a></div></div>
+    <div class="card"><h2 style="margin:0 0 12px;font-size:22px;font-weight:800">Send a message</h2><form id="msgForm"><div class="two-col"><div class="fld"><span>Name</span><input required></div><div class="fld"><span>Mobile or email</span><input required></div></div><div class="fld"><span>Message</span><textarea required></textarea></div><label class="consent"><input type="checkbox" required> I agree to be contacted about my message.</label><button class="btn pri" type="submit" style="width:100%">Send</button></form></div>
+  </div>
+</div></section>
+
+<!-- ===== HELP ===== -->
+<section data-view="help" hidden><div class="wrap" style="padding:28px 0 60px;max-width:900px">
+  <h1 style="margin:0 0 6px;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.025em">Help centre</h1>
+  <p style="margin:0 0 16px;color:var(--mute)">Short, straight answers. Can't find yours? <a href="#/visit" style="color:var(--g2);font-weight:700">Ask us</a>.</p>
+  <input id="faqQ" placeholder="Search questions, e.g. warranty, stamp duty, regional" style="width:100%;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:52px;font-size:16px;margin-bottom:14px;background:#fff">
+  <div class="faq" id="faqAll"></div>
+</div></section>
+
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div><img src="img/logo-h-white.svg" alt="Monsoor Motors"><p style="margin:0">Built on trust. Driven by community. Quality used cars, Japanese imports and fair offers on your car.</p></div>
+  <div><h4>Shop</h4><ul><li><a href="#/cars">All cars</a></li><li><a href="#/cars?life=family">Family 7 seaters</a></li><li><a href="#/cars?life=budget">Under $10k</a></li><li><a href="#/import">Import from Japan</a></li><li><a href="#/compare">Compare</a></li></ul></div>
+  <div><h4>Services</h4><ul><li><a href="#/sell">Sell or trade</a></li><li><a href="#/finance">Finance &amp; rent-to-own</a></li><li><a href="#/help">Help centre</a></li><li><a href="#">Aureus Detailing</a></li></ul></div>
+  <div><h4>Visit</h4><ul><li>530 Albany Highway</li><li>Victoria Park WA 6100</li><li>0434 137 393</li><li>info@monsoormotors.com.au</li></ul></div>
+  <div class="legal"><span>© 2026 Monsoor Motors Pty Ltd · ABN 31 695 324 193 · MV Dealer Licence MD32748</span><span><a href="#">Privacy</a> · <a href="#">Terms</a></span></div>
+</div></footer>
+
+<div class="mbar"><a class="btn out" href="#" data-act="call">Call</a><a class="btn out" href="#" data-act="wa">WhatsApp</a><a class="btn pri" href="#" data-act="enquire">Enquire</a></div>
+<div class="cmpbar" id="cmpBar"><span id="cmpTxt"></span><a class="btn pri sm" href="#/compare">Compare</a><button class="btn ghost sm" type="button" id="cmpClear">Clear</button></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="bk" data-mclose></div><div class="box"><button class="x" type="button" data-mclose aria-label="Close">✕</button><div id="mBody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CARS=[
+ {id:'volvo',yr:2019,mk:'Volvo',md:'S60 T5 R-Design',tag:'Turbo sports sedan',p:19999,km:108572,fuel:'Petrol',eng:'2.0L turbo',tr:'Auto',seats:5,body:'Sedan',badge:'Just arrived',hot:1,life:['fuel'],n:8,feats:['2.0L turbo petrol','R-Design styling','Glass roof','6-month warranty','Automatic','5 seats'],war:'6 months',added:7},
+ {id:'mgzs',yr:2025,mk:'MG',md:'ZS Vibe',tag:'One-owner compact SUV',p:18450,km:54421,fuel:'Petrol',eng:'Petrol',tr:'Auto',seats:5,body:'SUV',badge:'One owner',life:['first','fuel'],n:9,feats:['Apple CarPlay / Android Auto','360° camera','Rear parking sensors','Cruise control','Lane keep assist','Automatic'],rego:'28/02/2027',added:6},
+ {id:'outlander18',yr:2018,mk:'Mitsubishi',md:'Outlander ES',tag:'7-seat family SUV',p:18950,km:102037,fuel:'Petrol',eng:'2.4L petrol',tr:'Auto',seats:7,body:'SUV',badge:'7 seats',life:['family'],n:7,feats:['7 seats','Apple CarPlay / Android Auto','Reverse camera','Cruise control','Climate control','Automatic'],added:5},
+ {id:'yaris',yr:2019,mk:'Toyota',md:'Yaris Ascent',tag:'Economical city hatch',p:13950,km:111596,fuel:'Petrol',eng:'1.3L petrol',tr:'Auto',seats:5,body:'Hatch',badge:'Fuel saver',life:['first','fuel'],n:7,feats:['Reverse camera','Bluetooth','Cruise control','Air conditioning','6-month warranty','Automatic'],war:'6 months',rego:'27/06/2027',added:4,flaws:[{i:1,x:50,y:40,t:'Bonnet dent',d:'Small dent on the bonnet, shown in the front photo'}]},
+ {id:'hiace',yr:2014,mk:'Toyota',md:'HiAce Commuter',tag:'Wheelchair accessible',p:34990,km:208725,fuel:'Diesel',eng:'3.0L turbo diesel',tr:'Auto',seats:0,body:'Van',badge:'Wheelchair access',life:['work','family'],n:9,feats:['Wheelchair access','Flexible seating','3.0L turbo diesel','Automatic','Air conditioning','6-month warranty'],war:'6 months',added:3},
+ {id:'outlander15',yr:2015,mk:'Mitsubishi',md:'Outlander LS',tag:'Practical 5-seat SUV',p:8730,km:256085,fuel:'Petrol',eng:'Petrol',tr:'Auto',seats:5,body:'SUV',badge:'Under $10k',life:['budget'],n:9,feats:['Reverse camera','Bluetooth','Cruise control','Climate control','5 seats','Automatic'],rego:'08/01/2027',added:2},
+ {id:'kluger',yr:2009,mk:'Toyota',md:'Kluger Altitude',tag:'V6 family SUV',p:5459,km:328243,fuel:'Petrol',eng:'3.5L V6',tr:'Auto',seats:5,body:'SUV',badge:'Under $10k',life:['budget','family'],n:10,feats:['3.5L V6 petrol','Cruise control','Rear air vents','Nudge bar fitted','Tow bar fitted','6-month warranty'],war:'6 months',added:1,flaws:[{i:2,x:44,y:46,t:'Small door dent',d:'Left side, shown in the left-side photo'},{i:3,x:52,y:30,t:'Roof paint peel',d:'Right side roof, shown in the right-side photo'}]}
+];
+const GAL={volvo:['front three-quarter','front','right side','rear','dashboard','driver area','rear seats','glass roof'],mgzs:['front three-quarter','front','side','rear three-quarter','rear','dashboard','front seats','rear seats','boot'],outlander18:['front three-quarter','front','side','rear','dashboard','front seats','boot'],yaris:['front three-quarter','front','side','rear','dashboard','front seats','odometer'],hiace:['front three-quarter','front','rear three-quarter','rear','left rear three-quarter','wheelchair lift','side door','cabin','front cabin'],outlander15:['front three-quarter','front','side','passenger side','rear','dashboard','front seats','rear seats','boot'],kluger:['front three-quarter','front','left side','right side','rear','dashboard','driver seat','rear seats','boot','odometer']};
+const EXT={volvo:[1,2,3,4],mgzs:[2,1,3,4,5],outlander18:[2,1,3,4],yaris:[2,1,3,4],hiace:[2,1,5,4,3],outlander15:[2,1,3,4,5],kluger:[2,1,3,5,4]};
+const LIFE=[{k:'first',t:'First car',s:'Easy, reliable, low cost',img:'yaris-01'},{k:'family',t:'Family',s:'Space and seats',img:'outlander18-01'},{k:'fuel',t:'Fuel saver',s:'Light on the wallet',img:'mgzs-01'},{k:'work',t:'Work & vans',s:'Load space, tough',img:'hiace-01'},{k:'budget',t:'Under $10k',s:'Honest value',img:'kluger-01'}];
+const FAQ=[
+ ['Are your prices drive-away?','No. Prices are shown + stamp duty: the figure you see is the car price before government stamp duty.','price'],
+ ['Can I test drive a car?','Yes. Book a test drive online or call us, and drive it at our Victoria Park yard.','drive'],
+ ['Do you deliver to regional WA?','We don\'t offer transport. Buyers collect from 530 Albany Highway, Victoria Park. We\'re happy to do a video walk-around before you travel.','regional delivery'],
+ ['Do cars come with a warranty?','Many of our cars include a 6-month warranty. Each listing shows whether it does.','warranty'],
+ ['Can I see the auction sheet for an import?','Yes. For import orders we send you the auction sheet and photos before we bid.','import japan'],
+ ['Do you buy cars or take trade-ins?','Yes. Send us details and photos on the Sell or trade page and we\'ll make you a fair offer.','sell trade'],
+ ['Do you offer rent-to-own?','Yes. Ask us and we\'ll explain how it works and whether it suits you.','rent own finance'],
+ ['How do I know about a car\'s condition?','Every listing shows real photos, and real marks are photographed close up and listed under Honest condition.','condition flaws marks']
+];
+const CODES={A1:'A1: a small scratch, light enough to polish out in many cases.',U1:'U1: a small dent, about the size of a thumbprint.',W1:'W1: a light repaint or wave in the panel, a sign of minor previous repair.',S1:'S1: a small spot of surface rust.',B1:'B1: a small dent with a scratch.',X:'X: the panel needs replacing.',XX:'XX: the panel has already been replaced.',C1:'C1: light corrosion.'};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>'$'+n.toLocaleString('en-AU');
+const km=n=>n.toLocaleString('en-AU')+' km';
+const byId=id=>CARS.find(c=>c.id===id);
+const title=c=>c.yr+' '+c.mk+' '+c.md;
+const seatTxt=c=>c.seats?c.seats+' seats':'Seats: ask us';
+const engTxt=c=>c.eng===c.fuel?c.fuel:c.eng+' '+c.fuel.toLowerCase();
+const img=(c,i)=>'img/cars/'+c.id+'-'+String(i).padStart(2,'0')+'.jpg';
+let store={saved:[],cmp:[]};
+try{store=Object.assign(store,JSON.parse(localStorage.getItem('mm-demo')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('mm-demo',JSON.stringify(store))}catch(e){}};
+const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)};
+
+/* hours */
+const HRS=[['Sunday','By appointment',null],['Monday','8:30 am – 6:00 pm',[8.5,18]],['Tuesday','8:30 am – 6:00 pm',[8.5,18]],['Wednesday','8:30 am – 6:00 pm',[8.5,18]],['Thursday','8:30 am – 6:00 pm',[8.5,18]],['Friday','8:30 am – 6:00 pm',[8.5,18]],['Saturday','9:00 am – 5:00 pm',[9,17]]];
+function perthNow(){const s=new Date().toLocaleString('en-US',{timeZone:'Australia/Perth'});return new Date(s)}
+function openState(){const d=perthNow(),h=HRS[d.getDay()],t=d.getHours()+d.getMinutes()/60;if(h[2]&&t>=h[2][0]&&t<h[2][1])return [true,'Open now · until '+h[1].split('– ')[1]];if(h[2]&&t<h[2][0])return [false,'Opens today at '+h[1].split(' –')[0]];return [false,'Closed now · '+(HRS[(d.getDay()+1)%7][2]?'opens tomorrow '+HRS[(d.getDay()+1)%7][1].split(' –')[0]:'call to book a time')]}
+function renderHours(el,dark){const d=perthNow().getDay();el.innerHTML=[1,2,3,4,5,6,0].map(i=>'<span class="'+(i===d?'today':'')+'">'+HRS[i][0]+'</span><span class="'+(i===d?'today':'')+'">'+HRS[i][1]+'</span>').join('')}
+const os=openState();$('#openNow span').textContent=os[1];$('#openNow').classList.toggle('closed',!os[0]);
+renderHours($('#hoursHome'));renderHours($('#hoursVisit'));
+
+/* cards */
+function card(c){
+  const sv=store.saved.includes(c.id),cm=store.cmp.includes(c.id);
+  return '<article class="car"><a href="#/car/'+c.id+'" aria-label="'+title(c)+'"><div class="ph"><img src="'+img(c,1)+'" alt="'+title(c)+'" loading="lazy"><img class="alt" src="'+img(c,2)+'" alt="" loading="lazy"><span class="badge'+(c.hot?' hot':'')+'">'+c.badge+'</span></div></a><button class="heart" type="button" data-save="'+c.id+'" aria-pressed="'+sv+'" aria-label="Save '+title(c)+'">'+(sv?'♥':'♡')+'</button>'+
+  '<div class="bd"><a href="#/car/'+c.id+'"><h3>'+title(c)+'</h3></a><div class="meta">'+km(c.km)+' · '+c.eng+' · '+c.tr+'</div><div class="foot"><div class="price">'+fmt(c.p)+'<small>+ stamp duty</small></div><label class="cmp"><input type="checkbox" data-cmp="'+c.id+'"'+(cm?' checked':'')+'> Compare</label></div></div></article>';
+}
+function refreshBadges(){
+  $('#savedN').textContent=store.saved.length||'';
+  const n=store.cmp.length;$('#cmpBar').classList.toggle('on',n>0);$('#cmpTxt').textContent=n+' of 3 to compare';
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-save]');
+  if(s){e.preventDefault();const id=s.dataset.save,i=store.saved.indexOf(id);if(i>-1)store.saved.splice(i,1);else store.saved.push(id);save();$$('[data-save="'+id+'"]').forEach(b=>{const on=store.saved.includes(id);b.setAttribute('aria-pressed',on);if(b.classList.contains('heart'))b.textContent=on?'♥':'♡';else b.textContent=on?'♥ Saved':'♡ Save'});refreshBadges();toast(store.saved.includes(id)?'Saved. Find it under ♥':'Removed from saved');if(route().v==='saved')renderSaved();return}
+});
+document.addEventListener('change',e=>{
+  const c=e.target.closest('[data-cmp]');
+  if(c){const id=c.dataset.cmp;if(c.checked){if(store.cmp.length>=3){c.checked=false;toast('You can compare up to 3 cars');return}if(!store.cmp.includes(id))store.cmp.push(id)}else store.cmp=store.cmp.filter(x=>x!==id);save();$$('[data-cmp="'+id+'"]').forEach(x=>x.checked=store.cmp.includes(id));refreshBadges()}
+});
+$('#cmpClear').addEventListener('click',()=>{store.cmp=[];save();$$('[data-cmp]').forEach(x=>x.checked=false);refreshBadges();if(route().v==='compare')renderCompare()});
+
+/* home */
+$('#homeRail').innerHTML=CARS.slice().sort((a,b)=>b.added-a.added).map(card).join('');
+$('#yardCount').textContent=CARS.length+' cars ready to inspect and drive in Victoria Park';
+const f=byId('volvo');
+$('#featCard').innerHTML='<div class="ph"><img src="'+img(f,1)+'" alt="'+title(f)+'"><span class="badge hot">Just arrived</span></div><div class="bd"><div><small>FEATURED</small><h3>'+title(f)+'</h3><div class="m">'+km(f.km)+' · '+f.eng+' · '+f.tr+'</div></div><div class="price">'+fmt(f.p)+'<small>+ stamp duty</small></div></div>';
+$('#homeChips').innerHTML=LIFE.map(l=>'<button type="button" class="chip" data-life="'+l.k+'" aria-pressed="false">'+l.t+'</button>').join('');
+$('#homeChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)location.hash='#/cars?life='+b.dataset.life});
+$('#lifeTiles').innerHTML=LIFE.map(l=>'<a class="lt" href="#/cars?life='+l.k+'"><img src="img/cars/'+l.img+'.jpg" alt="" loading="lazy"><span>'+l.t+'<small>'+l.s+' · '+CARS.filter(c=>c.life.includes(l.k)).length+' cars</small></span></a>').join('');
+$('#homeSearch').addEventListener('submit',e=>{e.preventDefault();const q=encodeURIComponent($('#hq').value.trim());location.hash='#/cars?q='+q+'&max='+$('#hp').value+'&body='+$('#hb').value});
+const liveCount=()=>{const q=$('#hq').value.trim().toLowerCase(),mx=+$('#hp').value,b=$('#hb').value;const n=CARS.filter(c=>match(c,{q,max:mx,body:b})).length;$('#hgo').textContent='Show '+n+' car'+(n===1?'':'s')};
+['input','change'].forEach(ev=>{$('#hq').addEventListener(ev,liveCount);$('#hp').addEventListener(ev,liveCount);$('#hb').addEventListener(ev,liveCount)});
+$('#rPrev').addEventListener('click',()=>$('#homeRail').scrollBy({left:-$('#homeRail').clientWidth*.8,behavior:'smooth'}));
+$('#rNext').addEventListener('click',()=>$('#homeRail').scrollBy({left:$('#homeRail').clientWidth*.8,behavior:'smooth'}));
+function faqHtml(list){return list.map(q=>'<div class="q" data-k="'+(q[0]+' '+q[1]+' '+q[2]).toLowerCase().replace(/"/g,'')+'"><button type="button" aria-expanded="false">'+q[0]+'</button><div class="a">'+q[1]+'</div></div>').join('')}
+$('#faqHome').innerHTML=faqHtml(FAQ.slice(0,4));$('#faqAll').innerHTML=faqHtml(FAQ);
+document.addEventListener('click',e=>{const b=e.target.closest('.q > button');if(!b)return;const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+$('#faqQ').addEventListener('input',e=>{const s=e.target.value.toLowerCase().trim();$$('#faqAll .q').forEach(q=>q.hidden=!!s&&!q.dataset.k.includes(s))});
+
+/* stock */
+const FS={q:'',max:40000,body:'',seats:'',fuel:'',km:9999999,life:'',sort:'new'};
+function match(c,o){const t=(title(c)+' '+c.tag+' '+c.body+' '+c.fuel+' '+c.eng+' '+c.feats.join(' ')+' '+c.seats+' seats '+c.seats+' seater').toLowerCase();
+  const qs=(o.q||'').replace(/(\d)\s*seater?s?/,'$1 seat');
+  return (!qs||qs.split(/\s+/).every(w=>t.includes(w)))&&c.p<=(o.max||999999)&&(!o.body||c.body===o.body)&&(!o.seats||(o.seats==='7+'?c.seats>=7:c.seats<7))&&(!o.fuel||c.fuel===o.fuel)&&c.km<=(o.km||9999999)&&(!o.life||c.life.includes(o.life))}
+function segs(el,arr,key){el.innerHTML=['Any',...arr].map(v=>'<button type="button" data-v="'+(v==='Any'?'':v)+'" aria-pressed="'+((FS[key]||'')===(v==='Any'?'':v))+'">'+v+'</button>').join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;FS[key]=b.dataset.v;renderStock()}}
+function renderStock(){
+  $('#fq').value=FS.q;$('#fp').value=Math.min(FS.max,40000);$('#fpv').textContent=FS.max>=40000?'Any':fmt(+FS.max);$('#fkm').value=String(FS.km);$('#sort').value=FS.sort;
+  segs($('#fbody'),['SUV','Hatch','Sedan','Van'],'body');segs($('#fseats'),['5','7+'],'seats');segs($('#ffuel'),['Petrol','Diesel'],'fuel');
+  $('#stockChips').innerHTML=LIFE.map(l=>'<button type="button" class="chip" data-life="'+l.k+'" aria-pressed="'+(FS.life===l.k)+'">'+l.t+'</button>').join('');
+  let list=CARS.filter(c=>match(c,FS));
+  const S={new:(a,b)=>b.added-a.added,pl:(a,b)=>a.p-b.p,ph:(a,b)=>b.p-a.p,km:(a,b)=>a.km-b.km,yr:(a,b)=>b.yr-a.yr};list.sort(S[FS.sort]);
+  $('#sCount').textContent=list.length+' of '+CARS.length+' cars';
+  $('#stockGrid').innerHTML=list.length?list.map(card).join(''):'<div class="empty"><h3>No cars match yet</h3><p style="color:var(--mute);margin:0 0 14px">Set an alert and we\'ll message you when one arrives, or we can source it from Japan.</p><button class="btn pri" type="button" data-act="alert">Alert me</button> <a class="btn ghost" href="#/import">Import one</a></div>';
+}
+$('#stockChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;FS.life=FS.life===b.dataset.life?'':b.dataset.life;renderStock()});
+$('#fq').addEventListener('input',e=>{FS.q=e.target.value.toLowerCase();renderStock();$('#fq').focus()});
+$('#fp').addEventListener('input',e=>{FS.max=+e.target.value;renderStock()});
+$('#fkm').addEventListener('change',e=>{FS.km=+e.target.value;renderStock()});
+$('#sort').addEventListener('change',e=>{FS.sort=e.target.value;renderStock()});
+$('#fReset').addEventListener('click',()=>{Object.assign(FS,{q:'',max:40000,body:'',seats:'',fuel:'',km:9999999,life:''});renderStock()});
+$('#fToggle').addEventListener('click',()=>$('#filters').classList.toggle('on'));
+
+/* car page */
+let gi=1,spin=false,cur=null;
+function renderCar(id){
+  const c=byId(id);if(!c){location.hash='#/cars';return}cur=c;gi=1;spin=false;
+  const g=GAL[c.id];
+  const est=Math.round((c.p*0.0949/52)/(1-Math.pow(1+0.0949/52,-260)));
+  $('#carView').innerHTML='<div class="crumb"><a href="#/cars">Buy a car</a> › <a href="#/cars?body='+c.body+'">'+c.body+'s</a> › '+title(c)+'</div>'+
+  '<div class="vp"><div><div class="gal"><div class="stage" id="stage"><img id="mainImg" src="'+img(c,1)+'" alt="'+title(c)+', '+g[0]+'" draggable="false"><button class="navarr l" type="button" id="gPrev" aria-label="Previous photo">‹</button><button class="navarr r" type="button" id="gNext" aria-label="Next photo">›</button><div class="mode"><button type="button" id="mPhotos" aria-pressed="true">Photos</button><button type="button" id="mSpin" aria-pressed="false">↻ Drag to spin</button></div><span class="count" id="gCount"></span></div><div class="thumbs" id="thumbs">'+g.map((l,i)=>'<button type="button" data-i="'+(i+1)+'" aria-label="'+l+'"'+(i===0?' aria-current="true"':'')+'><img src="'+img(c,i+1)+'" alt="" loading="lazy"></button>').join('')+'</div></div>'+
+  (c.flaws?'<div class="block"><h2>Honest condition</h2><p style="margin:0 0 12px;color:var(--mute);font-size:14.5px">Real marks we found, photographed. Tap to view. Pulsing dots mark them in the photo.</p><div class="flaws">'+c.flaws.map(fl=>'<button type="button" class="flaw" data-goto="'+fl.i+'"><img src="'+img(c,fl.i+1)+'" alt=""><div><b>'+fl.t+'</b><span>'+fl.d+'</span></div></button>').join('')+'</div></div>':'<div class="block"><h2>Honest condition</h2><p style="margin:0;color:var(--mute);font-size:14.5px">Condition notes and close-ups of any marks are added for every car after our inspection.</p></div>')+
+  '<div class="block"><h2>Features</h2><div class="hl">'+c.feats.map(x=>'<span>'+x+'</span>').join('')+'</div></div>'+
+  '<div class="block"><h2>Specifications</h2><table class="t"><tr><td>Year</td><td>'+c.yr+'</td></tr><tr><td>Make and model</td><td>'+c.mk+' '+c.md+'</td></tr><tr><td>Body</td><td>'+c.body+'</td></tr><tr><td>Kilometres</td><td>'+km(c.km)+'</td></tr><tr><td>Engine</td><td>'+engTxt(c)+'</td></tr><tr><td>Transmission</td><td>Automatic</td></tr><tr><td>Seats</td><td>'+(c.seats||'Ask us')+'</td></tr>'+(c.war?'<tr><td>Warranty</td><td>'+c.war+'</td></tr>':'')+(c.rego?'<tr><td>Rego until</td><td>'+c.rego+'</td></tr>':'')+'<tr><td>Location</td><td>530 Albany Hwy, Victoria Park WA</td></tr></table></div>'+
+  '<div class="block"><h2>Rough weekly cost</h2><div class="est"><div class="out"><small style="color:var(--mute);font-weight:600;font-size:12.5px">From about</small><br><strong>'+fmt(est)+'/wk</strong></div><p class="fine">Illustration over 5 years with no deposit at an example rate. Not an offer of credit. The real site shows the comparison rate from our finance partner. <a href="#/finance" style="color:var(--g2);font-weight:700">Try the calculator</a></p></div></div>'+
+  '</div><aside class="panel"><span class="k">IN THE YARD · '+c.badge.toUpperCase()+'</span><h1>'+title(c)+'</h1><p class="tl">'+c.tag+'</p><div class="pr">'+fmt(c.p)+'<small>+ stamp duty</small></div>'+
+  '<div class="specs"><div><b>'+c.km.toLocaleString('en-AU')+'</b><span>km</span></div><div><b>'+(c.eng===c.fuel?c.fuel:c.eng)+'</b><span>'+(c.eng===c.fuel?'Fuel':c.fuel)+'</span></div><div><b>Auto</b><span>'+seatTxt(c)+'</span></div><div><b>'+(c.war||'Ask us')+'</b><span>Warranty</span></div></div>'+
+  '<div class="actions"><a class="btn pri" href="#" data-act="enquire">Enquire about this car</a><div class="two"><a class="btn out" href="#" data-act="call">Call</a><a class="btn out" href="#" data-act="wa">WhatsApp</a></div><a class="btn ghost" href="#" data-act="testdrive">Book a test drive</a></div>'+
+  '<div class="minis"><button type="button" data-save="'+c.id+'" aria-pressed="'+store.saved.includes(c.id)+'">'+(store.saved.includes(c.id)?'♥ Saved':'♡ Save')+'</button><button type="button" data-act="video">📹 Video walk-around</button><button type="button" data-act="share">↗ Share</button></div>'+
+  '<label class="cmp" style="margin-top:10px"><input type="checkbox" data-cmp="'+c.id+'"'+(store.cmp.includes(c.id)?' checked':'')+'> Add to compare</label>'+
+  '<div class="vis">'+openState()[1]+' · 530 Albany Hwy, Victoria Park</div></aside></div>';
+  $('#simRail').innerHTML=CARS.filter(x=>x.id!==c.id).sort((a,b)=>(b.body===c.body)-(a.body===c.body)||Math.abs(a.p-c.p)-Math.abs(b.p-c.p)).slice(0,6).map(card).join('');
+  showImg(1);bindGallery();
+}
+function showImg(i){const c=cur,g=GAL[c.id];gi=Math.max(1,Math.min(g.length,i));$('#mainImg').src=img(c,gi);$('#mainImg').alt=title(c)+', '+g[gi-1];$('#gCount').textContent=spin?'Drag ↔ to turn':gi+' / '+g.length;$$('#thumbs button').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.i===gi)));
+  $$('#stage .hot,#stage .hotcard').forEach(x=>x.remove());
+  (c.flaws||[]).filter(fl=>fl.i+1===gi).forEach(fl=>{const h=document.createElement('button');h.className='hot';h.type='button';h.style.left=fl.x+'%';h.style.top=fl.y+'%';h.setAttribute('aria-label','Mark: '+fl.t);h.onclick=ev=>{ev.stopPropagation();$$('#stage .hotcard').forEach(x=>x.remove());const k=document.createElement('div');k.className='hotcard';k.style.left=Math.min(fl.x,60)+'%';k.style.top=(fl.y+6)+'%';k.innerHTML='<b>'+fl.t+'</b>'+fl.d;$('#stage').appendChild(k)};$('#stage').appendChild(h)})}
+function bindGallery(){
+  $('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b){setSpin(false);showImg(+b.dataset.i)}};
+  $('#gPrev').onclick=()=>{setSpin(false);showImg(gi-1)};$('#gNext').onclick=()=>{setSpin(false);showImg(gi+1)};
+  $('#mPhotos').onclick=()=>setSpin(false);$('#mSpin').onclick=()=>setSpin(true);
+  $$('.flaw').forEach(b=>b.onclick=()=>{setSpin(false);showImg(+b.dataset.goto+1);$('#stage').scrollIntoView({behavior:'smooth',block:'center'})});
+  const st=$('#stage');let sx=null,idx=0;
+  st.onpointerdown=e=>{if(!spin)return;sx=e.clientX;st.setPointerCapture(e.pointerId)};
+  st.onpointermove=e=>{if(!spin||sx===null)return;const fr=EXT[cur.id],step=Math.round((e.clientX-sx)/60);const ni=((idx+step)%fr.length+fr.length)%fr.length;showImg(fr[ni])};
+  st.onpointerup=e=>{if(!spin||sx===null)return;const fr=EXT[cur.id];idx=((idx+Math.round((e.clientX-sx)/60))%fr.length+fr.length)%fr.length;sx=null};
+  document.onkeydown=e=>{if(route().v!=='car'||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')showImg(gi+1);if(e.key==='ArrowLeft')showImg(gi-1)};
+}
+function setSpin(on){spin=on;$('#mSpin').setAttribute('aria-pressed',on);$('#mPhotos').setAttribute('aria-pressed',!on);$('#gPrev').hidden=on;$('#gNext').hidden=on;if(on){showImg(EXT[cur.id][0]);const h=document.createElement('div');h.className='spinhint';h.textContent='↔ Drag across the photo to turn the car';$('#stage').appendChild(h);setTimeout(()=>h.style.opacity=0,1600);setTimeout(()=>h.remove(),2100)}else showImg(gi)}
+
+/* compare + saved */
+function renderCompare(){
+  const L=store.cmp.map(byId).filter(Boolean);
+  if(!L.length){$('#cmpOut').innerHTML='<div class="empty"><h3>Nothing to compare yet</h3><p style="color:var(--mute)">Tick "Compare" on up to 3 cars.</p><a class="btn pri" href="#/cars">Browse cars</a></div>';return}
+  const best=(k,lo)=>{const v=L.map(c=>c[k]);return lo?Math.min(...v):Math.max(...v)};
+  const row=(lab,fn,k,lo)=>'<tr><th>'+lab+'</th>'+L.map(c=>'<td class="'+(k&&L.length>1&&c[k]===best(k,lo)?'best':'')+'">'+fn(c)+'</td>').join('')+'</tr>';
+  $('#cmpOut').innerHTML='<div class="ctable"><table><tr><th></th>'+L.map(c=>'<td><a href="#/car/'+c.id+'"><img src="'+img(c,1)+'" alt=""><b style="display:block;margin-top:8px">'+title(c)+'</b></a></td>').join('')+'</tr>'+
+  row('Price',c=>fmt(c.p)+' + stamp duty','p',1)+row('Kilometres',c=>km(c.km),'km',1)+row('Year',c=>c.yr,'yr',0)+row('Engine',c=>engTxt(c))+row('Body',c=>c.body)+row('Seats',c=>c.seats||'Ask us','seats',0)+row('Warranty',c=>c.war||'Ask us')+row('Features',c=>c.feats.join(' · '))+
+  '<tr><th></th>'+L.map(c=>'<td><a class="btn pri sm" href="#/car/'+c.id+'">View car</a></td>').join('')+'</tr></table></div>';
+}
+function renderSaved(){const L=store.saved.map(byId).filter(Boolean);$('#savedGrid').innerHTML=L.length?L.map(card).join(''):'<div class="empty"><h3>No saved cars yet</h3><p style="color:var(--mute)">Tap ♡ on any car to keep it here.</p><a class="btn pri" href="#/cars">Browse cars</a></div>'}
+
+/* sell form */
+let ss=1;const sf=$('#sellForm');
+function sellStep(n){ss=n;$$('#sellForm [data-step]').forEach(d=>d.hidden=+d.dataset.step!==n);$$('#sellProg i').forEach((p,i)=>p.classList.toggle('on',i<n));$('#sBack').hidden=n===1;$('#sNext').textContent=n===3?'Send my car details':'Next'}
+sf.addEventListener('submit',e=>{e.preventDefault();const box=sf.querySelector('[data-step="'+ss+'"]');const inv=[...box.querySelectorAll('input,select,textarea')].find(x=>!x.checkValidity());if(inv){inv.reportValidity();return}if(ss<3){sellStep(ss+1)}else{sf.hidden=true;$('#sellProg').hidden=true;$('#sellDone').hidden=false}});
+$('#sBack').addEventListener('click',()=>sellStep(ss-1));
+$('#ph').addEventListener('change',e=>{$('#phPrev').innerHTML='';[...e.target.files].slice(0,12).forEach(f=>{const u=URL.createObjectURL(f);const i=document.createElement('img');i.src=u;i.alt='Your photo';$('#phPrev').appendChild(i)});toast(e.target.files.length+' photo'+(e.target.files.length===1?'':'s')+' added')});
+/* make hidden-step required fields not block early steps */
+$$('#sellForm [data-step]').forEach(d=>{if(+d.dataset.step!==1)d.querySelectorAll('[required]').forEach(x=>{x.dataset.req=1;x.required=false})});
+const oldStep=sellStep;sellStep=function(n){$$('#sellForm [data-req]').forEach(x=>x.required=!!x.closest('[data-step="'+n+'"]'));oldStep(n)};
+
+/* import */
+$('#legend').innerHTML=Object.keys(CODES).map(k=>'<button type="button" data-c="'+k+'" aria-pressed="false"><b>'+k+'</b>'+CODES[k].split(': ')[1].split(',')[0]+'</button>').join('');
+function pickCode(k){$$('[data-c]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===k)));$('#codeExplain').innerHTML='<b>'+CODES[k].split(':')[0]+'</b>:'+CODES[k].split(':').slice(1).join(':')}
+$('#diag').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)pickCode(b.dataset.c)});
+$('#legend').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)pickCode(b.dataset.c)});
+$('#trackForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#trackIn').value.trim().toUpperCase();
+  if(v!=='DEMO'){$('#trackOut').innerHTML='<p style="color:var(--mute);font-size:14px;margin:8px 0 0">We couldn\'t find that order. Try <b>DEMO</b>, or call us.</p>';return}
+  const S=[['Auction sheet sent','You approved the car'],['Won at auction','Purchase confirmed'],['Shipping to Fremantle','On the water'],['Compliance and WA rego','Being prepared'],['Ready to collect','At 530 Albany Hwy']];
+  $('#trackOut').innerHTML=S.map((s,i)=>'<div class="tk '+(i<2?'done':i===2?'now':'')+'"><i>'+(i<2?'✓':i+1)+'</i><div><b>'+s[0]+'</b><span>'+(i===2?'Current step · '+s[1]:s[1])+'</span></div></div>').join('')});
+$('#impForm').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('Demo: import request captured. Nothing was sent.')});
+
+/* finance */
+function fin(){const P=+$('#fPrice').value,D=Math.min(+$('#fDep').value,P),y=+$('#fTerm').value,r=0.0949/52,n=y*52,L=P-D;const w=L<=0?0:L*r/(1-Math.pow(1+r,-n));$('#fv1').textContent=fmt(P);$('#fv2').textContent=fmt(D);$('#fv3').textContent=y+' year'+(y>1?'s':'');$('#fOut').textContent=fmt(Math.round(w))+'/wk'}
+['fPrice','fDep','fTerm'].forEach(i=>$('#'+i).addEventListener('input',fin));fin();
+$('#finCar').innerHTML='<option>Not sure yet</option>'+CARS.map(c=>'<option>'+title(c)+' · '+fmt(c.p)+'</option>').join('');
+['finForm','msgForm','alertForm'].forEach(id=>$('#'+id).addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('Demo: received. On the real site we\'d reply quickly.')}));
+
+/* actions + modal */
+const modal=$('#modal');
+function openModal(html){$('#mBody').innerHTML=html;modal.classList.add('on');setTimeout(()=>{const f=modal.querySelector('input,button.x');f&&f.focus()},50)}
+function closeModal(){modal.classList.remove('on')}
+modal.addEventListener('click',e=>{if(e.target.closest('[data-mclose]'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#drawer').classList.remove('on')}});
+function tdModal(){
+  const c=route().v==='car'?cur:null;const d0=perthNow();const days=[];for(let i=1;days.length<8;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);if(d.getDay()!==0)days.push(d)}
+  openModal('<h3 id="mTitle">Book a test drive</h3><p style="margin:0 0 6px;color:var(--mute);font-size:14px">'+(c?title(c):'Any car in the yard')+' · 530 Albany Hwy</p><b style="font-size:13px">Pick a day</b><div class="days" id="tdDays">'+days.map((d,i)=>'<button type="button" data-d="'+i+'" aria-pressed="'+(i===0)+'">'+d.toLocaleDateString('en-AU',{weekday:'short'})+'<small>'+d.getDate()+' '+d.toLocaleDateString('en-AU',{month:'short'})+'</small></button>').join('')+'</div><b style="font-size:13px">Pick a time</b><div class="slots" id="tdSlots"></div><form id="tdForm"><div class="two-col"><div class="fld"><span>Name</span><input required></div><div class="fld"><span>Mobile</span><input required inputmode="tel"></div></div><label class="consent"><input type="checkbox" required> Bring your driver\'s licence. I agree to be contacted to confirm.</label><button class="btn pri" type="submit" style="width:100%">Request this time</button></form>');
+  const slots=d=>{const sat=d.getDay()===6;const L=[];for(let h=sat?9:9;h<(sat?16.5:17.5);h+=1)L.push(h);return L};
+  const drawSlots=i=>{$('#tdSlots').innerHTML=slots(days[i]).map((h,j)=>'<button type="button" aria-pressed="'+(j===1)+'">'+(h>12?h-12:h)+':00 '+(h>=12?'pm':'am')+'</button>').join('')};
+  drawSlots(0);
+  $('#tdDays').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tdDays button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawSlots(+b.dataset.d)};
+  $('#tdSlots').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tdSlots button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};
+  $('#tdForm').onsubmit=e=>{e.preventDefault();const d=$('#tdDays [aria-pressed=true]').textContent,t=$('#tdSlots [aria-pressed=true]').textContent;$('#mBody').innerHTML='<div class="done"><div class="tick">✓</div><h3>Test drive requested</h3><p style="color:var(--mute)">'+d.replace(/(\D+)(\d)/,'$1 $2')+' at '+t+'. (Demo: nothing was sent.) We\'d confirm by text.</p><button class="btn pri" type="button" data-mclose>Done</button></div>'};
+}
+function enqModal(){const c=route().v==='car'?cur:null;openModal('<h3 id="mTitle">Enquire'+(c?' about this car':'')+'</h3><p style="margin:0 0 14px;color:var(--mute);font-size:14px">'+(c?title(c)+' · '+fmt(c.p)+' + stamp duty':'Ask us anything')+'</p><form id="enqForm"><div class="fld"><span>Your question</span><textarea>'+(c?'Is the '+title(c)+' still available? I\'d like to come and see it.':'')+'</textarea></div><div class="two-col"><div class="fld"><span>Name</span><input required></div><div class="fld"><span>Mobile or email</span><input required></div></div><div class="fld"><span>Best way to reach you</span><select><option>Call</option><option>Text / WhatsApp</option><option>Email</option></select></div><label class="consent"><input type="checkbox" required> I agree to be contacted about this enquiry. See our Privacy Policy.</label><button class="btn pri" type="submit" style="width:100%">Send enquiry</button></form>');$('#enqForm').onsubmit=e=>{e.preventDefault();$('#mBody').innerHTML='<div class="done"><div class="tick">✓</div><h3>Thanks, enquiry received</h3><p style="color:var(--mute)">(Demo: nothing was sent.) On the real site our team replies quickly.</p><button class="btn pri" type="button" data-mclose>Done</button></div>'}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;e.preventDefault();const k=a.dataset.act;
+  if(k==='testdrive')tdModal();else if(k==='enquire')enqModal();
+  else if(k==='call')toast('Demo: this would call 0434 137 393');
+  else if(k==='wa')toast('Demo: this would open WhatsApp to 0434 137 393');
+  else if(k==='video')openModal('<h3 id="mTitle">Video walk-around</h3><p style="color:var(--mute);font-size:14px">Can\'t get to the yard yet? We\'ll video-call you from beside the car and show you anything you ask.</p><form onsubmit="event.preventDefault();this.innerHTML=\'<p><b>Requested.</b> (Demo: nothing was sent.)</p>\'"><div class="fld"><span>Name and mobile</span><input required></div><div class="fld"><span>Best time</span><select><option>Today</option><option>Tomorrow morning</option><option>Tomorrow afternoon</option></select></div><button class="btn pri" style="width:100%">Request a video call</button></form>');
+  else if(k==='share'){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied'),()=>toast('Copy the link from the address bar'))}
+  else if(k==='alert')openModal('<h3 id="mTitle">Get alerts for new arrivals</h3><p style="color:var(--mute);font-size:14px">We\'ll message you when a matching car arrives. No spam, unsubscribe anytime.</p><form onsubmit="event.preventDefault();this.innerHTML=\'<p><b>Alert set.</b> (Demo: nothing was sent.)</p>\'"><div class="fld"><span>What are you after?</span><input required placeholder="e.g. Hybrid SUV under $25k"></div><div class="fld"><span>Mobile or email</span><input required></div><label class="consent"><input type="checkbox" required> I agree to receive car alerts.</label><button class="btn pri" style="width:100%">Set alert</button></form>');
+});
+
+/* drawer */
+$('#burger').addEventListener('click',()=>$('#drawer').classList.add('on'));
+$('#drawer').addEventListener('click',e=>{if(e.target.closest('[data-close],a'))$('#drawer').classList.remove('on')});
+
+/* router */
+function route(){const h=location.hash.replace(/^#\/?/,'');const [p,qs]=h.split('?');const parts=p.split('/');return {v:parts[0]||'home',id:parts[1],q:new URLSearchParams(qs||'')}}
+function go(){
+  const r=route();const views=['home','cars','car','compare','saved','sell','import','finance','visit','help'];const v=views.includes(r.v)?r.v:'home';
+  $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+  $$('.menu a').forEach(a=>a.classList.toggle('on',a.dataset.nav===v||(v==='car'&&a.dataset.nav==='cars')));
+  if(v==='cars'){Object.assign(FS,{q:(r.q.get('q')||'').toLowerCase(),max:+(r.q.get('max')||40000),body:r.q.get('body')||'',life:r.q.get('life')||''});renderStock()}
+  if(v==='car')renderCar(r.id);
+  if(v==='compare')renderCompare();
+  if(v==='saved')renderSaved();
+  if(v==='sell'){sellStep(1)}
+  window.scrollTo({top:0,behavior:'instant'});
+  requestAnimationFrame(observe);
+}
+window.addEventListener('hashchange',go);
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+function observe(){$$('.reveal:not(.in)').forEach(el=>io.observe(el))}
+refreshBadges();go();
+requestAnimationFrame(()=>$('#hero').classList.add('ready'));
+}
+</script>
+</body>
+</html>
