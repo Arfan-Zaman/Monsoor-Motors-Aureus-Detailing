@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 22 Dec 2026: Daily ads report (21 Dec data)
+- **Did:** Read Kabir and old ad accounts (read only). Both spent US$0 on 21 Dec: the Kabir campaigns are Off, and the old account's 4 ads show Active but did not deliver. No new leads. Filled the 21 Dec row in Daily Insights.
+- **Files:** `Lead Tracker - Dec Special Messenger.xlsx` (in the bangladesh-gadget-market worktree).
+- **Next:** Owner to turn the Kabir campaigns back on or fix the old account's delivery (billing/review). Follow up Milton Paul.
+
 ## 20 Dec 2026: Flyer back, cars made bigger
 - **Did:** Car photo tiles enlarged about 25% in area (side margins 44 to 30 px, tighter gaps, slimmer row headers, tile crop 1.6 to 1.48 so each car fills about 98% of its tile). Checked at print size: no car clipped; content stays about 6 mm inside the trim. Print PDF rebuilt.
 - **Files:** `Ready Posts/C-HR Arriving Soon/categories/build_categories.py`, 20 Dec print PDF and JPGs.
