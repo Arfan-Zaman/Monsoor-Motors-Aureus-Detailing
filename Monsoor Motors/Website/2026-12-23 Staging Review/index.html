@@ -68,6 +68,23 @@ h2{margin:0 0 4px;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:
 .concept ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;color:rgba(255,255,255,.92)}
 .concept ol b{color:#fff}
 .note{font-size:12px;color:var(--faint);margin-top:14px}
+.devbtn{flex:none;margin-left:auto;border:0;border-radius:99px;padding:8px 16px;min-height:38px;font-weight:800;font-size:13px;color:#fff;background:var(--grad);cursor:pointer}
+.devbtn:focus-visible,.dbtn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.devp{position:sticky;top:59px;z-index:6}
+.devp[hidden]{display:none}
+.devbox{margin-top:12px;background:#fff;border-radius:18px;box-shadow:0 24px 50px -20px rgba(15,23,42,.35);border:1px solid var(--line);padding:18px 20px;max-height:70vh;overflow:auto}
+.devhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.devhd b{font-size:18px}
+.devhd span{font-size:13px;color:var(--mute)}
+.devact{margin-left:auto;display:flex;gap:6px}
+.dbtn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;min-height:38px;font-weight:700;font-size:13px;cursor:pointer}
+.dbtn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+#devList{margin:0;padding-left:22px;display:grid;gap:10px}
+#devList li{font-size:14px}
+#devList li b{display:block}
+#devList li span{color:var(--mute)}
+#devList li em{font-style:normal;font-size:11px;font-weight:800;color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+.devnote{font-size:14px;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--mute)}
 @media(max-width:860px){header.hero .wrap{grid-template-columns:1fr}}
 </style>
@@ -88,7 +105,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color
   </div>
 </div></header>
 
-<nav class="nav"><div class="wrap"><a href="#critical">Must fix</a><a href="#high">Should fix</a><a href="#tracking">Tracking</a><a href="#design">Design upgrades</a></div></nav>
+<nav class="nav"><div class="wrap"><a href="#critical">Must fix</a><a href="#high">Should fix</a><a href="#tracking">Tracking</a><a href="#design">Design upgrades</a><button class="devbtn" id="devBtn" type="button">Developer task list</button></div></nav>
+<div class="devp" id="devP" hidden><div class="wrap"><div class="devbox"><div class="devhd"><b>Developer task list</b><span id="devN"></span><div class="devact"><button type="button" id="devCopy" class="dbtn pri">Copy</button><button type="button" id="devClose" class="dbtn">Close</button></div></div><ol id="devList"></ol><p class="devnote" id="devEmpty" hidden>Nothing is ticked yet. Tick the items you want the developer to do, then open this again.</p></div></div></div>
 
 <main class="wrap">
 <section id="critical">
@@ -166,8 +184,20 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color
 {
   const KEY='mm-site-review-v1';let s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
   const bx=[...document.querySelectorAll('.item input')];
-  const up=()=>{const d=bx.filter(b=>b.checked).length;document.getElementById('bar').style.width=(d/bx.length*100)+'%';document.getElementById('cnt').textContent=d+' of '+bx.length+' fixed'};
+  const up=()=>{const d=bx.filter(b=>b.checked).length;document.getElementById('bar').style.width=(d/bx.length*100)+'%';document.getElementById('cnt').textContent=d+' of '+bx.length+' ticked'};
   bx.forEach(b=>{b.checked=!!s[b.id];b.addEventListener('change',()=>{if(b.checked)s[b.id]=1;else delete s[b.id];try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}up()})});
+
+  const sev=id=>id[0]==='k'?['Critical','#E91E5A']:id[0]==='h'?['High','#001729']:['Setup','#55627A'];
+  const plain=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
+  function devItems(){return bx.filter(b=>b.checked).map(b=>{const d=b.nextElementSibling;return {id:b.id,t:plain(d.querySelector('b')),p:plain([...d.querySelectorAll('p')].find(x=>!x.classList.contains('fix'))),f:plain(d.querySelector('.fix')).replace(/^Fix:\s*/,'')}})}
+  function devText(){const it=devItems();return 'MONSOOR MOTORS WEBSITE: DEVELOPER TASKS ('+new Date().toLocaleDateString('en-AU')+')\n\n'+it.map((x,i)=>(i+1)+'. ['+sev(x.id)[0]+'] '+x.t+(x.p?'\n   Problem: '+x.p:'')+'\n   Do: '+x.f).join('\n\n')}
+  const devP=document.getElementById('devP');
+  function devRender(){const it=devItems();document.getElementById('devN').textContent=it.length+' task'+(it.length===1?'':'s');document.getElementById('devEmpty').hidden=it.length>0;
+    const ol=document.getElementById('devList');ol.innerHTML='';it.forEach(x=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=x.t;const em=document.createElement('em');em.textContent=sev(x.id)[0];em.style.background=sev(x.id)[1];b.appendChild(em);const sp=document.createElement('span');sp.textContent='Do: '+x.f;li.append(b,sp);ol.appendChild(li)})}
+  document.getElementById('devBtn').addEventListener('click',()=>{devRender();devP.hidden=!devP.hidden});
+  document.getElementById('devClose').addEventListener('click',()=>devP.hidden=true);
+  document.getElementById('devCopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(devText());e.target.textContent='Copied'}catch(_){e.target.textContent='Copy failed'}setTimeout(()=>e.target.textContent='Copy',1600)});
+  bx.forEach(b=>b.addEventListener('change',()=>{if(!devP.hidden)devRender()}));
   up();
 }
 </script>

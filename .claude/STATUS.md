@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 23 Dec 2026: Showroom Daylight mockup + developer task list
+- **Did:** (1) Interactive mockup of the homepage and a car page in the site's current look (Plus Jakarta Sans, coral-to-pink, navy, cream), with a Desktop/Phone toggle. Real studio frames of 7 recent cars, a working search and chips, a stock rail, Buy/Import/Sell doors, a proof strip, an import timeline, a compliant finance illustration with placeholders, FAQ, and a phone sticky bar. The car page is the 2009 Kluger: gallery with real flaw tags, condition block, specs, and a sticky enquire panel. (2) Staging review page: added a "Developer task list" button that turns the ticked items into a numbered list with Copy. Arfan has 15 of 22 ticked (stored only in his browser).
+- **Files:** `Monsoor Motors/Website/2026-12-23 Showroom Daylight Mockup/` (`index.html`, `img/`), `Monsoor Motors/Website/2026-12-23 Staging Review/index.html`, `.claude/launch.json` (monsoor-mockup, monsoor-review).
+- **Next:** Arfan to review the mockup; press Developer task list, Copy, and send it to the developer.
+
 ## 23 Dec 2026: New website staging review
 - **Did:** Checked the staging site (Cloudflare tunnel). Critical: running Next.js in dev mode (6.4 MB, about 9 s load); 0 cars load on /cars; robots.txt blocks AI search bots (OAI-SearchBot, PerplexityBot, Claude-SearchBot, likely Cloudflare managed robots); the same title and description on every page; no sitemap; no schema; no privacy or terms; the "Drive-Away pricing" copy clashes with our "+ stamp duty" ads; the finance calculator shows a rate with no comparison rate; claims to verify ("guaranteed payout", "120-point"). High: no canonical or OG tags, missing alt text, menu contrast on scroll, scroll hijack, no mobile call bar, missing pages (rent-to-own, FAQ, about, how importing works), hello@ vs info@ email, no llms.txt. Design upgrades kept to the site's current look, plus an optional "Showroom Daylight" concept.
 - **Files:** `Monsoor Motors/Website/2026-12-23 Staging Review/index.html` (page: see artifact link in chat).

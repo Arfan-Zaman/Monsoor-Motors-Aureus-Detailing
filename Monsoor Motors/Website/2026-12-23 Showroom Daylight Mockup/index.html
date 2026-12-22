@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoor Motors · Showroom Daylight mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--ink:#0F172A;--mute:#5B6478;--faint:#8F97A8;--bg:#FAF9F6;--card:#fff;--navy:#001729;--g1:#FE5B46;--g2:#E91E5A;--grad:linear-gradient(135deg,var(--g1),var(--g2));--line:#E8E6E1;--sh:0 1px 2px rgba(15,23,42,.05),0 14px 34px -16px rgba(15,23,42,.18);--r:16px}
+html,body{margin:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#E9E7E2;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* mockup toolbar (not part of the site) */
+.tool{position:sticky;top:0;z-index:50;background:#14161B;color:#fff;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px clamp(12px,3vw,24px)}
+.tool b{font-size:13px;font-weight:800;margin-right:auto}
+.tool b span{color:#FF8A73;font-weight:600}
+.seg{display:flex;background:#2A2D35;border-radius:99px;padding:3px}
+.seg button{border:0;background:none;color:#C9CDD6;font-size:13px;font-weight:700;border-radius:99px;padding:7px 14px;min-height:36px}
+.seg button[aria-pressed=true]{background:#fff;color:#14161B}
+.seg button:focus-visible{outline:2px solid #FF8A73;outline-offset:2px}
+.stage{padding:clamp(10px,2vw,24px) 0 40px;display:flex;justify-content:center}
+.site{container-type:inline-size;width:100%;max-width:1280px;background:var(--bg);box-shadow:0 30px 60px -30px rgba(0,0,0,.35);transition:max-width .3s;overflow:hidden;position:relative}
+.stage.phone .site{max-width:390px;border-radius:28px;border:8px solid #14161B}
+.note{max-width:1280px;margin:0 auto;padding:0 16px;font-size:12px;color:#6B6F78;text-align:center}
+
+/* ===== site ===== */
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4cqi,40px)}
+.util{background:var(--navy);color:#C7D0DC;font-size:12.5px}
+.util .wrap{display:flex;gap:18px;align-items:center;min-height:38px;flex-wrap:wrap}
+.util .open{color:#fff;font-weight:700;display:flex;align-items:center;gap:6px}
+.util .open::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC84}
+.util .sp{margin-left:auto;display:flex;gap:18px}
+.util a{color:#fff;font-weight:600}
+.hdr{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hdr .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
+.hdr .logo{height:34px;width:auto}
+.menu{display:flex;gap:4px;margin-left:8px}
+.menu a{font-size:14.5px;font-weight:600;padding:8px 12px;border-radius:99px;color:var(--ink)}
+.menu a:hover,.menu a.on{background:#F3F1EC}
+.hdr .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;font-weight:700;font-size:14.5px;min-height:46px;padding:0 22px;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn.pri{background:var(--grad);color:#fff;box-shadow:0 10px 22px -10px rgba(233,30,90,.6)}
+.btn.pri:hover{transform:translateY(-1px)}
+.btn.out{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.ghost{background:#F3F1EC;color:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;place-items:center}
+.burger i,.burger i::before,.burger i::after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;content:""}
+.burger i::before{position:absolute;top:-6px}.burger i::after{position:absolute;top:6px}
+
+/* hero */
+.hero{padding:clamp(28px,5cqi,64px) 0 clamp(28px,4cqi,48px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4cqi,56px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.eyebrow b{color:var(--g2)}
+.hero h1{font-size:clamp(34px,5.2cqi,58px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:16px 0 14px}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:clamp(16px,1.6cqi,18px);color:var(--mute);margin:0 0 22px;max-width:30em}
+.search{background:#fff;border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);padding:8px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:6px}
+.search label{display:grid;padding:8px 14px;border-radius:14px}
+.search label:hover{background:#FAF9F6}
+.search small{font-size:11.5px;font-weight:700;color:var(--faint)}
+.search input,.search select{border:0;font:inherit;font-size:15.5px;font-weight:600;color:var(--ink);background:transparent;padding:2px 0;outline:none;min-height:28px}
+.search .btn{min-height:56px;border-radius:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:700;min-height:40px}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.trust span{display:flex;align-items:center;gap:6px}
+.trust b{color:var(--ink)}
+.stars{color:#F5A524;letter-spacing:1px}
+.heroimg{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,23,42,.45);aspect-ratio:4/3;background:#9a9a9a}
+.heroimg img{width:100%;height:100%;object-fit:cover}
+.tagcard{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tagcard small{display:block;font-size:12px;font-weight:700;color:var(--g2)}
+.tagcard b{font-size:16px;font-weight:800}
+.tagcard .pr{font-size:22px;font-weight:800;letter-spacing:-.02em;text-align:right;line-height:1.1}
+.tagcard .pr span{display:block;font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:0}
+
+/* sections */
+.sec{padding:clamp(36px,5cqi,72px) 0}
+.sec.white{background:#fff}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sh h2{margin:0;font-size:clamp(24px,3.2cqi,36px);letter-spacing:-.025em;font-weight:800;line-height:1.1}
+.sh p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;font-weight:700}
+.arrows button:focus-visible{outline:2px solid var(--navy)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.car{scroll-snap-align:start;background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .2s}
+.car:hover{transform:translateY(-3px)}
+.car[hidden]{display:none}
+.car .ph{position:relative;aspect-ratio:4/3;background:#8d8d8d}
+.car .ph img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:12px;left:12px;font-size:11.5px;font-weight:800;border-radius:99px;padding:5px 10px;background:#fff;color:var(--ink)}
+.badge.hot{background:var(--grad);color:#fff}
+.car .bd{padding:14px 16px 16px;display:grid;gap:4px;flex:1}
+.car h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.car .meta{font-size:13px;color:var(--mute)}
+.car .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
+.car .price{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.car .price small{display:block;font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:3px}
+.car .go{font-size:13px;font-weight:700;color:var(--g2)}
+
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.door{position:relative;border-radius:20px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;color:#fff;box-shadow:var(--sh)}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.door:hover img{transform:scale(1.04)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,23,41,0) 30%,rgba(0,23,41,.88) 100%)}
+.door .tx{position:relative;z-index:1;padding:22px}
+.door small{font-size:12px;font-weight:700;color:#FFB4A6}
+.door h3{margin:4px 0 6px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.door p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.85)}
+.door .lnk{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;background:#fff;color:var(--ink);border-radius:99px;padding:9px 16px}
+
+/* trust */
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pf{background:#FAF9F6;border-radius:var(--r);padding:20px;border:1px solid var(--line)}
+.pf strong{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.pf span{font-size:13.5px;color:var(--mute)}
+.reviews{margin-top:16px;border:1.5px dashed #D9D5CC;border-radius:var(--r);padding:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#fff}
+.reviews p{margin:0;font-size:14px;color:var(--mute)}
+.reviews b{color:var(--ink)}
+
+/* import steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.st{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--sh);border:1px solid var(--line);position:relative}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;margin-bottom:12px}
+.st h3{margin:0 0 4px;font-size:16px;font-weight:800}
+.st p{margin:0;font-size:13.5px;color:var(--mute)}
+
+/* finance */
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;background:var(--navy);color:#fff;border-radius:24px;padding:clamp(22px,4cqi,40px);align-items:center}
+.fin h2{margin:0 0 8px;font-size:clamp(24px,3cqi,32px);font-weight:800;letter-spacing:-.02em}
+.fin p{margin:0 0 16px;color:#B9C4D2;font-size:15px}
+.calc{background:#fff;color:var(--ink);border-radius:18px;padding:20px}
+.calc .row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute);margin-bottom:6px}
+.calc input[type=range]{width:100%;accent-color:#E91E5A;min-height:28px}
+.calc .out{background:#FAF9F6;border-radius:14px;padding:14px;margin-top:10px;text-align:center}
+.calc .out strong{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.calc .fine{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.45}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:860px}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px}
+.q button{width:100%;text-align:left;border:0;background:none;padding:16px 18px;font-size:15.5px;font-weight:700;display:flex;justify-content:space-between;gap:12px;min-height:56px;align-items:center}
+.q button::after{content:"+";font-size:22px;color:var(--g2);transition:transform .2s}
+.q.open button::after{transform:rotate(45deg)}
+.q .a{display:none;padding:0 18px 16px;font-size:14.5px;color:var(--mute)}
+.q.open .a{display:block}
+.q button:focus-visible{outline:2px solid var(--navy);border-radius:14px}
+
+/* footer */
+.ft{background:var(--navy);color:#B9C4D2;padding:44px 0 28px;font-size:14px}
+.ft .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
+.ft img{height:34px;width:auto;margin-bottom:14px}
+.ft h4{margin:0 0 10px;color:#fff;font-size:14px}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ft .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* sticky mobile bar */
+.mbar{display:none;position:sticky;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px;grid-template-columns:1fr 1fr 1.3fr}
+.mbar .btn{min-height:48px;padding:0 10px;font-size:14px}
+
+/* ===== car page ===== */
+.crumb{font-size:13px;color:var(--mute);padding:18px 0 10px}
+.crumb a{font-weight:600}
+.vp{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:40px}
+.gal .main{position:relative;border-radius:20px;overflow:hidden;background:#8d8d8d;aspect-ratio:4/3;box-shadow:var(--sh)}
+.gal .main img{width:100%;height:100%;object-fit:contain;background:#8f8f8f}
+.gal .count{position:absolute;right:14px;bottom:14px;background:rgba(0,23,41,.75);color:#fff;font-size:12.5px;font-weight:700;border-radius:99px;padding:6px 12px}
+.flawtag{position:absolute;left:14px;top:14px;background:#fff;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:800;color:var(--g2);box-shadow:var(--sh)}
+.flawtag[hidden]{display:none}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:10px}
+.thumbs button{border:2px solid transparent;border-radius:12px;padding:0;overflow:hidden;aspect-ratio:4/3;background:#8d8d8d;position:relative}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-current=true]{border-color:var(--g2)}
+.thumbs button .dot{position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:var(--g2);border:2px solid #fff}
+.thumbs button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.panel{position:sticky;top:90px;background:#fff;border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);padding:22px}
+.panel .k{font-size:12.5px;font-weight:700;color:var(--g2)}
+.panel h1{margin:4px 0 2px;font-size:clamp(24px,2.8cqi,30px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.panel .tl{color:var(--mute);font-size:14.5px;margin:0 0 14px}
+.panel .pr{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.panel .pr small{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0;margin-left:6px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.specs div{background:#FAF9F6;border-radius:12px;padding:10px 12px}
+.specs b{display:block;font-size:15px;font-weight:800}
+.specs span{font-size:12px;color:var(--mute);font-weight:600}
+.actions{display:grid;gap:8px}
+.actions .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.visit{margin-top:14px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.visit::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC84;flex:none}
+.block{background:#fff;border-radius:20px;border:1px solid var(--line);box-shadow:var(--sh);padding:22px;margin-top:16px}
+.block h2{margin:0 0 12px;font-size:20px;font-weight:800;letter-spacing:-.015em}
+.hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.hl span{background:#FAF9F6;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+.hl span::before{content:"✓";color:var(--g2);font-weight:800}
+.flaws{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.flaw{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;background:#FAF9F6;border-radius:14px;padding:8px;border:0;text-align:left}
+.flaw img{width:84px;height:63px;object-fit:cover;border-radius:10px}
+.flaw b{display:block;font-size:14px}
+.flaw span{font-size:12.5px;color:var(--mute)}
+.flaw:focus-visible{outline:2px solid var(--navy)}
+.video{aspect-ratio:16/9;border-radius:16px;background:linear-gradient(135deg,#1c2a3c,#001729);display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+.video .play{width:64px;height:64px;border-radius:50%;background:var(--grad);display:grid;place-items:center;margin:0 auto 10px;box-shadow:0 12px 24px -8px rgba(233,30,90,.7)}
+.video .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.video small{color:#B9C4D2}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td{padding:10px 0;border-bottom:1px solid var(--line)}
+td:first-child{color:var(--mute);width:45%}
+tr:last-child td{border-bottom:0}
+
+/* ===== responsive by container ===== */
+@container (max-width:900px){
+  .menu{display:none}.burger{display:grid}
+  .hdr .right .btn{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .heroimg{order:-1}
+  .doors{grid-template-columns:1fr}
+  .door{min-height:240px}
+  .proof{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .fin{grid-template-columns:1fr}
+  .ft .wrap{grid-template-columns:1fr 1fr}
+  .vp{grid-template-columns:1fr}
+  .panel{position:static}
+  .util .hide{display:none}
+}
+@container (max-width:560px){
+  .util .sp{display:none}
+  .search{grid-template-columns:1fr}
+  .search .btn{width:100%}
+  .rail{grid-auto-columns:82%}
+  .steps{grid-template-columns:1fr}
+  .ft .wrap{grid-template-columns:1fr}
+  .mbar{display:grid}
+  .arrows{display:none}
+  .trust{gap:10px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[data-page][hidden]{display:none}
+</style>
+</head>
+<body>
+
+<div class="tool" role="toolbar" aria-label="Mockup controls">
+  <b>Monsoor Motors · Showroom Daylight <span>mockup</span></b>
+  <div class="seg" id="pageSeg"><button type="button" data-p="home" aria-pressed="true">Homepage</button><button type="button" data-p="car" aria-pressed="false">Car page</button></div>
+  <div class="seg" id="viewSeg"><button type="button" data-v="desk" aria-pressed="true">Desktop</button><button type="button" data-v="phone" aria-pressed="false">Phone</button></div>
+</div>
+
+<div class="stage" id="stage">
+<div class="site" id="site">
+
+  <div class="util"><div class="wrap">
+    <span class="open">Open today · 8:30 am – 6:00 pm</span>
+    <span class="hide">Licensed dealer MD32748</span>
+    <span class="sp"><a href="#">0434 137 393</a><a href="#">WhatsApp</a></span>
+  </div></div>
+
+  <header class="hdr"><div class="wrap">
+    <img class="logo" src="img/logo-h-navy.svg" alt="Monsoor Motors">
+    <nav class="menu" aria-label="Main"><a href="#" class="on">Buy a car</a><a href="#">Import from Japan</a><a href="#">Sell your car</a><a href="#">Finance</a><a href="#">Rent to own</a><a href="#">About</a></nav>
+    <div class="right"><a class="btn out" href="#">Book a visit</a><a class="btn pri" href="#">Call 0434 137 393</a><button class="burger" type="button" aria-label="Menu"><i></i></button></div>
+  </div></header>
+
+  <!-- ================= HOMEPAGE ================= -->
+  <div data-page="home">
+    <section class="hero"><div class="wrap">
+      <div>
+        <span class="eyebrow"><b>●</b> 530 Albany Hwy, Victoria Park · Perth</span>
+        <h1>Quality used cars and <span>Japanese imports</span>, done honestly.</h1>
+        <p class="sub">Real photos, real flaws shown, prices + stamp duty. Every car in the yard today, ready to inspect.</p>
+        <form class="search" onsubmit="return false">
+          <label><small>Make or model</small><input id="q" placeholder="e.g. Outlander, Yaris, 7 seater" autocomplete="off"></label>
+          <label><small>Budget</small><select id="bud"><option value="99999">Any price</option><option value="10000">Under $10k</option><option value="15000">Under $15k</option><option value="20000">Under $20k</option></select></label>
+          <button class="btn pri" id="go" type="submit">Show 7 cars</button>
+        </form>
+        <div class="chips" id="chips" role="group" aria-label="Quick filters">
+          <button type="button" class="chip" data-c="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-c="suv" aria-pressed="false">SUVs</button>
+          <button type="button" class="chip" data-c="seven" aria-pressed="false">7 seaters</button>
+          <button type="button" class="chip" data-c="small" aria-pressed="false">Small &amp; thrifty</button>
+          <button type="button" class="chip" data-c="work" aria-pressed="false">Vans</button>
+        </div>
+        <div class="trust"><span><span class="stars">★★★★★</span><b>5.0</b> on Google (39 reviews)</span><span>✓ Licensed MD32748</span><span>✓ Auction sheet before we bid</span></div>
+      </div>
+      <div class="heroimg">
+        <img src="img/hero-volvo.jpg" alt="Blue 2019 Volvo S60 T5 R-Design in the Monsoor Motors studio">
+        <div class="tagcard"><div><small>Just arrived</small><b>2019 Volvo S60 T5 R-Design</b><div style="font-size:12.5px;color:var(--mute)">108,572 km · 2.0L turbo · Auto</div></div><div class="pr">$19,999<span>+ stamp duty</span></div></div>
+      </div>
+    </div></section>
+
+    <section class="sec white" style="padding-top:clamp(32px,4cqi,56px)"><div class="wrap">
+      <div class="sh"><div><h2>In the yard now</h2><p id="countTxt">7 cars ready to inspect in Victoria Park</p></div><div class="arrows"><button type="button" id="prev" aria-label="Previous cars">←</button><button type="button" id="next" aria-label="Next cars">→</button></div></div>
+      <div class="rail" id="rail"></div>
+    </div></section>
+
+    <section class="sec"><div class="wrap">
+      <div class="sh"><div><h2>Buy, import or sell</h2><p>Three ways we help. Pick yours.</p></div></div>
+      <div class="doors">
+        <a class="door" href="#"><img src="img/card-outlander18.jpg" alt=""><div class="tx"><small>BUY</small><h3>Quality used cars</h3><p>Studio photos, honest condition notes, prices + stamp duty.</p><span class="lnk">Browse stock →</span></div></a>
+        <a class="door" href="#"><img src="img/card-volvo.jpg" alt=""><div class="tx"><small>IMPORT</small><h3>Japanese imports</h3><p>We send you the auction sheet before we bid. You decide.</p><span class="lnk">How importing works →</span></div></a>
+        <a class="door" href="#"><img src="img/card-kluger.jpg" alt=""><div class="tx"><small>SELL</small><h3>We buy your car</h3><p>Send a few photos, get a fair offer, get paid.</p><span class="lnk">Get an offer →</span></div></a>
+      </div>
+    </div></section>
+
+    <section class="sec white"><div class="wrap">
+      <div class="sh"><div><h2>Why Perth buys from Monsoor</h2><p>Proof, not promises.</p></div></div>
+      <div class="proof">
+        <div class="pf"><strong>5.0 ★</strong><span>Google rating from 39 local reviews</span></div>
+        <div class="pf"><strong>MD32748</strong><span>Licensed WA motor vehicle dealer</span></div>
+        <div class="pf"><strong>Before we bid</strong><span>You see the Japanese auction sheet first</span></div>
+        <div class="pf"><strong>Flaws shown</strong><span>Close-up photos of real marks on every car</span></div>
+      </div>
+      <div class="reviews"><p><b>Live Google reviews go here.</b> Pull real reviews from our Google Business Profile, with names and dates. Never write sample reviews.</p><a class="btn out" href="#">Read reviews on Google</a></div>
+    </div></section>
+
+    <section class="sec"><div class="wrap">
+      <div class="sh"><div><h2>How importing from Japan works</h2><p>Clear steps. No surprises.</p></div></div>
+      <div class="steps">
+        <div class="st"><h3>Tell us the car</h3><p>Model, budget and must-haves. We shortlist cars at Japanese auctions.</p></div>
+        <div class="st"><h3>See the auction sheet</h3><p>We send you the auction sheet and photos <b>before</b> we bid.</p></div>
+        <div class="st"><h3>We buy, ship and comply</h3><p>We bid, then handle shipping, compliance and WA registration.</p></div>
+        <div class="st"><h3>Collect in Victoria Park</h3><p>Pick it up from our yard at 530 Albany Hwy.</p></div>
+      </div>
+    </div></section>
+
+    <section class="sec" style="padding-top:0"><div class="wrap">
+      <div class="fin">
+        <div><h2>Finance and rent-to-own</h2><p>See a rough weekly figure, then talk to us about finance or rent-to-own options for your situation.</p><a class="btn pri" href="#">Talk to us about finance</a></div>
+        <div class="calc">
+          <div class="row"><span>Car price</span><b id="pv">$15,000</b></div>
+          <input type="range" id="price" min="5000" max="40000" step="500" value="15000" aria-label="Car price">
+          <div class="row" style="margin-top:8px"><span>Loan term</span><b id="tv">5 years</b></div>
+          <input type="range" id="term" min="2" max="7" step="1" value="5" aria-label="Loan term in years">
+          <div class="out"><small style="color:var(--mute);font-weight:600;font-size:12.5px">Rough weekly repayment</small><br><strong id="wk">$—</strong></div>
+          <p class="fine">Illustration only, not an offer of credit. Uses an example rate of [x]% p.a. with comparison rate [y]% p.a. supplied by our finance partner. The comparison rate is based on a $30,000 loan over 5 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges.</p>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="sec white"><div class="wrap">
+      <div class="sh"><div><h2>Questions buyers ask</h2><p>Short, straight answers.</p></div></div>
+      <div class="faq" id="faq">
+        <div class="q"><button type="button" aria-expanded="false">Are your prices drive-away?</button><div class="a">Our prices are shown + stamp duty, so the figure you see is the car's price before government stamp duty.</div></div>
+        <div class="q"><button type="button" aria-expanded="false">Can I see the auction sheet for a Japanese import?</button><div class="a">Yes. For import orders we send you the auction sheet and photos before we bid, so you decide with the full picture.</div></div>
+        <div class="q"><button type="button" aria-expanded="false">Do you buy cars?</button><div class="a">Yes. Send us photos and details and we'll make you a fair offer.</div></div>
+        <div class="q"><button type="button" aria-expanded="false">Do you deliver cars to regional WA?</button><div class="a">We don't offer transport. Buyers collect from our yard at 530 Albany Highway, Victoria Park. We're happy to do a video-call walk-around before you travel.</div></div>
+        <div class="q"><button type="button" aria-expanded="false">Do you offer rent-to-own?</button><div class="a">Yes. Ask us about rent-to-own and we'll explain how it works and whether it suits you.</div></div>
+      </div>
+    </div></section>
+  </div>
+
+  <!-- ================= CAR PAGE ================= -->
+  <div data-page="car" hidden>
+    <div class="wrap">
+      <div class="crumb"><a href="#">Buy a car</a> › <a href="#">SUVs</a> › 2009 Toyota Kluger Altitude</div>
+      <div class="vp">
+        <div>
+          <div class="gal">
+            <div class="main"><img id="mainImg" src="img/kluger-k1.jpg" alt="2009 Toyota Kluger Altitude, front three-quarter"><span class="flawtag" id="flawTag" hidden></span><span class="count" id="count">1 / 10</span></div>
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+
+          <div class="block"><h2>Walk-around video</h2><div class="video"><div><div class="play"></div><b>30-second walk-around</b><br><small>Engine start, exterior, cabin, boot. Shot in our photo bay.</small></div></div></div>
+
+          <div class="block"><h2>Honest condition</h2><p style="margin:0 0 12px;color:var(--mute);font-size:14.5px">Real marks, photographed close up. Tap to view.</p>
+            <div class="flaws">
+              <button type="button" class="flaw" data-i="2"><img src="img/kluger-k3.jpg" alt=""><div><b>Small door dent</b><span>Left side</span></div></button>
+              <button type="button" class="flaw" data-i="3"><img src="img/kluger-k4.jpg" alt=""><div><b>Roof paint peel</b><span>Right side, roof</span></div></button>
+            </div>
+          </div>
+
+          <div class="block"><h2>Highlights</h2><div class="hl"><span>3.5L V6 petrol</span><span>Automatic</span><span>Cruise control</span><span>Rear air vents</span><span>Nudge bar fitted</span><span>Tow bar fitted</span><span>Big cargo space</span><span>6-month warranty</span></div></div>
+
+          <div class="block"><h2>Specifications</h2><table>
+            <tr><td>Year</td><td>2009</td></tr><tr><td>Make and model</td><td>Toyota Kluger Altitude</td></tr><tr><td>Body</td><td>SUV</td></tr><tr><td>Kilometres</td><td>328,243 km</td></tr><tr><td>Engine</td><td>3.5L V6 petrol</td></tr><tr><td>Transmission</td><td>Automatic</td></tr><tr><td>Seats</td><td>5</td></tr><tr><td>Warranty</td><td>6 months</td></tr><tr><td>Location</td><td>530 Albany Hwy, Victoria Park WA</td></tr>
+          </table></div>
+        </div>
+
+        <aside class="panel">
+          <span class="k">IN THE YARD · STOCK 1DDP822</span>
+          <h1>2009 Toyota Kluger Altitude</h1>
+          <p class="tl">V6 family SUV</p>
+          <div class="pr">$5,459<small>+ stamp duty</small></div>
+          <div class="specs"><div><b>328,243</b><span>km</span></div><div><b>3.5L V6</b><span>Petrol</span></div><div><b>Auto</b><span>5 seats</span></div><div><b>6 months</b><span>Warranty</span></div></div>
+          <div class="actions">
+            <a class="btn pri" href="#">Enquire about this car</a>
+            <div class="two"><a class="btn out" href="#">Call</a><a class="btn out" href="#">WhatsApp</a></div>
+            <a class="btn ghost" href="#">Book a test drive</a>
+          </div>
+          <div class="visit">Open today until 6 pm · 530 Albany Hwy, Victoria Park</div>
+        </aside>
+      </div>
+    </div>
+    <section class="sec white" style="padding-top:36px"><div class="wrap">
+      <div class="sh"><div><h2>Similar cars</h2><p>Family SUVs in the yard now</p></div></div>
+      <div class="rail" id="simRail"></div>
+    </div></section>
+  </div>
+
+  <footer class="ft"><div class="wrap">
+    <div><img src="img/logo-h-white.svg" alt="Monsoor Motors"><p style="margin:0">Built on trust. Driven by community. Quality used cars, Japanese imports and fair offers on your car.</p></div>
+    <div><h4>Visit</h4><ul><li>530 Albany Highway</li><li>Victoria Park WA 6100</li><li>Mon–Fri 8:30 am – 6 pm</li><li>Sat 9 am – 5 pm · Sun by appt</li></ul></div>
+    <div><h4>Contact</h4><ul><li>0434 137 393</li><li>WhatsApp</li><li>info@monsoormotors.com.au</li><li>Facebook · Instagram</li></ul></div>
+    <div><h4>Cars</h4><ul><li>All stock</li><li>SUVs and 7 seaters</li><li>Japanese imports</li><li>Sell your car</li><li>Rent to own</li></ul></div>
+    <div class="legal"><span>© 2026 Monsoor Motors Pty Ltd · ABN 31 695 324 193 · MV Dealer Licence MD32748</span><span>Privacy · Terms</span></div>
+  </div></footer>
+
+  <div class="mbar"><a class="btn out" href="#">Call</a><a class="btn out" href="#">WhatsApp</a><a class="btn pri" href="#">Enquire</a></div>
+</div>
+</div>
+<p class="note">Mockup only. Cars and prices come from recent Monsoor listings and may have sold. Finance figures in [brackets] must come from the finance partner. Review count as on Google, Dec 2026.</p>
+
+<script>
+{
+  const CARS=[
+    {id:'volvo',t:'2019 Volvo S60 T5 R-Design',m:'108,572 km · 2.0L turbo petrol · Auto',p:19999,b:'Just arrived',hot:true,c:['small']},
+    {id:'mgzs',t:'2025 MG ZS Vibe',m:'54,421 km · One owner · Auto',p:18450,b:'One owner',c:['suv','small']},
+    {id:'outlander18',t:'2018 Mitsubishi Outlander ES',m:'102,037 km · 2.4L petrol · Auto',p:18950,b:'7 seats',c:['suv','seven']},
+    {id:'yaris',t:'2019 Toyota Yaris Ascent',m:'111,596 km · 1.3L petrol · Auto',p:13950,b:'Economical',c:['small']},
+    {id:'hiace',t:'2014 Toyota HiAce Commuter',m:'208,725 km · 3.0L turbo diesel · Auto',p:34990,b:'Wheelchair access',c:['work']},
+    {id:'outlander15',t:'2015 Mitsubishi Outlander LS',m:'256,085 km · Petrol · Auto',p:8730,b:'Under $10k',c:['suv']},
+    {id:'kluger',t:'2009 Toyota Kluger Altitude',m:'328,243 km · 3.5L V6 petrol · Auto',p:5459,b:'Under $10k',c:['suv']}
+  ];
+  const fmt=n=>'$'+n.toLocaleString('en-AU');
+  const card=c=>'<a class="car" href="#" data-id="'+c.id+'" data-p="'+c.p+'" data-c="'+c.c.join(' ')+'" data-t="'+c.t.toLowerCase()+' '+c.m.toLowerCase()+'"><div class="ph"><img src="img/card-'+c.id+'.jpg" alt="'+c.t+'" loading="lazy"><span class="badge'+(c.hot?' hot':'')+'">'+c.b+'</span></div><div class="bd"><h3>'+c.t+'</h3><div class="meta">'+c.m+'</div><div class="foot"><div class="price">'+fmt(c.p)+'<small>+ stamp duty</small></div><span class="go">View →</span></div></div></a>';
+  const rail=document.getElementById('rail');
+  rail.innerHTML=CARS.map(card).join('');
+  document.getElementById('simRail').innerHTML=CARS.filter(c=>c.c.includes('suv')&&c.id!=='kluger').map(card).join('');
+
+  // filtering
+  let chip='all';
+  const q=document.getElementById('q'),bud=document.getElementById('bud'),goBtn=document.getElementById('go'),countTxt=document.getElementById('countTxt');
+  function filter(){
+    const s=q.value.trim().toLowerCase().replace('7 seater','7 seats');let n=0;
+    rail.querySelectorAll('.car').forEach(el=>{
+      const ok=(chip==='all'||el.dataset.c.split(' ').includes(chip))&&(+el.dataset.p<=+bud.value)&&(!s||el.dataset.t.includes(s)||(s.includes('7')&&el.dataset.c.includes('seven')));
+      el.hidden=!ok;if(ok)n++;
+    });
+    goBtn.textContent='Show '+n+' car'+(n===1?'':'s');
+    countTxt.textContent=n+' car'+(n===1?'':'s')+' ready to inspect in Victoria Park';
+  }
+  document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;chip=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter()});
+  q.addEventListener('input',filter);bud.addEventListener('change',filter);
+  goBtn.addEventListener('click',()=>rail.scrollIntoView({behavior:'smooth',block:'center'}));
+  document.getElementById('prev').addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*0.8,behavior:'smooth'}));
+  document.getElementById('next').addEventListener('click',()=>rail.scrollBy({left:rail.clientWidth*0.8,behavior:'smooth'}));
+
+  // finance illustration (placeholder rate until partner supplies one)
+  const price=document.getElementById('price'),term=document.getElementById('term');
+  function calc(){
+    const P=+price.value,y=+term.value,r=0.0949/52,n=y*52;
+    const w=P*r/(1-Math.pow(1+r,-n));
+    document.getElementById('pv').textContent=fmt(P);document.getElementById('tv').textContent=y+' years';
+    document.getElementById('wk').textContent=fmt(Math.round(w))+'/wk';
+  }
+  price.addEventListener('input',calc);term.addEventListener('input',calc);calc();
+
+  // faq
+  document.getElementById('faq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.parentElement;const o=q.classList.toggle('open');b.setAttribute('aria-expanded',String(o))});
+
+  // gallery
+  const G=[['k1','Front three-quarter'],['k2','Front'],['k3','Left side','Small door dent'],['k4','Right side','Roof paint peel'],['k5','Rear'],['k6','Dashboard'],['k7','Driver seat'],['k8','Rear seats'],['k9','Boot'],['k10','Odometer']];
+  const th=document.getElementById('thumbs'),mi=document.getElementById('mainImg'),cnt=document.getElementById('count'),ft=document.getElementById('flawTag');
+  th.innerHTML=G.map((g,i)=>'<button type="button" data-i="'+i+'" aria-label="'+g[1]+'"'+(i===0?' aria-current="true"':'')+'><img src="img/kluger-'+g[0]+'.jpg" alt="" loading="lazy">'+(g[2]?'<span class="dot"></span>':'')+'</button>').join('');
+  function show(i){const g=G[i];mi.src='img/kluger-'+g[0]+'.jpg';mi.alt='2009 Toyota Kluger Altitude, '+g[1].toLowerCase();cnt.textContent=(i+1)+' / '+G.length;ft.hidden=!g[2];ft.textContent=g[2]?'Flaw shown: '+g[2]:'';th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)))}
+  th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+  document.querySelectorAll('.flaw').forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);document.querySelector('.gal').scrollIntoView({behavior:'smooth',block:'start'})}));
+
+  // page + view toggles
+  const site=document.getElementById('site'),stage=document.getElementById('stage');
+  document.getElementById('pageSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#pageSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('[data-page]').forEach(p=>p.hidden=p.dataset.page!==b.dataset.p);window.scrollTo({top:0})});
+  rail.addEventListener('click',e=>{const c=e.target.closest('.car');if(c&&c.dataset.id==='kluger'){e.preventDefault();document.querySelector('#pageSeg [data-p=car]').click()}});
+  document.getElementById('viewSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#viewSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));stage.classList.toggle('phone',b.dataset.v==='phone')});
+  document.querySelectorAll('.site a[href="#"]').forEach(a=>a.addEventListener('click',e=>{if(!a.closest('.car'))e.preventDefault()}));
+}
+</script>
+</body>
+</html>
