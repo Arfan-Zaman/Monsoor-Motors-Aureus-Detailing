@@ -1,6 +1,11 @@
 # Status
 
 
+## 23 Dec 2026: Aureus FAQs rewritten for SEO
+- **Did:** Reviewed the 7 live home-page FAQs and rewrote them as 18 answer-first FAQs: 10 home, 4 packages, 4 services, using live prices and times. Generated matching FAQPage schema and HTML for the developer. Noted the live phone links now use 0434 137 393.
+- **Files:** `SEO/Aureus-FAQs-SEO-2026-12-23.md`, `SEO/aureus-faq-snippets.html`, `SEO/_faq_header.md`, `Tools/aureus_faq_build.py`, playbook section 5
+- **Next:** Owner confirms water/power, rain rescheduling, outside-20 km and the 6-month sealant; then the developer pastes the snippets.
+
 ## 23 Dec 2026: Aureus tracking + blocking re-check
 - **Did:** Tracking: GA4 G-YP1CB1RYE1 receives page_view and phone_call_click (tested live; 2–3 test call-click events were sent on 23 Dec, so ignore them). Site code also sends generate_lead (contact, quote, chat) and booking_completed. GTM-WMZGTCMK holds a second GA4 ID G-44B3Y2N2YW and is loaded 3 times. No Google Ads tag, Meta Pixel not loaded (fbq undefined), no TikTok pixel, no Microsoft Clarity (the earlier audit was wrong on Clarity). Blocking: AI bots (OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot) 403, GPTBot 520; Googlebot 200; Bingbot 200 now (403 earlier). After about 30 requests my IP was blocked for 3+ minutes even as a normal browser, including robots.txt.
 - **Files:** none changed (check only)

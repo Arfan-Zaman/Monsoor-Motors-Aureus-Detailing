@@ -105,6 +105,7 @@ Run with: `/opt/miniconda3/bin/python -I "Tools/<script>.py"`
 | `docx_to_pdf.sh` | Exports a Word document to PDF through Microsoft Word (keeps Montserrat and the exact layout). Usage: `Tools/docx_to_pdf.sh "path/file.docx"`; the PDF is saved next to it. |
 | `upscale_esrgan.py` | Free local upscaler (Real-ESRGAN x4plus through spandrel, on the Apple GPU). `IN OUT [--out-scale 2] [--crop x0,y0,x1,y1]`. Model file: `~/Models/realesrgan/RealESRGAN_x4plus.pth` (64 MB, BSD-3, not in git). The raw output looks painted and invents marks on foam and tyres, so blend it 50/50 with a Lanczos plus unsharp-mask copy of the original (see the 16 Dec log) and check at full size. |
 | `subject_mask.swift` | Cuts out the main subject (a car) with macOS Vision subject lifting. Free, no credits. `swift Tools/subject_mask.swift /abs/in.jpg /abs/mask.png`, then use the mask as alpha (shrink it about 8 px for a clean edge). |
+| `aureus_faq_build.py` | Builds the Aureus Detailing SEO FAQs from one list: the review doc `SEO/Aureus-FAQs-SEO-2026-12-23.md` and copy-paste HTML + FAQPage JSON-LD `SEO/aureus-faq-snippets.html` (visible text and schema always match). Edit the `PAGES` list, then re-run. |
 
 Cutting a car out of its background: `Tools/subject_mask.swift` (above).
 
