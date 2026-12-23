@@ -1,3 +1,8 @@
+## 24 Dec 2026: Outlander 1GJC897 sale cards and captions (free)
+- **Did:** made the hero cut-out free with Apple Vision, rendered 7 v8 Editorial cards ($9,980, 206,108 km) and wrote the post and SEO captions. No credits used.
+- **Files:** `Monsoor Motors/Cars/Mitsubishi Outlander 1GJC897/` (cards.json, Final - Ready to Post/, Post Caption.md, Post Caption - SEO.md), `Monsoor Motors/Tools/cutout_vision.swift`, restored v7/v8 card tools and fonts, playbook.
+- **Next:** schedule the post on Facebook (6:30 to 9:30 pm Perth) and make the v8 reel if Arfan wants one.
+
 ## 24 Dec 2026: Outlander 1GJC897 studio display photos (done)
 - **Did:** made all 6 studio frames of the 2014 Outlander ES 4x4 (hero approved, then front, left side, rear 3/4, rear, driver seat). Real marks kept and checked on crops; white balance only. 12 credits.
 - **Files:** `Monsoor Motors/Cars/Mitsubishi Outlander 1GJC897/Generated/01-06*.jpg`, `Higgsfield prompts - studio clone.md`, `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`.

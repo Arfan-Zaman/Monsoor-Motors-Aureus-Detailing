@@ -1,0 +1,26 @@
+{
+  "car": {
+    "year": "2014",
+    "make": "Mitsubishi",
+    "model": "Outlander",
+    "model_full": "Outlander ES (4x4) ZJ MY14",
+    "tagline": "4x4 Family SUV",
+    "price": "$9,980",
+    "price_note": "Excl. govt charges",
+    "spec": "206,108 km",
+    "services": "BUY · SELL · IMPORT · FINANCE",
+    "stats": [["206,108", "KM"], ["2.4L", "PETROL"], ["AUTO", "4X4"], ["5", "SEATS"]],
+    "hero_name": "OUTLANDER",
+    "hero_sub": "ES 4x4 · ZJ MY14"
+  },
+  "source": "Generated",
+  "out": "Final - Ready to Post",
+  "cards": [
+    {"file": "01_front34.jpg", "out": "01_hero.jpg", "hero": true, "cutout": "01_front34_cutout.png"},
+    {"file": "02_front.jpg", "out": "02_front.jpg", "label": "Front view", "info": "All-wheel drive|4x4 / AWD"},
+    {"file": "03_left_side.jpg", "out": "03_side.jpg", "label": "Side view", "info": "Wheels|18-inch alloys"},
+    {"file": "04_rear34.jpg", "out": "04_rear34.jpg", "label": "Rear three-quarter", "info": "Parking made easy|Reverse camera + sensors"},
+    {"file": "05_rear.jpg", "out": "05_rear.jpg", "label": "Rear view", "info": "Ready to tow|Tow bar fitted"},
+    {"file": "06_driver_seat.jpg", "out": "06_driver_seat.jpg", "label": "Driver's seat", "info": "Comfort|Cruise + climate control"}
+  ]
+}

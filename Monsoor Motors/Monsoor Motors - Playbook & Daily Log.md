@@ -117,6 +117,7 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 | `Tools/car_sale_soundtrack.py` | Adds an original royalty-free soundtrack to a car carousel reel: 137 BPM slap house synthesised from scratch (no samples, no Content ID claims), timed to the slides, -14 LUFS. Run after the carousel: `python -I Tools/car_sale_soundtrack.py "Cars/<car folder>"`. Writes "<year> <make> <model> <rego> - Reel with music.mp4". |
 | `Tools/sky_drama.py` | Deepens the sky in a billboard photo (polariser gradient + cloud clarity) without touching the billboard; give the face corners and horizon line. |
 | `Tools/billboard_artwork_swap.py` | Puts flat billboard artwork onto a billboard photo by its four corners, keeping the photo's light falloff and grain; brand colours unchanged. Used for the 15 Dec profile picture. |
+| `Tools/cutout_vision.swift` | Free car cut-out for the hero card (no credits): `swift Tools/cutout_vision.swift IN.jpg OUT.png` uses Apple Vision's subject mask. Clean edges on studio frames. |
 | `Tools/car_sale_cards_v3.py` | Sale cards design v3 "bold block": giant model name tucked behind the car (uses the hero cut-out), stamped orange price block, number tiles (`car["stats"]` in cards.json), caption bar and card counter on slides. Same cards.json as v1. |
 | `Tools/car_sale_reel_v3.py` | Animation for v3 cards: shutters open, letters drop behind the car, price stamps and counts up, tiles flip; then cards push up with a slow drift. Optional second argument is a music file (trimmed, faded, levelled to -14 LUFS). `preview 1.2 3.0` writes stills. Do not run it with a `pkill -f headless` watchdog in the same shell line (it kills the shell). |
 | `Tools/car_sale_reel_v4.py` | Animation v4 "drop" for v3 cards: the car falls into the empty studio, squashes, kicks up dust and an orange floor ring, then the model name falls in behind it; slides use mixed transitions. Needs an empty-room plate (`"plate"` on the hero card in cards.json). Car options `name_style` and `name_cap` set the big name colour and size. `car_sale_reel_v4.py "Cars/<folder>" [music]`, or `preview 0.9 1.3` for check frames. |
@@ -297,3 +298,9 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Found Billboard C and D (plain-sky backgrounds, 4 Dec) carry the old banner design, not the 5 Dec final (no cars, big stacked logo, licence MD32748).
 - Made the Facebook profile picture without credits: final vector artwork warped onto Billboard D's face, light matched, square crop. Also saved as Billboard E (4K). New tool `Tools/billboard_artwork_swap.py`.
 - Owner asked for a more dramatic sky: deeper blue at the top, crisper clouds, billboard unchanged. Saved as the Dramatic-Sky version; new tool `Tools/sky_drama.py`.
+
+### 24 Dec 2026 (Mitsubishi Outlander ES 4x4 1GJC897)
+- Six studio display photos from the Drive folder (hero approved first), real marks kept: chip on the front-left bumper, scratch band on the rear bumper, rusty tow ball mount. 12 credits, all first takes, white balance only.
+- v8 Editorial cards (7) and captions made free on this Mac: $9,980 excl. govt charges, 206,108 km, from the listing. Files in `Cars/Mitsubishi Outlander 1GJC897/Final - Ready to Post/`. Not scheduled.
+- `car_sale_cards_v8.py`, `car_sale_cards_v7.py`, `car_sale_reel_v8.py` and the Display (OFL) fonts were missing from this checkout; restored from git. New free hero cut-out tool `Tools/cutout_vision.swift` (section 5).
+
