@@ -1,3 +1,8 @@
+## 24 Dec 2026: Forester 1GRE955 + Accord 1DFT979 studio sets, cards, captions
+- **Did:** studio frames with a real brand-studio lighting/camera setup (Forester 3, Accord 6; 20 credits), real marks kept, AWB only; v8 cards and captions with prices a little under the website (Forester $15,990, Accord $4,780). Swift 1GLC872 skipped: no exterior photos anywhere. Saved the method as skill `.claude/skills/car-studio-clone/`.
+- **Files:** `Monsoor Motors/Cars/Subaru Forester 1GRE955/`, `Monsoor Motors/Cars/Honda Accord 1DFT979/`, `Monsoor Motors/Cars/Suzuki Swift 1GLC872/README.md`, skill, generation log.
+- **Next:** Arfan confirms the lower prices, then schedule both posts; get exterior photos of the Swift.
+
 ## 24 Dec 2026: stock check, website vs Facebook Page
 - **Did:** compared the 21 cars on monsoormotors.com.au/stock-list with the Facebook Page feed (facebook.com/MonsoorMotorsPerth) and Business Suite posts for 2026, plus local car folders.
 - **Not posted on their own yet (11):** 2012 Pajero GLS LWB 4x4 $17,800; 2018 Subaru Forester 2.5i-L $16,490; 2016 RAV4 GX $15,980; 2017 Subaru Outback 2.0D $14,599; 2016 ASX LS $13,950; 2010 Yaris YR $8,990; 2010 Suzuki Swift EZ $5,980; 2011 Kia Cerato S; 2009 Hyundai i30 cw SX; 2006 Honda Jazz GLi and 2009 Honda Accord VTi (only in the 17 Dec December Special round-up). 2014 Outlander ES 4x4 is scheduled for 24 Dec.

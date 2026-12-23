@@ -1,0 +1,12 @@
+{
+  "car": {"year": "2018", "make": "Subaru", "model": "Forester", "model_full": "Forester 2.5i-L MY18", "tagline": "AWD Family SUV",
+    "price": "$15,990", "price_note": "Excl. govt charges", "spec": "168,395 km", "services": "BUY · SELL · IMPORT · FINANCE",
+    "stats": [["168,395", "KM"], ["2.5L", "PETROL"], ["AUTO", "AWD"], ["5", "SEATS"]],
+    "hero_name": "FORESTER", "hero_sub": "2.5i-L · AWD · MY18"},
+  "source": "Generated", "out": "Final - Ready to Post",
+  "cards": [
+    {"file": "01_front34.jpg", "out": "01_hero.jpg", "hero": true, "cutout": "01_front34_cutout.png"},
+    {"file": "02_front.jpg", "out": "02_front.jpg", "label": "Front view", "info": "All-wheel drive|Subaru AWD"},
+    {"file": "03_left_side.jpg", "out": "03_side.jpg", "label": "Side view", "info": "Rego to|May 2027"}
+  ]
+}

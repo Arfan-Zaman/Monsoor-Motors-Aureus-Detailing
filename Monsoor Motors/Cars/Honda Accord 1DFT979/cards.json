@@ -1,0 +1,15 @@
+{
+  "car": {"year": "2009", "make": "Honda", "model": "Accord", "model_full": "Accord VTi", "tagline": "Comfortable Family Sedan",
+    "price": "$4,780", "price_note": "Excl. govt charges", "spec": "288,007 km", "services": "BUY · SELL · IMPORT · FINANCE",
+    "stats": [["288,007", "KM"], ["2.4L", "PETROL"], ["AUTO", "SEDAN"], ["5", "SEATS"]],
+    "hero_name": "ACCORD", "hero_sub": "VTi · 2.4L · Auto"},
+  "source": "Generated", "out": "Final - Ready to Post",
+  "cards": [
+    {"file": "01_front34.jpg", "out": "01_hero.jpg", "hero": true, "cutout": "01_front34_cutout.png"},
+    {"file": "02_front.jpg", "out": "02_front.jpg", "label": "Front view", "info": "Engine|Honda 2.4L petrol"},
+    {"file": "03_right_side.jpg", "out": "03_side.jpg", "label": "Side view", "info": "Room for five|Spacious sedan"},
+    {"file": "04_front34_left.jpg", "out": "04_front34.jpg", "label": "Front three-quarter", "info": "Big boot|Large boot space"},
+    {"file": "05_dashboard.jpg", "out": "05_dashboard.jpg", "label": "Dashboard", "info": "Comfort|Cruise + air con"},
+    {"file": "06_driver_seat.jpg", "out": "06_driver_seat.jpg", "label": "Driver's seat", "info": "Easy to drive|Automatic"}
+  ]
+}
