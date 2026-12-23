@@ -1,6 +1,11 @@
 # Status
 
 
+## 23 Dec 2026: Monsoor plan calibrated with real sales
+- **Did:** Owner said (voice call) Monsoor sells about 5–7 cars a week. That gives a review rate of ~23–32%, which re-calibrated competitor sales (JL ~15/wk, QC ~7, Auto Japan ~4–5) and puts Monsoor at roughly 40–84 enquiries/week (uncounted).
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-23 Competitor Research - 50 Leads a Week Plan.md`
+- **Next:** Count every enquiry by source for 2 weeks before setting ad spend.
+
 ## 23 Dec 2026: Monsoor competitor research + 50 leads/week plan
 - **Did:** Owner clarified the research was for Monsoor Motors, not Aureus. Measured Maps reviews and review speed (Monsoor 5.0 from 40, ~1.6/week; QC Motor Group next door ~2/week; JL Motors ~4/week; Auto Japan ~1.2/week). Google ads: only John Hughes (500+) and Westside (75) advertise; independents 0. Meta: QC runs 3 stock carousels ("130+ vehicles in stock"). Estimated leads/week and built a channel plan.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-23 Competitor Research - 50 Leads a Week Plan.md`

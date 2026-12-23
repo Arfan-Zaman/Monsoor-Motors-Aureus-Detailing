@@ -37,7 +37,22 @@ Assumptions (common rules of thumb, not measured): **20–40%** of buyers leave 
 | AUTO JAPAN | ~1.2 | 3–6 | **~24–72** |
 | Perth City Auto Group | ~0.3 | 1–2 | **~8–24** |
 
-⚠️ Monsoor's own row is the one to check: if you already know your real sales and enquiries per week, those replace this estimate and make the others more accurate. Some of your reviews may come from Aureus or friends, which would push your real number lower.
+### Calibrated with Monsoor's real sales (owner, 23 Dec 2026, on a voice call: about 5–7 cars a week)
+Monsoor gets ~1.6 reviews a week from 5–7 sales, so **about 23–32% of buyers leave a review**. That sits inside the assumed range, so the method holds. Using ~27%:
+
+| Dealer | Reviews/week | Sales/week (calibrated est.) | Leads/week (est., 8–12 per sale) |
+|---|---|---|---|
+| JL Motors | ~4 | **~15** | ~120–180 |
+| QC Motor Group | ~2 | **~7** | ~56–84 |
+| **Monsoor Motors** | ~1.6 | **5–7 (real)** | **~40–84** |
+| AUTO JAPAN | ~1.2 | **~4–5** | ~36–54 |
+| Perth City Auto Group | ~0.3 | **~1** | ~8–12 |
+
+**What it means for the 50 target:** at 5–7 sales a week, Monsoor is probably already receiving roughly 40–80 enquiries a week across phone, carsales, Marketplace, walk-ins and the web. Nobody is counting them, though. Two possibilities:
+- If the real count is **below 50**, Monsoor converts unusually well, and more leads (the channels below) turn straight into sales.
+- If it's **already around 50**, the goal becomes **quality and conversion**: faster replies, follow-up, finance and trade-in offers. Grow from 5–7 to 8–10 sales a week, rather than simply adding leads.
+
+**First step either way:** count every enquiry by source for 2 weeks (a simple sheet is fine) before deciding how much to spend.
 
 ## 3. Where 50 leads a week comes from [Estimate, plan]
 | Channel | What to do | Target leads/week |
