@@ -1,6 +1,11 @@
 # Status
 
 
+## 23 Dec 2026: Aureus competitor research + 50 leads/week plan
+- **Did:** Pulled Perth keyword volumes (car detailing perth 2,400/mo, ceramic coating perth 1,000, mobile car detailing perth 590), Maps review counts and review speed (Perth Detailing Centre ~2/week, Sharkey ~1.2, Detailer Co ~0.85), Google ads (Perth Detailing Centre 10 live, Detailer Co 2) and Meta ads (none from Perth detailers). Estimated competitor leads/week and built a channel plan to reach 50.
+- **Files:** `Aureus Detailing/Competitor Research 2026-12-23 - 50 Leads a Week Plan.md`
+- **Next:** Install the Meta Pixel and Google Ads conversion; owner sets the ad budget; launch Google Search first.
+
 ## 23 Dec 2026: Aureus FAQs rewritten for SEO
 - **Did:** Reviewed the 7 live home-page FAQs and rewrote them as 18 answer-first FAQs: 10 home, 4 packages, 4 services, using live prices and times. Generated matching FAQPage schema and HTML for the developer. Noted the live phone links now use 0434 137 393.
 - **Files:** `SEO/Aureus-FAQs-SEO-2026-12-23.md`, `SEO/aureus-faq-snippets.html`, `SEO/_faq_header.md`, `Tools/aureus_faq_build.py`, playbook section 5
