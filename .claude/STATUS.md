@@ -3,6 +3,11 @@
 - **Files:** `Monsoor Motors/Cars/Subaru Forester 1GRE955/`, `Monsoor Motors/Cars/Honda Accord 1DFT979/`, `Monsoor Motors/Cars/Suzuki Swift 1GLC872/README.md`, skill, generation log.
 - **Next:** Arfan confirms the lower prices, then schedule both posts; get exterior photos of the Swift.
 
+## 24 Dec 2026 — v9 "Coral Atelier" sale cards (concept)
+- **What I did:** New card design in coral (#FF7452 / #FF9B7E) and soft navy (#1E3150 → #101C30). Solid coral model name behind the car (no neon), frosted soft-navy price panel, coral phone button, hairline spec row, fine grain. Rendered Forester (4 cards) and Accord (7 cards) as concepts; the v8 finals are untouched.
+- **Files:** `Monsoor Motors/Tools/car_sale_cards_v9.py`; `Cars/Subaru Forester 1GRE955/Concept v9 - Coral Navy/`; `Cars/Honda Accord 1DFT979/Concept v9 - Coral Navy/`.
+- **Next:** Arfan approves v9 → use as the posting set (and confirm $15,990 / $4,780), then schedule both posts in Business Suite.
+
 ## 24 Dec 2026: stock check, website vs Facebook Page
 - **Did:** compared the 21 cars on monsoormotors.com.au/stock-list with the Facebook Page feed (facebook.com/MonsoorMotorsPerth) and Business Suite posts for 2026, plus local car folders.
 - **Not posted on their own yet (11):** 2012 Pajero GLS LWB 4x4 $17,800; 2018 Subaru Forester 2.5i-L $16,490; 2016 RAV4 GX $15,980; 2017 Subaru Outback 2.0D $14,599; 2016 ASX LS $13,950; 2010 Yaris YR $8,990; 2010 Suzuki Swift EZ $5,980; 2011 Kia Cerato S; 2009 Hyundai i30 cw SX; 2006 Honda Jazz GLi and 2009 Honda Accord VTi (only in the 17 Dec December Special round-up). 2014 Outlander ES 4x4 is scheduled for 24 Dec.
