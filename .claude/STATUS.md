@@ -1,3 +1,9 @@
+## 24 Dec 2026: stock check, website vs Facebook Page
+- **Did:** compared the 21 cars on monsoormotors.com.au/stock-list with the Facebook Page feed (facebook.com/MonsoorMotorsPerth) and Business Suite posts for 2026, plus local car folders.
+- **Not posted on their own yet (11):** 2012 Pajero GLS LWB 4x4 $17,800; 2018 Subaru Forester 2.5i-L $16,490; 2016 RAV4 GX $15,980; 2017 Subaru Outback 2.0D $14,599; 2016 ASX LS $13,950; 2010 Yaris YR $8,990; 2010 Suzuki Swift EZ $5,980; 2011 Kia Cerato S; 2009 Hyundai i30 cw SX; 2006 Honda Jazz GLi and 2009 Honda Accord VTi (only in the 17 Dec December Special round-up). 2014 Outlander ES 4x4 is scheduled for 24 Dec.
+- **Files:** this file only.
+- **Next:** Arfan picks which cars to do next (photos from Drive, studio frames, v8 cards).
+
 ## 24 Dec 2026: Outlander 1GJC897 Facebook post scheduled
 - **Did:** scheduled the photo post (7 v8 cards + Facebook caption) on the Monsoor Motors Page for Thu 24 Dec 2026, 4:30 pm Perth (7:00 pm in Business Suite, Adelaide time). Checked it is in the Planner. No boost.
 - **Files:** playbook daily log, this file.
