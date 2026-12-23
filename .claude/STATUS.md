@@ -1,3 +1,8 @@
+## 24 Dec 2026: Outlander 1GJC897 Facebook post scheduled
+- **Did:** scheduled the photo post (7 v8 cards + Facebook caption) on the Monsoor Motors Page for Thu 24 Dec 2026, 4:30 pm Perth (7:00 pm in Business Suite, Adelaide time). Checked it is in the Planner. No boost.
+- **Files:** playbook daily log, this file.
+- **Next:** check the Planner again tomorrow morning in case it drops out; v8 reel if Arfan wants one.
+
 ## 24 Dec 2026: Outlander 1GJC897 sale cards and captions (free)
 - **Did:** made the hero cut-out free with Apple Vision, rendered 7 v8 Editorial cards ($9,980, 206,108 km) and wrote the post and SEO captions. No credits used.
 - **Files:** `Monsoor Motors/Cars/Mitsubishi Outlander 1GJC897/` (cards.json, Final - Ready to Post/, Post Caption.md, Post Caption - SEO.md), `Monsoor Motors/Tools/cutout_vision.swift`, restored v7/v8 card tools and fonts, playbook.

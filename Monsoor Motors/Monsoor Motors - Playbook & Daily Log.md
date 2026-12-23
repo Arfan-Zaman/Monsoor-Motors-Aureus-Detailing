@@ -303,4 +303,4 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Six studio display photos from the Drive folder (hero approved first), real marks kept: chip on the front-left bumper, scratch band on the rear bumper, rusty tow ball mount. 12 credits, all first takes, white balance only.
 - v8 Editorial cards (7) and captions made free on this Mac: $9,980 excl. govt charges, 206,108 km, from the listing. Files in `Cars/Mitsubishi Outlander 1GJC897/Final - Ready to Post/`. Not scheduled.
 - `car_sale_cards_v8.py`, `car_sale_cards_v7.py`, `car_sale_reel_v8.py` and the Display (OFL) fonts were missing from this checkout; restored from git. New free hero cut-out tool `Tools/cutout_vision.swift` (section 5).
-
+- Photo post (7 cards + Facebook caption) scheduled in Business Suite for **Thu 24 Dec 2026, 7:00 pm Adelaide = 4:30 pm Perth** (owner's time, asked late Wed night Perth, so "tomorrow" = Thu). Boost declined. Done in Claude in Chrome; the Add photo/video picker was bypassed by capturing the page's file input, then file_upload.
