@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 23 Dec 2026: C-HR merged into one A$25 ad set, score 100 (still draft)
+- **Did:** Deleted draft Set B, one ad set at A$25/day, broader audience (18–65+, 22 car-buyer hints), applied Meta's location-interest tip -> score 100, audience 3.4–4.0M. Fixed Threads placement on Ad 1; checked all placements; review panel shows no errors. Tracker task updated to one ad set (reel vs carousel).
+- **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/README - Setup, Research, Copy.md`; scheduled task `monsoor-chr-ab-test-6h-tracker`.
+- **Next:** owner confirms account details + payment, then publishes.
+
 ## 23 Dec 2026: C-HR A/B test built as DRAFT in new ad account 2417628355652381
 - **Did:** Researched competitors (WA C-HR Hybrid G at $25,990–27,990 with 71–82k km) and geography; built campaign "C-HR Hybrid Pre-Booking – Leads – Perth Metro – Jan 2027" with SET A interest-guided and SET B pure broad, A$15/day each, budget sharing off, Perth 50 km + Mandurah, ends 1 Feb 2027. Two ads per set: Reel (January angle) and Carousel 8 cards (44,000 km + price angle), SEO copy, C-HR Messenger FAQs, Book now, all AI enhancements off. Built 1:1 and 4:5 videos for feeds/Explore. Review panel: no errors. NOT published. Added 6-hourly tracker task.
 - **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/README - Setup, Research, Copy.md`; scheduled task `monsoor-chr-ab-test-6h-tracker`.

@@ -4,7 +4,14 @@ Ad account 2417628355652381 "Monsoor Motors" (AUD, Perth GMT+8), business portfo
 Campaign: "C-HR Hybrid Pre-Booking – Leads – Perth Metro – Jan 2027" (Leads, instant forms, ad set budgets, budget sharing OFF, ends 1 Feb 2027 00:00 Perth).
 Form: "C-HR pre-booking v2 – 17 Dec 2026 (no deposit/finance wording)", SMS verification on. Messenger follow-up chat on (C-HR FAQs). Financial-services box unticked. Multi-advertiser off. All AI enhancements off.
 
-## Test design (one variable: audience)
+## UPDATE 23 Dec 2026 (later): merged into ONE ad set, A$25/day, score 100
+- Set B (pure broad) deleted at Arfan's request; Set A renamed "C-HR – Broad car buyers (Advantage+ with hints) – Perth 50 km + Mandurah – A$25".
+- Audience broadened: age 18–65+; added Mazda, Hyundai, Kia, Mitsubishi Motors, Nissan, Subaru, Automobiles, Family car, behaviour Engaged Shoppers (22 hints in total).
+- Applied Meta's last recommendation "reach people interested in your selected cities" (also people elsewhere in Australia interested in Perth/Mandurah) -> campaign score 100, estimated audience 3.4–4.0M.
+- Placements checked in Advanced preview: Ad 1 Threads fixed (Use Facebook Page). Only WhatsApp Status is skipped (SMS-verified form); Ad 2 carousel also can't show in Facebook in-stream reels, which Ad 1 covers. Review panel: no errors. Still DRAFT.
+- The test is now reel vs carousel wording inside one ad set.
+
+## Original test design (one variable: audience)
 | Set | Strategy | Budget | Location | Audience |
 |---|---|---|---|---|
 | A | Interest-guided | A$15/day | Perth +31 mi (50 km) + Mandurah +10 mi; "reach people interested in location" OFF | Advantage+ with suggestions: age 22–65+; Toyota, Toyota Prius/Corolla/RAV4, Hybrids, Hybrid electric vehicle, Crossover, SUVs, Used car, Car dealership, Vehicle Sales Websites, Honda, Uber, behaviour Commuters (~1.0–1.2M) |
