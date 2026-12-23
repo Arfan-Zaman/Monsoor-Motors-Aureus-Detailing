@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: Outlander 1GJC897 studio display photos (hero made)
+- **Did:** pulled the 16 Drive photos and the website listing (2014 Outlander ES 4x4, 206,108 km), listed the real marks on close crops, made the hero front three-quarter in the grey studio (2 credits).
+- **Files:** `Monsoor Motors/Cars/Mitsubishi Outlander 1GJC897/` (Original/, Generated/01_front34.jpg, Higgsfield prompts - studio clone.md).
+- **Next:** on Arfan's OK, make 02 front, 03 left side, 04 rear 3/4, 05 rear, 06 driver seat (10 credits), white balance only, then log.
+
 ## 22 Dec 2026: Daily ads report (21 Dec data)
 - **Did:** Read Kabir and old ad accounts (read only). Both spent US$0 on 21 Dec: the Kabir campaigns are Off, and the old account's 4 ads show Active but did not deliver. No new leads. Filled the 21 Dec row in Daily Insights.
 - **Files:** `Lead Tracker - Dec Special Messenger.xlsx` (in the bangladesh-gadget-market worktree).
