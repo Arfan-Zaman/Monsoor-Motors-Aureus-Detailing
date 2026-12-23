@@ -1,6 +1,11 @@
 # Status
 
 
+## 23 Dec 2026: C-HR lead form review
+- **Did:** Read the live C-HR pre-booking v2 form in Meta Business Suite (view only). It has 6 screens, Higher intent and SMS code verification. 1 lead so far, 0 targeted. Main blocker: SMS verification. Also check booked models and the "within one business day" promise over the holidays.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-16 C-HR Pre-Booking - Brief for Ad Expert/Lead Form Review 2026-12-23/` (README + 3 screenshots)
+- **Next:** Owner duplicates to v3 with verification off and only available models, then switches the ad.
+
 ## 23 Dec 2026: Monsoor plan calibrated with real sales
 - **Did:** Owner said (voice call) Monsoor sells about 5–7 cars a week. That gives a review rate of ~23–32%, which re-calibrated competitor sales (JL ~15/wk, QC ~7, Auto Japan ~4–5) and puts Monsoor at roughly 40–84 enquiries/week (uncounted).
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-23 Competitor Research - 50 Leads a Week Plan.md`
