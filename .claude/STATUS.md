@@ -1,3 +1,8 @@
+## 24 Dec 2026: Outlander 1GJC897 studio display photos (done)
+- **Did:** made all 6 studio frames of the 2014 Outlander ES 4x4 (hero approved, then front, left side, rear 3/4, rear, driver seat). Real marks kept and checked on crops; white balance only. 12 credits.
+- **Files:** `Monsoor Motors/Cars/Mitsubishi Outlander 1GJC897/Generated/01-06*.jpg`, `Higgsfield prompts - studio clone.md`, `.claude/skills/aureus-video-studio/assets/GENERATION-LOG.md`.
+- **Next:** sale cards and caption for this car if Arfan wants them.
+
 # Status
 
 

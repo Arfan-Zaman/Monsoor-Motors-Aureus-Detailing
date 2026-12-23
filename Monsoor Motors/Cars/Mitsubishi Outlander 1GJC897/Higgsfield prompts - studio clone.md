@@ -23,12 +23,15 @@ Left out: a dirt smudge on the rear glass (cleaning, not condition). Studio shot
 
 Upload ids (CLI, account info@): front-left 3/4 `641e8e4d`, front `f2a07ddb`, left side `74988a3b`, rear-right 3/4 `a0ad3fe2`, rear `5f044e41`, driver seat `8343f771`.
 
-## Jobs
-| Shot | References | Job | Status |
+## Jobs (all kept; white balance only with `Tools/awb_fix.py --stretch 0`, grey wall as the neutral box)
+| Shot | File | References | Job |
 |---|---|---|---|
-| 01 front three-quarter (hero) | front-left 3/4 + left side + room | `695920b8-f767-44bd-997b-5d9675995dad` | Made; chip kept; waiting for Arfan's OK |
-| 02 front | front + hero | | Planned |
-| 03 left side | left side + hero | | Planned |
-| 04 rear three-quarter | rear-right 3/4 + hero | | Planned |
-| 05 rear | rear + hero | | Planned |
-| 06 driver seat / dashboard | driver seat photo | | Planned |
+| 01 front three-quarter (hero) | 01_front34.jpg | front-left 3/4 + left side + room | `695920b8-f767-44bd-997b-5d9675995dad` |
+| 02 front | 02_front.jpg | front + hero | `e51b876d-f7c1-4fa7-ba0f-cd65d114eb76` |
+| 03 left side | 03_left_side.jpg | left side + hero | `3e7ca1cd-67a5-402b-bff4-6bc26de29813` |
+| 04 rear three-quarter | 04_rear34.jpg | rear-right 3/4 + rear + hero | `2cc9cf17-46b6-4aa4-b543-2913a99dbac5` |
+| 05 rear | 05_rear.jpg | rear + hero | `04fdc645-ff77-417f-9706-d666e9ee0f89` |
+| 06 driver seat and dashboard | 06_driver_seat.jpg | driver seat photo + hero (studio seen through the glass) | `45c2c43e-4031-4b50-b526-9a14c23927bd` |
+
+Checked on full-size crops: front-left chip, rear bumper scratch band and rusty tow ball mount all match the real photos; nothing extra added. Hero approved by Arfan on 24 Dec 2026.
+Credits: 12 (6 frames at 2 each). Full prompt text is stored with each job in Higgsfield.
