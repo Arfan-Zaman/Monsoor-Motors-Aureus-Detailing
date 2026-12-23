@@ -297,3 +297,5 @@ Cutting a car out of its background: macOS built-in subject detection (Vision) v
 - Found Billboard C and D (plain-sky backgrounds, 4 Dec) carry the old banner design, not the 5 Dec final (no cars, big stacked logo, licence MD32748).
 - Made the Facebook profile picture without credits: final vector artwork warped onto Billboard D's face, light matched, square crop. Also saved as Billboard E (4K). New tool `Tools/billboard_artwork_swap.py`.
 - Owner asked for a more dramatic sky: deeper blue at the top, crisper clouds, billboard unchanged. Saved as the Dramatic-Sky version; new tool `Tools/sky_drama.py`.
+
+- 24 Dec 2026: homepage SEO copy for the new website written (`SEO/content/2026-12-24-homepage-new-website.md`). Title "Used Cars & Japanese Hybrid Imports Perth | Monsoor Motors", H1 "Quality used cars & Japanese hybrid imports in Perth". Recommended dropping "Premium & JDM" and the unverified 120-point / review-count claims.

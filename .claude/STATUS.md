@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: new website homepage SEO copy
+- **Did:** wrote the full front page copy for the new website: title, meta, H1, hero, 9 sections, FAQ, AutoDealer schema, and a list of design claims to change (Premium & JDM, 120-point, hello@ email).
+- **Files:** `SEO/content/2026-12-24-homepage-new-website.md`, SEO agent logs
+- **Next:** owner confirms opening hours, 120-point checklist, Google review count, import steps and finance disclaimer; then hand to the developer.
+
 ## 24 Dec 2026: black Prado 250 photos from Wikimedia
 - **Did:** found and downloaded the 5 black (Black Mica) 250-series Prado photos on Wikimedia Commons, all CC BY-SA 4.0 by Ethan Llamas, ranked in CREDITS.md. None is labelled as a Kakadu (they are Philippine-spec 2.4 Turbo).
 - **Files:** `Cars/Toyota Prado 250 (black) - Wikimedia reference/` (5 JPGs + CREDITS.md)
