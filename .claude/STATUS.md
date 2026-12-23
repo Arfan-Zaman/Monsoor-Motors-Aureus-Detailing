@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: black Prado 250 photos from Wikimedia
+- **Did:** found and downloaded the 5 black (Black Mica) 250-series Prado photos on Wikimedia Commons, all CC BY-SA 4.0 by Ethan Llamas, ranked in CREDITS.md. None is labelled as a Kakadu (they are Philippine-spec 2.4 Turbo).
+- **Files:** `Cars/Toyota Prado 250 (black) - Wikimedia reference/` (5 JPGs + CREDITS.md)
+- **Next:** blur plates and add the credit line if used in a post or ad.
+
 ## 22 Dec 2026: Daily ads report (21 Dec data)
 - **Did:** Read Kabir and old ad accounts (read only). Both spent US$0 on 21 Dec: the Kabir campaigns are Off, and the old account's 4 ads show Active but did not deliver. No new leads. Filled the 21 Dec row in Daily Insights.
 - **Files:** `Lead Tracker - Dec Special Messenger.xlsx` (in the bangladesh-gadget-market worktree).
