@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 23 Dec 2026: C-HR A/B test built as DRAFT in new ad account 2417628355652381
+- **Did:** Researched competitors (WA C-HR Hybrid G at $25,990–27,990 with 71–82k km) and geography; built campaign "C-HR Hybrid Pre-Booking – Leads – Perth Metro – Jan 2027" with SET A interest-guided and SET B pure broad, A$15/day each, budget sharing off, Perth 50 km + Mandurah, ends 1 Feb 2027. Two ads per set: Reel (January angle) and Carousel 8 cards (44,000 km + price angle), SEO copy, C-HR Messenger FAQs, Book now, all AI enhancements off. Built 1:1 and 4:5 videos for feeds/Explore. Review panel: no errors. NOT published. Added 6-hourly tracker task.
+- **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/README - Setup, Research, Copy.md`; scheduled task `monsoor-chr-ab-test-6h-tracker`.
+- **Next:** owner confirms account details + payment, then publishes. WhatsApp alerts need a connector or Meta lead-notification setting.
+
 ## 19 Dec 2026: Dec Special published in old account 329182567 (on Arfan's request)
 - **Did:** Turned the ad set "Dec Special – Perth 23 postcodes – Messenger" On and published only Dec Special items (campaign, ad set, SUVs ad; the Cars ad edits were already live). Unticked the 3 "Vote for Mohammod Monsor" deletions; they stay unpublished. All 4 ads (Cars, SUVs, C-HR reel, C-HR carousel) are now in Meta review (In review / Processing / Preparing). Audience: Perth postcodes only, 8 am–9 pm viewer time, "financial products" box unticked.
 - **Budget:** the live Dec Special campaign budget is US$29.32/day (my earlier US$20 draft was not kept). Arfan said "dont increase budget"; nothing was raised. One attempt to set US$20 did not save; budget left at US$29.32. Meta shows a warning suggesting more budget; ignored.
