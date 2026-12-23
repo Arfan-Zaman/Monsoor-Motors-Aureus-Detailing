@@ -1,6 +1,11 @@
 # Status
 
 
+## 23 Dec 2026: Monsoor competitor research + 50 leads/week plan
+- **Did:** Owner clarified the research was for Monsoor Motors, not Aureus. Measured Maps reviews and review speed (Monsoor 5.0 from 40, ~1.6/week; QC Motor Group next door ~2/week; JL Motors ~4/week; Auto Japan ~1.2/week). Google ads: only John Hughes (500+) and Westside (75) advertise; independents 0. Meta: QC runs 3 stock carousels ("130+ vehicles in stock"). Estimated leads/week and built a channel plan.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-23 Competitor Research - 50 Leads a Week Plan.md`
+- **Next:** Owner gives real weekly sales and leads; install tracking; rebuild the Meta account; launch Google Search.
+
 ## 23 Dec 2026: Aureus competitor research + 50 leads/week plan
 - **Did:** Pulled Perth keyword volumes (car detailing perth 2,400/mo, ceramic coating perth 1,000, mobile car detailing perth 590), Maps review counts and review speed (Perth Detailing Centre ~2/week, Sharkey ~1.2, Detailer Co ~0.85), Google ads (Perth Detailing Centre 10 live, Detailer Co 2) and Meta ads (none from Perth detailers). Estimated competitor leads/week and built a channel plan to reach 50.
 - **Files:** `Aureus Detailing/Competitor Research 2026-12-23 - 50 Leads a Week Plan.md`
