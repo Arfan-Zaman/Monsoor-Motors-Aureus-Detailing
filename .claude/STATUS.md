@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: Website cars CSV (site is down)
+- **Did:** monsoormotors.com.au returns error 500 on every page (Laravel "Vite manifest not found": the `public/build` folder is missing on the server). Debug mode is on, so the error page shows server paths and code publicly. Built a CSV of the 20 cars listed in the sitemap (stock no, year, make, model, variant, link). Price and km are blank because the car pages are down. No Wayback copy exists. Not yet sent to Humayun on WhatsApp.
+- **Files:** `Website Stock/monsoormotors-website-cars-2026-12-24.csv`.
+- **Next:** Developer to upload the built assets (`npm run build` → `public/build`) and set `APP_DEBUG=false`. Then re-pull the CSV with price and km, and send to Humayun.
+
 ## 22 Dec 2026: Daily ads report (21 Dec data)
 - **Did:** Read Kabir and old ad accounts (read only). Both spent US$0 on 21 Dec: the Kabir campaigns are Off, and the old account's 4 ads show Active but did not deliver. No new leads. Filled the 21 Dec row in Daily Insights.
 - **Files:** `Lead Tracker - Dec Special Messenger.xlsx` (in the bangladesh-gadget-market worktree).
