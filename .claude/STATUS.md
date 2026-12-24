@@ -5,6 +5,12 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026 — Virtual Yard ↔ new website (research)
+- **Did:** Checked how Virtual Yard (our DMS, which also runs the current monsoormotors.com.au) can feed stock to the new website. Virtual Yard publishes no public API docs; its site lists advertising feeds (carsales, Carsforsale, Gumtree etc.), its own dealer websites, and hosted finance/valuation forms (securepay.virtualyard.com.au, `?ref=website`). Explained 3 options to Arfan: ask Virtual Yard support for a stock feed/API to a third-party site (best), embed their hosted pages/forms, or keep their site for stock only.
+- **Files:** this file only.
+- **Next:** Arfan decides; if yes, draft the Virtual Yard support ticket asking for a website stock feed (format, update rate, photos, sold cars) and lead-to-CRM options.
+
+
 ## 22 Dec 2026: Daily ads report (21 Dec data)
 - **Did:** Read Kabir and old ad accounts (read only). Both spent US$0 on 21 Dec: the Kabir campaigns are Off, and the old account's 4 ads show Active but did not deliver. No new leads. Filled the 21 Dec row in Daily Insights.
 - **Files:** `Lead Tracker - Dec Special Messenger.xlsx` (in the bangladesh-gadget-market worktree).
