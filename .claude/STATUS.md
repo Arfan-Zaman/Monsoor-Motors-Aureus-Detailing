@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: Christmas closure post rebuilt with the real logo
+- **Did:** Arfan said the earlier poster was only for information. Made a fun, warm festive car scene in Higgsfield (2 credits, no text, no badges), then added the real white Monsoor logo and all the text locally in Montserrat (`build_post.py`). Licence MD32748, Fri 25 – Mon 28 Dec closed, open Tue 29 Dec, 0434 137 393, website, address. Navy, orange and warm white only. Not posted.
+- **Files:** `Ready Posts/2026-12-24-christmas-closure/` (2160×2700 PNG + 1080×1350 JPG), `christmas-2026/build_post.py`, `christmas-2026/scene-v1.png`, generation log.
+- **Next:** Arfan to approve, then confirm before posting to the Monsoor page.
+
 ## 24 Dec 2026: Christmas closure poster v2
 - **Did:** One Higgsfield edit (Nano Banana 3, 4K, 2 credits) on the poster handed over by the Neboolyte session: licence line corrected to MD32748 (v1 said MD322748), VW grille logo and "GR" badge removed. All text checked. VW logos remain on the two wheel centre caps (tiny at phone size). Not posted.
 - **Files:** `christmas-2026/monsoor-christmas-v2.png` (also in ~/Downloads/Higgsfield-Monsoor-Christmas/), generation log.
