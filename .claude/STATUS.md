@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: Christmas post FINAL
+- **Did:** Edited option B per Arfan (2 credits): red Santa hats, red Santa-style "CLOSED" with snow caps, "25–28 DECEMBER" in navy with a white outline, Christmas elements around the edges. All text checked. Not posted.
+- **Files:** `Ready Posts/2026-12-24-christmas-closure/monsoor-christmas-FINAL-4k.png` and `-1080.jpg`.
+- **Next:** Arfan to approve, then confirm before posting to the Monsoor page. Today's Higgsfield spend: 10 credits.
+
 ## 24 Dec 2026: Christmas post, coral redesign
 - **Did:** Arfan called the navy version boring and the hand-built layout cheap. Had Nano Banana 3 design the whole poster (2 options, 4 credits) with the real logo as reference: coral-orange background, Santa hats, big "CLOSED 25–28 DECEMBER", reopen pill on its own line. All text checked at full size. Removed the earlier navy post from Ready Posts. Not posted.
 - **Files:** `Ready Posts/2026-12-24-christmas-closure/monsoor-christmas-option-A/B` (4K PNG + 1080×1350 JPG), generation log.
