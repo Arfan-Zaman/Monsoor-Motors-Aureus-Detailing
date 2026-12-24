@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: Virtual Yard request to connect our website and advertise stock
+- **Did:** Looked into listing on Carsales, Gumtree and others from one place. Plan: Virtual Yard holds the stock and advertises it on the listing sites; our own website pulls the same stock from Virtual Yard through an API or feed. Virtual Yard publishes no API or feed guide, so I drafted a support request with 12 questions (website feed, listing sites, costs, getting started). Not sent.
+- **Files:** `Monsoor Motors/Reports/2026-12-24-virtual-yard-website-connection-request.md`.
+- **Next:** Owner sends the request through the Virtual Yard Support Ticket. When they reply, brief the developer to make the website's stock pages read from the Virtual Yard feed.
+
 ## 22 Dec 2026: Daily ads report (21 Dec data)
 - **Did:** Read Kabir and old ad accounts (read only). Both spent US$0 on 21 Dec: the Kabir campaigns are Off, and the old account's 4 ads show Active but did not deliver. No new leads. Filled the 21 Dec row in Daily Insights.
 - **Files:** `Lead Tracker - Dec Special Messenger.xlsx` (in the bangladesh-gadget-market worktree).
