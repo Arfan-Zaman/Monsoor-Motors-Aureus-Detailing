@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: Virtual Yard request cut down to the website API only
+- **Did:** We stay on the Virtual Yard DMS and only need an API, so the website shows the same listings and updates when the DMS does. Listing-site questions removed. The request now asks four things: API or feed access and docs, how fast updates come through (webhook or polling), which fields it includes, and whether our plan covers it. Not sent.
+- **Files:** `Monsoor Motors/Reports/2026-12-24-virtual-yard-website-connection-request.md`.
+- **Next:** Owner sends it through the Virtual Yard Support Ticket, then passes the API details to the website developer.
+
 ## 24 Dec 2026: Virtual Yard request reworded for an existing customer
 - **Did:** We're already on a Virtual Yard plan and a long-time customer, so the request now says so. It asks what our current plan includes (the website feed and each listing site), and what an upgrade would cost if one is needed. Not sent.
 - **Files:** `Monsoor Motors/Reports/2026-12-24-virtual-yard-website-connection-request.md`.

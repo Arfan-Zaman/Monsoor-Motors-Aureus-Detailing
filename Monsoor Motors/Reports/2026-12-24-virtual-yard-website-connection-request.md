@@ -1,42 +1,26 @@
-# Virtual Yard support request: connect our own website and advertise our stock
+# Virtual Yard support request: API to show our DMS stock on our own website
 
-**Status:** DRAFT, not sent. The owner sends it through the Virtual Yard Support Ticket (or by email to Virtual Yard support).
-**Prepared:** 24 Dec 2026
+**Status:** DRAFT, not sent. The owner sends it through the Virtual Yard Support Ticket.
+**Prepared:** 24 Dec 2026 (cut down the same day to the website API only)
 
 ---
 
-**Subject:** Monsoor Motors: connecting our own website to Virtual Yard, and advertising our stock on Carsales and Gumtree
+**Subject:** API access so our DMS stock shows on our own website
 
 Hi Virtual Yard team,
 
-We're Monsoor Motors Pty Ltd (MV Dealer Licence MD32748), 530 Albany Highway, Victoria Park WA 6100. We've been with Virtual Yard for a while and are on your current plan.
+We're Monsoor Motors Pty Ltd (MV Dealer Licence MD32748), 530 Albany Highway, Victoria Park WA 6100. We're a long-time Virtual Yard customer and we manage all our stock in your DMS.
 
-We'd like to get more out of it and make Virtual Yard the one place we manage our stock. From there we'd like to:
+Our developer has built our own website, monsoormotors.com.au. We'd like it to show the same listings that are in our Virtual Yard DMS, and to update automatically whenever we add, change or sell a car in the DMS.
 
-1. advertise our cars on the main listing sites, and
-2. show the same stock on our own website, monsoormotors.com.au, which our developer has built.
+Could you please help with:
 
-That way we enter each car once, and price changes and sales update everywhere. Could you please help with the questions below?
+1. **API access:** how do we connect our website to our stock in Virtual Yard? Is it an API, or an XML or JSON feed? Please send the access details (API key or feed URL) and any documentation for our developer.
+2. **Updates:** when we add a car, change a price or mark a car sold in the DMS, how quickly does it update through the API? Is there a webhook, or should our website check every few minutes?
+3. **Fields:** please confirm the feed includes all photos (in order, full size), price, make, model, badge, year, km, VIN, rego, colour, body, transmission, fuel, description, stock number and status (available, under offer, sold).
+4. **Cost:** is this included in our current plan?
 
-**A. Getting our stock onto our own website**
-1. Can our website get our live stock from Virtual Yard? Do you offer an API, an XML or CSV feed, or another method?
-2. If you do, how do we get access (an API key, a feed URL or FTP)? Is there documentation we can pass to our developer?
-3. How often does the feed update? When a car is sold or removed in Virtual Yard, how quickly does that show in the feed?
-4. Which fields does it include? We need all the photos in order and at full size, the price, make, model, badge, year, km, VIN, rego, colour, body, transmission, fuel, the description, the stock number and the status (available, under offer, sold).
-5. Can enquiries from our website be sent back into Virtual Yard against the right car?
-6. Is the feed or API included in our current plan, or is there an extra cost?
-
-**B. Advertising on listing sites**
-7. Which sites can your built-in advertising send our stock to? We're interested in Carsales, Gumtree, CarsGuide, Autotrader, Drive.com.au and Facebook Marketplace (or a Facebook vehicle catalogue).
-8. Which of these are included in our current plan, and what does each of the others cost? Do we also need our own dealer account and subscription with each site?
-9. Can we choose which cars go to which site, and set a different price or description for each site?
-10. When a car sells, is it taken down from every site automatically?
-11. Do enquiries and leads from these sites come into Virtual Yard, our email, or both?
-
-**C. Getting started**
-12. What do you need from us to set this up on our existing account, and roughly how long does it take? If a plan upgrade is needed, please let us know the options.
-
-Thanks very much. We look forward to your reply.
+Thanks very much.
 
 Kind regards,
 
