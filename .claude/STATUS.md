@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: Virtual Yard request reworded for an existing customer
+- **Did:** We're already on a Virtual Yard plan and a long-time customer, so the request now says so. It asks what our current plan includes (the website feed and each listing site), and what an upgrade would cost if one is needed. Not sent.
+- **Files:** `Monsoor Motors/Reports/2026-12-24-virtual-yard-website-connection-request.md`.
+- **Next:** Owner sends it through the Virtual Yard Support Ticket.
+
 ## 24 Dec 2026: Virtual Yard request to connect our website and advertise stock
 - **Did:** Looked into listing on Carsales, Gumtree and others from one place. Plan: Virtual Yard holds the stock and advertises it on the listing sites; our own website pulls the same stock from Virtual Yard through an API or feed. Virtual Yard publishes no API or feed guide, so I drafted a support request with 12 questions (website feed, listing sites, costs, getting started). Not sent.
 - **Files:** `Monsoor Motors/Reports/2026-12-24-virtual-yard-website-connection-request.md`.
