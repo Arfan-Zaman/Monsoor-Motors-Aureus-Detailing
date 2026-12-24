@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: Website comparison, Virtual Yard's site vs our own
+- **Did:** Wrote a side-by-side comparison for the owner. Recommendation: our own website connected to the Virtual Yard DMS by API, keeping the Virtual Yard site live until ours is tested. No prices invented; API cost, update speed and developer cost are listed as still to confirm.
+- **Files:** `Monsoor Motors/Reports/2026-12-24-website-comparison-virtual-yard-vs-our-own.md`.
+- **Next:** Owner sends the Virtual Yard API request; get the developer's quote.
+
 ## 24 Dec 2026: Virtual Yard request cut down to the website API only
 - **Did:** We stay on the Virtual Yard DMS and only need an API, so the website shows the same listings and updates when the DMS does. Listing-site questions removed. The request now asks four things: API or feed access and docs, how fast updates come through (webhook or polling), which fields it includes, and whether our plan covers it. Not sent.
 - **Files:** `Monsoor Motors/Reports/2026-12-24-virtual-yard-website-connection-request.md`.
