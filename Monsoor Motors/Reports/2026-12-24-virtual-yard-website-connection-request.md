@@ -1,26 +1,31 @@
-# Virtual Yard support request: API to show our DMS stock on our own website
+# Email to Virtual Yard: API access for our website
 
-**Status:** DRAFT, not sent. The owner sends it through the Virtual Yard Support Ticket.
-**Prepared:** 24 Dec 2026 (cut down the same day to the website API only)
+**Status:** DRAFT, not sent. The owner sends it from info@monsoormotors.com.au to Virtual Yard support, or pastes it into a Support Ticket in our Virtual Yard account.
+**Prepared:** 24 Dec 2026 (final email version)
 
 ---
 
-**Subject:** API access so our DMS stock shows on our own website
+**To:** Virtual Yard Support
+**Subject:** Monsoor Motors: API access to show our DMS stock on our own website
 
 Hi Virtual Yard team,
 
-We're Monsoor Motors Pty Ltd (MV Dealer Licence MD32748), 530 Albany Highway, Victoria Park WA 6100. We're a long-time Virtual Yard customer and we manage all our stock in your DMS.
+We're Monsoor Motors Pty Ltd (MV Dealer Licence MD32748), 530 Albany Highway, Victoria Park WA 6100. We're a long-time Virtual Yard customer and manage all our stock in your DMS. We're happy with how Virtual Yard sends our cars to the listing sites, and we'd like to keep that as it is.
 
-Our developer has built our own website, monsoormotors.com.au. We'd like it to show the same listings that are in our Virtual Yard DMS, and to update automatically whenever we add, change or sell a car in the DMS.
+Our developer has built our own website for monsoormotors.com.au. We'd like it to show the same listings as our Virtual Yard DMS and to update automatically whenever we add a car, change a price or mark a car sold.
 
-Could you please help with:
+Could you please set up API access for our account, and send us:
 
-1. **API access:** how do we connect our website to our stock in Virtual Yard? Is it an API, or an XML or JSON feed? Please send the access details (API key or feed URL) and any documentation for our developer.
-2. **Updates:** when we add a car, change a price or mark a car sold in the DMS, how quickly does it update through the API? Is there a webhook, or should our website check every few minutes?
-3. **Fields:** please confirm the feed includes all photos (in order, full size), price, make, model, badge, year, km, VIN, rego, colour, body, transmission, fuel, description, stock number and status (available, under offer, sold).
-4. **Cost:** is this included in our current plan?
+1. **Access details:** the API key or feed URL for our stock, and the technical documentation for our developer.
+2. **Format and updates:** whether it's a REST API, or an XML or JSON feed; how quickly changes in the DMS come through; and whether you offer a webhook or we should check for updates every few minutes.
+3. **Fields included:** all photos (in order, full size), price, make, model, badge, year, km, VIN, rego, colour, body, transmission, fuel, description, stock number and status (available, under offer, sold).
+4. **Testing:** whether there's a test or sandbox option so our developer can check everything before we go live.
+5. **Cost:** whether this is included in our current plan, or what it would cost.
+6. **Technical contact:** who our developer can contact at Virtual Yard if they have questions during setup.
 
-Thanks very much.
+Please send the API key to this email address only, not in a shared ticket, as we'll pass it privately to our developer.
+
+Thank you, and we look forward to your reply.
 
 Kind regards,
 

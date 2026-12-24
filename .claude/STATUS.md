@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: Final email to Virtual Yard asking for API access
+- **Did:** Turned the request into a ready-to-send email: asks Virtual Yard to set up API access and send the key, docs, format and update speed, fields, a test option, cost and a technical contact for the developer. Says we keep Virtual Yard's listing-site advertising as it is. Not sent.
+- **Files:** `Monsoor Motors/Reports/2026-12-24-virtual-yard-website-connection-request.md`.
+- **Next:** Owner sends it from info@monsoormotors.com.au or a Support Ticket; pass the reply to the developer.
+
 ## 24 Dec 2026: Website comparison, Virtual Yard's site vs our own
 - **Did:** Wrote a side-by-side comparison for the owner. Recommendation: our own website connected to the Virtual Yard DMS by API, keeping the Virtual Yard site live until ours is tested. No prices invented; API cost, update speed and developer cost are listed as still to confirm.
 - **Files:** `Monsoor Motors/Reports/2026-12-24-website-comparison-virtual-yard-vs-our-own.md`.
