@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: Christmas closure poster v2
+- **Did:** One Higgsfield edit (Nano Banana 3, 4K, 2 credits) on the poster handed over by the Neboolyte session: licence line corrected to MD32748 (v1 said MD322748), VW grille logo and "GR" badge removed. All text checked. VW logos remain on the two wheel centre caps (tiny at phone size). Not posted.
+- **Files:** `christmas-2026/monsoor-christmas-v2.png` (also in ~/Downloads/Higgsfield-Monsoor-Christmas/), generation log.
+- **Next:** Arfan to approve v2 (or a 2-credit wheel-cap fix), then confirm before posting to the Monsoor page.
+
 ## 22 Dec 2026: Daily ads report (21 Dec data)
 - **Did:** Read Kabir and old ad accounts (read only). Both spent US$0 on 21 Dec: the Kabir campaigns are Off, and the old account's 4 ads show Active but did not deliver. No new leads. Filled the 21 Dec row in Daily Insights.
 - **Files:** `Lead Tracker - Dec Special Messenger.xlsx` (in the bangladesh-gadget-market worktree).
