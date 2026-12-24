@@ -3,6 +3,13 @@
 - **Files:** `Monsoor Motors/Cars/Subaru Forester 1GRE955/`, `Monsoor Motors/Cars/Honda Accord 1DFT979/`, `Monsoor Motors/Cars/Suzuki Swift 1GLC872/README.md`, skill, generation log.
 - **Next:** Arfan confirms the lower prices, then schedule both posts; get exterior photos of the Swift.
 
+## 24 Dec 2026: Forester + Accord posts and reels scheduled (v9 coral/navy)
+- **What I did:** Made `Tools/car_sale_reel_v9.py` (v8 motion on v9 cards, CC0 music + CC0 sfx, 4:5 and 9:16). Forester reel uses "Good Vibe Background Music", Accord "Free Uplifting Music" (Seth_Makes_Sounds, CC0, Brand Kit/03 Video/Music). Scheduled in Business Suite (FB + IG, no boost):
+  - Forester photo post Thu 24 Dec 6:00 pm Perth (8:30 pm Adelaide); Forester reel 8:00 pm Perth (10:30 pm Adelaide).
+  - Accord photo post Fri 25 Dec 6:00 pm Perth; Accord reel 8:00 pm Perth.
+- **Files:** `Tools/car_sale_cards_v9.py` (element ids for animation), `Tools/car_sale_reel_v9.py`, restored `Tools/car_sale_reel_v7.py`; `Cars/<car>/Music/`; reels in `Cars/<car>/Concept v9 - Coral Navy/`.
+- **Next:** check the Planner on 25 Dec that all four went out; Swift 1GLC872 needs exterior photos.
+
 ## 24 Dec 2026 — v9 "Coral Atelier" sale cards (concept)
 - **What I did:** New card design in coral (#FF7452 / #FF9B7E) and soft navy (#1E3150 → #101C30). Solid coral model name behind the car (no neon), frosted soft-navy price panel, coral phone button, hairline spec row, fine grain. Rendered Forester (4 cards) and Accord (7 cards) as concepts; the v8 finals are untouched.
 - **Files:** `Monsoor Motors/Tools/car_sale_cards_v9.py`; `Cars/Subaru Forester 1GRE955/Concept v9 - Coral Navy/`; `Cars/Honda Accord 1DFT979/Concept v9 - Coral Navy/`.
