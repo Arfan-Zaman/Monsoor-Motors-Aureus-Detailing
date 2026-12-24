@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: Christmas closure post PUBLISHED on Facebook
+- **Did:** On Arfan's go, posted the FINAL poster to the Monsoor Motors Facebook page from his Chrome: public, AI label on, no boost. Caption: Christmas greeting, closed Fri 25 – Mon 28 Dec, open again Tue 29 Dec, 0434 137 393, website, address, hashtags.
+- **Files:** `Ready Posts/2026-12-24-christmas-closure/caption.txt`.
+- **Next:** Instagram copy if wanted; reply to comments over the break.
+
 ## 24 Dec 2026: Christmas post FINAL
 - **Did:** Edited option B per Arfan (2 credits): red Santa hats, red Santa-style "CLOSED" with snow caps, "25–28 DECEMBER" in navy with a white outline, Christmas elements around the edges. All text checked. Not posted.
 - **Files:** `Ready Posts/2026-12-24-christmas-closure/monsoor-christmas-FINAL-4k.png` and `-1080.jpg`.
