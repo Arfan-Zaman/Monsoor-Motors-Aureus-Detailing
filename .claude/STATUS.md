@@ -5,6 +5,16 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 24 Dec 2026: Christmas post, coral redesign
+- **Did:** Arfan called the navy version boring and the hand-built layout cheap. Had Nano Banana 3 design the whole poster (2 options, 4 credits) with the real logo as reference: coral-orange background, Santa hats, big "CLOSED 25–28 DECEMBER", reopen pill on its own line. All text checked at full size. Removed the earlier navy post from Ready Posts. Not posted.
+- **Files:** `Ready Posts/2026-12-24-christmas-closure/monsoor-christmas-option-A/B` (4K PNG + 1080×1350 JPG), generation log.
+- **Next:** Arfan picks A or B, then confirm before posting to the Monsoor page. Today's Higgsfield spend: 8 credits.
+
+## 24 Dec 2026: Christmas post, coral redesign
+- **Did:** Arfan called the navy version boring and the hand-built layout cheap. Had Nano Banana 3 design the whole poster (2 options, 4 credits) with the real logo as reference: coral-orange background, Santa hats, big "CLOSED 25–28 DECEMBER", reopen pill on its own line. All text checked at full size. Removed the earlier navy post from Ready Posts. Not posted.
+- **Files:** `Ready Posts/2026-12-24-christmas-closure/monsoor-christmas-option-A/B` (4K PNG + 1080×1350 JPG), generation log.
+- **Next:** Arfan picks A or B, then confirm before posting to the Monsoor page. Today's Higgsfield spend: 8 credits.
+
 ## 24 Dec 2026: Christmas closure post rebuilt with the real logo
 - **Did:** Arfan said the earlier poster was only for information. Made a fun, warm festive car scene in Higgsfield (2 credits, no text, no badges), then added the real white Monsoor logo and all the text locally in Montserrat (`build_post.py`). Licence MD32748, Fri 25 – Mon 28 Dec closed, open Tue 29 Dec, 0434 137 393, website, address. Navy, orange and warm white only. Not posted.
 - **Files:** `Ready Posts/2026-12-24-christmas-closure/` (2160×2700 PNG + 1080×1350 JPG), `christmas-2026/build_post.py`, `christmas-2026/scene-v1.png`, generation log.
