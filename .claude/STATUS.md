@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 26 Dec 2026: Import a Car page review
+- **Did:** Read the live page monsoormotors.com/import-a-car and researched federal import rules, WA dealer law and nine competitor import pages. Wrote the problems found, safe replacement content for every section, words to avoid, and a background visual brief (recommended: Japan to Fremantle route line plus one real imported car). Nothing changed on the website and no image generated yet.
+- **Files:** `Monsoor Motors/Reports/2026-12-26-import-a-car-page-review.md`.
+- **Next:** Owner to answer the eight checks in section 8 (demo cars, C-HR SEVs eligibility in writing from the compliance workshop, principal or agent, which promises are true, timeframe, deposit terms, form email, which visual). Then build the visual and brief the developer.
+
+---
+
 ## 22 Dec 2026: Daily ads report (21 Dec data)
 - **Did:** Read Kabir and old ad accounts (read only). Both spent US$0 on 21 Dec: the Kabir campaigns are Off, and the old account's 4 ads show Active but did not deliver. No new leads. Filled the 21 Dec row in Daily Insights.
 - **Files:** `Lead Tracker - Dec Special Messenger.xlsx` (in the bangladesh-gadget-market worktree).
