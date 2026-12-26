@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 27 Dec 2026: Website typography brief for the developer
+- **Did:** Measured font sizes and weights on the live home page (monsoormotors.com, desktop width). Wrote a developer brief: six-size scale, nothing below 12px, heading weights down from 900 to 800/700, body 16px. Font (Plus Jakarta Sans), colours and layout unchanged. Logo lettering confirmed as Montserrat, between SemiBold and Bold.
+- **Files:** Claude Doc "Monsoor Motors website: typography brief for the developer", https://claude.ai/artifact/KuVqG7xK3iwvPy8zxYzdu4 (no repo files changed).
+- **Next:** Arfan to read it and share it with the developer. Mobile sizes are targets; the mobile layout was not measured.
+
 ## 27 Dec 2026: Horizontal logo, faded colours fixed
 - **Did:** The two logos Arfan sent were the watermark files, saved at 70% opacity, so navy looked grey-blue and orange looked pale. Made full-strength copies at the same 1600×343 size: exact navy #0F2747 / white for car and text (same colour on both), orange #FF5F15 sun. Watermark files left as they are, because the cover scripts use them at 70%.
 - **Files:** `Monsoor Motors/Brand Kit/01 Logo/Monsoor-Logo-Horizontal-Navy-1600.png`, `Monsoor-Logo-Horizontal-White-1600.png`, `Monsoor-Logo-Horizontal-1600-preview.png`.
