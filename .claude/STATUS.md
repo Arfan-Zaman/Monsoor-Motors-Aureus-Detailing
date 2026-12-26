@@ -4,7 +4,8 @@
 
 - **What I did:** Collected yard references (WhatsApp photo + video of 12 Dec, Google listing photos, Street View, Facebook) and built a reference board and a rough framing sketch. Nothing generated yet, no credits spent. Waiting for Arfan's OK on the concept.
 - **Files changed:** `Monsoor Motors/Website/Hero Photo 2026-12-27/` (yard-reference-board.jpg, concept-framing-sketch.jpg, references/).
-- **What's next:** On his OK, generate the bright yard hero (2000x1250, same size as the live hero), check sharpness, test on the hero layout.
+- **Update, same day:** Arfan asked for a bird's-eye view and several shoot concepts first. Added a satellite view of the yard and `shot-concepts-board.jpg` with four camera angles (A top-down, B high drone three-quarter (recommended), C low crane, D ground level). Still nothing generated.
+- **What's next:** He picks the angle(s); then get the Higgsfield cost estimate, generate a draft, check sharpness, test on the hero layout (2000x1250, same size as the live hero).
 
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
 
