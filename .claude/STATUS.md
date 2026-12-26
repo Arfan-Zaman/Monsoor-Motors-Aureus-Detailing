@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 27 Dec 2026: Horizontal logo, faded colours fixed
+- **Did:** The two logos Arfan sent were the watermark files, saved at 70% opacity, so navy looked grey-blue and orange looked pale. Made full-strength copies at the same 1600×343 size: exact navy #0F2747 / white for car and text (same colour on both), orange #FF5F15 sun. Watermark files left as they are, because the cover scripts use them at 70%.
+- **Files:** `Monsoor Motors/Brand Kit/01 Logo/Monsoor-Logo-Horizontal-Navy-1600.png`, `Monsoor-Logo-Horizontal-White-1600.png`, `Monsoor-Logo-Horizontal-1600-preview.png`.
+- **Next:** Arfan to say if he wanted something else (for example the text in a different colour from the car, or the watermark files themselves replaced).
+
 ## 26 Dec 2026 (22:45 AWST): C-HR A/B test tracker
 - **Did:** Read the C-HR campaign (read only). Today: $29.07 spent, 2 leads, CPL $14.54. Since launch: $92.73, 3 leads, all on the carousel; reel 0. New lead: Emma Streeter (G Modellista, just looking), who also asked on Messenger about low mileage.
 - **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/AB-Test-Log.md` (in the bangladesh-gadget-market worktree).
