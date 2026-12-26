@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 26 Dec 2026 (22:45 AWST): C-HR A/B test tracker
+- **Did:** Read the C-HR campaign (read only). Today: $29.07 spent, 2 leads, CPL $14.54. Since launch: $92.73, 3 leads, all on the carousel; reel 0. New lead: Emma Streeter (G Modellista, just looking), who also asked on Messenger about low mileage.
+- **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/AB-Test-Log.md` (in the bangladesh-gadget-market worktree).
+- **Next:** Team to call Emma Streeter and Daphne Adamson and answer Emma's Messenger question. Owner to decide whether to pause the reel or give it a new hook.
+
 ## 22 Dec 2026: Daily ads report (21 Dec data)
 - **Did:** Read Kabir and old ad accounts (read only). Both spent US$0 on 21 Dec: the Kabir campaigns are Off, and the old account's 4 ads show Active but did not deliver. No new leads. Filled the 21 Dec row in Daily Insights.
 - **Files:** `Lead Tracker - Dec Special Messenger.xlsx` (in the bangladesh-gadget-market worktree).
