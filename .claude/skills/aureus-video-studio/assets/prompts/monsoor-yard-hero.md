@@ -75,3 +75,23 @@ Concept and layout: `Monsoor Motors/Website/Hero Photo 2026-12-27/drafts v4 full
 ## What did not work
 - A **REFLECTIONS** block ("no reflection of the billboard, no orange patches, no lettering on any car") was ignored because reference image 1 already had those patches. Faults in a reference are copied. Clean the reference first, or leave it out.
 - A whole-image **edit pass** removed the patches but garbled the billboard's small lines and made the texture painterly. Use the edit only as a patch source: blend the fixed areas back into the original with a feathered mask.
+
+---
+
+# v5: graded look, plate frames, seamless billboard, model comparison (27 Dec 2026)
+
+References: 1 the cleaned v4 frame (upload a5b41f53), 2 the sign front-on, 3 a drawn Monsoor plate frame (upload d9b88c84).
+
+## Blocks added
+- **NUMBER PLATES**: blank white plate in "the dealer plate frame from image 3: slim navy surround, MONSOOR MOTORS in small white capitals along the bottom edge, same on every car".
+- **BILLBOARD**: "one single seamless smooth panel: no panel joins, no seams, no vertical lines, no screws".
+- **CAMERA**: Sony VENICE 2, ARRI Signature Prime 29 mm at T5.6, polariser, soft graduated ND for the sky.
+- **LIGHTING**: sun key, two 6 m bounces, black negative fill for body shape, verandah lights on.
+- **COLOUR GRADE**: Kodak 2383 print-film style, warm highlights, clean cool shadows, neutral whites so white cars and the billboard keep true colour; no teal-and-orange, no crushed blacks.
+- **DETAIL**: damp brick sheen, drain grate, tyre lettering, calipers, LED headlight structure, gutters, lichen, sagging power lines.
+
+## Model result (same prompt, same references)
+- **gpt_image_2_6, quality max, 4k (12 cr): best.** Followed every block: no reflections on cars, seamless billboard, all sign text correct, plate frames. Output 3840x2160.
+- **nano_banana_3 (2 cr at 4k, 6.25 cr at 8k):** sharpest and most photographic texture, but keeps painting the billboard onto bonnets and roofs whatever the prompt says. 8K gives 10880x6120.
+- **nano_banana_pro request (4 cr):** ran as nano_banana_2; garbled the billboard's small lines.
+- Rule for this shot: use GPT Image max for the final; use nano_banana_3 only for quick layout drafts.
