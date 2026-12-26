@@ -1,5 +1,10 @@
 # Status
 
+## 27 Dec 2026: Website hero photo (yard), concept stage
+
+- **What I did:** Collected yard references (WhatsApp photo + video of 12 Dec, Google listing photos, Street View, Facebook) and built a reference board and a rough framing sketch. Nothing generated yet, no credits spent. Waiting for Arfan's OK on the concept.
+- **Files changed:** `Monsoor Motors/Website/Hero Photo 2026-12-27/` (yard-reference-board.jpg, concept-framing-sketch.jpg, references/).
+- **What's next:** On his OK, generate the bright yard hero (2000x1250, same size as the live hero), check sharpness, test on the hero layout.
 
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
 
