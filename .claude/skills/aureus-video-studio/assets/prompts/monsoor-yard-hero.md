@@ -60,3 +60,18 @@ References: 1 the approved v2 golden-hour frame (job 5edc2f99) as "the approved 
 
 ## Still to fix next time
 - Add "no reflection of the billboard or any lettering in the car paint or glass": all four drafts put scrambled orange sign reflections on bonnets and roofs.
+
+---
+
+# v4: full yard, two aligned rows (27 Dec 2026)
+
+Concept and layout: `Monsoor Motors/Website/Hero Photo 2026-12-27/drafts v4 full yard/SHOT-CONCEPT-v4.md`.
+
+## New blocks that worked
+- **ALIGNMENT**: "every car parked nose-out at the same angle, parallel to its neighbours, front bumpers on one straight line, an equal gap of about 80 centimetres, front wheels straight, no car overlaps or is skewed". Rows came out straight in both takes.
+- **RIGHT ROW / LEFT ROW** as numbered lists from nearest to furthest, each car with model, paint and two identifying parts.
+- **Camera on the aisle centre line** gives the V of two rows leading to the office.
+
+## What did not work
+- A **REFLECTIONS** block ("no reflection of the billboard, no orange patches, no lettering on any car") was ignored because reference image 1 already had those patches. Faults in a reference are copied. Clean the reference first, or leave it out.
+- A whole-image **edit pass** removed the patches but garbled the billboard's small lines and made the texture painterly. Use the edit only as a patch source: blend the fixed areas back into the original with a feathered mask.

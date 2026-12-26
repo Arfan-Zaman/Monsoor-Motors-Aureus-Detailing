@@ -1,0 +1,1 @@
+Take A prompt: see GENERATION-LOG entry of 2026-12-27 (v4) and job 5836a70c in Higgsfield (Monsoor Motors / Locations), where the full text is stored with the image. Block order: PLACE, CAMERA, COMPOSITION, ALIGNMENT, RIGHT ROW, LEFT ROW, ALL CARS, BILLBOARD, LIGHTING, REFLECTIONS, REALISM, LOOK. Content of each block is in SHOT-CONCEPT-v4.md sections 3 to 6.
