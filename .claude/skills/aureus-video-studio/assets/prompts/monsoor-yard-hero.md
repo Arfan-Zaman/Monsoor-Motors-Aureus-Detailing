@@ -43,3 +43,20 @@ A real photograph in wide landscape format, framed like a still from a car comme
 ## Still to fix next time
 - Add "no neighbouring business signs on the left boundary" (a green sign appeared in 2 and 6).
 - Name a hero car in every variation, and say "replace every car from the references".
+
+---
+
+# v3: golden hour, four named cars, cinema set-up (27 Dec 2026, four drafts)
+
+Full prompt text: `Monsoor Motors/Website/Hero Photo 2026-12-27/drafts v3 golden hour four cars/prompt-draft-1.txt`.
+References: 1 the approved v2 golden-hour frame (job 5edc2f99) as "the approved frame: keep its place, layout, sky and framing", 2 the sign front-on, 3 the real yard.
+
+## Blocks added to the v2 template
+- **CAMERA** as a real kit: ARRI Alexa 65, 35 mm cinema prime at f/8, polariser, low ISO, tripod height, fine natural grain.
+- **CARS** each with model code, factory paint name and two or three identifying parts (grille type, roof, wheels).
+- **LIGHTING** as a crew would set it: sun as key from behind camera left, a 6 m x 6 m white bounce as fill on the right (one stop), a black flag for windscreen glare, "no lighting equipment visible".
+- **BILLBOARD** with its hex colours, "printed matte panel with visible panel joins and fixing screws, lit only by the sun, not glowing".
+- **REALISM** as physical detail: metallic flake, orange-peel, panel gaps, brake dust, tyre lettering, worn brick, weathered wall; then the negatives (no waxy or plastic surfaces, no perfect symmetry).
+
+## Still to fix next time
+- Add "no reflection of the billboard or any lettering in the car paint or glass": all four drafts put scrambled orange sign reflections on bonnets and roofs.
