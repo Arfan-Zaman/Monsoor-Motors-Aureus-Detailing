@@ -1,5 +1,10 @@
 # Status
 
+## 28 Dec 2026 – HiAce Commuter walkaround: rear and aisle moved to the yard, aisle and cabin fixed
+- **Did:** Owner asked for rear and aisle in the open yard and for the aisle and cabin faults fixed. Rear van placed in the yard and aisle window view changed to the yard (2 image edits). Rear, aisle and cabin regenerated with the move locked between a start frame and a 10% tighter end frame from the same picture: no redrawn seats, no invented roof. Rough cut rebuilt, 23 s. Spend now 176 credits (cap was 150; owner asked for the fixes).
+- **Files:** `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad/` (start frames, checks; clips and rough cut stay local).
+- **Next:** Owner's view of the rough cut; then labels, logo, price, end card and a sound check. Still open: price wording, seat count, phone clip of the lift.
+
 ## 28 Dec 2026 – HiAce Commuter walkaround: all seven shots made, rough cut joined
 - **Did:** Generated rear, lift, side entry, aisle and cabin on Happy Wan (72 credits, confirmed in transactions). Odometer made as a move on the real photo with no AI, so the reading stays exact. Joined a 20.5 s rough cut with no text. Total spend 138 of the 150 cap. Cabin clip is weak after 1.5 s; aisle usable to 2.5 s.
 - **Files:** `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad/` (start frames, checks; clips and rough cut stay local).
