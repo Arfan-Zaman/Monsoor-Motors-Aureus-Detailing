@@ -1,0 +1,22 @@
+{
+  "car": {
+    "title": "2014 Toyota HiAce Commuter",
+    "title_html": "2014 Toyota<br>HiAce Commuter",
+    "tagline": "Wheelchair accessible",
+    "price": "$34,990",
+    "price_note": "+ stamp duty"
+  },
+  "source": "Original",
+  "correct": true,
+  "out": "Carousel Ad - Real Photos",
+  "cards": [
+    {"file": "20261203_172046.jpg", "out": "01_hero.jpg", "hero": true, "bar": 275, "pos": "50% 50%"},
+    {"file": "20261203_172145.jpg", "out": "02_wheelchair_lift.jpg", "label": "Wheelchair lift", "sub": "Rear platform lift · space for 2 wheelchairs", "pos": "50% 62%"},
+    {"file": "20261203_172412.jpg", "persp": [1.0, 0.15], "out": "03_side_entry.jpg", "label": "Side entry & step", "sub": "Sliding door · grab rails", "pos": "50% 60%"},
+    {"file": "20261203_172151.jpg", "persp": [0.2, 0.14], "out": "04_flexible_seating.jpg", "label": "Flexible seating", "sub": "Seats move or come out on floor tracks", "pos": "50% 60%"},
+    {"file": "20261203_172307.jpg", "persp": [-2.0, 0.10], "out": "05_passenger_cabin.jpg", "label": "Passenger cabin", "sub": "High roof · air con front and rear", "pos": "50% 55%"},
+    {"file": "20261203_172212.jpg", "persp": [4.0, 0.12], "out": "06_front_cabin.jpg", "label": "Front cabin", "sub": "Automatic · cruise control · reversing camera", "pos": "50% 40%"},
+    {"file": "20261203_172252.jpg", "out": "07_odometer.jpg", "label": "208,725 km", "sub": "3.0L turbo diesel", "pos": "50% 50%"},
+    {"file": "20261203_172120.jpg", "persp": [0.0, -0.08], "out": "08_rear.jpg", "label": "6-month warranty", "sub": "Parts and labour · included in the price", "pos": "50% 50%"}
+  ]
+}

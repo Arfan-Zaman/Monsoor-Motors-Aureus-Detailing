@@ -1,5 +1,10 @@
 # Status
 
+## 28 Dec 2026 – HiAce Commuter carousel ad (real photos, straightened)
+- **Did:** Built an 8-card square carousel from the real yard photos (no AI frames): white balance, small shadow lift and gentle perspective straightening only. Price on cards: $34,990 + stamp duty. New tool `car_carousel_real.py`. Owner then asked for a Higgsfield ad in the real yard scene; ad-type recommendation given, waiting on his go before spending credits.
+- **Files:** `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Carousel Ad - Real Photos/`, `carousel.json`, `Website Photos/`; `Monsoor Motors/Tools/car_carousel_real.py`.
+- **Next:** On the owner's go, load `aureus-video-studio`, write the shot plan and cost estimate, then generate the yard video. Still open: price wording, seat count. Ad copy file and playbook section 5 entry for the tool still to write.
+
 ## 28 Dec 2026 – HiAce Commuter ad: product study
 - **Did:** Read the website listing for the 2014 Toyota HiAce Commuter (1JEL733) and checked it against our existing set (9 studio frames, sale cards, animated hero card, captions). Listed the facts, the buyer, ad angles and open questions for the owner. Nothing built yet.
 - **Files:** none changed (this entry only).
