@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 28 Dec 2026: Contractor invoice INV-0003 (14 to 27 Dec 2026)
+- **What I did:** Built Arfan's third fortnightly invoice in the same layout as INV-0002: 16 hours (8 + 8) at $50/hr, total $800.00, no GST, invoice date 28 Dec 2026, due 11 Jan 2027. Work lines taken from the git history for the fortnight. PDF exported with Word (Montserrat, one page). `docx_to_pdf.sh` now exports the named document, not whichever one is in front (it had exported a blank document).
+- **Files:** `Monsoor Motors/HR/Invoices/Invoice-INV-0003-Md-Arfan-Uz-Zaman-14-Dec-to-27-Dec-2026.docx` and `.pdf` (private, not in git); `Tools/make_contractor_invoice.py`, `Tools/docx_to_pdf.sh` (brought onto this branch).
+- **What's next:** Arfan to check the hours and work lines, then send the PDF to the Director.
+
 ## 26 Dec 2026 (22:45 AWST): C-HR A/B test tracker
 - **Did:** Read the C-HR campaign (read only). Today: $29.07 spent, 2 leads, CPL $14.54. Since launch: $92.73, 3 leads, all on the carousel; reel 0. New lead: Emma Streeter (G Modellista, just looking), who also asked on Messenger about low mileage.
 - **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/AB-Test-Log.md` (in the bangladesh-gadget-market worktree).
