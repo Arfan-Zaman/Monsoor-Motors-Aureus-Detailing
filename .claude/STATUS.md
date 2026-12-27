@@ -1,5 +1,10 @@
 # Status
 
+## 28 Dec 2026 – HiAce Commuter walkaround: shot 1 take 4, turning move with the corrected van
+- **Did:** Owner asked for the first take's turning move with the corrected van. Built an end frame of the front corner in the yard from the real corner photo (1 credit), then generated take 4 between the clean-glass start frame and that end frame. Windscreen clean, bonnet mark kept, side matches the real van, no jumps. 66 credits spent in total.
+- **Files:** `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad/` (start frames, checks; clips stay local).
+- **Next:** Owner's OK on take 4, then the other six shots. 84 of the 150-credit cap left; all three planned retakes are used, so the cap needs a top-up if later shots need retakes.
+
 ## 28 Dec 2026 – HiAce Commuter walkaround: shot 1 take 3 in the open yard, clean windscreen
 - **Did:** Owner asked for the first (open-yard) scene with the corrected van. Cleaned the windscreen on the 7 Dec yard photo (1-credit edit, only the glass pasted back onto the real photo), then generated take 3 from it. Windscreen clean in all 97 frames. Spent 49 credits in total so far (16 + 16 + 1 + 16).
 - **Files:** `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad/` (start frames, checks; clips stay local).
