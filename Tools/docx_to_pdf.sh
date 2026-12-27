@@ -11,7 +11,7 @@ tmp="$HOME/Library/Containers/com.microsoft.Word/Data/Documents/docx_to_pdf_$$.p
 osascript <<EOF
 with timeout of 180 seconds
 tell application "Microsoft Word"
-  open (POSIX file "$in")
+  open file name "$in"
   delay 5
   set d to document "${in:t}"
   save as d file name (POSIX file "$tmp" as text) file format format PDF

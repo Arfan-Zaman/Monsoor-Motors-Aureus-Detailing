@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 28 Dec 2026: INV-0003, payment due date removed
+- **What I did:** At Arfan's request the invoice no longer shows a "Payment due" date; the invoice script no longer writes that row. "Terms: 14 days" is still shown. INV-0003 rebuilt and PDF re-exported (one page, Montserrat). `docx_to_pdf.sh` now opens the file by path and exports it by name, tested on this invoice.
+- **Files:** `Tools/make_contractor_invoice.py`, `Tools/docx_to_pdf.sh`; INV-0003 `.docx` and `.pdf` in `Monsoor Motors/HR/Invoices/` (private, not in git).
+- **What's next:** Arfan to send the PDF to the Director.
+
 ## 28 Dec 2026: Contractor invoice INV-0003 (14 to 27 Dec 2026)
 - **What I did:** Built Arfan's third fortnightly invoice in the same layout as INV-0002: 16 hours (8 + 8) at $50/hr, total $800.00, no GST, invoice date 28 Dec 2026, due 11 Jan 2027. Work lines taken from the git history for the fortnight. PDF exported with Word (Montserrat, one page). `docx_to_pdf.sh` now exports the named document, not whichever one is in front (it had exported a blank document).
 - **Files:** `Monsoor Motors/HR/Invoices/Invoice-INV-0003-Md-Arfan-Uz-Zaman-14-Dec-to-27-Dec-2026.docx` and `.pdf` (private, not in git); `Tools/make_contractor_invoice.py`, `Tools/docx_to_pdf.sh` (brought onto this branch).

@@ -166,12 +166,11 @@ def main():
     para(left, CLIENT[0], 11, True, NAVY, after=1)
     for line in CLIENT[1:]:
         para(left, line, 9.5, after=1)
-    facts = right.add_table(rows=4, cols=2)
+    facts = right.add_table(rows=3, cols=2)
     widths(facts, [3.4, 4.1])
     for row, (k, v) in zip(facts.rows, [
         ("Invoice date", d(issued)),
         ("Work period", span(start, end)),
-        ("Payment due", d(due)),
         ("Terms", "14 days"),
     ]):
         cell_text(row.cells[0], k, 9.5, colour=GREY)
