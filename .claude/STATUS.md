@@ -1,5 +1,10 @@
 # Status
 
+## 28 Dec 2026 – HiAce Commuter walkaround: shot 1 generated, take 2 kept
+- **Did:** Take 1 (7 Dec photo) rejected: that photo's windscreen is smeared and the clip invented the van's side. Take 2 made from the 3 Dec carport photo with a clean windscreen, push-in only. Checked all 97 frames against the real photo: windscreen clean throughout; first 2 s within 10/255 of the photo, later frames drift with the camera move. Spent 32 credits (2 x 16, confirmed in transactions).
+- **Files:** `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad/` (start frames, checks; clips stay local).
+- **Next:** Owner's OK on take 2, then the other six shots, each from a photo checked first. 118 of the 150-credit cap left, 2 retakes left.
+
 ## 28 Dec 2026 – HiAce Commuter walkaround ad: re-planned on Happy Wan
 - **Did:** Owner asked to plan with Happy Wan. Plan now uses `happy_wan` (start image per shot, 1080p, native sound), 7 shots, 25 s generated, about 29 s with end card. Quoted: 4 credits a second at 1080p; cap 150 credits. Nothing generated.
 - **Files:** `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad - Plan.md`.
