@@ -1,5 +1,10 @@
 # Status
 
+## 28 Dec 2026 – HiAce Commuter ad: product study
+- **Did:** Read the website listing for the 2014 Toyota HiAce Commuter (1JEL733) and checked it against our existing set (9 studio frames, sale cards, animated hero card, captions). Listed the facts, the buyer, ad angles and open questions for the owner. Nothing built yet.
+- **Files:** none changed (this entry only).
+- **Next:** Owner to pick the ad format and confirm price wording, lift vs ramp, and seat count; then write the ad plan before generating anything.
+
 
 Claude updates this file after every step and pushes it to GitHub. Newest entry at the top.
 
