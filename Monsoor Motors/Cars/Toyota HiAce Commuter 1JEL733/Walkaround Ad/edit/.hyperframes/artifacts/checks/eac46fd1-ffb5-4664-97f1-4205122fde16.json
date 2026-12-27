@@ -1,0 +1,480 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "info",
+        "message": "This HTML file has 11 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/.claude/worktrees/toyota-hiace-ad-cd7282/Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad/edit/compositions/type.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 3,
+    "findings": [
+      {
+        "selector": "#t3-a",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 899.25,
+          "width": 661.48,
+          "height": 90.16
+        },
+        "time": 9.722,
+        "rect": {
+          "left": 120,
+          "top": 899.25,
+          "right": 781.48,
+          "bottom": 989.41,
+          "width": 661.48,
+          "height": 90.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Wheelchair",
+        "message": "<span> \"Wheelchair\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.722,
+        "lastSeen": 9.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.722
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 12.5,
+        "selector": "#t5-a",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 120,
+          "top": 1039.87,
+          "right": 765.3,
+          "bottom": 1161.38,
+          "width": 645.3,
+          "height": 121.52
+        },
+        "containerSelector": "#t5 > span:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 120,
+          "top": 894.13,
+          "right": 765.3,
+          "bottom": 1031.64,
+          "width": 645.3,
+          "height": 137.52
+        },
+        "overflow": {
+          "bottom": 129.74
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 1039.87,
+          "width": 645.3,
+          "height": 121.52
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 12.5,
+        "selector": "#t5-b",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 120,
+          "top": 1199.92,
+          "right": 771.31,
+          "bottom": 1341.03,
+          "width": 651.31,
+          "height": 141.11
+        },
+        "containerSelector": "#t5 > span:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 120,
+          "top": 1031.64,
+          "right": 771.31,
+          "bottom": 1188.75,
+          "width": 651.31,
+          "height": 157.11
+        },
+        "overflow": {
+          "bottom": 152.28
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 1199.92,
+          "width": 651.31,
+          "height": 141.11
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      },
+      {
+        "code": "text_over_face",
+        "severity": "info",
+        "time": 15.278,
+        "selector": "#t5-a",
+        "containerSelector": "#s5",
+        "text": "Seats on",
+        "message": "\"Seats on\" covers 12% of a face in the video beneath it.",
+        "rect": {
+          "left": 120,
+          "top": 885.13,
+          "right": 765.3,
+          "bottom": 1036.13,
+          "width": 645.3,
+          "height": 151
+        },
+        "coveredFraction": 0.12,
+        "faceRect": {
+          "x": 486,
+          "y": 800.19,
+          "width": 103.5,
+          "height": 103.54
+        },
+        "fixHint": "Move the text off the face, or mark an intended overlap with data-layout-allow-on-face.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 885.13,
+          "width": 645.3,
+          "height": 151
+        },
+        "firstSeen": 15.278,
+        "lastSeen": 15.278,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.278
+        ]
+      }
+    ],
+    "duration": 25,
+    "samples": [
+      1.389,
+      4.167,
+      6.944,
+      9.722,
+      12.5,
+      15.278,
+      18.056,
+      20.833,
+      23.611,
+      24.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 4,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 35,
+      "faces": 1
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.61:1; WCAG AA requires 3:1.",
+        "text": "Everyone",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(68,82,102)",
+        "ratio": 2.61,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,119,56)",
+        "large": true,
+        "selector": "#t1-b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 988.65625,
+          "width": 659.703125,
+          "height": 141
+        },
+        "time": 1.389,
+        "times": [
+          1.389
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.04:1; WCAG AA requires 3:1.",
+        "text": "$",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(85,98,117)",
+        "ratio": 2.04,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,156,110)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 1025.75,
+          "width": 95.5625,
+          "height": 163
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.92:1; WCAG AA requires 3:1.",
+        "text": "3",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(90,102,119)",
+        "ratio": 1.92,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,164,122)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 215.5625,
+          "y": 1025.75,
+          "width": 102,
+          "height": 163
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.02:1; WCAG AA requires 3:1.",
+        "text": "4",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(89,98,116)",
+        "ratio": 2.02,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,157,112)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 317.5625,
+          "y": 1025.75,
+          "width": 102,
+          "height": 163
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.58:1; WCAG AA requires 3:1.",
+        "text": ",",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(104,115,131)",
+        "ratio": 1.58,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,190,160)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 419.5625,
+          "y": 1025.75,
+          "width": 42.609375,
+          "height": 163
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.58:1; WCAG AA requires 3:1.",
+        "text": "9",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(73,82,100)",
+        "ratio": 2.58,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,121,59)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 462.171875,
+          "y": 1025.75,
+          "width": 102,
+          "height": 163
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.24:1; WCAG AA requires 3:1.",
+        "text": "9",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(84,91,107)",
+        "ratio": 2.24,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,142,90)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(6)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 564.171875,
+          "y": 1025.75,
+          "width": 102,
+          "height": 163
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.73:1; WCAG AA requires 3:1.",
+        "text": "0",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(101,108,123)",
+        "ratio": 1.73,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,178,142)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(7)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 666.171875,
+          "y": 1025.75,
+          "width": 102,
+          "height": 163
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.389,
+      6.944,
+      12.5,
+      18.056,
+      23.611
+    ],
+    "checked": 26,
+    "passed": 18
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 200
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

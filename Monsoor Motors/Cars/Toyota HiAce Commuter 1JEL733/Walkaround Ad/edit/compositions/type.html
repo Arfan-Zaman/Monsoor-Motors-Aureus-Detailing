@@ -1,0 +1,161 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; color: #F7F5F2; text-transform: uppercase; }
+    /* soft shade behind the type band so white letters read on bright paint and sky: a gradient, not a plate */
+    .shade { position: absolute; left: 0; width: 1080px; pointer-events: none; }
+    #shade-low { top: 700px; height: 700px; background: linear-gradient(180deg, rgba(15,39,71,0) 0%, rgba(15,39,71,0.42) 40%, rgba(15,39,71,0.42) 78%, rgba(15,39,71,0) 100%); -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 92%); mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 92%); }
+    #shade-top { top: 200px; height: 520px; background: linear-gradient(180deg, rgba(15,39,71,0) 0%, rgba(15,39,71,0.55) 40%, rgba(15,39,71,0.55) 70%, rgba(15,39,71,0) 100%); }
+    .blk { position: absolute; left: 120px; width: 660px; display: flex; flex-direction: column; align-items: flex-start; }
+    .low { bottom: 690px; }
+    .top { top: 384px; width: 760px; }
+    .ln { display: block; line-height: 0.98; font-weight: 900; letter-spacing: -0.02em; text-shadow: 0 6px 28px rgba(7,20,40,0.6), 0 2px 6px rgba(7,20,40,0.55), 0 0 2px rgba(7,20,40,0.7); white-space: nowrap; }
+    .mask { display: block; overflow: hidden; padding: 6px 0 10px; }
+    .w, .c { display: inline-block; }
+    .sm { font-size: 33px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.25; }
+    .or { color: #FF5F15; }
+    .rule { display: block; height: 10px; width: 300px; background: #FF5F15; margin: 18px 0 20px; transform-origin: left center; }
+    .num { font-variant-numeric: tabular-nums; }
+    #mark { position: absolute; left: 120px; top: 296px; width: 300px; height: 56px; }
+    #mark img { height: 52px; display: block; filter: drop-shadow(0 2px 6px rgba(7,20,40,0.55)); }
+    #end { position: absolute; inset: 0; }
+    #end-bg { position: absolute; inset: 0; background: #0F2747; }
+    #end-in { position: absolute; left: 120px; top: 330px; width: 660px; display: flex; flex-direction: column; align-items: flex-start; }
+    #end-logo { height: 76px; display: block; margin-bottom: 50px; }
+    .e-big { font-size: 112px; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; }
+    .e-price { font-size: 128px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; color: #FF5F15; margin-top: 24px; }
+    .e-sm { font-size: 34px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.35; }
+    .e-xs { font-size: 28px; font-weight: 600; letter-spacing: 0.05em; line-height: 1.4; color: #AAB6C8; }
+  </style>
+
+  <div id="root" data-composition-id="type" data-width="1080" data-height="1920">
+    <div id="shade-low" class="shade clip" data-start="0" data-duration="18.5" data-track-index="0" data-layout-ignore></div>
+    <div id="shade-top" class="shade clip" data-start="18.5" data-duration="2.5" data-track-index="0" data-layout-ignore></div>
+
+    <div id="mark" class="clip" data-start="0" data-duration="21" data-track-index="1"><img id="mark-img" src="assets/logo.png" alt="Monsoor Motors" /></div>
+
+    <!-- 1 Front: the hook is on screen at frame 0 -->
+    <div id="t1" class="blk low clip" data-start="0" data-duration="4" data-track-index="2">
+      <span id="t1-a" class="ln" style="font-size:92px">One van.</span>
+      <span id="t1-rule" class="rule"></span>
+      <span id="t1-b" class="ln or" style="font-size:116px">Everyone</span>
+      <span id="t1-c" class="ln" style="font-size:116px">goes.</span>
+    </div>
+
+    <!-- 2 Rear: what it is and the price -->
+    <div id="t2" class="blk low clip" data-start="4" data-duration="3" data-track-index="2">
+      <span id="t2-a" class="ln sm"><span class="w">2014</span> <span class="w">Toyota</span> <span class="w">HiAce</span> <span class="w">Commuter</span></span>
+      <span class="mask"><span id="t2-b" class="ln or num" style="font-size:150px"><span class="c">$</span><span class="c">3</span><span class="c">4</span><span class="c">,</span><span class="c">9</span><span class="c">9</span><span class="c">0</span></span></span>
+      <span id="t2-c" class="ln sm">+ stamp duty</span>
+    </div>
+
+    <!-- 3 Lift -->
+    <div id="t3" class="blk low clip" data-start="7" data-duration="3" data-track-index="2">
+      <span id="t3-a" class="ln" style="font-size:86px">Wheelchair</span>
+      <span id="t3-b" class="ln" style="font-size:170px">lift.</span>
+      <span id="t3-c" class="ln sm or" style="font-size:48px;margin-top:14px">Already fitted</span>
+    </div>
+
+    <!-- 4 Side door -->
+    <div id="t4" class="blk low clip" data-start="10" data-duration="2.5" data-track-index="2">
+      <span id="t4-a" class="ln" style="font-size:150px">Step in.</span>
+      <span id="t4-b" class="ln sm" style="margin-top:14px">Side step <span class="or">+</span> grab rails</span>
+    </div>
+
+    <!-- 5 Aisle -->
+    <div id="t5" class="blk low clip" data-start="12.5" data-duration="3" data-track-index="2">
+      <span class="mask"><span id="t5-a" class="ln" style="font-size:124px">Seats on</span></span>
+      <span class="mask"><span id="t5-b" class="ln or" style="font-size:144px">tracks.</span></span>
+      <span id="t5-c" class="ln sm">Space when you need it</span>
+    </div>
+
+    <!-- 6 Cabin -->
+    <div id="t6" class="blk low clip" data-start="15.5" data-duration="3" data-track-index="2">
+      <span id="t6-a" class="ln" style="font-size:148px">Air con</span>
+      <span id="t6-b" class="ln sm or" style="font-size:54px;margin-top:10px"><span class="w">Front</span> <span class="w">+</span> <span class="w">rear</span></span>
+    </div>
+
+    <!-- 7 Odometer: type sits above the real display, never over it -->
+    <div id="t7" class="blk top clip" data-start="18.5" data-duration="2.5" data-track-index="2">
+      <span class="mask"><span id="t7-n" class="ln num" style="font-size:150px">208,725</span></span>
+      <span id="t7-b" class="ln or" style="font-size:92px">km</span>
+      <span id="t7-c" class="ln sm" style="margin-top:14px">3.0L turbo diesel · automatic</span>
+    </div>
+
+    <!-- End card -->
+    <div id="end" class="clip" data-start="21" data-duration="4" data-track-index="3" data-layout-allow-occlusion>
+      <div id="end-bg"></div>
+      <div id="end-in">
+        <img id="end-logo" src="assets/logo.png" alt="Monsoor Motors" />
+        <span id="e-a" class="ln e-big">One</span>
+        <span id="e-b" class="ln e-big">only.</span>
+        <span class="mask"><span id="e-p" class="ln e-price num">$34,990</span></span>
+        <span id="e-c" class="ln e-sm">+ stamp duty<br />6-month warranty included</span>
+        <span id="e-rule" class="rule" style="margin:26px 0 24px"></span>
+        <span id="e-d" class="ln e-sm">530 Albany Highway<br />Victoria Park</span>
+        <span id="e-e" class="ln e-sm or">0434 137 393</span>
+        <span id="e-f" class="ln e-xs" style="margin-top:26px">MV Dealer Licence MD32748</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, at, d = 0.16) => tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power4.out" }, at);
+    const out = (sel, at) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in", immediateRender: false }, at);
+
+    // 1 Front. "One van." is already there at frame 0; the answer slams in on beats 2 and 3.
+    tl.fromTo("#t1-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, 0.2);
+    tl.fromTo("#t1-b", { opacity: 0, scale: 1.5, filter: "blur(14px)", transformOrigin: "left bottom" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 0.5);
+    tl.fromTo("#t1-c", { opacity: 0, x: -70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.34, ease: "power4.out" }, 1.0);
+    out(["#t1-a", "#t1-rule", "#t1-b", "#t1-c"], 3.78);
+
+    // 2 Rear. Name word by word, then the price rolls up digit by digit and lands with the thud.
+    tl.fromTo("#t2-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 4.12);
+    tl.fromTo("#t2-b .c", { yPercent: 115 }, { yPercent: 0, duration: 0.5, stagger: 0.045, ease: "expo.out" }, 4.55);
+    blurIn("#t2-c", 5.2);
+    out(["#t2-a", "#t2-b", "#t2-c"], 6.8);
+
+    // 3 Lift. Wipe across like the platform, then the big word, then the reason to call.
+    tl.fromTo("#t3-a", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.42, ease: "power3.out" }, 7.1);
+    tl.fromTo("#t3-b", { opacity: 0, y: 60, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.36, ease: "expo.out" }, 7.35);
+    blurIn("#t3-c", 8.0, 0.2);
+    out(["#t3-a", "#t3-b", "#t3-c"], 9.8);
+
+    // 4 Side door. Arrives from the door side.
+    tl.fromTo("#t4-a", { opacity: 0, x: -120, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 10.08);
+    blurIn("#t4-b", 10.55, 0.2);
+    out(["#t4-a", "#t4-b"], 12.32);
+
+    // 5 Aisle. Lines rise out of the floor.
+    tl.fromTo("#t5-a", { yPercent: 115 }, { yPercent: 0, duration: 0.45, ease: "expo.out" }, 12.6);
+    tl.fromTo("#t5-b", { yPercent: 115 }, { yPercent: 0, duration: 0.45, ease: "expo.out" }, 12.78);
+    blurIn("#t5-c", 13.35, 0.2);
+    out(["#t5-a", "#t5-b", "#t5-c"], 15.3);
+
+    // 6 Cabin. One spring on the big word, small words a beat apart.
+    tl.fromTo("#t6-a", { opacity: 0, scale: 0.72, transformOrigin: "left bottom" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.4)" }, 15.6);
+    tl.fromTo("#t6-b .w", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.22, stagger: 0.1, ease: "power3.out" }, 16.05);
+    out(["#t6-a", "#t6-b"], 18.3);
+
+    // 7 Odometer. The real reading rises into place; it never shows any other number.
+    tl.fromTo("#t7-n", { yPercent: 115 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 18.58);
+    tl.fromTo("#t7-b", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power4.out" }, 19.3);
+    blurIn("#t7-c", 19.6, 0.2);
+    out(["#t7-n", "#t7-b", "#t7-c"], 20.8);
+
+    // Logo mark stays quiet, leaves before the card.
+    tl.fromTo("#mark-img", { opacity: 0.85 }, { opacity: 0, duration: 0.2, ease: "power2.in", immediateRender: false }, 20.78);
+
+    // End card: the navy floods up from the bottom on the beat, then the line, the price, the details.
+    tl.fromTo("#end-bg", { yPercent: 100 }, { yPercent: 0, duration: 0.4, ease: "power2.inOut" }, 21.0);
+    blurIn("#end-logo", 21.3, 0.2);
+    tl.fromTo("#e-a", { opacity: 0, x: -60, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 21.45);
+    tl.fromTo("#e-b", { opacity: 0, x: -60, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 21.6);
+    tl.fromTo("#e-p", { yPercent: 115 }, { yPercent: 0, duration: 0.45, ease: "expo.out" }, 21.9);
+    blurIn("#e-c", 22.3, 0.2);
+    tl.fromTo("#e-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 22.4);
+    tl.fromTo(["#e-d", "#e-e", "#e-f"], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.25, stagger: 0.08, ease: "power3.out" }, 22.55);
+
+    window.__timelines["type"] = tl;
+  </script>
+</template>

@@ -1,5 +1,10 @@
 # Status
 
+## 28 Dec 2026 – HiAce Commuter walkaround: final ad v2, animated type, music and sound effects
+- **Did:** Owner rejected the frosted labels and asked for the shots in walkaround order from the front, bold animated type, sound effects, the clips' own footsteps and free music. Rebuilt the ad in HyperFrames: 25 s, cuts on a 120 bpm CC0 track already in the Brand Kit, kinetic Montserrat type with no plates, CC0 whoosh and thud, navy end card. Three 1-credit yard edits (lift, side door, cabin) were made before the owner said to use the existing clips; they are unused. Spend 179 credits.
+- **Files:** `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad/edit/` (HyperFrames project), `Walkaround Ad/walkaround_9x16_v2.mp4` (local), `Walkaround Ad - Final Edit and Copy.md`, `walkaround.json`, `Monsoor Motors/Tools/car_walkaround_edit.py`.
+- **Next:** Owner listens to the mix and confirms the wording (price, air con, warranty). Lift, side door and cabin still show the carport. Playbook section 5 still needs the two new tools; Daily Log entry.
+
 ## 28 Dec 2026 – HiAce Commuter walkaround: rear and aisle moved to the yard, aisle and cabin fixed
 - **Did:** Owner asked for rear and aisle in the open yard and for the aisle and cabin faults fixed. Rear van placed in the yard and aisle window view changed to the yard (2 image edits). Rear, aisle and cabin regenerated with the move locked between a start frame and a 10% tighter end frame from the same picture: no redrawn seats, no invented roof. Rough cut rebuilt, 23 s. Spend now 176 credits (cap was 150; owner asked for the fixes).
 - **Files:** `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad/` (start frames, checks; clips and rough cut stay local).

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0F2747; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      video.shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1080" data-height="1920">
+      <!-- Shots in walkaround order, real speed, each keeps its own footsteps and room sound. Cuts sit on the 120 bpm beat. -->
+      <video id="s1" class="clip shot" src="assets/s1_front.mp4" data-start="0" data-duration="4" data-track-index="0" playsinline data-has-audio="true" data-volume="2.8" style="z-index:1"></video>
+      <video id="s2" class="clip shot" src="assets/s2_rear.mp4" data-start="4" data-duration="3" data-track-index="0" playsinline data-has-audio="true" data-volume="2.8" style="z-index:2"></video>
+      <video id="s3" class="clip shot" src="assets/s3_lift.mp4" data-start="7" data-duration="3" data-track-index="0" playsinline data-has-audio="true" data-volume="2.4" style="z-index:3"></video>
+      <video id="s4" class="clip shot" src="assets/s4_side.mp4" data-start="10" data-duration="2.5" data-track-index="0" playsinline data-has-audio="true" data-volume="2.8" style="z-index:4"></video>
+      <video id="s5" class="clip shot" src="assets/s5_aisle.mp4" data-start="12.5" data-duration="3" data-track-index="0" playsinline data-has-audio="true" data-volume="2.4" style="z-index:5"></video>
+      <video id="s6" class="clip shot" src="assets/s6_cabin.mp4" data-start="15.5" data-duration="3" data-track-index="0" playsinline data-has-audio="true" data-volume="2.4" style="z-index:6"></video>
+      <video id="s7" class="clip shot" src="assets/s7_odo.mp4" data-start="18.5" data-duration="2.5" data-track-index="0" muted playsinline style="z-index:7"></video>
+
+      <!-- Type, logo mark and end card -->
+      <div id="type" data-composition-id="type" data-composition-src="compositions/type.html" data-start="0" data-duration="25" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:20"></div>
+
+      <!-- Music: CC0, enters at its first full bar (16 s in), fades under the end card -->
+      <audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="25" data-media-start="16.04" data-track-index="2" data-volume="0.22" data-fade-in="0.15" data-fade-out="1.6"></audio>
+
+      <!-- Effects: one lane, each with a cause on screen -->
+      <audio id="fx-hook" class="clip" src="assets/thud.mp3" data-start="0.5" data-duration="0.39" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="fx-cut1" class="clip" src="assets/whoosh.mp3" data-start="3.88" data-duration="0.42" data-track-index="3" data-volume="0.55"></audio>
+      <audio id="fx-price" class="clip" src="assets/thud.mp3" data-start="5.0" data-duration="0.39" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="fx-cut3" class="clip" src="assets/whoosh.mp3" data-start="9.88" data-duration="0.42" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="fx-cut5" class="clip" src="assets/whoosh.mp3" data-start="15.38" data-duration="0.42" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="fx-end" class="clip" src="assets/whoosh.mp3" data-start="20.9" data-duration="0.42" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="fx-endprice" class="clip" src="assets/thud.mp3" data-start="22.0" data-duration="0.39" data-track-index="3" data-volume="0.85"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

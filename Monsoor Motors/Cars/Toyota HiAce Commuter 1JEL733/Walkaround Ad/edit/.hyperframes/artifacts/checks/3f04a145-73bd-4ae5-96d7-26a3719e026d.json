@@ -1,0 +1,796 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "info",
+        "message": "This HTML file has 11 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/.claude/worktrees/toyota-hiace-ad-cd7282/Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad/edit/compositions/type.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 10,
+    "infoCount": 3,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 23.611,
+        "selector": "#e-c",
+        "message": "Nowrap text is wider than its container.",
+        "rect": {
+          "left": 120,
+          "top": 952.78,
+          "right": 911.94,
+          "bottom": 1001.38,
+          "width": 791.94,
+          "height": 48.59
+        },
+        "containerSelector": "#end-in",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 120,
+          "top": 330,
+          "right": 900,
+          "bottom": 1237.75,
+          "width": 780,
+          "height": 907.75
+        },
+        "overflow": {
+          "right": 11.94
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 952.78,
+          "width": 791.94,
+          "height": 48.59
+        },
+        "firstSeen": 23.611,
+        "lastSeen": 24.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          23.611,
+          24.967
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 23.611,
+        "selector": "#e-d",
+        "message": "Nowrap text is wider than its container.",
+        "rect": {
+          "left": 120,
+          "top": 1075.38,
+          "right": 939.3,
+          "bottom": 1123.97,
+          "width": 819.3,
+          "height": 48.59
+        },
+        "containerSelector": "#end-in",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 120,
+          "top": 330,
+          "right": 900,
+          "bottom": 1237.75,
+          "width": 780,
+          "height": 907.75
+        },
+        "overflow": {
+          "right": 39.3
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 1075.38,
+          "width": 819.3,
+          "height": 48.59
+        },
+        "firstSeen": 23.611,
+        "lastSeen": 24.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          23.611,
+          24.967
+        ]
+      },
+      {
+        "selector": "#t1-b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 975.91,
+          "width": 693.83,
+          "height": 149
+        },
+        "time": 1.389,
+        "rect": {
+          "left": 120,
+          "top": 975.91,
+          "right": 813.83,
+          "bottom": 1124.91,
+          "width": 693.83,
+          "height": 149
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Everyone",
+        "message": "<span> \"Everyone\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.389,
+        "lastSeen": 1.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.389
+        ]
+      },
+      {
+        "selector": "#t2-b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 1177.37,
+          "width": 760.55,
+          "height": 5.13
+        },
+        "time": 4.167,
+        "rect": {
+          "left": 120,
+          "top": 1177.37,
+          "right": 880.55,
+          "bottom": 1182.5,
+          "width": 760.55,
+          "height": 5.13
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$ 3 4 , 9 9 0",
+        "message": "<span> \"$ 3 4 , 9 9 0\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.167,
+        "lastSeen": 6.944,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.167,
+          6.944
+        ]
+      },
+      {
+        "selector": "#t2-a",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 946.53,
+          "width": 704.52,
+          "height": 47
+        },
+        "time": 6.944,
+        "rect": {
+          "left": 120,
+          "top": 946.53,
+          "right": 824.52,
+          "bottom": 993.53,
+          "width": 704.52,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "2014 Toyota HiAce Commuter",
+        "message": "<span> \"2014 Toyota HiAce Commuter\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.944,
+        "lastSeen": 6.944,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.944
+        ]
+      },
+      {
+        "selector": "#t3-a",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 885.53,
+          "width": 762.14,
+          "height": 103.88
+        },
+        "time": 9.722,
+        "rect": {
+          "left": 120,
+          "top": 885.53,
+          "right": 882.14,
+          "bottom": 989.41,
+          "width": 762.14,
+          "height": 103.88
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Wheelchair",
+        "message": "<span> \"Wheelchair\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.722,
+        "lastSeen": 9.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.722
+        ]
+      },
+      {
+        "selector": "#t5-b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 1176.55,
+          "width": 678.45,
+          "height": 5.95
+        },
+        "time": 12.5,
+        "rect": {
+          "left": 120,
+          "top": 1176.55,
+          "right": 798.45,
+          "bottom": 1182.5,
+          "width": 678.45,
+          "height": 5.95
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "tracks.",
+        "message": "<span> \"tracks.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.5,
+        "lastSeen": 15.278,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12.5,
+          15.278
+        ]
+      },
+      {
+        "selector": "#t6-a",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 971.78,
+          "width": 725.7,
+          "height": 200
+        },
+        "time": 18.056,
+        "rect": {
+          "left": 120,
+          "top": 971.78,
+          "right": 845.7,
+          "bottom": 1171.78,
+          "width": 725.7,
+          "height": 200
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Air con",
+        "message": "<span> \"Air con\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.056,
+        "lastSeen": 18.056,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.056
+        ]
+      },
+      {
+        "selector": "#e-c",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 954.78,
+          "width": 791.94,
+          "height": 44
+        },
+        "time": 23.611,
+        "rect": {
+          "left": 120,
+          "top": 954.78,
+          "right": 911.94,
+          "bottom": 998.78,
+          "width": 791.94,
+          "height": 44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "+ stamp duty · 6-month warranty",
+        "message": "<span> \"+ stamp duty · 6-month warranty\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.611,
+        "lastSeen": 24.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          23.611,
+          24.967
+        ]
+      },
+      {
+        "selector": "#e-d",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 1077.38,
+          "width": 819.3,
+          "height": 44
+        },
+        "time": 23.611,
+        "rect": {
+          "left": 120,
+          "top": 1077.38,
+          "right": 939.3,
+          "bottom": 1121.38,
+          "width": 819.3,
+          "height": 44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "530 Albany Highway, Victoria Park",
+        "message": "<span> \"530 Albany Highway, Victoria Park\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.611,
+        "lastSeen": 24.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          23.611,
+          24.967
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 12.5,
+        "selector": "#t5-a",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 120,
+          "top": 1026.84,
+          "right": 734.08,
+          "bottom": 1142.47,
+          "width": 614.08,
+          "height": 115.63
+        },
+        "containerSelector": "#t5 > span:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 120,
+          "top": 887.88,
+          "right": 734.08,
+          "bottom": 1019.5,
+          "width": 614.08,
+          "height": 131.63
+        },
+        "overflow": {
+          "bottom": 122.97
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 1026.84,
+          "width": 614.08,
+          "height": 115.63
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 12.5,
+        "selector": "#t5-b",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 120,
+          "top": 1194.55,
+          "right": 798.45,
+          "bottom": 1341.55,
+          "width": 678.45,
+          "height": 147
+        },
+        "containerSelector": "#t5 > span:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 120,
+          "top": 1019.5,
+          "right": 798.45,
+          "bottom": 1182.5,
+          "width": 678.45,
+          "height": 163
+        },
+        "overflow": {
+          "bottom": 159.05
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 1194.55,
+          "width": 678.45,
+          "height": 147
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      },
+      {
+        "code": "text_over_face",
+        "severity": "info",
+        "time": 15.278,
+        "selector": "#t5-a",
+        "containerSelector": "#s5",
+        "text": "Seats on",
+        "message": "\"Seats on\" covers 16% of a face in the video beneath it.",
+        "rect": {
+          "left": 120,
+          "top": 878.88,
+          "right": 734.08,
+          "bottom": 1022.88,
+          "width": 614.08,
+          "height": 144
+        },
+        "coveredFraction": 0.16,
+        "faceRect": {
+          "x": 486,
+          "y": 800.19,
+          "width": 103.5,
+          "height": 103.54
+        },
+        "fixHint": "Move the text off the face, or mark an intended overlap with data-layout-allow-on-face.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 878.88,
+          "width": 614.08,
+          "height": 144
+        },
+        "firstSeen": 15.278,
+        "lastSeen": 15.278,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.278
+        ]
+      }
+    ],
+    "duration": 25,
+    "samples": [
+      1.389,
+      4.167,
+      6.944,
+      9.722,
+      12.5,
+      15.278,
+      18.056,
+      20.833,
+      23.611,
+      24.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 13,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 34,
+      "faces": 1
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.87:1; WCAG AA requires 3:1.",
+        "text": "Everyone",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(62,76,96)",
+        "ratio": 2.87,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,104,34)",
+        "large": true,
+        "selector": "#t1-b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 975.90625,
+          "width": 693.828125,
+          "height": 149
+        },
+        "time": 1.389,
+        "times": [
+          1.389
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.34:1; WCAG AA requires 3:1.",
+        "text": "$",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(75,89,108)",
+        "ratio": 2.34,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,136,81)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 120,
+          "y": 994.03125,
+          "width": 112.125,
+          "height": 188.46875
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.29:1; WCAG AA requires 3:1.",
+        "text": "3",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(78,90,109)",
+        "ratio": 2.29,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,139,85)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 232.125,
+          "y": 994.03125,
+          "width": 119.6875,
+          "height": 188.46875
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.33:1; WCAG AA requires 3:1.",
+        "text": "4",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(78,89,105)",
+        "ratio": 2.33,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,136,81)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 351.8125,
+          "y": 994.03125,
+          "width": 119.6875,
+          "height": 188.46875
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.52:1; WCAG AA requires 3:1.",
+        "text": ",",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(72,84,103)",
+        "ratio": 2.52,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,125,65)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 471.5,
+          "y": 994.03125,
+          "width": 49.984375,
+          "height": 188.46875
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.74:1; WCAG AA requires 3:1.",
+        "text": "9",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(69,78,97)",
+        "ratio": 2.74,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,111,44)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 521.484375,
+          "y": 994.03125,
+          "width": 119.6875,
+          "height": 188.46875
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.72:1; WCAG AA requires 3:1.",
+        "text": "9",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(68,79,97)",
+        "ratio": 2.72,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,113,47)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(6)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 641.171875,
+          "y": 994.03125,
+          "width": 119.6875,
+          "height": 188.46875
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.55:1; WCAG AA requires 3:1.",
+        "text": "0",
+        "fg": "rgb(255,95,21)",
+        "bg": "rgb(71,83,103)",
+        "ratio": 2.55,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,123,61)",
+        "large": true,
+        "selector": "#t2-b > span:nth-of-type(7)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/type.html",
+        "bbox": {
+          "x": 760.859375,
+          "y": 994.03125,
+          "width": 119.6875,
+          "height": 188.46875
+        },
+        "time": 6.944,
+        "times": [
+          6.944
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.389,
+      6.944,
+      12.5,
+      18.056,
+      23.611
+    ],
+    "checked": 26,
+    "passed": 18
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 200
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

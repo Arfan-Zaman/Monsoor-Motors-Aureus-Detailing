@@ -1,0 +1,22 @@
+{
+  "clips_dir": "Walkaround Ad/clips",
+  "out": "Walkaround Ad/walkaround_9x16.mp4",
+  "shots": [
+    {"clip": "03_lift.mp4", "start": 0, "dur": 3.0, "label": "Wheelchair lift, already fitted", "sub": "2014 Toyota HiAce Commuter · $34,990 + stamp duty"},
+    {"clip": "01_front_take4_yard_turn.mp4", "start": 0, "dur": 4.0},
+    {"clip": "04_side_entry.mp4", "start": 0, "dur": 2.5, "label": "Side step and grab rails"},
+    {"clip": "05_aisle_yard.mp4", "start": 0, "dur": 3.0, "label": "Room for up to 2 wheelchairs", "sub": "Seats move or come out"},
+    {"clip": "06_cabin_take2.mp4", "start": 0, "dur": 3.0, "label": "Air con front and rear"},
+    {"clip": "07_odometer_realphoto.mp4", "start": 0, "dur": 2.5, "label": "208,725 km", "sub": "3.0L turbo diesel · automatic"},
+    {"clip": "02_rear_yard.mp4", "start": 0, "dur": 2.5, "label": "6-month warranty included"}
+  ],
+  "end": {
+    "dur": 4.0,
+    "title": "2014 Toyota\nHiAce Commuter",
+    "lines": ["Wheelchair lift fitted · one only"],
+    "price": "$34,990",
+    "price_note": "+ stamp duty",
+    "contact": ["530 Albany Highway, Victoria Park", "0434 137 393"],
+    "licence": "Monsoor Motors · MV Dealer Licence MD32748"
+  }
+}

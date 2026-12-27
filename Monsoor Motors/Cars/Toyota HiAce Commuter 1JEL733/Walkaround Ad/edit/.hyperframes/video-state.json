@@ -1,0 +1,517 @@
+{
+  "version": 1,
+  "historyId": "6f508f02-c533-4778-b723-218c9c206bf0",
+  "currentRevision": "02c6efd3-22c7-47bb-a6fd-5ec2bfd1e8d1",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/7a/7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8"
+    },
+    "CLAUDE.md": {
+      "hash": "90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/90/90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc"
+    },
+    "assets/logo.png": {
+      "hash": "004967cc10f3a038fd83f3b5ea797aec41345e962498e223fb7c253c978111e2",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/00/004967cc10f3a038fd83f3b5ea797aec41345e962498e223fb7c253c978111e2"
+    },
+    "assets/thud.mp3": {
+      "hash": "6331fd16f24655b2ab232a1f2d17808098e0b967277b138026439e6ee54b3c44",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/63/6331fd16f24655b2ab232a1f2d17808098e0b967277b138026439e6ee54b3c44"
+    },
+    "assets/whoosh.mp3": {
+      "hash": "ebdb219e7f36f7e1aecdb045d6d8bdad059119af319863777c7302a69fa41a92",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/eb/ebdb219e7f36f7e1aecdb045d6d8bdad059119af319863777c7302a69fa41a92"
+    },
+    "compositions/type.html": {
+      "hash": "4028fde34c712797b5642c7e641077d4f25a9c9c6d20f69054b95ba7247fdd8e",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/40/4028fde34c712797b5642c7e641077d4f25a9c9c6d20f69054b95ba7247fdd8e"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "5e011f7ca1daf0040ad7a483c6f510889a29c0701e437ced783d01d787879781",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/5e/5e011f7ca1daf0040ad7a483c6f510889a29c0701e437ced783d01d787879781"
+    },
+    "meta.json": {
+      "hash": "24923efaf59314b5bc37f197807e87546439a971bce8aadc93e7895df3433ce5",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/24/24923efaf59314b5bc37f197807e87546439a971bce8aadc93e7895df3433ce5"
+    },
+    "package.json": {
+      "hash": "5b3fd7d10a80ec73503ddde09d95c9467947d7476d3e954b74c36f6a764d1135",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/5b/5b3fd7d10a80ec73503ddde09d95c9467947d7476d3e954b74c36f6a764d1135"
+    },
+    "assets/music.mp3": {
+      "hash": "db80aa4ad47506e219517b10549afecfa9faa09242af9395e2cbd1aff5b89376",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/db/db80aa4ad47506e219517b10549afecfa9faa09242af9395e2cbd1aff5b89376"
+    },
+    "assets/s1_front.mp4": {
+      "hash": "6b97b51a4a454e92e86d171ab367908a8fd28790158dd5cc441d74691f217d06",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/6b/6b97b51a4a454e92e86d171ab367908a8fd28790158dd5cc441d74691f217d06"
+    },
+    "assets/s2_rear.mp4": {
+      "hash": "2b7763ce354c04910d867113813a5d818fe341778e05f297b1b47bb7861cb214",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/2b/2b7763ce354c04910d867113813a5d818fe341778e05f297b1b47bb7861cb214"
+    },
+    "assets/s3_lift.mp4": {
+      "hash": "120299672c74a874469abab162f38e6471962c1e549d8efdf8505f65fda16f4f",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/12/120299672c74a874469abab162f38e6471962c1e549d8efdf8505f65fda16f4f"
+    },
+    "assets/s4_side.mp4": {
+      "hash": "1b13e647daf8808590d584ce5361b55ec8fbfe916233bb6614b61662a2190c11",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/1b/1b13e647daf8808590d584ce5361b55ec8fbfe916233bb6614b61662a2190c11"
+    },
+    "assets/s5_aisle.mp4": {
+      "hash": "2303e2a6c747783b71fceaf9898da2abf19346bdcaa5864b79b33dc0fa5ebc94",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/23/2303e2a6c747783b71fceaf9898da2abf19346bdcaa5864b79b33dc0fa5ebc94"
+    },
+    "assets/s6_cabin.mp4": {
+      "hash": "71bfb32ef298ad062c6484a374b89cff4813515d0add3f76b68e56d090f0a6a7",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/71/71bfb32ef298ad062c6484a374b89cff4813515d0add3f76b68e56d090f0a6a7"
+    },
+    "assets/s7_odo.mp4": {
+      "hash": "cb91ed5aa4aec841fa86ca42034c000f6247bbfe76d8b67d9d513fb64c410e52",
+      "content": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/cb/cb91ed5aa4aec841fa86ca42034c000f6247bbfe76d8b67d9d513fb64c410e52"
+    }
+  },
+  "revisions": {
+    "77a28922-f66c-4ce0-88e8-0afc67f9c559": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798408270865,
+      "endedAt": 1798408270866,
+      "files": {
+        "compositions/type.html": {
+          "before": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/97/975399929b3f65a6c1101b051d52abdba9a0b5f04eb255e761d6dcfe0165acb9",
+          "after": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/23/23440869fe4fa9ec7a74dc69507cc055adeabb569939e5ec5094a457275bf2c3"
+        }
+      }
+    },
+    "868ef958-a48a-4322-83d3-3a4c2b0b0759": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798408338691,
+      "endedAt": 1798408338696,
+      "files": {
+        "compositions/type.html": {
+          "before": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/23/23440869fe4fa9ec7a74dc69507cc055adeabb569939e5ec5094a457275bf2c3",
+          "after": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/77/77ab4da2c9eba2f4129e21577b2634af20ea25e72f41d94234372032df5c4a45"
+        }
+      }
+    },
+    "02c6efd3-22c7-47bb-a6fd-5ec2bfd1e8d1": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798408431739,
+      "endedAt": 1798408431742,
+      "files": {
+        "compositions/type.html": {
+          "before": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/77/77ab4da2c9eba2f4129e21577b2634af20ea25e72f41d94234372032df5c4a45",
+          "after": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/40/4028fde34c712797b5642c7e641077d4f25a9c9c6d20f69054b95ba7247fdd8e"
+        },
+        "index.html": {
+          "before": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/94/94380d3f6b7d0dbfb18713fba938903b9e7e3ba33aac5119b842259ca7ab5f76",
+          "after": "/Users/mdarfanuzzaman/.cache/hyperframes/history/6f508f02-c533-4778-b723-218c9c206bf0/blobs/5e/5e011f7ca1daf0040ad7a483c6f510889a29c0701e437ced783d01d787879781"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "02c6efd3-22c7-47bb-a6fd-5ec2bfd1e8d1",
+      "id": "b2693866-57e7-4be3-972a-bcc7dd5b7c78"
+    },
+    "revisions": {
+      "77a28922-f66c-4ce0-88e8-0afc67f9c559": [
+        {
+          "id": "0909ea75-10c4-4993-8294-0b7c68705558",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798408287777,
+          "contentHash": "7078eea6a52fb1d5cdf2eaafb6d4f779b1b675b7b5367fc8411b0849c2b93efc",
+          "revision": "77a28922-f66c-4ce0-88e8-0afc67f9c559",
+          "inputFingerprint": "ef772285b798c03e31a2329f3db794cbe8cee476e289d03e9cd953d28adac6dd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "5e0a3940-ddf1-4725-8734-65c0ce7a8fb1"
+        }
+      ],
+      "868ef958-a48a-4322-83d3-3a4c2b0b0759": [
+        {
+          "id": "eac46fd1-ffb5-4664-97f1-4205122fde16",
+          "scope": "project",
+          "report": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/.claude/worktrees/toyota-hiace-ad-cd7282/Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad/edit/.hyperframes/artifacts/checks/eac46fd1-ffb5-4664-97f1-4205122fde16.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798408355306,
+          "contentHash": "276b0ab1dcdb24401928c2d760e6e1268e7c9061a364486b877bd3edd190c02a",
+          "revision": "868ef958-a48a-4322-83d3-3a4c2b0b0759",
+          "inputFingerprint": "681ee77b61ee70bf7f7a5be4e5ac82abf1fa009b6a90f7bf0015889a3113f44e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "02c6efd3-22c7-47bb-a6fd-5ec2bfd1e8d1": [
+        {
+          "id": "b2693866-57e7-4be3-972a-bcc7dd5b7c78",
+          "scope": "project",
+          "report": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/.claude/worktrees/toyota-hiace-ad-cd7282/Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad/edit/.hyperframes/artifacts/checks/b2693866-57e7-4be3-972a-bcc7dd5b7c78.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798408447828,
+          "contentHash": "843ab7134acec7f11a1ab8a95782d695ce49049675d5de124b6e0e04c1c83a04",
+          "revision": "02c6efd3-22c7-47bb-a6fd-5ec2bfd1e8d1",
+          "inputFingerprint": "4aacf4bba23c9546ef5b76abd73aac597f823a8bb3480473179172500cac1c0f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "3f04a145-73bd-4ae5-96d7-26a3719e026d",
+        "scope": "project",
+        "report": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/.claude/worktrees/toyota-hiace-ad-cd7282/Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad/edit/.hyperframes/artifacts/checks/3f04a145-73bd-4ae5-96d7-26a3719e026d.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "faces": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1798408241419,
+        "contentHash": "13e96106d6de85fd05566f32a4bff55186d36cac1080fc011f78d5fcf43ed14b",
+        "revision": null,
+        "inputFingerprint": "92697438869a3e18587a8d09b5c1c4c81c91f3a98994ef6519cb449c4883d7fb",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "77a28922-f66c-4ce0-88e8-0afc67f9c559",
+      "id": "702ae106-8e5d-422f-9fd3-dd86c3862618-9"
+    },
+    "revisions": {
+      "77a28922-f66c-4ce0-88e8-0afc67f9c559": [
+        {
+          "scope": "full",
+          "id": "702ae106-8e5d-422f-9fd3-dd86c3862618-0",
+          "image": "/private/tmp/claude-501/s/995294271987/scratchpad/snap/frame-00-at-0.1s.png",
+          "time": 0.1,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798408303013,
+          "contentHash": "0ea9ed539ae203f89f17fef316f729fc6904c5fcc36a89d82523c994aafb0b9c",
+          "revision": "77a28922-f66c-4ce0-88e8-0afc67f9c559",
+          "inputFingerprint": "ef772285b798c03e31a2329f3db794cbe8cee476e289d03e9cd953d28adac6dd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "702ae106-8e5d-422f-9fd3-dd86c3862618-1",
+          "image": "/private/tmp/claude-501/s/995294271987/scratchpad/snap/frame-01-at-1.6s.png",
+          "time": 1.6,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798408303013,
+          "contentHash": "3577a7b2e1d4774990f9a9f418ece06ac57ec54bf0302e2c7db3c22f40772390",
+          "revision": "77a28922-f66c-4ce0-88e8-0afc67f9c559",
+          "inputFingerprint": "ef772285b798c03e31a2329f3db794cbe8cee476e289d03e9cd953d28adac6dd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "702ae106-8e5d-422f-9fd3-dd86c3862618-2",
+          "image": "/private/tmp/claude-501/s/995294271987/scratchpad/snap/frame-02-at-5.6s.png",
+          "time": 5.6,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798408303013,
+          "contentHash": "8ef0603f3c115aebc25ca3ad40ed745b9736ad6afa1394e0a0221617ff8d1388",
+          "revision": "77a28922-f66c-4ce0-88e8-0afc67f9c559",
+          "inputFingerprint": "ef772285b798c03e31a2329f3db794cbe8cee476e289d03e9cd953d28adac6dd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "702ae106-8e5d-422f-9fd3-dd86c3862618-3",
+          "image": "/private/tmp/claude-501/s/995294271987/scratchpad/snap/frame-03-at-8.6s.png",
+          "time": 8.6,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798408303013,
+          "contentHash": "e486e01e091b5c94e488ea5ca27fc5ef3485b07d4e8c4e232f662e2b27324e85",
+          "revision": "77a28922-f66c-4ce0-88e8-0afc67f9c559",
+          "inputFingerprint": "ef772285b798c03e31a2329f3db794cbe8cee476e289d03e9cd953d28adac6dd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "702ae106-8e5d-422f-9fd3-dd86c3862618-4",
+          "image": "/private/tmp/claude-501/s/995294271987/scratchpad/snap/frame-04-at-11.2s.png",
+          "time": 11.2,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798408303013,
+          "contentHash": "f00babf7dd87131c8855c886d07d4c28e7fb534c63cd1abb24c5cc4b55ad0f05",
+          "revision": "77a28922-f66c-4ce0-88e8-0afc67f9c559",
+          "inputFingerprint": "ef772285b798c03e31a2329f3db794cbe8cee476e289d03e9cd953d28adac6dd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "702ae106-8e5d-422f-9fd3-dd86c3862618-5",
+          "image": "/private/tmp/claude-501/s/995294271987/scratchpad/snap/frame-05-at-14s.png",
+          "time": 14,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798408303013,
+          "contentHash": "a37103b06025aa1d666702407eae29de07dd4ed2253b63bf59d24eb92e4216f1",
+          "revision": "77a28922-f66c-4ce0-88e8-0afc67f9c559",
+          "inputFingerprint": "ef772285b798c03e31a2329f3db794cbe8cee476e289d03e9cd953d28adac6dd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "702ae106-8e5d-422f-9fd3-dd86c3862618-6",
+          "image": "/private/tmp/claude-501/s/995294271987/scratchpad/snap/frame-06-at-17s.png",
+          "time": 17,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798408303013,
+          "contentHash": "038b7fb07cc487e928f18c5e9be8b88461966fbcce83722ba57edc46831bf95f",
+          "revision": "77a28922-f66c-4ce0-88e8-0afc67f9c559",
+          "inputFingerprint": "ef772285b798c03e31a2329f3db794cbe8cee476e289d03e9cd953d28adac6dd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "702ae106-8e5d-422f-9fd3-dd86c3862618-7",
+          "image": "/private/tmp/claude-501/s/995294271987/scratchpad/snap/frame-07-at-20s.png",
+          "time": 20,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798408303013,
+          "contentHash": "d271abe92c2c4e2a6f2f3db89667392e366fbf9e890e7e8db5859db652a125b1",
+          "revision": "77a28922-f66c-4ce0-88e8-0afc67f9c559",
+          "inputFingerprint": "ef772285b798c03e31a2329f3db794cbe8cee476e289d03e9cd953d28adac6dd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "702ae106-8e5d-422f-9fd3-dd86c3862618-8",
+          "image": "/private/tmp/claude-501/s/995294271987/scratchpad/snap/frame-08-at-23.8s.png",
+          "time": 23.8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798408303013,
+          "contentHash": "6cc4aa74d16acb02d97c5dbcb88f8b195773ae0351eff7e99afb0d2e205421dc",
+          "revision": "77a28922-f66c-4ce0-88e8-0afc67f9c559",
+          "inputFingerprint": "ef772285b798c03e31a2329f3db794cbe8cee476e289d03e9cd953d28adac6dd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "702ae106-8e5d-422f-9fd3-dd86c3862618-9",
+          "image": "/private/tmp/claude-501/s/995294271987/scratchpad/snap/frame-09-at-24.75s.png",
+          "time": 24.75,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798408303013,
+          "contentHash": "6cc4aa74d16acb02d97c5dbcb88f8b195773ae0351eff7e99afb0d2e205421dc",
+          "revision": "77a28922-f66c-4ce0-88e8-0afc67f9c559",
+          "inputFingerprint": "ef772285b798c03e31a2329f3db794cbe8cee476e289d03e9cd953d28adac6dd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "6d0345bd-b8b8-4e5e-839f-b9e6eac7b3ad",
+      "completedAt": 1798408485119,
+      "output": "/Users/mdarfanuzzaman/Documents/Monsoor Motors PTY LTD/.claude/worktrees/toyota-hiace-ad-cd7282/Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad/walkaround_9x16_v2_raw.mp4",
+      "status": "completed",
+      "revision": "02c6efd3-22c7-47bb-a6fd-5ec2bfd1e8d1"
+    },
+    "retainedRevisions": [
+      "02c6efd3-22c7-47bb-a6fd-5ec2bfd1e8d1",
+      "868ef958-a48a-4322-83d3-3a4c2b0b0759"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
