@@ -1,5 +1,10 @@
 # Status
 
+## 28 Dec 2026 – HiAce Commuter walkaround ad: re-planned on Happy Wan
+- **Did:** Owner asked to plan with Happy Wan. Plan now uses `happy_wan` (start image per shot, 1080p, native sound), 7 shots, 25 s generated, about 29 s with end card. Quoted: 4 credits a second at 1080p; cap 150 credits. Nothing generated.
+- **Files:** `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad - Plan.md`.
+- **Next:** Owner's go, then shot 1 as a test (16 credits). Still open: price wording, seat count, phone clip of the lift.
+
 ## 28 Dec 2026 – HiAce Commuter walkaround ad: plan
 - **Did:** Wrote the plan for a 26 s real-yard walkaround (7 shots from the real photos plus end card), with Higgsfield quotes: 12.5 credits per 5 s Kling 4.5 preview shot, cap 130 credits. Nothing generated.
 - **Files:** `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad - Plan.md`.
