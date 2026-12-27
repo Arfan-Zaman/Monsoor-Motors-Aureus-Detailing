@@ -1,5 +1,10 @@
 # Status
 
+## 28 Dec 2026 – HiAce Commuter walkaround ad: plan
+- **Did:** Wrote the plan for a 26 s real-yard walkaround (7 shots from the real photos plus end card), with Higgsfield quotes: 12.5 credits per 5 s Kling 4.5 preview shot, cap 130 credits. Nothing generated.
+- **Files:** `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Walkaround Ad - Plan.md`.
+- **Next:** Owner's go on the plan and the 130-credit cap; confirm price wording and seat count; ask for a phone clip of the lift working. Then generate shot 1 first and check it before the rest.
+
 ## 28 Dec 2026 – HiAce Commuter carousel ad (real photos, straightened)
 - **Did:** Built an 8-card square carousel from the real yard photos (no AI frames): white balance, small shadow lift and gentle perspective straightening only. Price on cards: $34,990 + stamp duty. New tool `car_carousel_real.py`. Owner then asked for a Higgsfield ad in the real yard scene; ad-type recommendation given, waiting on his go before spending credits.
 - **Files:** `Monsoor Motors/Cars/Toyota HiAce Commuter 1JEL733/Carousel Ad - Real Photos/`, `carousel.json`, `Website Photos/`; `Monsoor Motors/Tools/car_carousel_real.py`.
