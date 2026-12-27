@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 28 Dec 2026: INV-0003, terms line removed
+- **What I did:** At Arfan's request the invoice no longer shows "Terms: 14 days" (the due date was removed earlier today). The invoice script no longer writes either row. INV-0003 rebuilt and PDF re-exported (one page, Montserrat).
+- **Files:** `Tools/make_contractor_invoice.py`; INV-0003 `.docx` and `.pdf` in `Monsoor Motors/HR/Invoices/` (private, not in git).
+- **What's next:** Arfan to send the PDF to the Director.
+
 ## 28 Dec 2026: INV-0003, payment due date removed
 - **What I did:** At Arfan's request the invoice no longer shows a "Payment due" date; the invoice script no longer writes that row. "Terms: 14 days" is still shown. INV-0003 rebuilt and PDF re-exported (one page, Montserrat). `docx_to_pdf.sh` now opens the file by path and exports it by name, tested on this invoice.
 - **Files:** `Tools/make_contractor_invoice.py`, `Tools/docx_to_pdf.sh`; INV-0003 `.docx` and `.pdf` in `Monsoor Motors/HR/Invoices/` (private, not in git).
