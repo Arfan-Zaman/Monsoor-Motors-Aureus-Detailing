@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 28 Dec 2026: C-HR reel ad switched off, full budget to carousel
+- **Did:** In Ads Manager (Monsoor Motors ad account), turned off "C-HR Ad 1 – Reel 9:16" (reach 320, 2 leads, last 30 days). "C-HR Ad 2 – Carousel 8 cards" (reach 1,664, 3 leads) stays on. Both ads share one ad set at A$25 a day, so the carousel now gets the full A$25. Budget itself not changed. Checked after reload: Reel shows Off, Carousel On.
+- **Files:** `.claude/STATUS.md` only (change was made in Ads Manager).
+- **Next:** Watch carousel cost per lead over the next 2–3 days. The reel had fewer views but a better lead rate per person reached, so a new reel hook may be worth testing later.
+
 ## 26 Dec 2026 (22:45 AWST): C-HR A/B test tracker
 - **Did:** Read the C-HR campaign (read only). Today: $29.07 spent, 2 leads, CPL $14.54. Since launch: $92.73, 3 leads, all on the carousel; reel 0. New lead: Emma Streeter (G Modellista, just looking), who also asked on Messenger about low mileage.
 - **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/AB-Test-Log.md` (in the bangladesh-gadget-market worktree).
