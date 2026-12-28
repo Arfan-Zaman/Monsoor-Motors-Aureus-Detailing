@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 28 Dec 2026: INV-0003, work lines updated
+- **What I did:** Added Arfan's items to INV-0003: C-HR ad run with 5 leads (week 1); Monsoor Motors website completed, new HiAce Meta ad, competitor research for the Google and Meta campaigns, and campaign content created (week 2). Rebuilt and re-exported with Word (one page, Montserrat). Hours and total unchanged (16 h, $800.00).
+- **Files:** INV-0003 `.docx` and `.pdf` in `Monsoor Motors/HR/Invoices/` (private, not in git).
+- **What's next:** Arfan to send the PDF to the Director.
+
 ## 28 Dec 2026: INV-0003, terms line removed
 - **What I did:** At Arfan's request the invoice no longer shows "Terms: 14 days" (the due date was removed earlier today). The invoice script no longer writes either row. INV-0003 rebuilt and PDF re-exported (one page, Montserrat).
 - **Files:** `Tools/make_contractor_invoice.py`; INV-0003 `.docx` and `.pdf` in `Monsoor Motors/HR/Invoices/` (private, not in git).
