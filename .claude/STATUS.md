@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Dec 2026: Suzuki Swift 1GCL872, modern edit of all 16 photos
+- **Did:** Arfan rejected the soft glow look and asked for a modern editor style. Exteriors (1-8, 16) perspective-corrected with Adobe upright "full"; all 16 then run through the new `Tools/modern_car_edit.py` (whiter paint, brighter, open shadows, more colour, sharper). Nothing retouched: bumper crack, hazy headlights and odometer unchanged. Glow script removed.
+- **Files:** `Cars/Suzuki Swift 1GCL872/Edited (modern)/`, `Tools/modern_car_edit.py`, playbook.
+- **Next:** Arfan to approve the look (not yet approved).
+
 ## 20 Dec 2026: Suzuki Swift 1GCL872 stock photos edited (Adobe)
 - **Did:** 16 WhatsApp yard photos edited with Adobe (batch-edit skill): auto-straighten, auto-tone, highlights -60, darks +40. No grade, no preset, no crop. A 4:5 crop was tried, but it cut the front bumper and plate, so Arfan chose to keep 4:3. Originals kept.
 - **Files:** `Cars/Suzuki Swift 1GCL872/Originals/`, `Cars/Suzuki Swift 1GCL872/Edited (Adobe tone fix)/`.

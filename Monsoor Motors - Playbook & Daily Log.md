@@ -104,6 +104,7 @@ Run with: `/opt/miniconda3/bin/python -I "Tools/<script>.py"`
 | `showroom_cover_v2.py` | Helper used by the cover script (car softening + shared settings). Keep it next to the others. |
 | `docx_to_pdf.sh` | Exports a Word document to PDF through Microsoft Word (keeps Montserrat and the exact layout). Usage: `Tools/docx_to_pdf.sh "path/file.docx"`; the PDF is saved next to it. |
 | `upscale_esrgan.py` | Free local upscaler (Real-ESRGAN x4plus through spandrel, on the Apple GPU). `IN OUT [--out-scale 2] [--crop x0,y0,x1,y1]`. Model file: `~/Models/realesrgan/RealESRGAN_x4plus.pth` (64 MB, BSD-3, not in git). The raw output looks painted and invents marks on foam and tyres, so blend it 50/50 with a Lanczos plus unsharp-mask copy of the original (see the 16 Dec log) and check at full size. |
+| `modern_car_edit.py` | Bright, clean, crisp edit for yard car photos: white balance, exposure, shadow lift, colour, sharpening. No retouching, so marks stay. `IN... -o OUT_DIR`; add `--mode interior` for cabin, dash and engine; lower `--wb` (0.4) if white paint turns yellow. Straighten first with Adobe upright "full". |
 | `subject_mask.swift` | Cuts out the main subject (a car) with macOS Vision subject lifting. Free, no credits. `swift Tools/subject_mask.swift /abs/in.jpg /abs/mask.png`, then use the mask as alpha (shrink it about 8 px for a clean edge). |
 
 Cutting a car out of its background: `Tools/subject_mask.swift` (above).
@@ -252,3 +253,6 @@ Cutting a car out of its background: `Tools/subject_mask.swift` (above).
 - 20 Dec 2026: rebuilt from Arfan's hand sketch: 4 rows (Japanese imports; Family 7-8 seaters and vans; SUVs under $10k; Budget under $5k) of 5 cars, each with the photo source he named (our upscaled C-HR auction photos, website stock photos, our studio photos, Wikimedia for the rest, "bland background, car-focused, best angle"). Utes category dropped.
 - 20 Dec 2026: both sides restyled to a premium "navy night" look (deep navy gradient, white type, orange only as accent). Front source `Ready Posts/C-HR Arriving Soon/chr-flyer-premium.html`; printer file `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/2026-12-20 Monsoor-Flyer-FINAL-2-SIDED-PRINT-210x262.5mm-3mm-bleed.pdf`.
 - 20 Dec 2026: yard photos looked blue; AWB + matched exposure on all 20 back-page photos with `Tools/awb_auto_match.py` (white balance only, no grade).
+
+### 2026-12-29 (Tue)
+- Suzuki Swift 1GCL872: all 16 yard photos given a modern edit (perspective, whiter paint, brighter, sharper), saved in `Cars/Suzuki Swift 1GCL872/Edited (modern)/`. The soft glow look was rejected. Waiting for Arfan to approve.
