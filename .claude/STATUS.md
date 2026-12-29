@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Dec 2026 (13:46 AWST): C-HR A/B test tracker (no data)
+- **Did:** Tried to read Ads Manager and Leads Center. The Mac was asleep with the lid closed and Chrome did not respond, so nothing was read. Logged the miss.
+- **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/AB-Test-Log.md` (in the bangladesh-gadget-market worktree).
+- **Next:** Check Leads Center by hand for leads since 02:02 AWST on 29 Dec. Leave the Mac open and plugged in for the next run.
+
 ## 29 Dec 2026 (morning, AWST): C-HR A/B test tracker (partial run)
 - **Did:** Read the C-HR campaign for 23–28 Dec (read only): 6 leads at $26.66 each; reel 2 at $15.78, carousel 4 at $32.09. The Mac slept and Chrome stopped responding, so 29 Dec numbers and Leads Center were not checked.
 - **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/AB-Test-Log.md` (in the bangladesh-gadget-market worktree).
