@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (later): Kia Carnival ad recut with no person
+- **Did:** Arfan said the person in the video can't be shown. Rebuilt the 14 s silent rough cut from two person-free parts of the July Reel (walkaround, open boot) and three of our own photos (cabin, second and third rows, dash). Put the on-screen text on frosted navy labels. Nothing was posted or spent.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/app/index.html`; `app/roughcut.mp4` (local only). Same private page.
+- **Next:** Arfan to confirm the ad price, rego expiry and service history, and send the original video and photos. Then finish the ad with sound.
+
 ## 30 Dec 2026: Kia Carnival S ad research and plan
 - **Did:** Studied our July Reel and the website listing, checked about 220 live Carnival results in Meta's Ad Library plus Google's ad library, compared Perth prices, and built an interactive page with a 14 s silent rough cut ("Eight seats. One car."). Nothing was posted or spent.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/` (`app/index.html`, screenshots in `shots/`). `app/roughcut.mp4` stays local, not in git. Private page: https://claude.ai/artifact/Q1nRCvJKfTY7Wc9dLanpMY
