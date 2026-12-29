@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Dec 2026 (15:55 AWST): C-HR A/B test tracker
+- **Did:** Read Ads Manager and Leads Center (read only). Today so far: $17.10 spent, 0 leads. Since launch: about $177.06, 6 leads, $29.51 each; reel $18.56, carousel $34.98. No new C-HR leads since 28 Dec.
+- **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/AB-Test-Log.md` (in the bangladesh-gadget-market worktree).
+- **Next:** Owner to decide on shifting weight to the reel. Someone should answer today's 5 Messenger leads (likely HiAce) if not already done.
+
 ## 29 Dec 2026 (13:46 AWST): C-HR A/B test tracker (no data)
 - **Did:** Tried to read Ads Manager and Leads Center. The Mac was asleep with the lid closed and Chrome did not respond, so nothing was read. Logged the miss.
 - **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/AB-Test-Log.md` (in the bangladesh-gadget-market worktree).
