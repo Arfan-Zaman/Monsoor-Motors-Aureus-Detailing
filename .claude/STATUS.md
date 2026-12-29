@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Dec 2026 (evening, AWST): HiAce Messages added to the daily ads report
+- **Did:** On the owner's yes, updated the scheduled daily report so it covers the HiAce Messages ad first (spend, conversations, cost per conversation in AUD, unanswered chats). HiAce reporting runs to 5 Jan 2027, with a reminder on 3 and 4 Jan about extending the campaign. The task stays read only.
+- **Files:** scheduled task `monsoor-dec-special-daily-ads-report` (outside the repo), `.claude/STATUS.md`.
+- **Next:** Check the first HiAce report on 30 Dec.
+
 ## 29 Dec 2026 (evening, AWST): C-HR campaign turned off
 - **Did:** On the owner's instruction, turned off the whole "C-HR Hybrid Pre-Booking – Leads" campaign (reel and carousel). Total since launch: $177.35 spent, 6 leads, $29.56 each. Only HiAce Messages ($50 a day, ends 4 Jan 2027) is still running.
 - **Files:** `.claude/STATUS.md` only.
