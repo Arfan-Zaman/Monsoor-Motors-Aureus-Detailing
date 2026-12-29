@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Dec 2026 (evening, AWST): HiAce Messages budget set to $50 a day
+- **Did:** On the owner's instruction, raised the campaign "HiAce Commuter – Messages – Perth + Bunbury" from $47.25 to $50 a day (runs to 4 Jan 2027). Correction to the entries below: HiAce Calls is a separate campaign with its own $30 a day, so with both its ads off that $30 stops; it does not move to Messages. Total daily budget is now $80 (HiAce Messages $50, C-HR $30), was $107.25.
+- **Files:** `.claude/STATUS.md` only.
+- **Next:** Check HiAce cost per conversation in 2-3 days. HiAce Messages ends 4 Jan 2027: owner to decide whether to extend.
+
 ## 29 Dec 2026 (evening, AWST): Both HiAce Calls ads turned off
 - **Did:** On the owner's instruction, turned off "HiAce – Real photo carousel – Calls" ($19.62, 0 calls) and "HiAce – Walkaround video – Calls" ($31.48, 1 call). Still on: HiAce photo carousel Messages, C-HR reel, C-HR carousel. Budgets not changed.
 - **Files:** `.claude/STATUS.md` only.
