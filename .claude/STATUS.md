@@ -5,10 +5,15 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Dec 2026 (evening, AWST): Both HiAce Calls ads turned off
+- **Did:** On the owner's instruction, turned off "HiAce – Real photo carousel – Calls" ($19.62, 0 calls) and "HiAce – Walkaround video – Calls" ($31.48, 1 call). Still on: HiAce photo carousel Messages, C-HR reel, C-HR carousel. Budgets not changed.
+- **Files:** `.claude/STATUS.md` only.
+- **Next:** Check in 2-3 days that HiAce cost per conversation holds near $11.33 now the campaign budget goes to one ad.
+
 ## 29 Dec 2026 (evening, AWST): One low-impression ad turned off
 - **Did:** On the owner's instruction, turned off "HiAce – Walkaround video – Messages" in the Monsoor Motors ad account (about 830 impressions, $12.01 spent, 0 conversations). Kept the other 5 ads on. 20–29 Dec: HiAce photo carousel Messages 6 conversations at $11.33; HiAce video Calls 1 call at $31.48; HiAce photo carousel Calls 0 calls on $19.62; C-HR reel 2 leads at $18.56; C-HR carousel 4 leads at $35.05.
 - **Files:** `.claude/STATUS.md` only.
-- **Next:** Owner to decide on "HiAce – Real photo carousel – Calls" (no calls yet).
+- **Next:** Done, see the entry above.
 
 ## 29 Dec 2026 (15:55 AWST): C-HR A/B test tracker
 - **Did:** Read Ads Manager and Leads Center (read only). Today so far: $17.10 spent, 0 leads. Since launch: about $177.06, 6 leads, $29.51 each; reel $18.56, carousel $34.98. No new C-HR leads since 28 Dec.
