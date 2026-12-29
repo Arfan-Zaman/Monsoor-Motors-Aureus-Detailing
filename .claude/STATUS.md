@@ -5,6 +5,13 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026: Kia Carnival S ad research and plan
+- **Did:** Studied our July Reel and the website listing, checked about 220 live Carnival results in Meta's Ad Library plus Google's ad library, compared Perth prices, and built an interactive page with a 14 s silent rough cut ("Eight seats. One car."). Nothing was posted or spent.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/` (`app/index.html`, screenshots in `shots/`). `app/roughcut.mp4` stays local, not in git. Private page: https://claude.ai/artifact/Q1nRCvJKfTY7Wc9dLanpMY
+- **Next:** Arfan to confirm the ad price ($16,980 on the site, $18,499 on the windscreen photo, $19,999 on the July Reel), rego expiry and service history, and send the original video. Then finish the ad with sound.
+
+---
+
 ## 29 Dec 2026 (15:55 AWST): C-HR A/B test tracker
 - **Did:** Read Ads Manager and Leads Center (read only). Today so far: $17.10 spent, 0 leads. Since launch: about $177.06, 6 leads, $29.51 each; reel $18.56, carousel $34.98. No new C-HR leads since 28 Dec.
 - **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/AB-Test-Log.md` (in the bangladesh-gadget-market worktree).
