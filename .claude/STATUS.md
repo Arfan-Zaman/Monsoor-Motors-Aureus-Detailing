@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Dec 2026: Best used cars to stock in Perth (research page)
+- **Did:** Researched which used cars sell well and fast, with 1,440 Perth dealer ads, AADA/AutoGrab sales data, the import register, recalls and WA warranty rules. Built an interactive page with real screenshots and a source link per fact. First buys: Toyota Corolla, RAV4, petrol Mazda CX-5.
+- **Files:** `Monsoor Motors/Reports/2026-12-29 Best Used Cars For Perth/` (`index.html`, `build.py`, `template.html`, `shots/`, `research-notes/`), playbook, this file.
+- **Next:** Ask the importer for the model code, build month and import approval of the three C-HR Hybrids (only ZYX10 built Feb 2018 to Aug 2019 is on the register). Days-to-sell figures are national; WA detail needs the paid AutoGrab report.
+
 ## 29 Dec 2026 (15:55 AWST): C-HR A/B test tracker
 - **Did:** Read Ads Manager and Leads Center (read only). Today so far: $17.10 spent, 0 leads. Since launch: about $177.06, 6 leads, $29.51 each; reel $18.56, carousel $34.98. No new C-HR leads since 28 Dec.
 - **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/AB-Test-Log.md` (in the bangladesh-gadget-market worktree).

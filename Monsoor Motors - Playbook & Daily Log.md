@@ -252,3 +252,9 @@ Cutting a car out of its background: `Tools/subject_mask.swift` (above).
 - 20 Dec 2026: rebuilt from Arfan's hand sketch: 4 rows (Japanese imports; Family 7-8 seaters and vans; SUVs under $10k; Budget under $5k) of 5 cars, each with the photo source he named (our upscaled C-HR auction photos, website stock photos, our studio photos, Wikimedia for the rest, "bland background, car-focused, best angle"). Utes category dropped.
 - 20 Dec 2026: both sides restyled to a premium "navy night" look (deep navy gradient, white type, orange only as accent). Front source `Ready Posts/C-HR Arriving Soon/chr-flyer-premium.html`; printer file `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/2026-12-20 Monsoor-Flyer-FINAL-2-SIDED-PRINT-210x262.5mm-3mm-bleed.pdf`.
 - 20 Dec 2026: yard photos looked blue; AWB + matched exposure on all 20 back-page photos with `Tools/awb_auto_match.py` (white balance only, no grade).
+
+### 29 Dec 2026: best used cars to stock in Perth
+- What we made: interactive research page, `Monsoor Motors/Reports/2026-12-29 Best Used Cars For Perth/index.html` (open in a browser; rebuild with `build.py`). Perth prices come from `research-notes/perth_prices_raw_listings.csv`.
+- Order: Corolla, RAV4, CX-5 petrol, Mazda3, HiLux, Camry Hybrid, Civic/Jazz, i30, Yaris, C-HR Hybrid import. Avoid PowerShift Fords, Outlander and X-Trail CVT, Captiva/Cruze, early DSG Golf, diesel CX-5, Jeep Cherokee, nearly new 2025 cars.
+- Lesson: no free source gives days to sell for WA or Perth; the public figures are national.
+- Open: C-HR Hybrid imports are only covered if ZYX10 and built Feb 2018 to Aug 2019 (SEV-000735, expires 14 Dec 2027). Our files do not record code or build month for the three on order.
