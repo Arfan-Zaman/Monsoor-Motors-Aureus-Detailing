@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Dec 2026 (evening, AWST): C-HR campaign turned off
+- **Did:** On the owner's instruction, turned off the whole "C-HR Hybrid Pre-Booking – Leads" campaign (reel and carousel). Total since launch: $177.35 spent, 6 leads, $29.56 each. Only HiAce Messages ($50 a day, ends 4 Jan 2027) is still running.
+- **Files:** `.claude/STATUS.md` only.
+- **Next:** When the C-HRs arrive at the yard, make new C-HR ads with different creative and content. Keep following up the 6 C-HR leads. The 6-hourly C-HR tracker task is still scheduled: owner to decide whether to pause it.
+
 ## 29 Dec 2026 (evening, AWST): HiAce Messages budget set to $50 a day
 - **Did:** On the owner's instruction, raised the campaign "HiAce Commuter – Messages – Perth + Bunbury" from $47.25 to $50 a day (runs to 4 Jan 2027). Correction to the entries below: HiAce Calls is a separate campaign with its own $30 a day, so with both its ads off that $30 stops; it does not move to Messages. Total daily budget is now $80 (HiAce Messages $50, C-HR $30), was $107.25.
 - **Files:** `.claude/STATUS.md` only.
