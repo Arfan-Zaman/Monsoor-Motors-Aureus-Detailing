@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (evening): Kia Carnival ad plan, carousel first
+- **Did:** Compared our own results and chose a photo carousel with a Messages goal as the first ad, with the Reel second. Made six draft cards from our own photos and added the plan to the page. Nothing was posted or spent.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/app/` (`index.html`, `img/card1.jpg` to `card5.jpg`).
+- **Next:** Arfan to approve the price and cards. Then export final cards and build the ad paused.
+
 ## 30 Dec 2026 (later): Kia Carnival ad recut with no person
 - **Did:** Arfan said the person in the video can't be shown. Rebuilt the 14 s silent rough cut from two person-free parts of the July Reel (walkaround, open boot) and three of our own photos (cabin, second and third rows, dash). Put the on-screen text on frosted navy labels. Nothing was posted or spent.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/app/index.html`; `app/roughcut.mp4` (local only). Same private page.

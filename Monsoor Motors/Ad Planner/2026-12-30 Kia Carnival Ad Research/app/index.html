@@ -54,9 +54,36 @@ label{font-weight:600;display:block;margin-top:14px}
 ul{padding-left:20px;margin:12px 0}li{margin:7px 0}
 dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh}dialog::backdrop{background:#071a33e6}dialog img{max-width:94vw;max-height:88vh;display:block;border-radius:8px}
 @media(max-width:820px){.hero,.fix,.two{grid-template-columns:1fr;gap:30px}.phone{max-width:330px;margin:auto}.ctl{justify-content:center}.find{grid-template-columns:1fr}.bar{grid-template-columns:1fr;gap:4px}section{padding:42px 0}}
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px;margin:28px 0 8px}
+.card{flex:0 0 300px;scroll-snap-align:start;background:#17335a;border-radius:10px;overflow:hidden}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.card div{min-height:75px;padding:12px 14px;font-size:14px;line-height:1.35}.card b{display:block;font-size:19px;font-weight:800;line-height:1.2}
+.card.last{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.card.last img{width:70%;aspect-ratio:auto}.card.last div{min-height:0}
+.cards{scrollbar-color:#5b718e transparent}
+table{border-collapse:collapse;width:100%;margin-top:22px}th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}th{font-weight:700;width:170px}
+@media(max-width:600px){tr,th,td{display:block;width:auto}th{border:0;padding-bottom:0}td{padding-top:4px}}
 </style></head><body>
-<header class="dark"><div class="w hero">
-<div><h1>Eight seats. One car.</h1>
+<header class="dark"><div class="w" style="padding-top:52px;padding-bottom:44px"><h1>Run the carousel first</h1>
+<p class="lead" style="margin-top:16px;font-size:18px">Our photo carousel for the HiAce brought chats at $11.33 each. The Carnival is the same kind of job: one real car, already in the yard. Swipe the draft cards below.</p>
+<div class="cards" tabindex="0" aria-label="Draft carousel cards">
+<div class="card"><img src="img/card1.jpg" alt="Silver Kia Carnival from the side"><div><b>Still taking two cars?</b>8 seats. $16,980 + stamp duty</div></div>
+<div class="card"><img src="img/card2.jpg" alt="Second row through the open side door"><div><b>Easy to climb in.</b>Sliding side doors</div></div>
+<div class="card"><img src="img/card3.jpg" alt="Second and third row seats"><div><b>Three rows.</b>Room for the whole crew</div></div>
+<div class="card"><img src="img/card4.jpg" alt="Open boot with part of the third row folded"><div><b>Seats down for the bags.</b>The third row folds</div></div>
+<div class="card"><img src="img/card5.jpg" alt="Dash and front seats"><div><b>144,399 km.</b>6-month warranty, parts and labour</div></div>
+<div class="card last"><img src="img/logo.png" alt="Monsoor Motors"><div><b>0434 137 393</b>530 Albany Highway, Victoria Park<br>MD32748</div></div>
+</div><p class="src">Draft cards made from our own photos. Nobody appears in them.</p></div></header>
+<section style="border:0"><div class="w"><h2>The plan</h2><table>
+<tr><th scope="row">Goal</th><td>Chats on Messenger, with a "Send message" button. This is the setup that worked for the HiAce.</td></tr>
+<tr><th scope="row">Who sees it</th><td>Adults 25 to 65 within about 40 km of Victoria Park. No interest filters, so Meta can find the buyers. We don't deliver, so stay close to the yard.</td></tr>
+<tr><th scope="row">Days 1 to 7</th><td>Carousel only, $20 a day, $140 in total. One ad, so the money isn't split.</td></tr>
+<tr><th scope="row">Day 8</th><td>Under $15 a chat: keep it running. $15 to $25: change the first card. Over $25: stop and rethink. These limits are our own judgement.</td></tr>
+<tr><th scope="row">Then the Reel</th><td>Add it as a second ad once it has sound and a clip of the side door opening. Give each ad its own budget so the test is fair.</td></tr>
+<tr><th scope="row">Placements</th><td>Keep them all on. Check every preview before it goes live, and make a new crop where a card looks wrong.</td></tr>
+<tr><th scope="row">Every chat</th><td>Reply within minutes in yard hours. Ask how many people they need to fit, then offer a time to see the car.</td></tr>
+<tr><th scope="row">When it sells</th><td>Turn the ad off the same day.</td></tr></table></div></section>
+<div class="dark"><div class="w hero">
+<div><h2>Second ad: the Reel</h2>
 <p class="lead">A 14 second Reel for the 2018 Kia Carnival, made from our own footage and photos. Nobody appears in it. It speaks to the family that currently takes two cars. Tap a line to jump to it.</p>
 <div class="beats" id="beats"></div></div>
 <div><div class="phone"><video id="v" muted playsinline loop preload="auto"></video><div class="ov" id="ov"></div>
@@ -64,7 +91,7 @@ dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh}dialog:
 <div class="safe" id="safe">Reels buttons and caption sit here.<br>Keep this area free of text.</div></div>
 <div class="ctl"><button class="btn p" id="play">Play</button><button class="btn" id="sz" aria-pressed="false">Show safe zone</button></div>
 <p class="src" style="margin-top:10px">Silent rough preview, not the finished ad.</p></div>
-</div></header>
+</div></div>
 
 <section style="border:0"><div class="w"><h2>Fix this first: buyers can see three prices</h2>
 <p class="lead">Anyone who taps the ad will check the listing. Right now the numbers disagree, and that costs trust before they message us.</p>
@@ -78,8 +105,8 @@ dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh}dialog:
 <div class="find"><div><h3>All four single-car ads say "8 seater"</h3><p>Seats come before engine or features for most of them. We lead with seats too.</p></div><div><h3>All four use a still photo</h3><p>None of the pictures in the library view shows the cabin or boot. We show both, and the car moves, so that is our gap.</p></div><div><h3>All four use a "Contact us" button</h3><p>They ask for a message, not a website visit. We do the same.</p></div></div>
 </div></section>
 
-<section><div class="w"><h2>Why this idea should suit us</h2>
-<div class="find"><div><h3>Our Reel beat our Carousel</h3><p>C-HR campaign to 29 December: $18.56 per lead for the Reel, $34.98 for the Carousel. Only 6 leads in total, so it is an early sign.</p><p class="src">Source: our C-HR A/B test log</p></div>
+<section><div class="w"><h2>Why this should suit us</h2>
+<div class="find"><div><h3>Our own results are mixed</h3><p>HiAce, 20 to 29 December: the photo carousel brought 6 chats at $11.33 each. The video brought none, but only $12.01 was spent on it. For the C-HR pre-order, the Reel was cheaper: $18.56 a lead against about $35, from 6 leads. All small numbers.</p><p class="src">Source: our Ads Manager notes</p></div>
 <div><h3>Kia sold the Carnival on who fits inside</h3><p>Its stick-figure family idea began as a print ad. The agency's creative director said it became a TV ad after sales went up. No figures were given.</p><p class="src"><a href="https://mumbrella.com.au/kia-launches-stick-figure-animation-ad-for-grand-carnival-83533" target="_blank" rel="noopener">Open Mumbrella</a></p></div>
 <div><h3>Buyers worry about past rental use</h3><p>RAA says the Carnival was a popular rental car, and tells buyers to check its history and look for wear on the seats and in the cargo area. So we show the seats, the boot and the service book.</p><p class="src"><a href="https://samove.raa.com.au/?p=5065" target="_blank" rel="noopener">Open RAA review</a></p></div>
 <div><h3>Our warranty is longer than the minimum</h3><p>WA dealers must give 3 months or 5,000 km on a car this age and mileage. Our listing offers 6 months, parts and labour.</p><p class="src"><a href="https://www.consumerprotection.wa.gov.au/car-warranties" target="_blank" rel="noopener">Open WA Consumer Protection</a></p></div>
@@ -98,12 +125,12 @@ dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh}dialog:
 2018 Kia Carnival S. 8 seats, 3.3L V6 petrol, automatic, 144,399 km.
 $16,980 plus stamp duty. 6-month warranty, parts and labour.
 
-Message us and we'll send you a video of the seats, the boot and the service book.
+Message us and we'll send you a video of the seats and the boot.
 
 Monsoor Motors, 530 Albany Highway, Victoria Park. 0434 137 393. MD32748</div><button class="btn" id="cp">Copy caption</button>
 <ul><li>Headline: 8 seats, $16,980 + stamp duty</li><li>Button: Send message</li><li>Leave out finance and weekly repayments</li><li>First reply: "How many people do you need to fit?"</li></ul></div>
 <div><h3>What a budget could bring</h3><label for="b">Daily budget: $<span id="bo"></span></label><input id="b" type="range" min="10" max="60" step="5" value="20"><label for="d">Days: <span id="dd"></span></label><input id="d" type="range" min="3" max="21" value="7">
-<p class="big" id="res"></p><p id="math" class="src" style="margin-top:8px"></p><p class="src" style="margin-top:12px">Estimate only. It borrows the C-HR lead costs, and that was a different car and offer.</p></div></div></div></section>
+<p class="big" id="res"></p><p id="math" class="src" style="margin-top:8px"></p><p class="src" style="margin-top:12px">Estimate only. The high end uses the HiAce cost per chat. The low end assumes chats cost twice as much. A chat is not a sale.</p></div></div></div></section>
 
 <section class="dark"><div class="w"><h2>To finish the ad</h2><div class="two"><div><h3>Film on a phone, about 10 minutes</h3><ul><li>The side door sliding open, with nobody in the shot</li><li>All 8 seats from the front, looking back</li><li>Dash with the odometer showing</li><li>The open service book, with private details covered</li><li>The door and boot sounds, recorded close up</li></ul></div><div><h3>Confirm before it runs</h3><ul><li>Final ad price</li><li>Rego expiry date</li><li>Service history is complete and in hand</li><li>The original video and photo files. Our copies were shrunk by Facebook and WhatsApp.</li></ul></div></div></div></section>
 <dialog id="dlg"><img alt=""><form method="dialog" style="margin-top:8px"><button class="btn p">Close</button></form></dialog>
@@ -125,7 +152,7 @@ function ads(f){$('#ads').innerHTML='';A.filter(a=>f==='All'||a[3]===f).forEach(
 const W='https://www.westsideauto.com.au/cars/by-make/kia/carnival',M='https://www.mymoto.com.au/used-cars/kia-carnival/western-australia-perth';
 [['2018 S, 149,800 km, Osborne Park',15875,M],['Ours: 2018 S, 144,399 km',16980,'https://monsoormotors.com.au/buy/2018-kia-carnival-s-yp-my18/L7M3fo-MIN-SBzZqrHU5sg'],['2019 S, 116,538 km, Westside',22999,W],['2018 SLi, 141,279 km, Westside',23990,W]].forEach((r,i)=>{const e=document.createElement('div');e.className='bar'+(i===1?' us':'');e.innerHTML=`<a href="${r[2]}" target="_blank" rel="noopener">${r[0]}</a><i style="width:${r[1]/23990*100}%">$${r[1].toLocaleString('en-AU')}</i>`;$('#bars').append(e)});
 const dO=document.querySelector('label[for=d] span');
-function calc(){const b=+$('#b').value,d=+$('#d').value,s=b*d;$('#bo').textContent=b;dO.textContent=d;const lo=Math.floor(s/34.98),hi=Math.floor(s/18.56);$('#res').textContent=lo===hi?`About ${lo} leads`:`About ${lo} to ${hi} leads`;$('#math').textContent=`$${b} × ${d} days = $${s}. $${s} ÷ $34.98 = ${lo}. $${s} ÷ $18.56 = ${hi}.`}
+function calc(){const b=+$('#b').value,d=+$('#d').value,s=b*d;$('#bo').textContent=b;dO.textContent=d;const lo=Math.floor(s/22.66),hi=Math.floor(s/11.33);$('#res').textContent=lo===hi?`About ${lo} chats`:`About ${lo} to ${hi} chats`;$('#math').textContent=`$${b} × ${d} days = $${s}. $${s} ÷ $22.66 = ${lo}. $${s} ÷ $11.33 = ${hi}.`}
 $('#b').oninput=$('#d').oninput=calc;calc();
 $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText($('#copy').textContent);e.target.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('#copy'));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent='Selected, now copy'}};
 document.addEventListener('click',e=>{if(e.target.matches('.shot')){const i=$('#dlg img');i.src=e.target.src;i.alt=e.target.alt;$('#dlg').showModal()}});
