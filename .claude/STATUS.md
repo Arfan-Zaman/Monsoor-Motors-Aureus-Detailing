@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 29 Dec 2026 (evening, AWST): One low-impression ad turned off
+- **Did:** On the owner's instruction, turned off "HiAce – Walkaround video – Messages" in the Monsoor Motors ad account (about 830 impressions, $12.01 spent, 0 conversations). Kept the other 5 ads on. 20–29 Dec: HiAce photo carousel Messages 6 conversations at $11.33; HiAce video Calls 1 call at $31.48; HiAce photo carousel Calls 0 calls on $19.62; C-HR reel 2 leads at $18.56; C-HR carousel 4 leads at $35.05.
+- **Files:** `.claude/STATUS.md` only.
+- **Next:** Owner to decide on "HiAce – Real photo carousel – Calls" (no calls yet).
+
 ## 29 Dec 2026 (15:55 AWST): C-HR A/B test tracker
 - **Did:** Read Ads Manager and Leads Center (read only). Today so far: $17.10 spent, 0 leads. Since launch: about $177.06, 6 leads, $29.51 each; reel $18.56, carousel $34.98. No new C-HR leads since 28 Dec.
 - **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/AB-Test-Log.md` (in the bangladesh-gadget-market worktree).
