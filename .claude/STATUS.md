@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (late night, 8): Kia Carnival rear picture no longer faded
+- **Did:** Arfan said the rear picture looked faded. Brought back the blacks, contrast and strong reds, cleared the lens haze, kept the silver neutral. No credits used.
+- **Files:** `carousel/final-8/8-rear-sign.jpg`, `preview-all-8.jpg`, `make_final.py`.
+- **Next:** Arfan to approve the eight, then price the upscale.
+
 ## 30 Dec 2026 (late night, 7): Kia Carnival final eight straightened, rear tone matched
 - **Did:** Straightened the front (2.5 deg), side (3.8), three rows (2.5) and rear (3.2). Took the blue cast out of the rear photo and lifted it to match the others. Blurred another dealer's sign. No credits used. Nothing posted.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/final-8/` (eight pictures, `preview-all-8.jpg`, `make_final.py`).

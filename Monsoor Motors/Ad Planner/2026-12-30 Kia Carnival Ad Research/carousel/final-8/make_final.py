@@ -29,7 +29,12 @@ L=cv2.cvtColor(d.astype('float32')/255,cv2.COLOR_BGR2LAB);l,a,b=cv2.split(L)
 blue=np.clip((-b-1.5)/6,0,1)*np.clip((14-abs(a))/6,0,1);w=cv2.ximgproc.guidedFilter(l,blue,24,20) if hasattr(cv2,'ximgproc') else cv2.GaussianBlur(blue,(0,0),6)
 fence=np.zeros_like(l);fence[262:312,0:172]=1;w=w*(1-cv2.GaussianBlur(fence,(0,0),4)*np.clip((-b-14)/8,0,1))   # keep the real blue fence
 b2=b+w*np.clip(-b-3.5,0,None)*.88;a2=a+w*.6
-x=l/100;l2=100*(x+.34*x*(1-x)*(1-x)*1.55)
+# contrast: clear the lens haze (wide local contrast), true blacks, clean highlights, then a gentle S curve
+g=l+.38*(l-cv2.GaussianBlur(l,(0,0),45))+.35*(l-cv2.GaussianBlur(l,(0,0),1.2))
+lo,hi=np.percentile(g,.8),np.percentile(g,99.3);x=np.clip((g-lo)/(hi-lo),0,1)*.95+.025
+x=x**.70;l2=100*(x+.30*(x-.5)*x*(1-x)*4*.62)
+ga=cv2.GaussianBlur(a2,(0,0),18);a2=a2+np.clip(1-ga,0,8)*np.clip((np.arange(1080)[:,None]-600)/150,0,1)     # green lens flare on the ground
+c=np.hypot(a2,b2);k=1+.22*np.clip((c-12)/14,0,1);a2=a2*k;b2=b2*k     # only real colours (lights, sign), not the silver
 put('8-rear-sign',(cv2.cvtColor(cv2.merge([l2.astype('float32'),a2.astype('float32'),b2.astype('float32')]),cv2.COLOR_LAB2BGR).clip(0,1)*255).round().astype('uint8'))
 N=['1-front-three-quarter','2-front','3-side','4-sliding-door','5-three-rows','6-boot','7-dashboard','8-rear-sign'];n=520
 S=np.full((n*2+30,n*4+50,3),255,'uint8')
