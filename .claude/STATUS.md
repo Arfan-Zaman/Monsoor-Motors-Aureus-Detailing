@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (late night, 4): Kia Carnival ideal angle, fixed part by part
+- **Did:** Fixed the seats, both wheel covers, indicator, paint specks and bricks one by one against the real photos (12 credits). Nothing was posted.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/carnival-photo-ideal-angle-v2.png`.
+- **Next:** Arfan to approve, then the side door, seats, boot and dash.
+
 ## 30 Dec 2026 (late night, 3): Kia Carnival ideal angle
 - **Did:** Arfan said the phone-photo angle was not ideal. Made a level front three-quarter shot with the car as the hero and no other cars (14 credits), then corrected the sign text by hand. Nothing was posted.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/carnival-photo-ideal-angle.png`.

@@ -1,0 +1,3 @@
+Small retouch of this photo. Keep the photo identical: same framing, same scale, same camera angle, the car, wheels, number plate, fence, sign and sky unchanged and every edge in the same place.
+Change only the brick paving on the ground: make it real worn herringbone clay paving with larger rectangular bricks, each brick clearly visible with a thin sand joint, and uneven colours from one brick to the next, from burgundy and red-brown to dark charcoal. Bricks are large at the bottom of the photo and get smaller toward the fence. Keep the same soft low sunlight on the ground and the same shadow under and to the left of the car.
+Add nothing else. No people, no text.
