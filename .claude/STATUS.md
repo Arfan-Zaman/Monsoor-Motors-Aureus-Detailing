@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (night): Kia Carnival final cards, new yard hero
+- **Did:** Arfan confirmed $16,980 + stamp duty. Built six 1080x1080 cards, then on his request generated a new front three-quarter hero of the exact car in the real yard (11 Higgsfield credits). Nothing was posted.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/`.
+- **Next:** Arfan to approve the hero, then make the matching boot and interior shots (about 28 credits).
+
 ## 30 Dec 2026 (evening): Kia Carnival ad plan, carousel first
 - **Did:** Compared our own results and chose a photo carousel with a Messages goal as the first ad, with the Reel second. Made six draft cards from our own photos and added the plan to the page. Nothing was posted or spent.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/app/` (`index.html`, `img/card1.jpg` to `card5.jpg`).
