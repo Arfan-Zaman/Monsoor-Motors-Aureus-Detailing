@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (late night, 16): Carnival draft widened to Perth metro
+- **Did:** On Arfan's "do what is best", swapped the suburb list for Perth +40 km (Mirrabooka and City of Gosnells are inside it and named in the ad set title), removed the six "Lived in" suggestions, and turned off reaching people outside the area. Estimate 1.3 to 1.6 million. Budget, dates, age and ad unchanged. Still unpublished.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/AD-BUILD-BRIEF.md`.
+- **Next:** publish only on Arfan's word. Replace the website photos showing 18499. Film a real walkaround video with no person in it.
+
 ## 30 Dec 2026 (late night, 15): family and buyer audiences added to the Carnival draft
 - **Did:** On Arfan's ask, added Family (social concept), Parenting, Kia Motors, Car dealership and SUVs as suggestions. Estimate now 653,200 to 768,500. Still unpublished.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/AD-BUILD-BRIEF.md`.

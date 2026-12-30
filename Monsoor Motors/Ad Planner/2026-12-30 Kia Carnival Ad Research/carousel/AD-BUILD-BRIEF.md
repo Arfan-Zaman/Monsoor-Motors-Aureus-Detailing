@@ -16,9 +16,10 @@ So: photo carousel, Messages goal.
 
 ## Audience
 - One ad set, so a small budget is not split.
-- Locations as built: Mirrabooka plus 21 postcodes (6060-6064, 6100-6105, 6107-6110, 6112, 6147, 6148, 6151, 6152, 6155). Meta has no "City of Gosnells" option, so postcodes cover it.
-- Age 25+, all genders. Advantage+ audience on, with suggestions Parents (All), Minivans, Used car, Family car, Vehicle Sales Websites, Kia Motors, Car dealership, SUVs, Family (social concept), Parenting, and Lived in Kenya / Nigeria / Ethiopia / Zimbabwe / Ghana / South Africa (Formerly Expats). Meta's estimate: 653,200 to 768,500.
-- **African community:** Meta removed race and ethnicity targeting (from January 2022), and ad text must not point at a person's race. Meta does offer "Lived in [country]" behaviours, based on where someone used to live, and six are added as suggestions (Sudan is not offered). We also reach these families through the suburbs, the 8-seat message, and free posts in community groups with the admin's OK. No language filter: it would shut out most buyers, including people who use Facebook in English.
+- Location as built: Perth +25 miles (40 km). This includes Mirrabooka and the City of Gosnells, both named in the ad set title. Meta rejects separate entries inside the circle ("locations conflict", #1487756), so they are not listed on their own.
+- "Reach more people likely to respond" is OFF: it adds people outside the area who are only interested in Perth. With it on, the estimate was 2.8 to 3.3 million. Buyers must collect from the yard. Meta claims 6.7% lower cost per result with it on.
+- Age 25+, all genders. Advantage+ audience on, with suggestions Parents (All), Minivans, Used car, Family car, Vehicle Sales Websites, Kia Motors, Car dealership, SUVs, Family (social concept) and Parenting. These are hints only; location and minimum age are the hard limits. Meta's estimate: 1,300,000 to 1,600,000.
+- **African community:** Meta removed race and ethnicity targeting (from January 2022), and ad text must not point at a person's race. Six "Lived in [country]" suggestions were tried and removed on 30 Dec. We reach these families through the Perth-wide area, the 8-seat message, and free posts in community groups with the admin's OK. No language filter: it would shut out most buyers, including people who use Facebook in English.
 
 ## Budget and dates
 - A$30 a day. About 3 conversations a day if it matches the HiAce cost (an estimate, not a promise).
