@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (late night, 5): Kia Carnival real photos for the carousel
+- **Did:** Compared our 13 photos with the website listing and picked seven real photos in carousel order, plus two spares. Square 1080, no text, no colour grade. Plates and old prices hidden. No credits used, nothing posted.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/real-photos/` (script `make_real_set.py`, run with the `from-listing` folder).
+- **Next:** Arfan to approve the photos, then add small text strips if he wants them.
+
 ## 30 Dec 2026 (late night, 4): Kia Carnival ideal angle, fixed part by part
 - **Did:** Fixed the seats, both wheel covers, indicator, paint specks and bricks one by one against the real photos (12 credits). Nothing was posted.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/carnival-photo-ideal-angle-v2.png`.
