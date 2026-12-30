@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (late night, 6): Kia Carnival reel frames merged into full pictures
+- **Did:** Merged real frames from the July reel in Higgsfield into four full pictures: front three-quarter, straight front, sliding door, boot (14 credits). No person, plates blank. The other four angles stay as real photos. Nothing posted.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/merged-frames/` (`preview-all-8.jpg` shows the full set).
+- **Next:** Arfan to approve the pictures before any upscaling or text.
+
 ## 30 Dec 2026 (late night, 5): Kia Carnival real photos for the carousel
 - **Did:** Compared our 13 photos with the website listing and picked seven real photos in carousel order, plus two spares. Square 1080, no text, no colour grade. Plates and old prices hidden. No credits used, nothing posted.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/real-photos/` (script `make_real_set.py`, run with the `from-listing` folder).
