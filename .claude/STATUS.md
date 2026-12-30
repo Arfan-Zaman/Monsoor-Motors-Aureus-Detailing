@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (late night, 15): family and buyer audiences added to the Carnival draft
+- **Did:** On Arfan's ask, added Family (social concept), Parenting, Kia Motors, Car dealership and SUVs as suggestions. Estimate now 653,200 to 768,500. Still unpublished.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/AD-BUILD-BRIEF.md`.
+- **Next:** Arfan decides on the media buyer advice (all of Perth metro instead of the suburb list), then publish on Arfan's word.
+
 ## 30 Dec 2026 (late night, 14): Carnival draft audience widened
 - **Did:** Searched Meta's targeting box and, on Arfan's OK, added eight suggestions to the draft: Family car, Vehicle Sales Websites, and Lived in Kenya, Nigeria, Ethiopia, Zimbabwe, Ghana and South Africa. Still unpublished. Not offered by Meta: Kia Carnival, Tarago, Odyssey, Sudan.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/AD-BUILD-BRIEF.md`.
