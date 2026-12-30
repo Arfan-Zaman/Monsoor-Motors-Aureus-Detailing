@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (late night): Kia Carnival card 1 matched to the real yard
+- **Did:** Arfan asked for the yard, colour and lighting to match exactly. Rebuilt card 1 on the real yard photo; AI used only to clear the windscreen stickers and widen the left edge (4 credits). Nothing was posted.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/` (`hero-real-yard.png`, `cards-v3.html`, `carnival-card-1-v3.png`).
+- **Next:** Arfan to approve card 1, then do cards 2 to 5 the same way.
+
 ## 30 Dec 2026 (night): Kia Carnival final cards, new yard hero
 - **Did:** Arfan confirmed $16,980 + stamp duty. Built six 1080x1080 cards, then on his request generated a new front three-quarter hero of the exact car in the real yard (11 Higgsfield credits). Nothing was posted.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/`.
