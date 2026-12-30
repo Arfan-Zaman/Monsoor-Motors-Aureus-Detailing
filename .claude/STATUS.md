@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (late night, 12): Kia Carnival seven carousel cards with text
+- **Did:** Arfan dropped the side photo and asked for uncrowded marketing text plus flexible payment options. Built seven 2160 x 2160 cards: one headline and one small line each, small logo, navy fade at the bottom. No credits used. Nothing posted.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/cards-final/` (`make_cards.py` rebuilds them).
+- **Next:** Arfan approves the cards; check Meta's rules for the payment card (6) before building the ad PAUSED.
+
 ## 30 Dec 2026 (late night, 11): Kia Carnival eight pictures upscaled to 4K
 - **Did:** Arfan approved all eight for 16 credits. Upscaled in Higgsfield to 4096 x 4096, checked each against its original, blurred background number plates, put the original dashboard buttons and boot label back. Nothing posted.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/final-8-4k/`.
