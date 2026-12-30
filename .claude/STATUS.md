@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 31 Dec 2026: New Year's Eve 1-year warranty ad planned
+- **Did:** Wrote three 19-second ad ideas, each with three hooks. Nothing generated, no credits spent, nothing published.
+- **Files:** `Monsoor Motors/Ad Planner/NYE 1-Year Warranty 2026-12-31/Campaign-Plan.md`.
+- **Next:** Arfan to pick an idea and confirm the warranty terms, cars covered, booking rule, cut-off and budget.
+
 ## 29 Dec 2026 (15:55 AWST): C-HR A/B test tracker
 - **Did:** Read Ads Manager and Leads Center (read only). Today so far: $17.10 spent, 0 leads. Since launch: about $177.06, 6 leads, $29.51 each; reel $18.56, carousel $34.98. No new C-HR leads since 28 Dec.
 - **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/AB-Test-Log.md` (in the bangladesh-gadget-market worktree).
