@@ -1,0 +1,6 @@
+Photo retouch of image 1. Image 1 is a real photograph with two flat grey areas, one on the left and one on the right. Fill only the grey areas by naturally continuing the same car yard, so the picture looks like one wider phone photograph. Keep everything else exactly as it is, in the same position and at the same scale: the silver Kia Carnival, the paving, fence, parked cars, poles, palm, sky, the red billboard with all its lettering, and the same low golden sunlight, exposure and colours. Do not reframe, relight, recolour, sharpen or redesign anything.
+
+Left area: the same dark red-brown herringbone brick paving in the same scale and perspective, the low blue corrugated fence continuing in the distance, house roofs and trees behind it, and the same blue sky with thin cloud. Keep it open and empty, no building.
+Right area: the same paving, the white parked car completed and one more plain parked car beside it, the same bright blue corrugated fence continuing behind them below the billboard, and the same sky. The billboard ends where it ends in image 1: do not extend it, enlarge it or add a second one.
+
+No people, no other signs, no price stickers, no readable number plates, no added text.

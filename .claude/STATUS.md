@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (late night, 2): Kia Carnival wide yard photo
+- **Did:** Arfan asked for a photo only, not a card: whole car, softer shadows, Monsoor sign showing. Real car pixels kept on a yard widened by AI (15 credits). Nothing was posted.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/carnival-photo-real-yard-wide.png`.
+- **Next:** Arfan to approve the photo, then the other angles.
+
 ## 30 Dec 2026 (late night): Kia Carnival card 1 matched to the real yard
 - **Did:** Arfan asked for the yard, colour and lighting to match exactly. Rebuilt card 1 on the real yard photo; AI used only to clear the windscreen stickers and widen the left edge (4 credits). Nothing was posted.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/` (`hero-real-yard.png`, `cards-v3.html`, `carnival-card-1-v3.png`).
