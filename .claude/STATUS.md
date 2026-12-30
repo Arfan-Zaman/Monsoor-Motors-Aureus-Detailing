@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (late night, 9): Kia Carnival rear picture, HDR look removed
+- **Did:** Arfan said the rear picture looked too HDR. Measured it against the other pictures: my contrast step had raised detail contrast 25-40%, the ground was too dark and the light was mixed. Rebuilt from the original as a natural exposure (haze removed, one stop brighter, soft highlights, no sharpening or local contrast), calmed the yellow and pink light on the silver. No credits used.
+- **Files:** `carousel/final-8/8-rear-sign.jpg`, `preview-all-8.jpg`, `make_final.py`.
+- **Next:** Arfan to approve the eight, then price the upscale. Lesson: match tone with exposure, never local contrast.
+
 ## 30 Dec 2026 (late night, 8): Kia Carnival rear picture no longer faded
 - **Did:** Arfan said the rear picture looked faded. Brought back the blacks, contrast and strong reds, cleared the lens haze, kept the silver neutral. No credits used.
 - **Files:** `carousel/final-8/8-rear-sign.jpg`, `preview-all-8.jpg`, `make_final.py`.
