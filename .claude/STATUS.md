@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (late night, 13): Kia Carnival ad built as a Meta draft
+- **Did:** Built the Messages ad in Ads Manager, unpublished, nothing spent. Six cards (payment card 6 left out), A$30 a day, 30 Dec to 7 Jan, Mirrabooka + Gosnells-area + Victoria Park postcodes, age 25+. Arfan asked for single media and the other formats, so single image, slideshow, carousel and collection are all on. AI enhancements off. Previews checked.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/AD-BUILD-BRIEF.md`.
+- **Next:** Arfan confirms 144,399 km against the car and says publish. Facebook reel in-stream needs a real video. Replace the website photo showing $18,499.
+
 ## 30 Dec 2026 (late night, 12): Kia Carnival seven carousel cards with text
 - **Did:** Arfan dropped the side photo and asked for uncrowded marketing text plus flexible payment options. Built seven 2160 x 2160 cards: one headline and one small line each, small logo, navy fade at the bottom. No credits used. Nothing posted.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/cards-final/` (`make_cards.py` rebuilds them).
