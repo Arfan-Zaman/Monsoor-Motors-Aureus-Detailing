@@ -8,7 +8,8 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 ## 30 Dec 2026 (late night, 14): Carnival draft audience widened
 - **Did:** Searched Meta's targeting box and, on Arfan's OK, added eight suggestions to the draft: Family car, Vehicle Sales Websites, and Lived in Kenya, Nigeria, Ethiopia, Zimbabwe, Ghana and South Africa. Still unpublished. Not offered by Meta: Kia Carnival, Tarago, Odyssey, Sudan.
 - **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/AD-BUILD-BRIEF.md`.
-- **Next:** Arfan checks 144,399 km, wipes 18499 off the windscreen and retakes the website photos, then says publish.
+- **Confirmed by Arfan:** the odometer matches the ad's 144,399 km (30 Dec 2026).
+- **Next:** wipe 18499 off the windscreen and replace the website photos. Publish only when Arfan says so.
 
 ## 30 Dec 2026 (late night, 13): Kia Carnival ad built as a Meta draft
 - **Did:** Built the Messages ad in Ads Manager, unpublished, nothing spent. Six cards (payment card 6 left out), A$30 a day, 30 Dec to 7 Jan, Mirrabooka + Gosnells-area + Victoria Park postcodes, age 25+. Arfan asked for single media and the other formats, so single image, slideshow, carousel and collection are all on. AI enhancements off. Previews checked.
