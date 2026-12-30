@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 31 Dec 2026: 1-year warranty reel finished in HD
+- **Did:** Made the 19-second "We inflated the warranty" reel (44.75 credits for the draft), brought it to 1080p for free on this Mac, and put the logo on screen throughout. Offer confirmed: every car, buy or book today. Not posted.
+- **Files:** `Monsoor Motors/Ad Planner/NYE 1-Year Warranty 2026-12-31/` (final video on this Mac only, `Campaign-Plan.md` with caption, `source/`), `Tools/hd_from_stills/`, playbook, generation and credit logs.
+- **Next:** Arfan to settle the cover details and what counts as a booking, then post today.
+
 ## 31 Dec 2026: New Year's Eve 1-year warranty ad planned
 - **Did:** Wrote three 19-second ad ideas, each with three hooks. Nothing generated, no credits spent, nothing published.
 - **Files:** `Monsoor Motors/Ad Planner/NYE 1-Year Warranty 2026-12-31/Campaign-Plan.md`.

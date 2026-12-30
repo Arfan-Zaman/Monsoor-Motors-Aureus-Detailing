@@ -104,6 +104,7 @@ Run with: `/opt/miniconda3/bin/python -I "Tools/<script>.py"`
 | `showroom_cover_v2.py` | Helper used by the cover script (car softening + shared settings). Keep it next to the others. |
 | `docx_to_pdf.sh` | Exports a Word document to PDF through Microsoft Word (keeps Montserrat and the exact layout). Usage: `Tools/docx_to_pdf.sh "path/file.docx"`; the PDF is saved next to it. |
 | `upscale_esrgan.py` | Free local upscaler (Real-ESRGAN x4plus through spandrel, on the Apple GPU). `IN OUT [--out-scale 2] [--crop x0,y0,x1,y1]`. Model file: `~/Models/realesrgan/RealESRGAN_x4plus.pth` (64 MB, BSD-3, not in git). The raw output looks painted and invents marks on foam and tyres, so blend it 50/50 with a Lanczos plus unsharp-mask copy of the original (see the 16 Dec log) and check at full size. |
+| `hd_from_stills/` | Free local HD: puts detail from our own sharp stills back into a low-resolution AI video draft, with Real-ESRGAN for fast movement. Steps in its README. |
 | `subject_mask.swift` | Cuts out the main subject (a car) with macOS Vision subject lifting. Free, no credits. `swift Tools/subject_mask.swift /abs/in.jpg /abs/mask.png`, then use the mask as alpha (shrink it about 8 px for a clean edge). |
 
 Cutting a car out of its background: `Tools/subject_mask.swift` (above).
@@ -252,3 +253,10 @@ Cutting a car out of its background: `Tools/subject_mask.swift` (above).
 - 20 Dec 2026: rebuilt from Arfan's hand sketch: 4 rows (Japanese imports; Family 7-8 seaters and vans; SUVs under $10k; Budget under $5k) of 5 cars, each with the photo source he named (our upscaled C-HR auction photos, website stock photos, our studio photos, Wikimedia for the rest, "bland background, car-focused, best angle"). Utes category dropped.
 - 20 Dec 2026: both sides restyled to a premium "navy night" look (deep navy gradient, white type, orange only as accent). Front source `Ready Posts/C-HR Arriving Soon/chr-flyer-premium.html`; printer file `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/2026-12-20 Monsoor-Flyer-FINAL-2-SIDED-PRINT-210x262.5mm-3mm-bleed.pdf`.
 - 20 Dec 2026: yard photos looked blue; AWB + matched exposure on all 20 back-page photos with `Tools/awb_auto_match.py` (white balance only, no grade).
+
+### 31 Dec 2026: New Year's Eve 1-year warranty reel
+- What we made: 19-second organic reel "We inflated the warranty": a giant orange inflatable 6 becomes a 12. Offer (Arfan): buy or book any car on 31 December, 1-year warranty instead of 6 months.
+- Files: `Monsoor Motors/Ad Planner/NYE 1-Year Warranty 2026-12-31/` (`Campaign-Plan.md` has the caption; the video stays on this Mac).
+- Feedback: first ideas were too dramatic, so the warranty is the only message; bold and funky; Monsoor logo on screen for the whole video; use free tools for HD.
+- Cost: 44.75 credits (3 stills and a 14 s Seedance 2.5 draft). HD made free with `Tools/hd_from_stills/` instead of the 224-credit final.
+- Next: settle cover details and the booking rule, then post.
