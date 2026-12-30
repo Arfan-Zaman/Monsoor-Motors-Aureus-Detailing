@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 30 Dec 2026 (late night, 11): Kia Carnival eight pictures upscaled to 4K
+- **Did:** Arfan approved all eight for 16 credits. Upscaled in Higgsfield to 4096 x 4096, checked each against its original, blurred background number plates, put the original dashboard buttons and boot label back. Nothing posted.
+- **Files:** `Monsoor Motors/Ad Planner/2026-12-30 Kia Carnival Ad Research/carousel/final-8-4k/`.
+- **Next:** choose card order and small text strips ($16,980 + stamp duty), then build the ad PAUSED.
+
 ## 30 Dec 2026 (late night, 10): Kia Carnival better back picture
 - **Did:** Arfan asked for a better back picture. Took the rear corner view at 10.6 s in the July reel (cloudy light, Monsoor flag), cropped the person out, filled the edges in Higgsfield (4 credits), laid the real frame back over the tailgate, lights and bumper. It replaces the old rear photo as picture 8; the old one is kept as a spare. Nothing posted.
 - **Files:** `carousel/final-8/8-rear.jpg`, `spare-rear-sign.jpg`, `preview-all-8.jpg`; `carousel/merged-frames/5-rear.png`, `make_rear.py`, `prompts/6-rear-widen.md`.
