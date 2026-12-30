@@ -14,7 +14,7 @@ def turn(im,deg,cx,cy,size,out):       # one resample: rotate about (cx,cy) and 
     ok=cv2.warpAffine(np.full(im.shape[:2],255,'uint8'),M,(out,out),flags=cv2.INTER_NEAREST);print('  empty px',int((ok==0).sum()))
     return cv2.warpAffine(im,M,(out,out),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
 def put(n,im,q=95): cv2.imwrite(f'{H}/{n}.jpg',im,[1,q]);print(n,im.shape[:2])
-for n,s in(('1-front-three-quarter','merged-frames/1-front-three-quarter.png'),('4-sliding-door','merged-frames/3-sliding-door.png'),('6-boot','merged-frames/4-boot.png'),('7-dashboard','real-photos/6-dashboard.jpg')): put(n,cv2.imread(C+s))
+for n,s in(('1-front-three-quarter','merged-frames/1-front-three-quarter.png'),('4-sliding-door','merged-frames/3-sliding-door.png'),('6-boot','merged-frames/4-boot.png'),('7-dashboard','real-photos/6-dashboard.jpg'),('8-rear','merged-frames/5-rear.png')): put(n,cv2.imread(C+s))
 put('2-front',turn(cv2.imread(C+'merged-frames/2-front.png'),2.5,1024,1024,1958,2048))
 # side: from the wider original, plain sky added above
 c=soft(cv2.imread(O+'37 AM (2).jpeg'),[(395,265),(505,265),(505,318),(395,318)],7);P=260
@@ -51,8 +51,8 @@ for X0,Y0,X1,Y1 in((98,408,214,520),(684,410,1010,554),(88,772,160,814),(750,905
 warm=warm*(1-cv2.GaussianBlur(sign,(0,0),4))
 a2=a2*(1-.6*warm);b2=b2*(1-.62*warm)
 sky=np.clip((l-66)/10,0,1)*np.clip((210-yy)/60,0,1);sky=cv2.GaussianBlur(sky.astype('float32'),(0,0),2)*(1-cv2.GaussianBlur(sign,(0,0),4));a2=a2*(1-.7*sky);b2=b2*(1-.5*sky)-3.5*sky
-put('8-rear-sign',(cv2.cvtColor(cv2.merge([l2.astype('float32'),a2.astype('float32'),b2.astype('float32')]),cv2.COLOR_LAB2BGR).clip(0,1)*255).round().astype('uint8'))
-N=['1-front-three-quarter','2-front','3-side','4-sliding-door','5-three-rows','6-boot','7-dashboard','8-rear-sign'];n=520
+put('spare-rear-sign',(cv2.cvtColor(cv2.merge([l2.astype('float32'),a2.astype('float32'),b2.astype('float32')]),cv2.COLOR_LAB2BGR).clip(0,1)*255).round().astype('uint8'))
+N=['1-front-three-quarter','2-front','3-side','4-sliding-door','5-three-rows','6-boot','7-dashboard','8-rear'];n=520
 S=np.full((n*2+30,n*4+50,3),255,'uint8')
 for i,k in enumerate(N):y,x=10+i//4*(n+10),10+i%4*(n+10);S[y:y+n,x:x+n]=cv2.resize(cv2.imread(f'{H}/{k}.jpg'),(n,n),interpolation=cv2.INTER_AREA)
 put('preview-all-8',S,93)
