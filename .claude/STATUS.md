@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 31 Dec 2026: New Year videos saved in the main folders and sent to Humayun
+- **Did:** Copied both videos into the main brand folders and sent both to Humayun Kabir on WhatsApp as documents (delivered). Not posted publicly.
+- **Files (local only, not in git):** `Monsoor Motors/Ready Posts/2026-12-31 Happy New Year 2027/`, `Aureus Detailing/08 Social Media/Final Posts - Dec 2026/11 Happy New Year 2027 (Reel)/`.
+- **Next:** Owner to confirm New Year's Day opening and Aureus hours; if either changes, rebuild and resend.
+
 ## 31 Dec 2026: Happy New Year 2027 animated posts (both brands)
 - **Did:** Two short animated New Year announcements, 1080x1350, with music. Monsoor (14 s): cars parked as 2026, the 6 drives out, orange cars drive in as the 7, double toot, confetti. Aureus (9.5 s): "2026" finger-written in dust on a dirty bonnet, foam, rinse, 2027 left in white foam with a smile. Monsoor is all local Blender (0 credits); Aureus used Higgsfield stills and one 480p draft (36 credits), upscaled free on this Mac.
 - **Files:** `Ready Posts/2027 New Year/*.mp4` (local only, not in git), `source/aureus-wash-*.jpg`, `Tools/yard_2026_to_2027.py`, `Tools/upscale_clip_hd.py`, `Tools/new_year_video.py`, generation log, playbook.
