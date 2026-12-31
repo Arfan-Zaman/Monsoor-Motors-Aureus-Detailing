@@ -103,6 +103,7 @@ Run with: `/opt/miniconda3/bin/python -I "Tools/<script>.py"`
 | `make_facebook_cover.py` | Builds the Facebook cover at 3280×1440 from `Source Images/Showroom-C-HR-source.webp`: softened cars, bottom fade, services, contacts, watermark, Perth badge, licence line. Outputs to `Ready Posts/Facebook Cover/`; copy the PNG to `Facebook/Cover Photos/` when final. |
 | `showroom_cover_v2.py` | Helper used by the cover script (car softening + shared settings). Keep it next to the others. |
 | `docx_to_pdf.sh` | Exports a Word document to PDF through Microsoft Word (keeps Montserrat and the exact layout). Usage: `Tools/docx_to_pdf.sh "path/file.docx"`; the PDF is saved next to it. |
+| `balloon_numbers.py` | Inflated 3D foil-balloon numbers as a transparent PNG (Blender, free). `blender -b -P Tools/balloon_numbers.py -- 2027 font.ttf monsoor OUT.png 2160 40`; looks: `monsoor` (orange), `aureus` (chrome + aqua) |
 | `upscale_esrgan.py` | Free local upscaler (Real-ESRGAN x4plus through spandrel, on the Apple GPU). `IN OUT [--out-scale 2] [--crop x0,y0,x1,y1]`. Model file: `~/Models/realesrgan/RealESRGAN_x4plus.pth` (64 MB, BSD-3, not in git). The raw output looks painted and invents marks on foam and tyres, so blend it 50/50 with a Lanczos plus unsharp-mask copy of the original (see the 16 Dec log) and check at full size. |
 | `subject_mask.swift` | Cuts out the main subject (a car) with macOS Vision subject lifting. Free, no credits. `swift Tools/subject_mask.swift /abs/in.jpg /abs/mask.png`, then use the mask as alpha (shrink it about 8 px for a clean edge). |
 
@@ -252,3 +253,7 @@ Cutting a car out of its background: `Tools/subject_mask.swift` (above).
 - 20 Dec 2026: rebuilt from Arfan's hand sketch: 4 rows (Japanese imports; Family 7-8 seaters and vans; SUVs under $10k; Budget under $5k) of 5 cars, each with the photo source he named (our upscaled C-HR auction photos, website stock photos, our studio photos, Wikimedia for the rest, "bland background, car-focused, best angle"). Utes category dropped.
 - 20 Dec 2026: both sides restyled to a premium "navy night" look (deep navy gradient, white type, orange only as accent). Front source `Ready Posts/C-HR Arriving Soon/chr-flyer-premium.html`; printer file `Monsoor Motors/Flyer/2026-12-12 Toyota C-HR Hybrid x3 Pre-Order/2026-12-20 Monsoor-Flyer-FINAL-2-SIDED-PRINT-210x262.5mm-3mm-bleed.pdf`.
 - 20 Dec 2026: yard photos looked blue; AWB + matched exposure on all 20 back-page photos with `Tools/awb_auto_match.py` (white balance only, no grade).
+
+### 31 Dec 2026: Happy New Year 2027 posts (both brands)
+- Arfan chose the "Big 2027 balloons" design, feed post size, hours taken from Google. Finals in `Ready Posts/2027 New Year/`; change hours or text in `source/build_new_year.py` and re-run it.
+- Google hours on 31 Dec: Monsoor Mon-Fri 8am-6pm (Wed 7pm), Sat 8am-1pm, Sun closed. Aureus has two listings: one Sat 8am-6pm, Sun 8am-5pm; the other Mon-Wed and Sat 8:30am-6pm, Sun closed. The post uses Mon-Sat 8:30am-6pm, to be confirmed by the owner.

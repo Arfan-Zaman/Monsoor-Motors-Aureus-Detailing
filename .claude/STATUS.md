@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 31 Dec 2026: Happy New Year 2027 feed posts (both brands)
+- **Did:** Made one 1080x1350 New Year post per brand: 3D foil-balloon "2027", car in front, logo, hours, phone. Monsoor = orange on navy with the black C-HR; Aureus = chrome and aqua with a white sedan. Balloons rendered free in Blender, no credits. Hours read from Google Maps on 31 Dec. Not posted.
+- **Files:** `Ready Posts/2027 New Year/` (two PNGs + `source/`), `Tools/balloon_numbers.py`, playbook.
+- **Next:** Owner to confirm New Year's Day hours. Google shows two Aureus listings with different hours and phone numbers (0433 205 162 and 0450 962 844, not the shop number); one has 8:30 pm to 6 pm on Thursday/Friday, likely an am/pm slip.
+
 ## 29 Dec 2026 (15:55 AWST): C-HR A/B test tracker
 - **Did:** Read Ads Manager and Leads Center (read only). Today so far: $17.10 spent, 0 leads. Since launch: about $177.06, 6 leads, $29.51 each; reel $18.56, carousel $34.98. No new C-HR leads since 28 Dec.
 - **Files:** `Monsoor Motors/Ad Campaigns/2027-01 C-HR AB Test/AB-Test-Log.md` (in the bangladesh-gadget-market worktree).
