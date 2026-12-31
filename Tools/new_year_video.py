@@ -53,7 +53,8 @@ def fx(im,t):
         if n=="monsoor":
             k=1.6; x=p["x"]+p["vx"]*(1-math.exp(-k*u))/k; y=p["y"]+(p["vy"]-560)*(1-math.exp(-k*u))/k+560*u; f=math.cos(p["w"]*u+p["r"]); q=p["r"]+u*2; s=p["s"]
             pts=[(2*(x+math.cos(q)*a*s-math.sin(q)*c*s*.6*f),2*(y+math.sin(q)*a*s+math.cos(q)*c*s*.6*f)) for a,c in((1,1),(1,-1),(-1,-1),(-1,1))]
-            if y<H+30: d.polygon(pts,fill=p["c"])
+            al=int(255*min(1,max(0,(985-y)/70)))   # gone before it reaches the headline
+            if al: d.polygon(pts,fill=tuple(int(p["c"][j:j+2],16) for j in(1,3,5))+(al,))
         else:
             s=p["s"]*min(1,u*4); x=p["x"]+p["vx"]*u+10*math.sin(u*2+p["r"]); y=p["y"]+p["vy"]*u; al=int(200*min(1,max(0,(y-200)/200)))
             if al<=0: continue
