@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 31 Dec 2026: Happy New Year 2027 animated posts (both brands)
+- **Did:** Two short animated New Year announcements, 1080x1350, with music. Monsoor (14 s): cars parked as 2026, the 6 drives out, orange cars drive in as the 7, double toot, confetti. Aureus (9.5 s): "2026" finger-written in dust on a dirty bonnet, foam, rinse, 2027 left in white foam with a smile. Monsoor is all local Blender (0 credits); Aureus used Higgsfield stills and one 480p draft (36 credits), upscaled free on this Mac.
+- **Files:** `Ready Posts/2027 New Year/*.mp4` (local only, not in git), `source/aureus-wash-*.jpg`, `Tools/yard_2026_to_2027.py`, `Tools/upscale_clip_hd.py`, `Tools/new_year_video.py`, generation log, playbook.
+- **Next:** Owner to approve, and confirm New Year's Day opening and Aureus hours. Label the Aureus video as AI-generated when posting.
+
 ## 31 Dec 2026: Happy New Year 2027 posts, v2 concepts
 - **Did:** Arfan asked for ideas relevant to each business, at agency level. Replaced the balloons. Monsoor: car yard at night from above, cars parked to spell 2027, the new "7" in orange with headlights on. Aureus: water beads on a coated bonnet forming 2027. All modelled in Blender, no credits. Not posted.
 - **Files:** `Ready Posts/2027 New Year/` (finals, `source/`, old version in `v1 balloons (not used)/`), `Tools/yard_2027.py`, `Tools/water_beads_text.py`, playbook.
