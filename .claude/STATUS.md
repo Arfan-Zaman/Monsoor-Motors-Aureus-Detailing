@@ -5,6 +5,11 @@ Claude updates this file after every step and pushes it to GitHub. Newest entry 
 
 ---
 
+## 31 Dec 2026: Happy New Year 2027 posts, v2 concepts
+- **Did:** Arfan asked for ideas relevant to each business, at agency level. Replaced the balloons. Monsoor: car yard at night from above, cars parked to spell 2027, the new "7" in orange with headlights on. Aureus: water beads on a coated bonnet forming 2027. All modelled in Blender, no credits. Not posted.
+- **Files:** `Ready Posts/2027 New Year/` (finals, `source/`, old version in `v1 balloons (not used)/`), `Tools/yard_2027.py`, `Tools/water_beads_text.py`, playbook.
+- **Next:** Owner to approve the look and confirm New Year's Day and Aureus hours.
+
 ## 31 Dec 2026: Happy New Year 2027 feed posts (both brands)
 - **Did:** Made one 1080x1350 New Year post per brand: 3D foil-balloon "2027", car in front, logo, hours, phone. Monsoor = orange on navy with the black C-HR; Aureus = chrome and aqua with a white sedan. Balloons rendered free in Blender, no credits. Hours read from Google Maps on 31 Dec. Not posted.
 - **Files:** `Ready Posts/2027 New Year/` (two PNGs + `source/`), `Tools/balloon_numbers.py`, playbook.
